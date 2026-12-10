@@ -1,0 +1,88 @@
+{
+  "schema": 2,
+  "id": "lab-notes",
+  "tags": [
+    "research readout",
+    "experiment result",
+    "analytics readout",
+    "researchers",
+    "product teams",
+    "analysts",
+    "presented live",
+    "read alone",
+    "rigorous",
+    "candid",
+    "technical",
+    "calm",
+    "light slides",
+    "A/B test",
+    "confidence interval",
+    "method",
+    "science",
+    "uncertainty"
+  ],
+  "density": "dense",
+  "swatches": [
+    {
+      "role": "bg",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "surface",
+      "hex": "#F2F5F9"
+    },
+    {
+      "role": "ink",
+      "hex": "#1C2430"
+    },
+    {
+      "role": "muted",
+      "hex": "#5D6877"
+    },
+    {
+      "role": "accent",
+      "hex": "#2F6FB3"
+    },
+    {
+      "role": "data",
+      "hex": "#A9B3C1"
+    }
+  ],
+  "slides": [
+    {
+      "id": "s1",
+      "title": "Showing the delivery fee earlier did not reduce orders",
+      "kind": "cover"
+    },
+    {
+      "id": "s2",
+      "title": "We ran a four-week A/B test on all new sessions in two cities",
+      "kind": "headline figures"
+    },
+    {
+      "id": "s3",
+      "title": "Conversion was the same within half a point, and fee complaints fell by a third",
+      "kind": "specialist chart"
+    },
+    {
+      "id": "s4",
+      "title": "No segment showed a meaningful drop, including first-time customers",
+      "kind": "specialist chart"
+    },
+    {
+      "id": "s5",
+      "title": "Three limits on how far this result travels",
+      "kind": "list of points"
+    },
+    {
+      "id": "s6",
+      "title": "Recommendation: show the fee early everywhere with flat fees",
+      "kind": "closing and ask"
+    },
+    {
+      "id": "s7",
+      "title": "Test the same change where fees depend on distance",
+      "kind": "closing and ask"
+    }
+  ]
+}

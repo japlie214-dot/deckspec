@@ -1,0 +1,21 @@
+{
+  "name": "deckspec",
+  "displayName": "deckspec — curated deck inspiration",
+  "version": "0.6.0",
+  "description": "A curated library of deck Inspirations behind a search engine. Claude searches it by occasion, audience and how the deck will be seen, alongside /slides, /pptx or any slide builder.",
+  "author": {
+    "name": "japlie214-dot",
+    "url": "https://github.com/japlie214-dot"
+  },
+  "homepage": "https://github.com/japlie214-dot/deckspec#readme",
+  "repository": "https://github.com/japlie214-dot/deckspec",
+  "license": "MIT",
+  "keywords": [
+    "presentations",
+    "slides",
+    "pptx",
+    "design",
+    "inspiration",
+    "templates"
+  ]
+}

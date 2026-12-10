@@ -1,0 +1,88 @@
+{
+  "schema": 2,
+  "id": "warm-studio",
+  "tags": [
+    "workshop",
+    "roadmap",
+    "planning",
+    "proposal",
+    "onboarding",
+    "teams",
+    "product teams",
+    "clients",
+    "presented live",
+    "read alone",
+    "warm",
+    "friendly",
+    "calm",
+    "light slides",
+    "collaboration",
+    "cards",
+    "decisions",
+    "offsite"
+  ],
+  "density": "medium",
+  "swatches": [
+    {
+      "role": "bg",
+      "hex": "#F2EFEA"
+    },
+    {
+      "role": "surface",
+      "hex": "#E6DFD4"
+    },
+    {
+      "role": "ink",
+      "hex": "#26302B"
+    },
+    {
+      "role": "muted",
+      "hex": "#646B66"
+    },
+    {
+      "role": "accent",
+      "hex": "#2F6B4F"
+    },
+    {
+      "role": "data",
+      "hex": "#B5AC9D"
+    }
+  ],
+  "slides": [
+    {
+      "id": "s1",
+      "title": "Three changes get new customers live in two weeks instead of six",
+      "kind": "cover"
+    },
+    {
+      "id": "s2",
+      "title": "Most onboarding time is spent waiting for data access",
+      "kind": "ranked bars"
+    },
+    {
+      "id": "s3",
+      "title": "Self-serve data connectors are the quickest high-impact fix",
+      "kind": "2x2 matrix"
+    },
+    {
+      "id": "s4",
+      "title": "A guided first week replaces four separate hand-offs",
+      "kind": "process"
+    },
+    {
+      "id": "s5",
+      "title": "We ship the three changes across Q1 and Q2",
+      "kind": "timeline"
+    },
+    {
+      "id": "s6",
+      "title": "Success means go-live in two weeks with fewer support tickets",
+      "kind": "headline figures"
+    },
+    {
+      "id": "s7",
+      "title": "Today we agree one owner for each change",
+      "kind": "closing and ask"
+    }
+  ]
+}

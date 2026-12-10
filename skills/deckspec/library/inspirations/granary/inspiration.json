@@ -1,0 +1,109 @@
+{
+  "schema": 2,
+  "id": "granary",
+  "tags": [
+    "investor presentation",
+    "investor update",
+    "annual results",
+    "public expose",
+    "shareholders",
+    "company overview",
+    "financial highlights",
+    "sustainability report",
+    "corporate",
+    "agribusiness",
+    "food company",
+    "manufacturing",
+    "value chain",
+    "architecture review",
+    "data platform",
+    "internal briefing",
+    "presented live",
+    "read alone",
+    "warm",
+    "confident",
+    "grounded",
+    "sunrise",
+    "illustrated scenes",
+    "orange",
+    "earthy",
+    "bar charts",
+    "timeline",
+    "editorial",
+    "logo",
+    "brand mark"
+  ],
+  "density": "medium",
+  "slides": [
+    {
+      "id": "s1",
+      "title": "Steady growth from feed to table",
+      "kind": "cover"
+    },
+    {
+      "id": "s2",
+      "title": "Who we are",
+      "kind": "section opener"
+    },
+    {
+      "id": "s3",
+      "title": "We own every step from field to table, so a weak year in one step is carried by the rest",
+      "kind": "process"
+    },
+    {
+      "id": "s4",
+      "title": "Five reasons we keep growing through the poultry cycle",
+      "kind": "list of points"
+    },
+    {
+      "id": "s5",
+      "title": "Revenue grew for the fifth year in a row, and profit faster than revenue",
+      "kind": "comparison"
+    },
+    {
+      "id": "s6",
+      "title": "Ten years of sustainability work now pays for itself in lower feed and energy cost",
+      "kind": "timeline"
+    },
+    {
+      "id": "s7",
+      "title": "Every division now reports from the same trusted tables, refreshed overnight",
+      "kind": "process"
+    },
+    {
+      "id": "s8",
+      "title": "Kalimaya Agro: steady growth from feed to table",
+      "kind": "closing"
+    }
+  ],
+  "swatches": [
+    {
+      "role": "bg",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "surface",
+      "hex": "#F7F2EA"
+    },
+    {
+      "role": "ink",
+      "hex": "#2A1F1A"
+    },
+    {
+      "role": "muted",
+      "hex": "#7A6E64"
+    },
+    {
+      "role": "accent",
+      "hex": "#E8622A"
+    },
+    {
+      "role": "data",
+      "hex": "#D9CFC2"
+    },
+    {
+      "role": "dark",
+      "hex": "#2F4A6B"
+    }
+  ]
+}

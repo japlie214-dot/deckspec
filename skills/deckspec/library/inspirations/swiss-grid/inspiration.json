@@ -1,0 +1,86 @@
+{
+  "schema": 2,
+  "id": "swiss-grid",
+  "tags": [
+    "architecture review",
+    "technical spec",
+    "engineering decision",
+    "engineers",
+    "product teams",
+    "presented live",
+    "read alone",
+    "precise",
+    "technical",
+    "minimal",
+    "light slides",
+    "system design",
+    "diagram",
+    "monospace",
+    "topology",
+    "hairlines"
+  ],
+  "density": "dense",
+  "swatches": [
+    {
+      "role": "bg",
+      "hex": "#F4F5F6"
+    },
+    {
+      "role": "surface",
+      "hex": "#E7E9EC"
+    },
+    {
+      "role": "ink",
+      "hex": "#111418"
+    },
+    {
+      "role": "muted",
+      "hex": "#59606A"
+    },
+    {
+      "role": "accent",
+      "hex": "#D9480F"
+    },
+    {
+      "role": "data",
+      "hex": "#9AA1AB"
+    }
+  ],
+  "slides": [
+    {
+      "id": "s1",
+      "title": "One event bus makes order changes safe to ship weekly",
+      "kind": "cover"
+    },
+    {
+      "id": "s2",
+      "title": "Fourteen point-to-point links now connect six services",
+      "kind": "process"
+    },
+    {
+      "id": "s3",
+      "title": "Two-thirds of order incidents start at an integration seam",
+      "kind": "ranked bars"
+    },
+    {
+      "id": "s4",
+      "title": "An event bus cuts the links from 14 to 6",
+      "kind": "process"
+    },
+    {
+      "id": "s5",
+      "title": "The bus beats an API gateway on coupling and cost",
+      "kind": "comparison"
+    },
+    {
+      "id": "s6",
+      "title": "Three phases move traffic without a big-bang cutover",
+      "kind": "timeline"
+    },
+    {
+      "id": "s7",
+      "title": "Phase one needs two engineers for one quarter",
+      "kind": "headline figures"
+    }
+  ]
+}

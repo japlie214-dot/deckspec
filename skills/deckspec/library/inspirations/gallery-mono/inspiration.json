@@ -1,0 +1,82 @@
+{
+  "schema": 2,
+  "id": "gallery-mono",
+  "tags": [
+    "portfolio",
+    "agency credentials",
+    "case study",
+    "clients",
+    "juries",
+    "presented live",
+    "read alone",
+    "bold",
+    "minimal",
+    "dramatic",
+    "light and dark slides",
+    "design",
+    "creative",
+    "images",
+    "showcase",
+    "studio"
+  ],
+  "density": "sparse",
+  "swatches": [
+    {
+      "role": "bg",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "ink",
+      "hex": "#0A0A0A"
+    },
+    {
+      "role": "muted",
+      "hex": "#6B6B6B"
+    },
+    {
+      "role": "dark",
+      "hex": "#0A0A0A"
+    },
+    {
+      "role": "accent",
+      "hex": "#E10600"
+    }
+  ],
+  "slides": [
+    {
+      "id": "s1",
+      "title": "Signspeopleactuallyread.",
+      "kind": "cover"
+    },
+    {
+      "id": "s2",
+      "title": "Ward C4: Kessling Hospital wayfinding system, 2026",
+      "kind": "showcase"
+    },
+    {
+      "id": "s3",
+      "title": "Visitors stopped asking for directions",
+      "kind": "showcase"
+    },
+    {
+      "id": "s4",
+      "title": "How we work: we watch before we draw",
+      "kind": "process"
+    },
+    {
+      "id": "s5",
+      "title": "“The first agency that walked the building before showing us a logo.”",
+      "kind": "quote"
+    },
+    {
+      "id": "s6",
+      "title": "Three projects, three numbers our clients still quote",
+      "kind": "headline figures"
+    },
+    {
+      "id": "s7",
+      "title": "Let’s walk your building.",
+      "kind": "closing and ask"
+    }
+  ]
+}

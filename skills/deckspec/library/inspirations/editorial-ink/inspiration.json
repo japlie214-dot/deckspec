@@ -1,0 +1,92 @@
+{
+  "schema": 2,
+  "id": "editorial-ink",
+  "tags": [
+    "research briefing",
+    "case study",
+    "research readout",
+    "market study",
+    "general public",
+    "executives",
+    "customers",
+    "presented live",
+    "read alone",
+    "editorial",
+    "warm",
+    "calm",
+    "light slides",
+    "magazine",
+    "serif",
+    "narrative",
+    "report",
+    "story"
+  ],
+  "density": "medium",
+  "swatches": [
+    {
+      "role": "bg",
+      "hex": "#F8F5F0"
+    },
+    {
+      "role": "surface",
+      "hex": "#EFE9DF"
+    },
+    {
+      "role": "ink",
+      "hex": "#2B2926"
+    },
+    {
+      "role": "muted",
+      "hex": "#6E675E"
+    },
+    {
+      "role": "accent",
+      "hex": "#B5523B"
+    },
+    {
+      "role": "data",
+      "hex": "#B9AFA2"
+    },
+    {
+      "role": "dark",
+      "hex": "#2B2926"
+    }
+  ],
+  "slides": [
+    {
+      "id": "s1",
+      "title": "Field teams lose a third of their working day to bad connectivity",
+      "kind": "cover"
+    },
+    {
+      "id": "s2",
+      "title": "Offline work has grown every year since 2021",
+      "kind": "line over time"
+    },
+    {
+      "id": "s3",
+      "title": "Re-entering data, not waiting, causes most of the lost time",
+      "kind": "ranked bars"
+    },
+    {
+      "id": "s4",
+      "title": "“I write my notes on paper at the site and type them all in again at night.”",
+      "kind": "quote"
+    },
+    {
+      "id": "s5",
+      "title": "Utilities and telecom feel the gap most",
+      "kind": "2x2 matrix"
+    },
+    {
+      "id": "s6",
+      "title": "Field tools moved from paper to offline-first in a decade",
+      "kind": "timeline"
+    },
+    {
+      "id": "s7",
+      "title": "Offline-first is now the baseline field teams expect",
+      "kind": "section opener"
+    }
+  ]
+}

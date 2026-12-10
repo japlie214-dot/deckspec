@@ -1,0 +1,88 @@
+{
+  "schema": 2,
+  "id": "obsidian-keynote",
+  "tags": [
+    "keynote",
+    "product launch",
+    "fundraising pitch",
+    "general public",
+    "press",
+    "customers",
+    "investors",
+    "presented live",
+    "dramatic",
+    "confident",
+    "minimal",
+    "calm",
+    "dark slides",
+    "stage",
+    "hero number",
+    "launch",
+    "announcement",
+    "event"
+  ],
+  "density": "sparse",
+  "swatches": [
+    {
+      "role": "bg",
+      "hex": "#111317"
+    },
+    {
+      "role": "surface",
+      "hex": "#1C1F25"
+    },
+    {
+      "role": "ink",
+      "hex": "#F2F0EB"
+    },
+    {
+      "role": "muted",
+      "hex": "#8E939B"
+    },
+    {
+      "role": "accent",
+      "hex": "#F2A93B"
+    },
+    {
+      "role": "data",
+      "hex": "#5A606A"
+    }
+  ],
+  "slides": [
+    {
+      "id": "s1",
+      "title": "Work doesn’t stop when the signal does",
+      "kind": "cover"
+    },
+    {
+      "id": "s2",
+      "title": "Field teams spend a third of their day without signal",
+      "kind": "hero number"
+    },
+    {
+      "id": "s3",
+      "title": "“I write notes on paper and type them in at night.”",
+      "kind": "quote"
+    },
+    {
+      "id": "s4",
+      "title": "Offline mode keeps every feature working with no connection",
+      "kind": "comparison"
+    },
+    {
+      "id": "s5",
+      "title": "Changes sync in seconds when the signal returns",
+      "kind": "process"
+    },
+    {
+      "id": "s6",
+      "title": "Pilot teams logged 41% more site visits",
+      "kind": "hero number"
+    },
+    {
+      "id": "s7",
+      "title": "Offline mode ships today, free on every plan",
+      "kind": "closing and ask"
+    }
+  ]
+}

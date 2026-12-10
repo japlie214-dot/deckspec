@@ -1,0 +1,86 @@
+{
+  "schema": 2,
+  "id": "town-hall",
+  "tags": [
+    "all-hands",
+    "kick-off",
+    "celebration",
+    "whole company",
+    "teams",
+    "presented live",
+    "upbeat",
+    "bold",
+    "candid",
+    "warm",
+    "light and dark slides",
+    "company update",
+    "wins",
+    "people",
+    "goals",
+    "retrospective"
+  ],
+  "density": "sparse",
+  "swatches": [
+    {
+      "role": "bg",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "surface",
+      "hex": "#FFF0EC"
+    },
+    {
+      "role": "ink",
+      "hex": "#1B1B1F"
+    },
+    {
+      "role": "muted",
+      "hex": "#5F5F66"
+    },
+    {
+      "role": "accent",
+      "hex": "#D9472F"
+    },
+    {
+      "role": "data",
+      "hex": "#C9C4C0"
+    }
+  ],
+  "slides": [
+    {
+      "id": "s1",
+      "title": "We shipped the thing we said we would",
+      "kind": "cover"
+    },
+    {
+      "id": "s2",
+      "title": "Shared calendars are live for every customer",
+      "kind": "hero number"
+    },
+    {
+      "id": "s3",
+      "title": "Four people carried the launch over the line",
+      "kind": "people"
+    },
+    {
+      "id": "s4",
+      "title": "What went well, and what we’ll do differently",
+      "kind": "comparison"
+    },
+    {
+      "id": "s5",
+      "title": "Make it fast on every phone",
+      "kind": "section opener"
+    },
+    {
+      "id": "s6",
+      "title": "Three goals for Q1, each with one owner",
+      "kind": "timeline"
+    },
+    {
+      "id": "s7",
+      "title": "Thank you. Questions?",
+      "kind": "closing and ask"
+    }
+  ]
+}

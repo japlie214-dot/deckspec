@@ -1,0 +1,9 @@
+.identity-draft/
+evals/results/
+deck/
+*.deckspec-backup.pptx
+.DS_Store
+Thumbs.db
+
+# Project libraries hold a team's own decks (possibly confidential); never commit them from this repo
+.deckspec/

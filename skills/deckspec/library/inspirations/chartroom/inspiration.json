@@ -1,0 +1,88 @@
+{
+  "schema": 2,
+  "id": "chartroom",
+  "tags": [
+    "data report",
+    "analytics readout",
+    "market study",
+    "research briefing",
+    "analysts",
+    "general public",
+    "executives",
+    "presented live",
+    "read alone",
+    "editorial",
+    "rigorous",
+    "precise",
+    "light slides",
+    "charts",
+    "data journalism",
+    "small multiples",
+    "public sector",
+    "annotations"
+  ],
+  "density": "dense",
+  "swatches": [
+    {
+      "role": "bg",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "surface",
+      "hex": "#F4F4F2"
+    },
+    {
+      "role": "ink",
+      "hex": "#1F1F1F"
+    },
+    {
+      "role": "muted",
+      "hex": "#666666"
+    },
+    {
+      "role": "accent",
+      "hex": "#C2185B"
+    },
+    {
+      "role": "data",
+      "hex": "#BDBDB8"
+    }
+  ],
+  "slides": [
+    {
+      "id": "s1",
+      "title": "Bus ridership is back above 2019 in every district but the Harbor",
+      "kind": "cover"
+    },
+    {
+      "id": "s2",
+      "title": "Five districts recovered; the Harbor is still a fifth below 2019",
+      "kind": "line over time"
+    },
+    {
+      "id": "s3",
+      "title": "Harbor ridership stalled when the ferry link was cut, not before",
+      "kind": "line over time"
+    },
+    {
+      "id": "s4",
+      "title": "Route 14 lost the most riders and also has the worst punctuality",
+      "kind": "specialist chart"
+    },
+    {
+      "id": "s5",
+      "title": "The lost Harbor riders were commuters: the gap is all at peak hours",
+      "kind": "specialist chart"
+    },
+    {
+      "id": "s6",
+      "title": "Restoring the ferry would recover more riders than any bus change",
+      "kind": "table"
+    },
+    {
+      "id": "s7",
+      "title": "The Harbor’s recovery depends on the water, not the roads",
+      "kind": "closing and ask"
+    }
+  ]
+}

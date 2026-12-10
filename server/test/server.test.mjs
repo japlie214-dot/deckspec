@@ -1,0 +1,148 @@
+// End-to-end tests: start the real server over stdio, as Claude Code does, and over HTTP, as the web app does.
+// memb runs against a temporary data folder so a real memory store is never touched.
+import { spawn } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { after, before, test } from "node:test";
+import assert from "node:assert/strict";
+import { findMemb } from "../memb.mjs";
+
+const root = resolve(import.meta.dirname, "..", "..");
+const tmp = mkdtempSync(join(tmpdir(), "deckspec-test-"));
+const PORT = 47391;
+let proc, buf = "", nextId = 1;
+const pending = new Map();
+
+function rpc(method, params) {
+  const id = nextId++;
+  return new Promise((res, rej) => {
+    pending.set(id, { res, rej });
+    proc.stdin.write(JSON.stringify({ jsonrpc: "2.0", id, method, params }) + "\n");
+    setTimeout(() => pending.has(id) && rej(new Error(`timeout ${method}`)), 30000);
+  });
+}
+const call = async (name, args) => (await rpc("tools/call", { name, arguments: args })).result;
+const json = (result) => result.structuredContent;
+const said = (result) => result.content.filter((c) => c.type === "text").map((c) => c.text).join("\n");
+
+before(async () => {
+  proc = spawn(process.execPath, [join(root, "server", "deckspec.mjs"), "--port", String(PORT), "--project", join(tmp, "project")], {
+    env: { ...process.env, MEMB_DATA_DIR: join(tmp, "memb"), CLAUDE_PLUGIN_DATA: join(tmp, "data") }, stdio: ["pipe", "pipe", "pipe"],
+  });
+  proc.stdout.setEncoding("utf8");
+  proc.stdout.on("data", (c) => {
+    buf += c;
+    let nl;
+    while ((nl = buf.indexOf("\n")) >= 0) {
+      const m = JSON.parse(buf.slice(0, nl)); buf = buf.slice(nl + 1);
+      pending.get(m.id)?.res(m); pending.delete(m.id);
+    }
+  });
+  proc.stderr.on("data", () => {});
+  const init = await rpc("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "test", version: "0" } });
+  assert.equal(init.result.serverInfo.name, "deckspec");
+  proc.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
+});
+after(() => { proc?.kill(); rmSync(tmp, { recursive: true, force: true }); });
+
+test("tools/list exposes four tools, and search takes a plain description", async () => {
+  const { result } = await rpc("tools/list", {});
+  assert.deepEqual(result.tools.map((t) => t.name).sort(), ["deckspec_guide", "inspiration_get", "inspiration_save", "inspiration_search"]);
+  const search = result.tools.find((t) => t.name === "inspiration_search");
+  assert.deepEqual(Object.keys(search.inputSchema.properties).sort(), ["images", "limit", "q", "source"], "no tag lists for the agent to learn");
+});
+
+test("a plain description finds the right Inspiration, with a contrast and thumbnails", async () => {
+  const r = await call("inspiration_search", { q: "investor update for the board, read before the meeting" });
+  const d = json(r);
+  assert.equal(d.results[0].id, "ledger");
+  assert.equal(d.results[0].role, "best fit");
+  const contrast = d.results.find((x) => x.role === "contrast");
+  assert.ok(contrast && contrast.density !== "dense", "contrast has another density");
+  assert.equal(r.content.filter((c) => c.type === "image").length, 2, "best fit and contrast thumbnails");
+  assert.match(said(r), /^Best fit: Ledger \(id ledger\)/m, "Claude reads a short answer, not JSON");
+  assert.ok(said(r).length < 2500, `reply stays short (${said(r).length} chars)`);
+});
+
+test("everyday words work without any synonym list", async () => {
+  const cases = { "runway and burn for our VCs": "ledger", "keynote for the press": "obsidian-keynote", "training for new hires with a quiz": "field-guide", "swiss poster": "swiss-grid", "all hands for everyone, upbeat": "town-hall" };
+  for (const [q, id] of Object.entries(cases)) assert.equal(json(await call("inspiration_search", { q, images: false })).results[0].id, id, q);
+});
+
+test("search is deterministic", async () => {
+  const a = json(await call("inspiration_search", { q: "a calm dark launch", images: false }));
+  const b = json(await call("inspiration_search", { q: "a calm dark launch", images: false }));
+  assert.deepEqual(a.results.map((x) => x.id), b.results.map((x) => x.id));
+});
+
+test("nothing relevant gives an empty answer that says what to do", async () => {
+  const r = await call("inspiration_search", { q: "zebra crossing xylophone" });
+  assert.equal(json(r).total, 0);
+  assert.match(said(r), /Describe the deck differently/);
+});
+
+test("inspiration_get returns character and slide images", async () => {
+  const r = await call("inspiration_get", { id: "town-hall", slides: ["s1", "s2"] });
+  const data = json(r);
+  assert.equal(data.name, "Town Hall");
+  assert.equal(data.slides.length, 7);
+  assert.ok(data.believes.length > 0 && data.tags.length >= 3);
+  assert.equal(r.content.filter((c) => c.type === "image").length, 2);
+  assert.match(said(r), /What it believes/);
+});
+
+test("errors are answers, not crashes", async () => {
+  assert.equal((await call("inspiration_get", { id: "nope" })).isError, true);
+  const empty = await call("inspiration_search", { images: false });
+  assert.match(said(empty), /^Describe the deck in q/, "no description: a hint and the full list");
+  assert.equal((await call("inspiration_search", { q: "x", limit: 99 })).isError, true, "schema limits apply");
+  assert.equal((await call("inspiration_search", { q: "x", occasion: ["keynote"] })).isError, true, "no tag arguments any more");
+  assert.equal((await call("inspiration_search", { q: "x", toString: 1 })).isError, true, "inherited names are not arguments");
+});
+
+test("deckspec_guide serves topics and status", async () => {
+  assert.match((await call("deckspec_guide", { topic: "speaker-notes" })).content[0].text, /Evidence:/);
+  assert.ok(json(await call("deckspec_guide", { topic: "status" })).inspirations >= 12);
+});
+
+test("inspiration_save adds a user's deck to the project library, and search finds it", async () => {
+  const dir = join(tmp, "export");
+  const { mkdirSync, writeFileSync, existsSync } = await import("node:fs");
+  mkdirSync(dir, { recursive: true });
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkKPpfDwAEhwH/0x4w0QAAAABJRU5ErkJggg==", "base64");
+  for (const n of [1, 2, 10]) writeFileSync(join(dir, `Slide${n}.png`), png);
+  const base = { id: "harbor-house", name: "Harbor House", summary: "Our sea-blue partner look.", slides_dir: dir, slide_titles: ["One", "Two", "Ten"],
+    tags: ["partner briefing", "clients", "presented live", "calm", "dark slides"], density: "medium" };
+  assert.equal((await call("inspiration_save", { ...base, owner_confirmed: false })).isError, true, "refused without the owner's confirmation");
+  for (const bad of [{ id: "../../escaped" }, { id: "Bad Id!" }, { id: "con" }, { density: "airy" }, { tags: ["one"] }, { name: "" }, { extra: 1 }, { constructor: 1 }]) {
+    assert.equal((await call("inspiration_save", { ...base, ...bad, owner_confirmed: true })).isError, true, `refused ${JSON.stringify(bad)}`);
+  }
+  assert.equal(existsSync(join(tmp, "project", ".deckspec", "escaped")), false, "nothing written outside the library");
+  const ok = await call("inspiration_save", { ...base, owner_confirmed: true });
+  assert.equal(json(ok).slides, 3);
+  const found = json(await call("inspiration_search", { q: "sea-blue partner briefing", images: false }));
+  assert.equal(found.results[0].id, "harbor-house");
+  assert.equal(found.results[0].source, "project");
+  const got = json(await call("inspiration_get", { id: "harbor-house", images: false }));
+  assert.deepEqual(got.slides.map((s) => s.title), ["One", "Two", "Ten"], "slides kept in numeric order");
+});
+
+test("the web app and /mcp answer over HTTP, and refuse other hosts", async () => {
+  const page = await fetch(`http://127.0.0.1:${PORT}/`);
+  assert.equal(page.status, 200);
+  const res = await fetch(`http://127.0.0.1:${PORT}/mcp`, { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "inspiration_search", arguments: { q: "investor update read alone", images: false } } }) });
+  const body = await res.json();
+  assert.equal(body.result.structuredContent.results[0].id, "ledger", "same answer as stdio");
+  const evil = await fetch(`http://127.0.0.1:${PORT}/mcp`, { method: "POST", headers: { "content-type": "application/json", origin: "https://evil.example" }, body: "{}" });
+  assert.equal(evil.status, 403);
+});
+
+test("memb: deckspec maps its library into its own pocket", { skip: !findMemb().exe && "memb not installed" }, async () => {
+  let status;
+  for (let i = 0; i < 60; i++) { status = json(await call("deckspec_guide", { topic: "status" })).memb; if (status.status !== "starting" && status.status !== "not started") break; await new Promise((r) => setTimeout(r, 500)); }
+  assert.equal(status.status, "connected", JSON.stringify(status));
+  assert.ok(status.mapped >= 12, `mapped ${status.mapped}`);
+  assert.ok(json(await call("inspiration_search", { q: "investor update", images: false })).results.length > 0, "search still answers with memb connected");
+});

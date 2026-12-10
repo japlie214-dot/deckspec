@@ -1,0 +1,16 @@
+{
+  "name": "deckspec-plugins",
+  "description": "deckspec: a curated library of deck samples Claude browses, recommends and draws inspiration from.",
+  "owner": {
+    "name": "japlie214-dot"
+  },
+  "plugins": [
+    {
+      "name": "deckspec",
+      "source": "./",
+      "description": "Curated deck inspiration for /slides, /pptx or any slide builder: samples Claude browses, recommends and learns from.",
+      "version": "0.6.0",
+      "category": "design"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema": 2,
+  "id": "signal-pitch",
+  "tags": [
+    "sales pitch",
+    "proposal",
+    "renewal",
+    "buyers",
+    "customers",
+    "executives",
+    "presented live",
+    "read alone",
+    "confident",
+    "bold",
+    "friendly",
+    "light and dark slides",
+    "pricing",
+    "ROI",
+    "customer",
+    "plans",
+    "pilot"
+  ],
+  "density": "medium",
+  "swatches": [
+    {
+      "role": "bg",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "surface",
+      "hex": "#EEF2FB"
+    },
+    {
+      "role": "ink",
+      "hex": "#0E1B2C"
+    },
+    {
+      "role": "muted",
+      "hex": "#5C6B7E"
+    },
+    {
+      "role": "accent",
+      "hex": "#2350E6"
+    },
+    {
+      "role": "data",
+      "hex": "#B8C2D3"
+    }
+  ],
+  "slides": [
+    {
+      "id": "s1",
+      "title": "Norvik can drive 1 in 5 fewer delivery miles by summer",
+      "kind": "cover"
+    },
+    {
+      "id": "s2",
+      "title": "Most of Norvik’s wasted miles come from static routes",
+      "kind": "ranked bars"
+    },
+    {
+      "id": "s3",
+      "title": "“We stopped planning routes on Sunday night. The routes plan themselves every morning now.”",
+      "kind": "quote"
+    },
+    {
+      "id": "s4",
+      "title": "Routes rebuild every morning from that day’s orders",
+      "kind": "process"
+    },
+    {
+      "id": "s5",
+      "title": "Distributors like Norvik cut miles by a fifth in their first quarter",
+      "kind": "headline figures"
+    },
+    {
+      "id": "s6",
+      "title": "The Depot plan covers both of Norvik’s depots for less than one week of wasted fuel",
+      "kind": "comparison"
+    },
+    {
+      "id": "s7",
+      "title": "Start a six-week pilot on both depots in April",
+      "kind": "closing and ask"
+    }
+  ]
+}

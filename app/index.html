@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deckspec</title>
+<meta name="description" content="Search deckspec's curated deck Inspirations through the same MCP tools Claude uses.">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#/">deckspec</a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="#/" data-nav="find">Find inspiration</a></li>
+        <li><a href="#/library" data-nav="library">Your library</a></li>
+        <li><a href="#/guide/workflow" data-nav="guide">Guide</a></li>
+        <li><a href="#/status" data-nav="status">Status</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="btn ghost small agent-btn" id="agent-open">View as agent</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="site-footer">
+  <p>Every search here is a call to the deckspec MCP server, the same tools Claude uses. It runs on this machine only.</p>
+</footer>
+
+<dialog id="agent" closedby="any" aria-labelledby="agent-title">
+  <div class="agent-head"><h1 id="agent-title">What Claude sees</h1><form method="dialog"><button class="btn ghost small" value="close">Close</button></form></div>
+  <div id="agent-body" class="agent-body"></div>
+</dialog>
+
+<dialog id="viewer" closedby="any" aria-labelledby="viewer-title">
+  <div class="viewer-head">
+    <h1 id="viewer-title"></h1>
+    <p class="viewer-count" id="viewer-count" aria-live="polite"></p>
+    <form method="dialog"><button class="btn ghost" value="close">Close</button></form>
+  </div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+  <div class="viewer-foot">
+    <button type="button" class="btn ghost" id="viewer-prev">← Previous</button>
+    <p class="viewer-caption" id="viewer-caption"></p>
+    <button type="button" class="btn ghost" id="viewer-next">Next →</button>
+  </div>
+</dialog>
+</body>
+</html>

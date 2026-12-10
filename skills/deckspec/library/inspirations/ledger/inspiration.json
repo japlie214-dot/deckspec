@@ -1,0 +1,88 @@
+{
+  "schema": 2,
+  "id": "ledger",
+  "tags": [
+    "investor update",
+    "fundraising pitch",
+    "budget review",
+    "board review",
+    "investors",
+    "board",
+    "read alone",
+    "calm",
+    "precise",
+    "serious",
+    "quiet",
+    "light slides",
+    "ARR",
+    "runway",
+    "burn",
+    "financials",
+    "startup",
+    "accounts"
+  ],
+  "density": "dense",
+  "swatches": [
+    {
+      "role": "bg",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "surface",
+      "hex": "#F3F5F2"
+    },
+    {
+      "role": "ink",
+      "hex": "#1A1C1A"
+    },
+    {
+      "role": "muted",
+      "hex": "#626862"
+    },
+    {
+      "role": "accent",
+      "hex": "#13795B"
+    },
+    {
+      "role": "data",
+      "hex": "#B7BEB8"
+    }
+  ],
+  "slides": [
+    {
+      "id": "s1",
+      "title": "ARR passed €10M, and we have 22 months of runway",
+      "kind": "cover"
+    },
+    {
+      "id": "s2",
+      "title": "Revenue grew 18% in the quarter while burn fell for the second time",
+      "kind": "table"
+    },
+    {
+      "id": "s3",
+      "title": "ARR has compounded at about 5% a month for a year",
+      "kind": "line over time"
+    },
+    {
+      "id": "s4",
+      "title": "At today’s burn, cash lasts until July 2029 without new funding",
+      "kind": "ranked bars"
+    },
+    {
+      "id": "s5",
+      "title": "Operating loss narrowed as gross profit nearly doubled year on year",
+      "kind": "table"
+    },
+    {
+      "id": "s6",
+      "title": "Three introductions would speed up the next two quarters",
+      "kind": "list of points"
+    },
+    {
+      "id": "s7",
+      "title": "Next update in January, with the first enterprise pilot results",
+      "kind": "closing and ask"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Town Hall — sample deck</title>
+<style>
+/* Town Hall: an all-hands that feels like the whole company in one room.
+   Big, plain words; full-bleed coral section slides; people named for what they did;
+   honest about what went badly. Coral is the company's voice, used for sections and the one win per slide. */
+:root{
+  --bg:#FFFFFF; --surface:#FFF0EC; --ink:#1B1B1F; --muted:#5F5F66; --rule:#E5E1DE;
+  --accent:#D9472F; --data:#C9C4C0;
+  --font:"Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E4E0DC;display:flex;flex-direction:column;align-items:center;gap:48px;padding:48px 0}
+.slide{width:1920px;height:1080px;padding:128px 128px 160px;position:relative;display:flex;flex-direction:column;
+  overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:32px;line-height:1.4}
+.title{font-weight:700;font-size:64px;line-height:1.08;max-width:1560px;letter-spacing:-0.015em}
+.body{flex:1;display:flex;gap:80px;margin-top:72px;min-height:0}
+.foot{position:absolute;right:128px;bottom:64px;font-size:24px;color:var(--muted)}
+.section{background:var(--accent);color:#fff;justify-content:flex-end}
+.section .k{font-size:32px;font-weight:600;opacity:.85}
+.section .title{font-size:120px;line-height:1;margin-top:24px;max-width:1500px;letter-spacing:-0.03em}
+.section .foot{color:#FFD9D1}
+.hero .fig{font-size:280px;font-weight:700;line-height:.9;letter-spacing:-0.04em;color:var(--accent);margin-top:72px}
+.hero .line{margin-top:40px;font-size:40px;max-width:1200px}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;width:100%;align-self:flex-start}
+.person{border-top:6px solid var(--data);padding-top:32px}
+.person.on{border-top-color:var(--accent)}
+.person .av{width:120px;height:120px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:var(--accent)}
+.person h3{font-size:34px;margin-top:24px}
+.person p{font-size:28px;color:var(--muted);margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:96px;width:100%}
+.two h3{font-size:36px;padding-bottom:20px;border-bottom:3px solid var(--ink)}
+.two li{list-style:none;padding:22px 0;border-bottom:1px solid var(--rule)}
+.two .bad h3{border-bottom-color:var(--muted);color:var(--muted)}
+.close{background:var(--ink);color:#fff;justify-content:center}
+.close .title{font-size:112px;letter-spacing:-0.03em}
+.close .meta{margin-top:40px;font-size:36px;color:#B9B9C0}
+</style>
+</head>
+<body>
+
+<!-- 1 · cover as a section -->
+<section class="slide section" id="s1">
+  <p class="k">All-hands · November 2027</p>
+  <h1 class="title">We shipped the thing we said we would</h1>
+  <span class="foot">Pebblework (fictional)</span>
+</section>
+
+<!-- 2 · hero number -->
+<section class="slide hero" id="s2">
+  <h2 class="title">Shared calendars are live for every customer</h2>
+  <div class="fig">38,400</div>
+  <p class="line">teams turned it on in the first two weeks, three times our launch goal</p>
+  <span class="foot">2</span>
+</section>
+
+<!-- 3 · people -->
+<section class="slide" id="s3">
+  <h2 class="title">Four people carried the launch over the line</h2>
+  <div class="body">
+    <div class="people">
+      <div class="person on"><div class="av">AM</div><h3>Amara M.</h3><p>Rebuilt sync in six weeks when the first design failed load tests</p></div>
+      <div class="person"><div class="av">JR</div><h3>Jonas R.</h3><p>Answered 1,100 support tickets in launch week, with a 2-hour median reply</p></div>
+      <div class="person"><div class="av">LT</div><h3>Lin T.</h3><p>Ran the beta with 40 customers and turned their notes into 12 fixes</p></div>
+      <div class="person"><div class="av">PO</div><h3>Priya O.</h3><p>Wrote the migration that moved 2.1M events with zero lost</p></div>
+    </div>
+  </div>
+  <span class="foot">3</span>
+</section>
+
+<!-- 4 · honest review -->
+<section class="slide" id="s4">
+  <h2 class="title">What went well, and what we’ll do differently</h2>
+  <div class="body">
+    <div class="two">
+      <div><h3>Went well</h3><ul><li>Beta customers shaped the final design</li><li>Zero data lost in migration</li><li>Support was staffed before launch day</li></ul></div>
+      <div class="bad"><h3>Do differently</h3><ul><li>We slipped three weeks by load-testing late</li><li>Mobile shipped two weeks after web</li><li>Release notes went out after the emails</li></ul></div>
+    </div>
+  </div>
+  <span class="foot">4</span>
+</section>
+
+<!-- 5 · section -->
+<section class="slide section" id="s5">
+  <p class="k">Next quarter</p>
+  <h2 class="title">Make it fast on every phone</h2>
+  <span class="foot">5</span>
+</section>
+
+<!-- 6 · roadmap -->
+<section class="slide" id="s6">
+  <h2 class="title">Three goals for Q1, each with one owner</h2>
+  <div class="body">
+    <svg width="1664" height="460" viewBox="0 0 1664 460" aria-label="Q1 goals: app opens in under one second by January, offline calendar by February, Android widget by March">
+      <line x1="0" y1="80" x2="1664" y2="80" stroke="#C9C4C0" stroke-width="4"/>
+      <g font-size="28" fill="#5F5F66"><text x="0" y="40">January</text><text x="560" y="40">February</text><text x="1120" y="40">March</text></g>
+      <rect x="0" y="62" width="540" height="36" rx="18" fill="#D9472F"/>
+      <rect x="560" y="62" width="540" height="36" rx="18" fill="#C9C4C0"/>
+      <rect x="1120" y="62" width="540" height="36" rx="18" fill="#C9C4C0"/>
+      <g font-size="36" font-weight="700" fill="#1B1B1F"><text x="0" y="180">App opens in under 1 s</text><text x="560" y="180">Calendar works offline</text><text x="1120" y="180">Android home widget</text></g>
+      <g font-size="28" fill="#5F5F66"><text x="0" y="230">Owner: Amara M.</text><text x="560" y="230">Owner: Lin T.</text><text x="1120" y="230">Owner: Dev K.</text></g>
+      <g font-size="28" fill="#5F5F66"><text x="0" y="300">Today: 2.8 s on a mid-range phone</text><text x="560" y="300">Most-asked feature in the beta</text><text x="1120" y="300">41% of users are on Android</text></g>
+    </svg>
+  </div>
+  <span class="foot">6</span>
+</section>
+
+<!-- 7 · closing -->
+<section class="slide close" id="s7">
+  <h2 class="title">Thank you. Questions?</h2>
+  <p class="meta">Ask anything: the anonymous form stays open until Friday.</p>
+</section>
+
+</body>
+</html>

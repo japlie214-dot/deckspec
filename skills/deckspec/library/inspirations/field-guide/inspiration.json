@@ -1,0 +1,88 @@
+{
+  "schema": 2,
+  "id": "field-guide",
+  "tags": [
+    "training",
+    "onboarding",
+    "how-to",
+    "workshop",
+    "learners",
+    "new joiners",
+    "teams",
+    "presented live",
+    "read alone",
+    "friendly",
+    "warm",
+    "calm",
+    "light slides",
+    "exercise",
+    "quiz",
+    "steps",
+    "teaching",
+    "worked example"
+  ],
+  "density": "medium",
+  "swatches": [
+    {
+      "role": "bg",
+      "hex": "#FFFFFF"
+    },
+    {
+      "role": "surface",
+      "hex": "#FAF3E6"
+    },
+    {
+      "role": "ink",
+      "hex": "#2D2A26"
+    },
+    {
+      "role": "muted",
+      "hex": "#6F675C"
+    },
+    {
+      "role": "accent",
+      "hex": "#A86413"
+    },
+    {
+      "role": "data",
+      "hex": "#CFC4B2"
+    }
+  ],
+  "slides": [
+    {
+      "id": "s1",
+      "title": "Reading a supplier invoice in five steps",
+      "kind": "cover"
+    },
+    {
+      "id": "s2",
+      "title": "By the end you can approve a routine invoice without asking anyone",
+      "kind": "teaching"
+    },
+    {
+      "id": "s3",
+      "title": "Five checks, always in this order",
+      "kind": "process"
+    },
+    {
+      "id": "s4",
+      "title": "Worked example: the unit price is where this invoice goes wrong",
+      "kind": "teaching"
+    },
+    {
+      "id": "s5",
+      "title": "An invoice matches its PO exactly and totals €6,200. What do you do?",
+      "kind": "teaching"
+    },
+    {
+      "id": "s6",
+      "title": "B: anything over €5,000 goes to your manager, even when it matches",
+      "kind": "teaching"
+    },
+    {
+      "id": "s7",
+      "title": "Take your own invoice through the five checks",
+      "kind": "closing and ask"
+    }
+  ]
+}
