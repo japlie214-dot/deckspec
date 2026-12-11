@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { inflateRawSync } from "node:zlib";
+import { createHash } from "node:crypto";
 
 /** A text file without the byte-order mark Windows PowerShell 5 writes. */
 export const readText = (p) => readFileSync(p, "utf8").replace(/^\uFEFF/, "");
@@ -51,7 +52,13 @@ function readPptx(file) {
     const tables = [...xml.matchAll(/<a:tbl>([\s\S]*?)<\/a:tbl>/g)].flatMap((m) => paras(m[1]));
     const pictures = (xml.match(/<p:pic>/g) || []).length;
     const charts = (xml.match(/c:chart /g) || []).length;
-    return { n: i + 1, title: titleShape ? paras(titleShape).join(" ") : texts[0] || "", titleIsPlaceholder: !!titleShape, text: [...texts, ...tables].join("\n"), notes, pictures, charts };
+    // each picture by the content of its image, so the same photo embedded twice under two names still matches
+    const relT = Object.fromEntries([...srels.matchAll(/Id="([^"]+)"[^>]*Target="([^"]+)"/g)].map((m) => [m[1], m[2]]));
+    const media = [...xml.matchAll(/<a:blip [^>]*r:embed="([^"]+)"/g)].map((m) => relT[m[1]]).filter(Boolean).map((t) => {
+      const data = z[`ppt/${t.replace(/^\.\.\//, "")}`];
+      return { name: t.split("/").pop(), id: data ? createHash("sha1").update(data).digest("hex") : t };
+    });
+    return { n: i + 1, title: titleShape ? paras(titleShape).join(" ") : texts[0] || "", titleIsPlaceholder: !!titleShape, text: [...texts, ...tables].join("\n"), notes, pictures, charts, media };
   });
 }
 
@@ -64,7 +71,7 @@ function readSections(htmls) {
     const t = (body.match(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/i) || [])[1];
     // a slide whose lead text is a question or a statement may have no heading: use its first line of text
     const lead = t ? "" : stripHtml(body).split("\n").find((l) => l.trim().length > 3) || "";
-    return { n: i + 1, title: t ? stripHtml(t) : lead, titleIsPlaceholder: !!t, text: stripHtml(body), notes: stripHtml(aside), pictures: (body.match(/<img\b/gi) || []).length, charts: (body.match(/data-chart=|<svg\b/gi) || []).length };
+    return { n: i + 1, title: t ? stripHtml(t) : lead, titleIsPlaceholder: !!t, text: stripHtml(body), notes: stripHtml(aside), pictures: (body.match(/<img\b/gi) || []).length, media: [...body.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].map((m) => ({ name: m[1].split("/").pop(), id: m[1] })), charts: (body.match(/data-chart=|<svg\b/gi) || []).length };
   });
 }
 
@@ -116,6 +123,17 @@ export function traceFigures(slides, sourceText) {
     report.push({ n: s.n, title: s.title, missing });
   }
   return report;
+}
+
+/** Pictures that appear on more than one slide: [{ name, slides: [n, ...] }]. */
+export function repeatedPictures(slides) {
+  const seen = new Map();
+  for (const s of slides) for (const p of s.media || []) {
+    const e = seen.get(p.id) || { name: p.name, slides: [] };
+    if (!e.slides.includes(s.n)) e.slides.push(s.n);
+    seen.set(p.id, e);
+  }
+  return [...seen.values()].filter((e) => e.slides.length > 1);
 }
 
 /** Plain text of a source file: markdown, text, HTML, JSON or CSV. */

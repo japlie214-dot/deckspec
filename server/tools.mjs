@@ -5,7 +5,7 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync,
 import { tmpdir } from "node:os";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { imageSave, imageSearch } from "./images.mjs";
-import { readDeck, readSource, traceFigures } from "./deckread.mjs";
+import { readDeck, readSource, repeatedPictures, traceFigures } from "./deckread.mjs";
 import { renderDeck } from "./render.mjs";
 import { inProject } from "./paths.mjs";
 import { drawChart } from "./chart.mjs";
@@ -344,13 +344,15 @@ export async function callTool(name, args, ctx) {
       const lines = [`${slides.length} slides in ${args.deck}.`, "", "Titles alone (read them in order: they should make the whole argument):"];
       for (const s of slides) lines.push(`${s.n}. ${s.title || "(no title)"}${s.titleIsPlaceholder ? "" : s.title ? " [first text: the slide has no heading]" : ""}${s.charts ? ` · ${s.charts} chart` : ""}${s.pictures ? ` · ${s.pictures} picture` : ""}`);
       lines.push("", noNotes.length ? `No speaker notes on slide ${noNotes.join(", ")}.` : "Every slide has speaker notes.");
+      const repeats = repeatedPictures(slides);
+      if (repeats.length) lines.push("", "Pictures used on more than one slide (each photo once reads better: use another photo, or a chart or words, on the repeat):", ...repeats.map((r) => `- ${r.name}: slides ${r.slides.join(", ")}`));
       if (trace) {
         const flagged = trace.filter((r) => r.missing.length);
         lines.push("", flagged.length ? "Figures on the slides that the source does not contain (check each: a typo, rounding, your own arithmetic, or a fact from elsewhere):" : "Every figure on the slides appears in the source.");
         for (const r of flagged) lines.push(`- slide ${r.n}: ${r.missing.join(", ")}`);
       }
       lines.push("", "This reads words, not pixels: still look at every rendered slide (deckspec_guide review).");
-      return { content: [text(lines.join("\n"))], structuredContent: { slides: slides.map(({ text: _t, ...s }) => s), no_notes: noNotes, figures_not_in_source: trace?.filter((r) => r.missing.length) || null } };
+      return { content: [text(lines.join("\n"))], structuredContent: { slides: slides.map(({ text: _t, media: _m, ...s }) => s), no_notes: noNotes, repeated_pictures: repeatedPictures(slides), figures_not_in_source: trace?.filter((r) => r.missing.length) || null } };
     } catch (e) { return err(e.message); }
   }
 

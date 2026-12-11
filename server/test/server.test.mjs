@@ -170,6 +170,19 @@ test("naming the project folder itself copies into it, not into a nested copy; t
   assert.match(g.content[0].text, /slide title 28 pt in PowerPoint \(56 px in \/slides\)/);
 });
 
+test("deck_check names pictures used on more than one slide", async () => {
+  const lib = join(root, "skills", "deckspec", "library", "inspirations");
+  for (const deck of [join(lib, "expedition", "template.pptx"), join(lib, "expedition", "template", "project")]) {
+    const r = await call("deck_check", { deck });
+    const rep = json(r).repeated_pictures.map((x) => x.slides.join(",")).sort();
+    assert.deepEqual(rep, ["4,6", "4,7"], deck);
+    assert.match(r.content[0].text, /Pictures used on more than one slide/);
+  }
+  const none = await call("deck_check", { deck: join(lib, "ledger", "template.pptx") });
+  assert.deepEqual(json(none).repeated_pictures, []);
+  assert.doesNotMatch(none.content[0].text, /more than one slide/);
+});
+
 test("errors are answers, not crashes", async () => {
   assert.equal((await call("inspiration_get", { id: "nope" })).isError, true);
   const empty = await call("inspiration_search", { images: false });
