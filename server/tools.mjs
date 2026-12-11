@@ -1,7 +1,8 @@
 // deckspec's MCP tools. The same handlers serve Claude (stdio) and the web app (HTTP /mcp).
 // Claude reads `content`: short text plus images, written for an agent. The web app reads `structuredContent`:
 // the same answer as data, with URLs and a tag cloud an agent doesn't need.
-import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { imageSave, imageSearch } from "./images.mjs";
 import { readDeck, readSource, traceFigures } from "./deckread.mjs";
@@ -151,12 +152,13 @@ export function toolDefinitions(ctx = {}) {
       description: "Add a deck the user owns to this project's library so it is recommended alongside the built-in ones. Ask the user to confirm the deck is theirs, render its slides to PNG with the builder, then describe and tag it in plain words.",
       inputSchema: {
         type: "object", additionalProperties: false,
-        required: ["id", "name", "summary", "slides_dir", "tags", "density", "owner_confirmed"],
+        required: ["id", "name", "summary", "tags", "density", "owner_confirmed"],
         properties: {
           id: { type: "string", pattern: "^[a-z][a-z0-9-]{1,40}$", description: "Short kebab-case id." },
           name: { type: "string", minLength: 1 },
           summary: { type: "string", minLength: 1, description: "Its character in one or two sentences." },
-          slides_dir: { type: "string", description: "Folder of the slide images (PNG), named in slide order, anywhere on this machine (e.g. a PowerPoint export). Only PNGs are copied." },
+          deck: { type: "string", description: "The deck itself: a .pptx, a /slides project folder or an .html deck. deckspec renders its slides and keeps a copy as the Inspiration's template, so the team can start new decks from it. Give this or slides_dir." },
+          slides_dir: { type: "string", description: "Instead of deck: a folder of slide images (PNG), named in slide order (e.g. a PowerPoint export). Only PNGs are copied." },
           slide_titles: { type: "array", items: { type: "string" }, description: "Each slide's title, in order." },
           tags: { type: "array", minItems: 3, items: { type: "string", minLength: 1 }, description: "Words people would search with: occasions, audiences, how it is seen, mood, look. E.g. 'partner briefing', 'customers', 'presented live', 'calm', 'dark slides'." },
           density: DENSITY,
@@ -446,7 +448,16 @@ async function saveInspiration(a, ctx) {
   const tags = [...new Set((a.tags || []).map((t) => String(t).trim()).filter(Boolean))];
   if (tags.length < 3) return err("Give at least three tags: words people would search with.");
   if (!["dense", "medium", "sparse"].includes(a.density)) return err("density must be dense, medium or sparse.");
-  if (!a.slides_dir || !existsSync(a.slides_dir)) return err(`No folder ${a.slides_dir}. Render the deck's slides to PNG with the builder first.`);
+  let titles = a.slide_titles, rendered = null;
+  if (a.deck) {
+    const deckPath = isAbsolute(a.deck) ? a.deck : resolve(ctx.projectDir || process.cwd(), a.deck);
+    if (!existsSync(deckPath)) return err(`No deck at ${deckPath}.`);
+    rendered = mkdtempSync(join(tmpdir(), "deckspec-save-"));
+    try { await renderDeck(deckPath, rendered, { width: 960 }); } catch (e) { rmSync(rendered, { recursive: true, force: true }); return err(`Could not render the deck: ${e.message} Export its slides to PNG and give slides_dir instead.`); }
+    try { titles ||= readDeck(deckPath).map((x) => x.title); } catch { /* titles are optional */ }
+    a = { ...a, slides_dir: rendered, deckPath };
+  }
+  if (!a.slides_dir || !existsSync(a.slides_dir)) return err(`Give deck (a .pptx, /slides project or .html), or slides_dir with the slides as PNGs.`);
   const imgs = readdirSync(a.slides_dir).filter((f) => f.toLowerCase().endsWith(".png")).sort((x, y) => x.localeCompare(y, undefined, { numeric: true }));
   if (!imgs.length) return err(`No PNG images in ${a.slides_dir}.`);
   const base = resolve(ctx.projectLibrary, "inspirations");
@@ -457,10 +468,20 @@ async function saveInspiration(a, ctx) {
   mkdirSync(join(folder, "slides"), { recursive: true });
   imgs.forEach((f, i) => copyFileSync(join(a.slides_dir, f), join(folder, "slides", `s${i + 1}.png`)));
   copyFileSync(join(a.slides_dir, imgs[0]), join(folder, "thumb.png"));
-  const slides = imgs.map((f, i) => ({ id: `s${i + 1}`, title: a.slide_titles?.[i] || "", kind: "other" }));
+  const slides = imgs.map((f, i) => ({ id: `s${i + 1}`, title: titles?.[i] || "", kind: "other" }));
+  let kept = "";
+  if (a.deckPath) {
+    if (/\.pptx$/i.test(a.deckPath)) { copyFileSync(a.deckPath, join(folder, "template.pptx")); kept = "template.pptx"; }
+    else if (/\.html?$/i.test(a.deckPath)) { copyFileSync(a.deckPath, join(folder, "template.html")); kept = "template.html"; }
+    else {
+      const proj = existsSync(join(a.deckPath, "project", "deck.json")) ? join(a.deckPath, "project") : a.deckPath;
+      cpSync(proj, join(folder, "template", "project"), { recursive: true }); kept = "template/project";
+    }
+    rmSync(rendered, { recursive: true, force: true });
+  }
   writeFileSync(join(folder, "inspiration.json"), JSON.stringify({ schema: 2, id: a.id, name: a.name, summary: a.summary, tags, density: a.density, slides }, null, 2) + "\n");
   writeFileSync(join(folder, "character.md"), `# ${a.name}\n\n${a.summary}\n\n## What it believes\n${(a.believes || []).map((b) => `- ${b}`).join("\n")}\n\n## How it shows\n${(a.shows || []).map((b) => `- ${b}`).join("\n")}\n\n**The palette:** ${a.palette || ""}\n`);
   ctx.reload();
   await ctx.memb?.syncing;
-  return { content: [text(`Saved ${a.name} to the project library (${imgs.length} slides). inspiration_search now finds it, marked as your library; inspiration_get ${a.id} shows it.`)], structuredContent: { saved: a.id, folder, slides: imgs.length } };
+  return { content: [text(`Saved ${a.name} to the project library (${imgs.length} slides${kept ? `, with the deck kept as ${kept} for template_copy` : ""}). inspiration_search now finds it, marked as your library; inspiration_get ${a.id} shows it.`)], structuredContent: { saved: a.id, folder, slides: imgs.length, template: kept || null } };
 }

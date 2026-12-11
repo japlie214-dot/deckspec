@@ -7,7 +7,7 @@ description: Curated, editable deck templates and design lessons through the dec
 
 deckspec is a curated library of excellent sample decks, called Inspirations, behind a search engine. You reach it only through the deckspec tools. Each Inspiration teaches: why its layout, type and colour work, slide by slide. Each also ships templates, an editable `.pptx` for `/pptx` and a project folder for `/slides`, built by those builders' own rules. The builder makes the slides by its own rules; the storyline, words and numbers are always the user's.
 
-**Saving a deck as inspiration** instead? Confirm the deck is the user's own, render its slides to PNG with the builder, then call `inspiration_save`.
+**Saving a deck as inspiration** instead? Confirm the deck is the user's own, then call `inspiration_save` with the deck itself (a .pptx, /slides project or .html): deckspec renders it and keeps it as a template for the team.
 
 ## 1. Storyline
 

@@ -236,3 +236,14 @@ test("chart_draw returns /slides chart markup drawn to scale, with the data for 
   assert.match(line.html, /Lagoon 0/);
   assert.equal((await call("chart_draw", { type: "bar", categories: ["a"], series: [{ name: "x", values: [1, 2] }] })).isError, true);
 });
+
+test("inspiration_save takes the deck itself, renders it, and keeps it as a template", { timeout: 120000 }, async () => {
+  const deck = join(root, "skills", "deckspec", "library", "inspirations", "warm-studio", "template", "project");
+  const r = json(await call("inspiration_save", { id: "team-warm", name: "Team warm", summary: "Our workshop deck.", tags: ["workshop", "team", "warm"], density: "medium", owner_confirmed: true, deck }));
+  assert.equal(r.slides, 7);
+  assert.equal(r.template, "template/project");
+  const g = json(await call("inspiration_get", { id: "team-warm", source: "project", images: false }));
+  assert.ok(g.slides[0].title.length > 10, "titles read from the deck");
+  const c = json(await call("template_copy", { id: "team-warm", source: "project", format: "slides", to: "from-team" }));
+  assert.ok(existsSync(join(c.copied[0], "deck.json")));
+});
