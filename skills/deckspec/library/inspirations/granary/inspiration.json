@@ -32,9 +32,11 @@
     "timeline",
     "editorial",
     "logo",
-    "brand mark"
+    "brand mark",
+    "narrative argument"
   ],
   "density": "medium",
+  "argument": "narrative",
   "featured": [
     "cover",
     "value-chain",

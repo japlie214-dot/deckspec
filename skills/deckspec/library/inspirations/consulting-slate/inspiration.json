@@ -30,9 +30,11 @@
     "2x2 matrix",
     "timeline",
     "kpi",
-    "consulting"
+    "consulting",
+    "pyramid argument"
   ],
   "density": "dense",
+  "argument": "pyramid",
   "featured": [
     "cover",
     "margin-bridge",

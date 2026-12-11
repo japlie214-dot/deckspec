@@ -18,9 +18,11 @@
     "diagram",
     "monospace",
     "topology",
-    "hairlines"
+    "hairlines",
+    "pyramid argument"
   ],
   "density": "dense",
+  "argument": "pyramid",
   "featured": [
     "cover",
     "today",

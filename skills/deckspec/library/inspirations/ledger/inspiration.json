@@ -20,9 +20,11 @@
     "burn",
     "financials",
     "startup",
-    "accounts"
+    "accounts",
+    "pyramid argument"
   ],
   "density": "dense",
+  "argument": "pyramid",
   "featured": [
     "cover",
     "quarter",

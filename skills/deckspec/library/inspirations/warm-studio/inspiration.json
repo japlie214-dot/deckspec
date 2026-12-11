@@ -20,9 +20,11 @@
     "collaboration",
     "cards",
     "decisions",
-    "offsite"
+    "offsite",
+    "briefing argument"
   ],
   "density": "medium",
+  "argument": "briefing",
   "featured": [
     "cover",
     "waiting",

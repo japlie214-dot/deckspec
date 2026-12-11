@@ -4,6 +4,8 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { isAbsolute, join, relative, resolve } from "node:path";
 import { imageSave, imageSearch } from "./images.mjs";
+import { readDeck, readSource, traceFigures } from "./deckread.mjs";
+import { renderDeck } from "./render.mjs";
 
 const png = (path) => ({ type: "image", data: readFileSync(path).toString("base64"), mimeType: "image/png" });
 const text = (t) => ({ type: "text", text: t });
@@ -12,7 +14,8 @@ const READ = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
 const WRITE = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false };
 const DENSITY = { type: "string", enum: ["dense", "medium", "sparse"], description: "dense: read closely. sparse: one point at a time." };
 
-export function toolDefinitions() {
+export function toolDefinitions(ctx = {}) {
+  const proj = ctx.projectDir ? ` (${ctx.projectDir})` : "";
   return [
     {
       name: "inspiration_search",
@@ -45,6 +48,34 @@ export function toolDefinitions() {
       annotations: READ,
     },
     {
+      name: "deck_render",
+      title: "Render a deck to images",
+      description: "Render every slide of a finished deck to a PNG and show them, so you can look at what the audience will see: a .pptx through PowerPoint (Windows) or LibreOffice, a /slides project or an .html deck through a headless browser. Look at each image for overflow, collisions, unreadable text and anything machine-made (deckspec_guide review), fix, and render again.",
+      inputSchema: {
+        type: "object", additionalProperties: false, required: ["deck"],
+        properties: {
+          deck: { type: "string", description: `Path to the deck, absolute or relative to the project folder${proj}.` },
+          to: { type: "string", description: "Folder for the PNGs, relative to the project folder. Default: deck-render" },
+          slides: { type: "array", items: { type: "integer", minimum: 1 }, description: "Slide numbers to show as images (all are rendered to files). Default: all, up to 16." },
+          width: { type: "integer", minimum: 480, maximum: 1920, default: 960 },
+        },
+      },
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    },
+    {
+      name: "deck_check",
+      title: "Check a finished deck",
+      description: "Read a finished deck back for a last check, without rendering: its titles alone (do they make the argument?), which slides lack speaker notes, and, given the source file, every figure on the slides that the source does not contain. Takes a .pptx, a /slides project folder or an .html deck. A flagged figure is not necessarily wrong (it may be your own arithmetic or rounding), but each one should be one you can defend.",
+      inputSchema: {
+        type: "object", additionalProperties: false, required: ["deck"],
+        properties: {
+          deck: { type: "string", description: `Path to the deck, absolute or relative to the project folder${proj}.` },
+          source: { type: "string", description: "Path to the source material (markdown, text or HTML) to trace figures against." },
+        },
+      },
+      annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+    },
+    {
       name: "image_search",
       title: "Find free-to-use images",
       description: "Find photos, illustrations and logos that may be used in slides, from Wikimedia Commons and Openverse (free licences, public domain, commercial use allowed). Each result has its licence and a ready credit line; the first few come with thumbnails. Use a real photo only where it helps the point; credit it on the slide or in the notes.",
@@ -69,7 +100,7 @@ export function toolDefinitions() {
           id: { type: "string", description: "An image_search result id." },
           url: { type: "string", description: "Instead of id: an https image url you have the right to use." },
           credit: { type: "string", description: "With url: its credit line." },
-          to: { type: "string", description: "Folder inside the project. Default: deck/images" },
+          to: { type: "string", description: `A folder relative to the project folder${proj}. Default: deck/images` },
           name: { type: "string", description: "File name without extension." },
         },
       },
@@ -85,7 +116,7 @@ export function toolDefinitions() {
           id: { type: "string", description: "From inspiration_search." },
           source: { type: "string", enum: ["built-in", "project"] },
           format: { type: "string", enum: ["pptx", "slides", "html"] },
-          to: { type: "string", description: "Folder inside the project, relative to it. Default: deck" },
+          to: { type: "string", description: `A folder relative to the project folder${proj}, e.g. "deck". Default: deck` },
         },
       },
       annotations: WRITE,
@@ -116,7 +147,7 @@ export function toolDefinitions() {
     {
       name: "deckspec_guide",
       title: "deckspec guide",
-      description: "deckspec's guidance by topic. workflow: the steps for a deck. storyline, titles, evidence: planning the argument. speaker-notes: the notes format. principles: design reasoning. tells: machine-made patterns, for reviewing finished slides only. curation: what earns a place in a library. status: search engine, libraries and memb.",
+      description: "deckspec's guidance by topic. workflow: the steps for a deck. arguments: the five ways a deck can argue (pyramid, narrative, instructional, showcase, briefing). storyline, titles, evidence: planning the argument. review: checking rendered slides. speaker-notes: the notes format. principles: design reasoning. tells: machine-made patterns, for reviewing finished slides only. curation: what earns a place in a library. status: search engine, libraries and memb.",
       inputSchema: { type: "object", additionalProperties: false, required: ["topic"], properties: { topic: { type: "string", enum: Object.keys(GUIDES) } } },
       annotations: READ,
     },
@@ -124,19 +155,21 @@ export function toolDefinitions() {
 }
 
 const GUIDES = {
-  workflow: null, storyline: ["references/storyline/template.md", "storylines"], titles: ["references/storyline/title-rewrites.md"],
+  workflow: null, arguments: ["references/storyline/arguments.md"], storyline: ["references/storyline/template.md", "storylines"], titles: ["references/storyline/title-rewrites.md"], review: ["references/review.md"],
   evidence: ["references/storyline/evidence.md"], "speaker-notes": null, principles: ["../principles/SKILL.md"],
   tells: ["../principles/references/tells.md"], curation: ["references/curation.md"], status: null,
 };
 
 export const WORKFLOW = `# Making a deck with deckspec
 
-1. Work in the user's slide builder (/slides or /pptx) by its own rules.
-2. Storyline: write one action title per slide (a claim the slide proves) and the evidence that proves it. Show the user the titles alone, in order, and ask once whether the argument lands. Topics storyline, titles and evidence help.
+For a short deck (up to about 8 slides) do steps 2 to 6 quickly; never skip 3 and 5, they are where the deck gets its look.
+
+1. Work in the user's slide builder (/slides, /pptx, or python-pptx) by its own rules.
+2. Storyline: decide how the deck argues (topic arguments: pyramid, narrative, instructional, showcase or briefing), then write one action title per slide (a claim the slide proves) and the evidence that proves it. Digest the source: pick what this audience needs, turn comparisons into charts, scale into analogies, sequences into timelines. Show the user the titles alone and ask once whether the argument lands. Topics storyline, titles and evidence help.
 3. Search: inspiration_search with the deck described in plain words. Show the best fit and the contrast with their thumbnails and why. Take the best fit if the user has no preference.
-4. Study: inspiration_get the chosen one: its design lessons and four featured slides.
-5. Build in the builder. Start from its template when the builder takes one (template_copy: pptx for /pptx, slides for /slides), keep its theme and the slide kinds you need, and replace every word, figure and chart datum with the user's. Each slide's notes go in its speaker notes.
-6. Review the rendered slides: each proves its title, the deck has a direction of its own, nothing looks machine-made (topic tells, read only now). Fix and re-render.`;
+4. Study: inspiration_get the chosen one: its design lessons, type, four featured slides and templates.
+5. Build from its template: template_copy (pptx for PowerPoint builds, slides for /slides). Adapt its slides or use it as a skeleton, keep its theme, and make every word, figure and chart datum the user's. Each slide's notes go in its speaker notes (topic speaker-notes). Where a real photo or logo helps the point, image_search and image_save; credit each one.
+6. Check: render every slide and look at it (topic review), then deck_check the deck against the source: titles alone, notes, and every figure traced. Fix and re-render.`;
 
 export const SPEAKER_NOTES = `# Speaker notes
 
@@ -147,6 +180,15 @@ Each slide's notes go in the builder's speaker notes:
 Evidence: <what the slide shows that proves the title> · Source: <where the figures come from, or [placeholder]>
 
 The talk track comes first. Missing figures stay as [placeholders] and are listed for the user.`;
+
+// Google Fonts the /slides templates load -> the Office font PowerPoint templates use (same widths where noted).
+const OFFICE = { Caladea: "Cambria", Carlito: "Calibri", Arimo: "Arial", Tinos: "Times New Roman", Cousine: "Courier New", "Archivo Black": "Arial Black", "Barlow Semi Condensed": "Bahnschrift", "Open Sans": "Segoe UI" };
+function typeLine(item) {
+  const th = item.theme;
+  if (!th?.heading) return "";
+  const pair = (f) => (OFFICE[f] ? `${OFFICE[f]} in PowerPoint, ${f} in /slides and HTML` : `${f} everywhere`);
+  return `## Type\nTitles: ${pair(th.heading)}. Text: ${pair(th.body || th.heading)}. The pptx template's theme already sets the PowerPoint fonts; a python-pptx or pptxgenjs build should name those, not the web ones.`;
+}
 
 const ref = (r) => `${r.name} (id ${r.id}${r.source === "project" ? ", your library" : ""})`;
 const unknown = (engine, id) => err(`No Inspiration "${id}". Ids: ${engine.items.map((i) => i.id).join(", ")}.`);
@@ -180,7 +222,7 @@ export async function callTool(name, args, ctx) {
         if (th) extra += `\n  Look: ${th.heading}${th.body && th.body !== th.heading ? ` + ${th.body}` : ""}; accent #${th.colors?.accent1} on #${th.ground || th.colors?.lt1}.`;
         if (tpl.length) extra += ` Templates: ${tpl.join(", ")}.`;
       }
-      lines.push(`${head}: ${ref(r)}, ${r.density}. ${r.summary}\n  Why: ${r.why.join("; ")}.${extra}`);
+      lines.push(`${head}: ${ref(r)}, ${r.density}${r.argument ? `, ${r.argument}` : ""}. ${r.summary}\n  Why: ${r.why.join("; ")}.${extra}`);
     }
     lines.push(`${result.total} of ${engine.items.length} matched by ${result.ranking}.${membNote ? ` ${membNote}.` : ""} Next: inspiration_get the chosen id for its design lessons, four slides and templates.`);
     const content = [text(lines.join("\n"))];
@@ -213,10 +255,11 @@ export async function callTool(name, args, ctx) {
     if (t.slides) tpl.push(`- slides, for /slides: a complete /slides project (deck.json, deck.css with the whole look as classes and --variables, one file per slide with an <aside> of speaker notes). Rewrite the slides' content and keep deck.css.\n  ${t.slides}`);
     if (t.html) tpl.push(`- html: the same deck as one file, for any HTML builder or a browser.\n  ${t.html}`);
     const body = [
-      `${ref(item)} · ${item.density}`,
+      `${ref(item)} · ${item.density}${item.argument ? ` · ${item.argument} argument (deckspec_guide arguments)` : ""}`,
       textBody,
       `## Slides\n${slideList}`,
-      tpl.length ? `## Templates\n${tpl.join("\n")}\nTo use one, call template_copy with this id and the format: it copies the template into the user's project and returns the path to work on. A template gives you the look and the slide kinds; the storyline, words and numbers are always the user's.` : "",
+      typeLine(item),
+      tpl.length ? `## Templates\n${tpl.join("\n")}\nTo use one, call template_copy with this id and the format: it copies the template into the user's project and returns the path to work on. Two ways to use it:\n- Adapt: keep the slides whose kinds your storyline needs (duplicate them for more), delete the rest, then replace every word, figure, chart datum and note.\n- Skeleton: delete all its slides and build new ones on its layouts; the theme keeps the palette and fonts.\nEither way the look comes from the template; the storyline, words and numbers are always the user's.` : "",
       "Make the deck your own: take what it teaches, keep its discipline, change what the user's brand or content asks for. Notes go in each slide's speaker notes (deckspec_guide speaker-notes).",
     ].filter(Boolean).join("\n\n");
     const content = [text(body)];
@@ -228,6 +271,40 @@ export async function callTool(name, args, ctx) {
 
   if (name === "inspiration_save") return saveInspiration(args, ctx);
   if (name === "template_copy") return copyTemplate(args, ctx);
+
+  if (name === "deck_render") {
+    try {
+      const base = resolve(ctx.projectDir || process.cwd());
+      const deck = isAbsolute(args.deck) ? args.deck : resolve(base, args.deck);
+      const out = resolve(base, args.to || "deck-render");
+      const rel = relative(base, out);
+      if (!rel || rel.startsWith("..") || isAbsolute(rel)) return err(`"${args.to}" must be a folder inside the project folder ${base}.`);
+      const r = await renderDeck(deck, out, { width: args.width || 960 });
+      const show = new Set(args.slides?.length ? args.slides : r.files.map((_, i) => i + 1).slice(0, 16));
+      const content = [text(`${r.files.length} slides rendered with ${r.via} into ${out}. Look at each one now: does it prove its title, does anything overflow, collide or go unread? (deckspec_guide review)`)];
+      r.files.forEach((f, i) => { if (show.has(i + 1)) { content.push(text(`Slide ${i + 1}`)); content.push(png(f)); } });
+      return { content, structuredContent: { via: r.via, folder: out, files: r.files } };
+    } catch (e) { return err(e.message); }
+  }
+
+  if (name === "deck_check") {
+    try {
+      const at = (p) => (isAbsolute(p) ? p : resolve(ctx.projectDir || process.cwd(), p));
+      const slides = readDeck(at(args.deck));
+      const trace = args.source ? traceFigures(slides, readSource(at(args.source))) : null;
+      const noNotes = slides.filter((s) => !s.notes.trim()).map((s) => s.n);
+      const lines = [`${slides.length} slides in ${args.deck}.`, "", "Titles alone (read them in order: they should make the whole argument):"];
+      for (const s of slides) lines.push(`${s.n}. ${s.title || "(no title)"}${s.titleIsPlaceholder ? "" : " [not in a title placeholder]"}${s.charts ? ` · ${s.charts} chart` : ""}${s.pictures ? ` · ${s.pictures} picture` : ""}`);
+      lines.push("", noNotes.length ? `No speaker notes on slide ${noNotes.join(", ")}.` : "Every slide has speaker notes.");
+      if (trace) {
+        const flagged = trace.filter((r) => r.missing.length);
+        lines.push("", flagged.length ? "Figures on the slides that the source does not contain (check each: a typo, rounding, your own arithmetic, or a fact from elsewhere):" : "Every figure on the slides appears in the source.");
+        for (const r of flagged) lines.push(`- slide ${r.n}: ${r.missing.join(", ")}`);
+      }
+      lines.push("", "This reads words, not pixels: still look at every rendered slide (deckspec_guide review).");
+      return { content: [text(lines.join("\n"))], structuredContent: { slides: slides.map(({ text: _t, ...s }) => s), no_notes: noNotes, figures_not_in_source: trace?.filter((r) => r.missing.length) || null } };
+    } catch (e) { return err(e.message); }
+  }
 
   if (name === "image_search") {
     ctx.imageCache ||= new Map();

@@ -99,7 +99,7 @@ export class Engine {
         id: r.item.id, source: r.item.source, name: r.item.name, summary: r.item.summary,
         role: r === best ? "best fit" : r === contrast ? "contrast" : undefined,
         score: Math.round(r.score * 100) / 100, why: r.why.length ? r.why : ["a different density, for contrast"],
-        tags: r.item.tags, density: r.item.density,
+        tags: r.item.tags, density: r.item.density, argument: r.item.argument || undefined,
       })),
     };
   }

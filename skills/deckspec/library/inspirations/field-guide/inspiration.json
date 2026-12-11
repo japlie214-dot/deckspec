@@ -20,9 +20,11 @@
     "quiz",
     "steps",
     "teaching",
-    "worked example"
+    "worked example",
+    "instructional argument"
   ],
   "density": "medium",
+  "argument": "instructional",
   "featured": [
     "cover",
     "five-checks",

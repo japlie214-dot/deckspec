@@ -18,9 +18,11 @@
     "creative",
     "images",
     "showcase",
-    "studio"
+    "studio",
+    "showcase argument"
   ],
   "density": "sparse",
+  "argument": "showcase",
   "featured": [
     "cover",
     "selected-work",

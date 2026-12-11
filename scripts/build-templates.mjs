@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { launch } from "./lib/browser.mjs";
+import { assembleHtml } from "../server/render.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
@@ -21,41 +22,10 @@ const PIC_ONLY = `html.ds-pic-only body > section, html.ds-pic-only body > secti
 html.ds-pic-only body > section [data-ds-pic], html.ds-pic-only body > section [data-ds-pic] *{visibility:visible!important}
 html.ds-pic-only, html.ds-pic-only body, html.ds-pic-only body > section{background:transparent!important}`;
 
-// The browser view of a /slides project: what the Slides artifact shows, as one plain HTML file.
-const PREVIEW = `html{background:#7A7F87}
-body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
-body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
-body > section *{box-sizing:border-box;margin:0}
-body > section aside{display:none}
-body > section div{position:relative}`;
-
-const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 /** Writes template.html from a /slides project folder (project/deck.json, deck.css, slides/<id>.html). */
 export function assemble(projectDir, outFile) {
-  const deck = JSON.parse(readFileSync(join(projectDir, "deck.json"), "utf8"));
-  const css = readFileSync(join(projectDir, "deck.css"), "utf8");
-  const links = [...new Set(Object.values(deck.faces || {}).map((f) => f.href).filter(Boolean))]
-    .map((h) => `<link rel="stylesheet" href="${h}">`).join("\n");
-  const slides = deck.order.map((id) => readFileSync(join(projectDir, "slides", `${id}.html`), "utf8").trim()).join("\n\n");
-  writeFileSync(outFile, `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>${esc(deck.title || "deck")}</title>
-<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
-${links}
-<style>
-${PREVIEW}
-</style>
-<style>
-${css}
-</style>
-</head>
-<body>
-${slides}
-</body>
-</html>
-`);
+  const { html, deck } = assembleHtml(projectDir, "<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->\n");
+  writeFileSync(outFile, html);
   return deck;
 }
 

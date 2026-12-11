@@ -18,9 +18,11 @@
     "wins",
     "people",
     "goals",
-    "retrospective"
+    "retrospective",
+    "showcase argument"
   ],
   "density": "sparse",
+  "argument": "showcase",
   "featured": [
     "cover",
     "hero-launch",

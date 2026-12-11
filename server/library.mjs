@@ -92,7 +92,7 @@ export function loadLibrary(root, source) {
         summary: tags.summary || character.summary,
         believes: character.believes, shows: character.shows.length ? character.shows : lessons, palette: character.palette, lessons,
         swatches: tags.swatches || [],
-        theme: tags.theme || null,
+        theme: tags.theme || null, argument: tags.argument || null,
         tags: (tags.tags || []).map(String), density: ["dense", "medium", "sparse"].includes(tags.density) ? tags.density : "medium",
         slides: slides.map((s) => ({ ...s, image: pngs.includes(`${s.id}.png`) ? join(slideDir, `${s.id}.png`) : null })),
         featured: featured.length ? featured : ids.slice(0, 4),

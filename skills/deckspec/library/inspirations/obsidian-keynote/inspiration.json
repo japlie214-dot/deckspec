@@ -20,9 +20,11 @@
     "hero number",
     "launch",
     "announcement",
-    "event"
+    "event",
+    "showcase argument"
   ],
   "density": "sparse",
+  "argument": "showcase",
   "featured": [
     "cover",
     "hero-third",

@@ -20,9 +20,11 @@
     "data journalism",
     "small multiples",
     "public sector",
-    "annotations"
+    "annotations",
+    "briefing argument"
   ],
   "density": "dense",
+  "argument": "briefing",
   "featured": [
     "cover",
     "district-recovery",

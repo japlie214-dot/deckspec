@@ -20,9 +20,11 @@
     "serif",
     "narrative",
     "report",
-    "story"
+    "story",
+    "narrative argument"
   ],
   "density": "medium",
+  "argument": "narrative",
   "featured": [
     "cover",
     "lost-time",

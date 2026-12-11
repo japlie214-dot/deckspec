@@ -19,9 +19,11 @@
     "ROI",
     "customer",
     "plans",
-    "pilot"
+    "pilot",
+    "narrative argument"
   ],
   "density": "medium",
+  "argument": "narrative",
   "featured": [
     "cover",
     "wasted-miles",

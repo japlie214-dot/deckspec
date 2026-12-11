@@ -1,7 +1,7 @@
 // End-to-end tests: start the real server over stdio, as Claude Code does, and over HTTP, as the web app does.
 // memb runs against a temporary data folder so a real memory store is never touched.
 import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
@@ -46,9 +46,9 @@ before(async () => {
 });
 after(() => { proc?.kill(); rmSync(tmp, { recursive: true, force: true }); });
 
-test("tools/list exposes seven tools, and search takes a plain description", async () => {
+test("tools/list exposes nine tools, and search takes a plain description", async () => {
   const { result } = await rpc("tools/list", {});
-  assert.deepEqual(result.tools.map((t) => t.name).sort(), ["deckspec_guide", "image_save", "image_search", "inspiration_get", "inspiration_save", "inspiration_search", "template_copy"]);
+  assert.deepEqual(result.tools.map((t) => t.name).sort(), ["deck_check", "deck_render", "deckspec_guide", "image_save", "image_search", "inspiration_get", "inspiration_save", "inspiration_search", "template_copy"]);
   const search = result.tools.find((t) => t.name === "inspiration_search");
   assert.deepEqual(Object.keys(search.inputSchema.properties).sort(), ["images", "limit", "q", "source"], "no tag lists for the agent to learn");
 });
@@ -127,6 +127,38 @@ test("image_search finds free images and logos with credits; image_save files th
   assert.ok(existsSync(join(tmp, "project", "deck", "images", "CREDITS.md")));
   assert.equal((await call("image_save", { id: logo.results[0].id, to: "../../out" })).isError, true, "stays in the project");
   assert.equal((await call("image_save", { url: "http://example.com/a.png" })).isError, true, "https only");
+});
+
+test("deck_check reads a pptx and a /slides project back, and traces figures to the source", async () => {
+  const lib = join(root, "skills", "deckspec", "library", "inspirations", "consulting-slate");
+  mkdirSync(join(tmp, "project"), { recursive: true });
+  const src = join(tmp, "project", "source.md");
+  writeFileSync(src, "Margin fell from 18.2% to 14.1% as freight doubled.");
+  const r = await call("deck_check", { deck: join(lib, "template.pptx"), source: src });
+  const d = json(r);
+  assert.equal(d.slides.length, 7);
+  assert.ok(d.slides.every((s) => s.title && s.titleIsPlaceholder), "titles are placeholders");
+  assert.deepEqual(d.no_notes, []);
+  assert.ok(d.figures_not_in_source.length > 0, "figures not in this short source are flagged");
+  assert.match(r.content[0].text, /Titles alone/);
+  const p = json(await call("deck_check", { deck: join(lib, "template", "project") }));
+  assert.equal(p.slides.length, 7);
+  assert.equal(p.figures_not_in_source, null);
+  assert.equal((await call("deck_check", { deck: join(tmp, "nope.pptx") })).isError, true);
+});
+
+test("deck_render shows every slide of a /slides project and a pptx, inside the project", { timeout: 240000 }, async () => {
+  const lib = join(root, "skills", "deckspec", "library", "inspirations", "field-guide");
+  const r = await call("deck_render", { deck: join(lib, "template", "project"), to: "render-html", slides: [1, 2] });
+  const d = json(r);
+  assert.equal(d.files.length, 7, JSON.stringify(d));
+  assert.equal(r.content.filter((c) => c.type === "image").length, 2);
+  assert.ok(d.files.every((f) => existsSync(f) && f.startsWith(join(tmp, "project"))));
+  assert.equal((await call("deck_render", { deck: join(lib, "template", "project"), to: "../outside" })).isError, true);
+  if (process.platform === "win32" && !process.env.DECKSPEC_SKIP_POWERPOINT) {
+    const p = await call("deck_render", { deck: join(lib, "template.pptx"), to: "render-pptx", slides: [1] });
+    if (!p.isError) assert.equal(json(p).files.length, 7);
+  }
 });
 
 test("errors are answers, not crashes", async () => {
