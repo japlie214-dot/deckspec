@@ -17,3 +17,25 @@ Each run: a fresh Haiku 5.5 agent (medium effort) with only deckspec loaded buil
 | L8 re-run | 0.7.2 | 3 | 3 | 2.5 | 3 | pass, varied forms | confirms the fixes |
 
 Scores 0 to 3 per `RUBRIC.md`. Run folders (transcripts, decks, FEEDBACK.md) are kept outside the repository.
+
+## Template fidelity (0.7.3, after the rebuild)
+
+Each `template.pptx` rendered by PowerPoint and compared with the browser render of the same slide (mean absolute difference at 480x270; under 3 is visually identical, the higher values are slides with native charts or a web font swapped for its Office twin).
+
+| Inspiration | Worst slide | Typical |
+|---|---|---|
+| atlas | 4.5 (scale, native bar) | 1-2 |
+| chartroom | 1.9 | 1-2 |
+| consulting-slate | 6.9 (bridge, native waterfall) | 3-4 |
+| editorial-ink | 7.5 (cover type) | 2-3 |
+| expedition | 4.1 (native column) | 1-3 |
+| field-guide | 2.6 | 1-2 |
+| gallery-mono | 8.7 (cover, Archivo Black to Arial Black) | 2-4 |
+| granary | 10.2 (results, native column, Barlow to Bahnschrift) | 4-6 |
+| lab-notes | 2.4 | 1 |
+| ledger | 8.4 (runway, native bar) | 2-3 |
+| obsidian-keynote | 1.8 | 1 |
+| signal-pitch | 8.2 (Open Sans to Segoe UI) | 5-7 |
+| swiss-grid | 7.6 (incidents, native bar) | 1-2 |
+| town-hall | 6.3 (Open Sans to Segoe UI) | 5 |
+| warm-studio | 1.7 | 1 |
