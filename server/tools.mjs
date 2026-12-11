@@ -96,6 +96,7 @@ export function toolDefinitions(ctx = {}) {
         properties: {
           deck: { type: "string", description: `Path to the deck, absolute or relative to the project folder${proj}.` },
           source: { type: "string", description: "Path to the source material (markdown, text or HTML) to trace figures against." },
+          max_words: { type: "integer", minimum: 1, maximum: 500, description: "A word budget per slide (on screen, notes excluded): slides over it are listed." },
         },
       },
       annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
@@ -342,8 +343,10 @@ export async function callTool(name, args, ctx) {
       const trace = args.source ? traceFigures(slides, readSource(at(args.source))) : null;
       const noNotes = slides.filter((s) => !s.notes.trim()).map((s) => s.n);
       const lines = [`${slides.length} slides in ${args.deck}.`, "", "Titles alone (read them in order: they should make the whole argument):"];
-      for (const s of slides) lines.push(`${s.n}. ${s.title || "(no title)"}${s.titleIsPlaceholder ? "" : s.title ? " [first text: the slide has no heading]" : ""}${s.charts ? ` · ${s.charts} chart` : ""}${s.pictures ? ` · ${s.pictures} picture` : ""}`);
+      for (const s of slides) lines.push(`${s.n}. ${s.title || "(no title)"} · ${s.words} words${s.titleIsPlaceholder ? "" : s.title ? " [first text: the slide has no heading]" : ""}${s.charts ? ` · ${s.charts} chart` : ""}${s.pictures ? ` · ${s.pictures} picture` : ""}`);
       lines.push("", noNotes.length ? `No speaker notes on slide ${noNotes.join(", ")}.` : "Every slide has speaker notes.");
+      const over = args.max_words ? slides.filter((s) => s.words > args.max_words).map((s) => ({ n: s.n, words: s.words })) : null;
+      if (over) lines.push("", over.length ? `Over ${args.max_words} words on screen (move the detail into the speaker notes): ${over.map((o) => `slide ${o.n} (${o.words})`).join(", ")}.` : `Every slide is within ${args.max_words} words on screen.`);
       const repeats = repeatedPictures(slides);
       if (repeats.length) lines.push("", "Pictures used on more than one slide (each photo once reads better: use another photo, or a chart or words, on the repeat):", ...repeats.map((r) => `- ${r.name}: slides ${r.slides.join(", ")}`));
       if (trace) {
@@ -352,7 +355,7 @@ export async function callTool(name, args, ctx) {
         for (const r of flagged) lines.push(`- slide ${r.n}: ${r.missing.join(", ")}`);
       }
       lines.push("", "This reads words, not pixels: still look at every rendered slide (deckspec_guide review).");
-      return { content: [text(lines.join("\n"))], structuredContent: { slides: slides.map(({ text: _t, media: _m, ...s }) => s), no_notes: noNotes, repeated_pictures: repeatedPictures(slides), figures_not_in_source: trace?.filter((r) => r.missing.length) || null } };
+      return { content: [text(lines.join("\n"))], structuredContent: { slides: slides.map(({ text: _t, media: _m, ...s }) => s), no_notes: noNotes, over_budget: over, repeated_pictures: repeatedPictures(slides), figures_not_in_source: trace?.filter((r) => r.missing.length) || null } };
     } catch (e) { return err(e.message); }
   }
 

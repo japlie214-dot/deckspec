@@ -75,8 +75,14 @@ function readSections(htmls) {
   });
 }
 
-/** Slides of a deck: [{ n, title, text, notes, pictures, charts }]. */
-export function readDeck(path) {
+/** Words a slide shows on screen: every token with a letter or digit in its title and body (notes excluded). */
+export const countWords = (text) => (String(text).match(/[^\s]*[\p{L}\p{N}][^\s]*/gu) || []).length;
+const withWords = (slides) => slides.map((s) => ({ ...s, words: countWords(s.text) }));
+
+/** Slides of a deck: [{ n, title, text, notes, pictures, charts, media, words }]. */
+export function readDeck(path) { return withWords(readDeckRaw(path)); }
+
+function readDeckRaw(path) {
   if (!existsSync(path)) throw new Error(`No file or folder ${path}`);
   if (/\.pptx$/i.test(path)) return readPptx(path);
   let dir = statSync(path).isDirectory() ? path : dirname(path);

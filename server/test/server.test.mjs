@@ -189,6 +189,20 @@ test("deck_check names pictures used on more than one slide", async () => {
   assert.doesNotMatch(none.content[0].text, /more than one slide/);
 });
 
+test("deck_check counts the words on screen and lists slides over a word budget", async () => {
+  const deck = join(root, "skills", "deckspec", "library", "inspirations", "consulting-slate", "template.pptx");
+  const plain = json(await call("deck_check", { deck }));
+  // cover: "Hedging 60% of freight protects 2027 margin for €2.4M" (9) + "Board pre-read · Q3 2026 review · Northwind Freight (fictional)" (8)
+  assert.equal(plain.slides[0].words, 17);
+  assert.ok(plain.slides.every((s) => Number.isInteger(s.words) && s.words > 0));
+  assert.equal(plain.over_budget, null);
+  const r = await call("deck_check", { deck, max_words: 20 });
+  assert.deepEqual(json(r).over_budget.map((o) => o.n), [2, 3, 4, 5, 6, 7]);
+  assert.match(r.content[0].text, /Over 20 words on screen/);
+  const roomy = json(await call("deck_check", { deck, max_words: 200 }));
+  assert.deepEqual(roomy.over_budget, []);
+});
+
 test("errors are answers, not crashes", async () => {
   assert.equal((await call("inspiration_get", { id: "nope" })).isError, true);
   const empty = await call("inspiration_search", { images: false });
