@@ -9,7 +9,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve, basename } from "node:path";
+import { dirname, join, resolve, basename, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { launch } from "./lib/browser.mjs";
 import { assembleHtml } from "../server/render.mjs";
@@ -24,7 +24,9 @@ html.ds-pic-only, html.ds-pic-only body, html.ds-pic-only body > section{backgro
 
 /** Writes template.html from a /slides project folder (project/deck.json, deck.css, slides/<id>.html). */
 export function assemble(projectDir, outFile) {
-  const { html, deck } = assembleHtml(projectDir, "<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->\n");
+  // a <base> so the project's own images (images/x.jpg) resolve from template.html
+  const base = relative(dirname(outFile), projectDir).split("\\").join("/") + "/";
+  const { html, deck } = assembleHtml(projectDir, "<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->\n", existsSync(join(projectDir, "images")) ? base : "");
   writeFileSync(outFile, html);
   return deck;
 }
@@ -44,6 +46,7 @@ export async function convert(page, html, outDir, { renders = true, title, featu
     // Pictures: everything hidden except the picture, transparent background, 2x.
     await page.eval(`(() => { const st = document.createElement('style'); st.textContent = ${JSON.stringify(PIC_ONLY)}; document.head.appendChild(st); document.documentElement.classList.add('ds-pic-only'); return true; })()`);
     for (const s of slides) for (const it of s.items) if (it.type === "picture") {
+      if (it.src) { it.file = it.src; continue; } // photos go in as themselves
       const file = join(work, `${it.id}.png`);
       writeFileSync(file, await page.shot({ x: s.left + it.x, y: s.top + it.y, w: Math.max(1, it.w), h: Math.max(1, it.h) }, { scale: 2, transparent: true }));
       it.file = file;

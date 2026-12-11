@@ -16,7 +16,7 @@ import { Memb } from "./memb.mjs";
 import { callTool, toolDefinitions } from "./tools.mjs";
 import { validateArgs } from "./validate.mjs";
 
-const VERSION = "0.7.2";
+const VERSION = "0.7.3";
 const here = dirname(fileURLToPath(import.meta.url));
 const pluginRoot = resolve(here, "..");
 const skillRoot = join(pluginRoot, "skills", "deckspec");

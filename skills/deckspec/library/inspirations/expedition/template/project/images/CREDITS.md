@@ -1,0 +1,6 @@
+- diver-measures.jpg: "NOAA diver measures coral Rose Atoll 2023" by NOAA Fisheries/Damaris Torres-Pulliza, Public domain, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:NOAA_diver_measures_coral_Rose_Atoll_2023.png
+- diver-transect.jpg: "NOAA diver lays transect on reef Tutuila 2023" by NOAA Fisheries/Ari Halperin, Public domain, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:NOAA_diver_lays_transect_on_reef_Tutuila_2023.png
+- reef-shark.jpg: "NOAA diver grey reef shark Baker Island 2023" by NOAA Fisheries/Dani Escontrela, Public domain, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:NOAA_diver_grey_reef_shark_Baker_Island_2023.png
+- temperature-logger.jpg: "NOAA diver installs temperature recorder Tutuila 2023" by NOAA Fisheries/Dani Escontrela, Public domain, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:NOAA_diver_installs_temperature_recorder_Tutuila_2023.png
+- storm-waves.jpg: "Storm waves in Santa Cruz" by Christine Hegermiller, U.S. Geological Survey. Public domain., Public domain, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Storm_waves_in_Santa_Cruz.png
+- survey-ship.jpg: "NOAA Ship Henry B Bigelow" by Peter Gamache, Public domain, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:NOAA_Ship_Henry_B_Bigelow.jpg

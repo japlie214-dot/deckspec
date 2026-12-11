@@ -104,13 +104,50 @@ def solid(fill, c):
     paint(fill.fore_color, c)
 
 
+def gradient_fill(sh, g):
+    """A CSS linear-gradient as a DrawingML gradFill. CSS 90deg runs left to right; DrawingML 0 does."""
+    sh.fill.solid()  # creates the fill element we replace
+    spPr = sh._element.spPr
+    for old in spPr.findall(qn("a:solidFill")):
+        spPr.remove(old)
+    grad = etree.Element(qn("a:gradFill"))
+    grad.set("rotWithShape", "1")
+    lst = etree.SubElement(grad, qn("a:gsLst"))
+    for st in g["stops"]:
+        gs = etree.SubElement(lst, qn("a:gs"))
+        gs.set("pos", str(int(max(0, min(100, st["pos"])) * 1000)))
+        clr = etree.SubElement(gs, qn("a:srgbClr"))
+        clr.set("val", st["hex"])
+        if st.get("a", 1) < 1:
+            etree.SubElement(clr, qn("a:alpha")).set("val", str(int(st["a"] * 100000)))
+    lin = etree.SubElement(grad, qn("a:lin"))
+    lin.set("ang", str(int(((g["angle"] - 90) % 360) * 60000)))
+    lin.set("scaled", "0")
+    geom = spPr.find(qn("a:prstGeom"))
+    geom.addnext(grad)  # the fill goes right after the geometry, before the outline
+
+
+def add_photo(slide, it):
+    """A photo as its own file, cropped the way CSS object-fit: cover crops it."""
+    pic = slide.shapes.add_picture(it["file"], e(it["x"]), e(it["y"]), e(it["w"]), e(it["h"]))
+    nat = it.get("nat")
+    if nat and it.get("fit") == "cover":
+        scale = max(it["w"] / nat["w"], it["h"] / nat["h"])
+        vw, vh = it["w"] / scale, it["h"] / scale
+        pic.crop_left = pic.crop_right = max(0.0, (nat["w"] - vw) / 2 / nat["w"])
+        pic.crop_top = pic.crop_bottom = max(0.0, (nat["h"] - vh) / 2 / nat["h"])
+    return pic
+
+
 def add_rect(slide, it):
     radius = it.get("radius") or 0
     kind = MSO_SHAPE.OVAL if radius == "50%" else MSO_SHAPE.ROUNDED_RECTANGLE if radius else MSO_SHAPE.RECTANGLE
     sh = slide.shapes.add_shape(kind, e(it["x"]), e(it["y"]), e(it["w"]), e(it["h"]))
     if kind == MSO_SHAPE.ROUNDED_RECTANGLE:
         sh.adjustments[0] = min(0.5, float(radius) / max(1.0, min(it["w"], it["h"])))
-    if it.get("fill"):
+    if it.get("gradient"):
+        gradient_fill(sh, it["gradient"])
+    elif it.get("fill"):
         solid(sh.fill, it["fill"])
     else:
         sh.fill.background()
@@ -217,6 +254,10 @@ def set_title(slide, it):
     tf.auto_size = MSO_AUTO_SIZE.NONE
     fill_text(tf, it)
     ph.name = "Title"
+    # keep the title where it sits in the page's stacking order: above what came before it, below what comes after
+    tree = ph._element.getparent()
+    tree.remove(ph._element)
+    tree.append(ph._element)
 
 
 # ---------- native charts ----------
@@ -447,7 +488,7 @@ def write(layout_path, out, renders=None, slides_out=None):
                 if add_chart(slide, it, pal, body_font) is None and it.get("file"):
                     slide.shapes.add_picture(it["file"], e(it["x"]), e(it["y"]), e(it["w"]), e(it["h"]))
             elif t == "picture" and it.get("file"):
-                pic = slide.shapes.add_picture(it["file"], e(it["x"]), e(it["y"]), e(it["w"]), e(it["h"]))
+                pic = add_photo(slide, it) if it.get("src") else slide.shapes.add_picture(it["file"], e(it["x"]), e(it["y"]), e(it["w"]), e(it["h"]))
                 pic.name = "Picture: " + (it.get("alt", "")[:60] or "drawing")
                 if it.get("alt"):
                     pic._element.nvPicPr.cNvPr.set("descr", it["alt"])

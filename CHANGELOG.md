@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.7.0 — Inspirations that teach, with templates
+- New built-in Inspiration **Expedition**: the photo essay; teaches full-bleed photos with scrims only under the type, splits instead of boxed photos, photo sequences for a method, a quiet data slide as the turn, and credits on every photo. Public-domain NOAA and USGS photographs.
+- PPTX converter: photos go in as their own files cropped like object-fit (a 27 MB template became 1.1 MB), CSS gradient scrims become native gradient fills, and titles keep their stacking order.
 - New built-in Inspiration **Atlas**: the science explainer for a curious public; teaches scale analogy, the annotated cutaway, the cycle diagram, chart titles that say how to read the chart, and showing what is not yet known.
 - Every built-in Inspiration is now a **teacher with a template**: `inspiration.md` (what it believes, design lessons, how to adapt it), a lesson for every slide, four featured slides, a theme, and templates built by the builders' own rules: an editable `template.pptx` (theme colours and fonts, title placeholders, native line, bar, column and waterfall charts with their data, speaker notes), a `/slides` project and `template.html`. Metric-twin fonts keep PowerPoint's line breaks the same as the browser's.
 - `inspiration_get` returns the full teaching text, the four featured slides with why each works, each look's fonts in PowerPoint and on the web, and the template paths. New `template_copy` puts a template in the user's project (never outside it, never overwriting).

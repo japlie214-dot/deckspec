@@ -1,0 +1,20 @@
+{
+  "schema": 3,
+  "id": "expedition",
+  "name": "Expedition",
+  "tags": ["photo essay", "field report", "season report", "expedition", "fieldwork", "research", "conservation", "nonprofit", "documentary", "storytelling", "keynote", "presented live", "donors", "public", "photos", "full-bleed photos", "dark slides", "cinematic", "narrative argument"],
+  "density": "sparse",
+  "argument": "narrative",
+  "featured": ["cover", "the-logger", "survey-day", "coral-cover"],
+  "theme": { "name": "Expedition", "heading": "Tinos", "body": "Arimo", "ground": "0C1A1E",
+    "colors": { "dk1": "0C1A1E", "lt1": "EAF1F2", "dk2": "24363B", "lt2": "8FA6AB", "accent1": "5FD3C4", "accent2": "4A6268" } },
+  "slides": [
+    { "id": "cover", "kind": "full-bleed photo cover", "title": "Forty days under water, four reefs, one answer", "lesson": "The photo fills the slide and the title sits in its calm water, over a gradient scrim that darkens only where the type is, so the picture keeps its colour where it matters." },
+    { "id": "the-place", "kind": "full-bleed photo statement", "title": "Out here the weather keeps the timetable: swell took 9 of our 49 planned dive days", "lesson": "A place photo plus one factual sentence gives the audience the conditions before the results, so the numbers that follow are felt as hard-won." },
+    { "id": "the-logger", "kind": "photo and number split", "title": "A logger the size of a thumb records the water every half hour", "lesson": "A portrait photo runs the full height of one side, never boxed; the number on the other side is the one fact the photo cannot show." },
+    { "id": "survey-day", "kind": "photo sequence", "title": "Every dive follows the same three steps, so years can be compared", "lesson": "Three same-sized photos in reading order, each captioned with a verb, teach a method faster than a numbered list." },
+    { "id": "coral-cover", "kind": "column chart", "title": "The outer reefs held their coral; the lagoon fell to 22%", "lesson": "The one data slide drops photos entirely: after pictures, a calm chart on the dark ground reads as the turn of the story, with the finding in aqua." },
+    { "id": "voice", "kind": "quote over photo", "title": "The sharks came back to the outer wall", "lesson": "A person's words over a wide photo, set in the story serif: the human voice comes after the data and makes it matter." },
+    { "id": "next-season", "kind": "photo split close", "title": "Watch the lagoon closely: two new loggers and a dive every month", "lesson": "The close mirrors the logger split (photo on the other side) and ends on what happens next, not a thank-you." }
+  ]
+}

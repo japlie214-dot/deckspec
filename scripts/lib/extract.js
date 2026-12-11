@@ -112,7 +112,13 @@
       if (tag === "svg" || tag === "img" || tag === "canvas") {
         const id = `p${++pic}`;
         el.dataset.dsPic = id;
-        out.items.push({ type: "picture", id, ...rel(r), alt: el.getAttribute("aria-label") || el.getAttribute("alt") || "" });
+        const item = { type: "picture", id, ...rel(r), alt: el.getAttribute("aria-label") || el.getAttribute("alt") || "" };
+        // a photo from a local file goes into the PPTX as itself (cropped like object-fit), not as a screenshot
+        if (tag === "img" && /^file:/.test(el.currentSrc) && el.naturalWidth && /\.(jpe?g|png)$/i.test(el.currentSrc)) {
+          item.src = decodeURIComponent(new URL(el.currentSrc).pathname).replace(/^\/([A-Za-z]:)/, "$1");
+          item.fit = cs.objectFit; item.nat = { w: el.naturalWidth, h: el.naturalHeight };
+        }
+        out.items.push(item);
         return;
       }
       if (el !== slide) {
@@ -124,6 +130,19 @@
         const box = rel(r);
         const all = sides.every((s) => s.w && s.c && s.w === sides[0].w && s.c.hex === sides[0].c.hex);
         if (bg || (all && radius)) out.items.push({ type: "rect", ...box, fill: bg, radius, outline: all && radius ? { w: sides[0].w, c: sides[0].c } : null });
+        // a linear-gradient background (a scrim under text on a photo) becomes a gradient-filled rectangle
+        const gm = /linear-gradient\((.*)\)\s*$/.exec(cs.backgroundImage || "");
+        if (gm) {
+          const dirs = { "to right": 90, "to left": 270, "to top": 0, "to bottom": 180 };
+          const first = gm[1].split(/,(?![^(]*\))/)[0].trim();
+          const angle = /deg$/.test(first) ? parseFloat(first) : dirs[first] ?? 180;
+          const stops = [...gm[1].matchAll(/(rgba?\([^)]*\))\s*([\d.]+)?%?/g)].map((m, i, all) => {
+            const parts = m[1].match(/[\d.]+/g).map(Number);
+            const hex = parts.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, "0")).join("").toUpperCase();
+            return { hex, a: Math.round((parts.length > 3 ? parts[3] : 1) * op * 1000) / 1000, pos: m[2] !== undefined ? parseFloat(m[2]) : (i / Math.max(1, all.length - 1)) * 100 };
+          });
+          if (stops.length >= 2) out.items.push({ type: "rect", ...box, gradient: { angle, stops }, radius: 0 });
+        }
         if (!(all && radius)) {
           const [t, rt, b, l] = sides;
           if (t.w && t.c) out.items.push({ type: "line", x: box.x, y: box.y, w: box.w, h: t.w, c: t.c, dashed: t.dashed });

@@ -1,0 +1,19 @@
+# Field test results
+
+Each run: a fresh Haiku 5.5 agent (medium effort) with only deckspec loaded builds a deck from a real Wikipedia article (`node scripts/field-test.mjs <level>`). Judged against `RUBRIC.md`: every figure on the slides was searched for in the article; digestion, design and process judged from PowerPoint or browser renders. Retry with Sonnet 5.5 was never needed: every fault found was deckspec's and was fixed.
+
+| Run | deckspec | Truth | Digestion | Design | Process | Verdict | What it changed in deckspec |
+|---|---|---|---|---|---|---|---|
+| L1 science café, Webb (run 2) | 0.6 | 3 | 2 | 2 | 0 | fail: never called deckspec | Server instructions and skill description lead with the payoff (a ready template) |
+| L1 science café, Webb (run 3) | 0.7.0 | 3 | 2.5 | 2.5 | 3 | pass | Agent asked for a renderer without LibreOffice: `deck_render` |
+| L2 Nvidia board pre-read | 0.7.0 | 3 | 3 | 3 | 3 | pass | Asked for number tracing: `deck_check`; template use as a skeleton documented |
+| L3 photosynthesis, 14-year-olds, /slides | 0.7.0 | 3 | 2 | 2 | 3 | pass, text-heavy | Field Guide flow diagram; Atlas; slide building blocks listed by `template_copy`; nested-folder fix |
+| L4 2008 crisis, 3 slides for a CEO | 0.7.0 | 3 | 3 | 2.5 | 3 | pass | Type scale in pt and px; project-folder naming fix |
+| L5 bike lanes, council brand + logo | 0.7.1 | 3 | 2.5 | 2.5 | 3 | pass | none needed |
+| L6 Great Wall, conflicting figures, /slides | 0.7.1 | 3 | 3 | 2.5 | 3 | pass | `chart_draw`; byte-order marks and unclosed notes accepted |
+| L7 vague brief, team's own library | 0.7.1 | 3 | 2.5 | 2 | 3 | pass, repetitive layout | Rhythm check in `deckspec_guide review` |
+| L8 EV keynote, 12 slides with photos | 0.7.1 | 3 | 3 | 2.5 | 3 | pass, small photos | Look line names PowerPoint fonts; skeleton builds use title placeholders; Expedition (photo-led) |
+| L7 re-run | 0.7.2 | 3 | 3 | 2.5 | 3 | pass, varied forms | confirms the rhythm fix |
+| L8 re-run | 0.7.2 | 3 | 3 | 2.5 | 3 | pass, varied forms | confirms the fixes |
+
+Scores 0 to 3 per `RUBRIC.md`. Run folders (transcripts, decks, FEEDBACK.md) are kept outside the repository.

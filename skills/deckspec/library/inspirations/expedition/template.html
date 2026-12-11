@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>expedition</title>
+<base href="template/project/">
+<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
+<style>
+html{background:#7A7F87}
+body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
+body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
+body > section *{box-sizing:border-box;margin:0}
+body > section aside{display:none}
+body > section div{position:relative}
+</style>
+<style>
+/* Expedition: the photo essay. Photographs carry the story at full size; type sits where the picture is calm.
+   Deep sea-green ground so photos glow, one aqua accent, Tinos (Times New Roman's twin) for the voice of the story,
+   Arimo (Arial's twin) for captions and data. Every photo has a credit line. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0C1A1E;--ink:#EAF1F2;--muted:#8FA6AB;--rule:#24363B;--accent:#5FD3C4;--data:#4A6268;
+  --font-display:'Tinos', 'Times New Roman', serif;--font-body:'Arimo', Arial, sans-serif}
+section{padding:128px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:30px;line-height:1.45}
+h1,h2{font-family:var(--font-display);font-weight:400;font-size:64px;line-height:1.1;max-width:1300px}
+.kicker{font-size:26px;letter-spacing:0;color:var(--accent);margin-bottom:20px;font-weight:700}
+.credit{position:absolute;right:40px;bottom:24px;font-size:24px;color:#EAF1F2;background:rgba(12,26,30,.7);padding:4px 12px}
+.footer{position:absolute;left:128px;right:128px;bottom:56px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted)}
+/* full-bleed photo with a scrim where the type sits */
+.bleed{padding:0}
+.bleed > img{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.bleed .scrim{position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,rgba(12,26,30,.92) 0%,rgba(12,26,30,.75) 38%,rgba(12,26,30,0) 70%)}
+.bleed .scrim.low{background:linear-gradient(0deg,rgba(12,26,30,.9) 0%,rgba(12,26,30,.6) 35%,rgba(12,26,30,0) 65%)}
+.bleed .text{position:absolute;left:128px;bottom:176px;max-width:1000px}
+.bleed h1{font-size:104px;line-height:1.02}
+.bleed .meta{margin-top:32px;font-size:30px;color:var(--ink)}
+.bleed .big{font-family:var(--font-display);font-size:72px;line-height:1.12;max-width:1500px}
+.bleed blockquote{font-family:var(--font-display);font-size:68px;line-height:1.14}
+.bleed .who{margin-top:28px;font-size:28px;color:var(--muted)}
+/* split: photo full height on one side */
+.split{padding:0;flex-direction:row}
+.split > img{width:760px;height:1080px;object-fit:cover;flex:none}
+.split .side{flex:1;padding:128px 128px 160px 112px;display:flex;flex-direction:column;justify-content:center}
+.split .num{font-family:var(--font-display);font-size:200px;line-height:.95;color:var(--accent);margin:40px 0 16px}
+.split p{max-width:760px}
+.split .muted{color:var(--muted);font-size:28px;margin-top:24px}
+/* sequence: three photos, a caption under each */
+.seq{display:flex;gap:40px;margin-top:48px}
+.seq figure{flex:1}
+.seq img{width:100%;height:380px;object-fit:cover;display:block}
+.seq figcaption{margin-top:24px;font-size:28px}
+.seq figcaption b{display:block;font-family:var(--font-display);font-weight:700;font-size:40px;color:var(--accent);margin-bottom:6px}
+.body{flex:1;display:flex;gap:96px;margin-top:56px;align-items:center}
+.notes p{font-size:30px;max-width:520px}
+.notes p + p{margin-top:24px;color:var(--muted);font-size:28px}
+
+</style>
+</head>
+<body>
+<section class="bleed" id="cover">
+  <img src="images/diver-measures.jpg" alt="A diver measures a coral colony with a ruler on a shallow reef">
+  <div class="scrim"></div>
+  <div class="text">
+    <p class="kicker">Reef Watch · Season report 2027 (fictional)</p>
+    <h1>Forty days under water, four reefs, one answer</h1>
+    <p class="meta">What a season of counting coral told us, and where we go next</p>
+  </div>
+  <p class="credit">Photo: NOAA Fisheries / D. Torres-Pulliza, public domain</p>
+<aside>This season we spent forty days under water on four reefs, and they gave us one clear answer. I'll show you where we worked, how we measured, what we found, and what we need next.
+
+Evidence: the season in one line · Source: Reef Watch season report 2027 (fictional)</aside>
+</section>
+
+<section class="bleed" id="the-place">
+  <img src="images/storm-waves.jpg" alt="Grey storm waves breaking on a rocky coast">
+  <div class="scrim low"></div>
+  <div class="text" style="bottom:144px">
+    <p class="kicker">Where we work</p>
+    <h2 class="big">Out here the weather keeps the timetable: swell took 9 of our 49 planned dive days</h2>
+  </div>
+  <p class="credit">Photo: C. Hegermiller, U.S. Geological Survey, public domain</p>
+<aside>Before any numbers, the place. These reefs are remote and exposed. Of forty-nine planned dive days, swell like this took nine. Every number you'll see was won in the forty that were left.
+
+Evidence: dive days lost to weather · Source: Reef Watch dive log 2027 (fictional)</aside>
+</section>
+
+<section class="split" id="the-logger">
+  <img src="images/temperature-logger.jpg" alt="A diver fixes a small temperature recorder to the reef">
+  <div class="side">
+    <p class="kicker">How we measure</p>
+    <h2>A logger the size of a thumb records the water every half hour</h2>
+    <p class="num">52,000</p>
+    <p>readings per logger over three years, so a heatwave cannot pass unrecorded.</p>
+    <p class="muted">Photo: NOAA Fisheries / D. Escontrela, public domain</p>
+  </div>
+<aside>Our most important instrument is tiny. This logger is screwed to the reef and records the water temperature every thirty minutes. Over three years that is about fifty-two thousand readings, so when a reef bleaches, we know exactly how hot it got and for how long.
+
+Evidence: what a logger records · Source: Reef Watch methods 2027 (fictional)</aside>
+</section>
+
+<section id="survey-day">
+  <p class="kicker">A survey day</p>
+  <h2>Every dive follows the same three steps, so years can be compared</h2>
+  <div class="seq">
+    <figure><img src="images/diver-transect.jpg" alt="A diver lays a measuring tape along the reef"><figcaption><b>Lay the line</b>A 50 m tape marks the same path as last year.</figcaption></figure>
+    <figure><img src="images/reef-shark.jpg" alt="A grey reef shark swims past a diver"><figcaption><b>Count along it</b>Coral, fish and sharks within a metre of the tape.</figcaption></figure>
+    <figure><img src="images/survey-ship.jpg" alt="A survey ship at sea"><figcaption><b>Log it aboard</b>Counts entered the same evening, checked by a second diver.</figcaption></figure>
+  </div>
+  <div class="footer"><span>Photos: NOAA Fisheries / A. Halperin, D. Escontrela; P. Gamache. All public domain</span><span>4</span></div>
+<aside>A survey day is deliberately boring: the same three steps every time. Lay the tape along last year's path, count everything within a metre of it, and log it aboard that evening with a second diver checking. That sameness is what makes this year comparable with the last.
+
+Evidence: the three-step method in photos · Source: Reef Watch methods 2027 (fictional)</aside>
+</section>
+
+<section id="coral-cover">
+  <p class="kicker">What we found</p>
+  <h2>The outer reefs held their coral; the lagoon fell to 22%</h2>
+  <div class="body">
+    <div class="chart" style="position:relative;flex:none;width:1080px;height:580px" data-chart='{"type":"column","categories":["North Point","Rose Wall","Channel","Lagoon"],"series":[{"name":"Live coral cover, 2027","values":[42,38,31,22],"color":"data"}],"suffix":"%","highlight":[3]}'>
+<svg width="1080" height="580" viewBox="0 0 1080 580" style="position:absolute;left:0;top:0" aria-label="Live coral cover at four survey sites in 2027: North Point 42%, Rose Wall 38%, Channel 31%, Lagoon 22%">
+<line x1="0" y1="524" x2="1080" y2="524" stroke="#24363B" stroke-width="2"/>
+<rect x="55" y="124" width="160" height="400" fill="#4A6268"/>
+<rect x="325" y="162" width="160" height="362" fill="#4A6268"/>
+<rect x="595" y="229" width="160" height="295" fill="#4A6268"/>
+<rect x="865" y="315" width="160" height="209" fill="#5FD3C4"/>
+</svg>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:24px;line-height:32px;left:0px;top:84px;width:270px;text-align:center;color:#EAF1F2;font-weight:400">42%</p>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:24px;line-height:32px;left:0px;top:536px;width:270px;text-align:center;color:#8FA6AB">North Point</p>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:24px;line-height:32px;left:270px;top:122px;width:270px;text-align:center;color:#EAF1F2;font-weight:400">38%</p>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:24px;line-height:32px;left:270px;top:536px;width:270px;text-align:center;color:#8FA6AB">Rose Wall</p>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:24px;line-height:32px;left:540px;top:189px;width:270px;text-align:center;color:#EAF1F2;font-weight:400">31%</p>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:24px;line-height:32px;left:540px;top:536px;width:270px;text-align:center;color:#8FA6AB">Channel</p>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:24px;line-height:32px;left:810px;top:275px;width:270px;text-align:center;color:#5FD3C4;font-weight:700">22%</p>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:24px;line-height:32px;left:810px;top:536px;width:270px;text-align:center;color:#8FA6AB">Lagoon</p>
+</div>
+    <div class="notes"><p>The lagoon warms first and drains slowest, so it bleached hardest in the March heatwave.</p><p>Live coral cover: the share of the seabed covered by living coral along the survey lines.</p></div>
+  </div>
+  <div class="footer"><span>Live coral cover, %, 2027 survey · Source: Reef Watch season report 2027 (fictional)</span><span>5</span></div>
+<aside>Here is the answer. The three outer reefs kept between thirty-one and forty-two percent live coral. The lagoon fell to twenty-two. It is the shallowest, warmest water, and our loggers show it stayed hottest longest in the March heatwave.
+
+Evidence: live coral cover at four sites, the lagoon in aqua · Source: Reef Watch season report 2027 (fictional)</aside>
+</section>
+
+<section class="bleed" id="voice">
+  <img src="images/reef-shark.jpg" alt="A grey reef shark swims past a diver">
+  <div class="scrim"></div>
+  <div class="text">
+    <blockquote>“The sharks came back to the outer wall. That told us the reef was still working before any count did.”</blockquote>
+    <p class="who">Mele, dive lead, Reef Watch (fictional)</p>
+  </div>
+  <p class="credit">Photo: NOAA Fisheries / D. Escontrela, public domain</p>
+<aside>Numbers come last for the divers. Mele, who led our dives, put it this way: the sharks came back to the outer wall before any count told us the reef was still working.
+
+Evidence: a diver's own words · Source: interview, 2027 (fictional)</aside>
+</section>
+
+<section class="split" id="next-season" style="flex-direction:row-reverse">
+  <img src="images/diver-transect.jpg" alt="A diver lays a measuring tape along the reef" style="width:820px">
+  <div class="side">
+    <p class="kicker">Next season</p>
+    <h2>Watch the lagoon closely: two new loggers and a dive every month</h2>
+    <p style="margin-top:48px">If the lagoon recovers, we will see it first in the young corals along the line. If it doesn't, we will know by December.</p>
+    <p class="muted">Photo: NOAA Fisheries / A. Halperin, public domain</p>
+  </div>
+<aside>So next season we go where the answer was worst. Two more loggers in the lagoon and a dive every month, so we see recovery, or its absence, as it happens.
+
+Evidence: next season's plan · Source: Reef Watch plan 2028 (fictional)</aside>
+</section>
+</body>
+</html>
