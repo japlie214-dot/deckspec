@@ -257,7 +257,8 @@ export async function callTool(name, args, ctx) {
         const it = engine.get(r.id, r.source);
         const th = it?.theme;
         const tpl = Object.entries({ pptx: it?.templates?.pptx, slides: it?.templates?.slides }).filter(([, v]) => v).map(([k]) => k);
-        if (th) extra += `\n  Look: ${th.heading}${th.body && th.body !== th.heading ? ` + ${th.body}` : ""}; accent #${th.colors?.accent1} on #${th.ground || th.colors?.lt1}.`;
+        const office = (fnt) => (OFFICE[fnt] ? `${OFFICE[fnt]} (${fnt} on the web)` : fnt);
+        if (th) extra += `\n  Look: ${office(th.heading)}${th.body && th.body !== th.heading ? ` + ${office(th.body)}` : ""}; accent #${th.colors?.accent1} on #${th.ground || th.colors?.lt1}.`;
         if (tpl.length) extra += ` Templates (${it.slides.length} slides; keep the kinds you need): ${tpl.join(", ")}.`;
       }
       lines.push(`${head}: ${ref(r)}, ${r.density}${r.argument ? `, ${r.argument}` : ""}. ${r.summary}\n  Why: ${r.why.join("; ")}.${extra}`);
@@ -297,7 +298,7 @@ export async function callTool(name, args, ctx) {
       textBody,
       `## Slides\n${slideList}`,
       typeLine(item),
-      tpl.length ? `## Templates\n${tpl.join("\n")}\nTo use one, call template_copy with this id and the format: it copies the template into the user's project and returns the path to work on. Two ways to use it:\n- Adapt: keep the slides whose kinds your storyline needs (duplicate them for more), delete the rest, then replace every word, figure, chart datum and note.\n- Skeleton: delete all its slides and build new ones on its layouts; the theme keeps the palette and fonts.\nEither way the look comes from the template; the storyline, words and numbers are always the user's.` : "",
+      tpl.length ? `## Templates\n${tpl.join("\n")}\nTo use one, call template_copy with this id and the format: it copies the template into the user's project and returns the path to work on. Two ways to use it:\n- Adapt: keep the slides whose kinds your storyline needs (duplicate them for more), delete the rest, then replace every word, figure, chart datum and note.\n- Skeleton: delete all its slides and build new ones on its Title Only layout, with each title in the slide's title placeholder (python-pptx: slide.shapes.title), so outline view, screen readers and deck_check read the titles; the theme keeps the palette and fonts.\nEither way the look comes from the template; the storyline, words and numbers are always the user's.` : "",
       "Make the deck your own: take what it teaches, keep its discipline, change what the user's brand or content asks for. Notes go in each slide's speaker notes (deckspec_guide speaker-notes).",
     ].filter(Boolean).join("\n\n");
     const content = [text(body)];
