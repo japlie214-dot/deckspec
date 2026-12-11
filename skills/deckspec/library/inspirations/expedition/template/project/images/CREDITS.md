@@ -4,3 +4,5 @@
 - temperature-logger.jpg: "NOAA diver installs temperature recorder Tutuila 2023" by NOAA Fisheries/Dani Escontrela, Public domain, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:NOAA_diver_installs_temperature_recorder_Tutuila_2023.png
 - storm-waves.jpg: "Storm waves in Santa Cruz" by Christine Hegermiller, U.S. Geological Survey. Public domain., Public domain, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Storm_waves_in_Santa_Cruz.png
 - survey-ship.jpg: "NOAA Ship Henry B Bigelow" by Peter Gamache, Public domain, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:NOAA_Ship_Henry_B_Bigelow.jpg
+- fish-count.jpg: "NOAA diver bigeye scad school Saipan 2022" by NOAA Fisheries/Jeff Milisen, Public domain, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:NOAA_diver_bigeye_scad_school_Saipan_2022.png
+- reel-in.jpg: "NOAA diver reels up transect line Tutuila 2023" by NOAA Fisheries/Ro Lee, Public domain, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:NOAA_diver_reels_up_transect_line_Tutuila_2023.png

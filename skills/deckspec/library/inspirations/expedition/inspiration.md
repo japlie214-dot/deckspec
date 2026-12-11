@@ -20,10 +20,10 @@ The photo essay. Photographs carry the story at full size, type sits where the p
 - **Credit every photo, on the slide.** A small credit on a dark tab in the corner is honest and expected; licences such as CC BY require it. deckspec's image_search finds public-domain and openly licensed photos with their credit lines.
 
 ## Adapting it
-- Keep: full-bleed or full-height photos, scrims under type only, one quiet data slide, a person's words, credits on every photo.
+- Keep: full-bleed or full-height photos, each photo once, scrims under type only, one quiet data slide, a person's words, credits on every photo.
 - Change freely: the ground (a deep earth brown for deserts, slate for cities), the accent, the photos.
 - Watch: never use a photo that misrepresents (a different place, a staged scene presented as real). Low-resolution photos must not go full bleed: use them in a sequence or split instead.
 
 **The palette:** deep sea-green ground `#0C1A1E`, near-white `#EAF1F2`, muted `#8FA6AB`, aqua `#5FD3C4` for the kicker and the finding, slate `#4A6268` for context bars, rule `#24363B`. Tinos titles (Times New Roman in PowerPoint), Arimo text (Arial).
 
-**Photo credits:** NOAA Fisheries (D. Torres-Pulliza, A. Halperin, D. Escontrela), C. Hegermiller / U.S. Geological Survey, P. Gamache; all public domain, via Wikimedia Commons. Full credits in `template/project/images/CREDITS.md`. The Reef Watch programme, sites, figures and people are fictional.
+**Photo credits:** NOAA Fisheries (D. Torres-Pulliza, A. Halperin, D. Escontrela, J. Milisen, R. Lee), C. Hegermiller / U.S. Geological Survey, P. Gamache; all public domain, via Wikimedia Commons. Full credits in `template/project/images/CREDITS.md`. The Reef Watch programme, sites, figures and people are fictional.

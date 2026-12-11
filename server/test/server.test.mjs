@@ -1,7 +1,7 @@
 // End-to-end tests: start the real server over stdio, as Claude Code does, and over HTTP, as the web app does.
 // memb runs against a temporary data folder so a real memory store is never touched.
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
@@ -172,12 +172,18 @@ test("naming the project folder itself copies into it, not into a nested copy; t
 
 test("deck_check names pictures used on more than one slide", async () => {
   const lib = join(root, "skills", "deckspec", "library", "inspirations");
-  for (const deck of [join(lib, "expedition", "template.pptx"), join(lib, "expedition", "template", "project")]) {
-    const r = await call("deck_check", { deck });
-    const rep = json(r).repeated_pictures.map((x) => x.slides.join(",")).sort();
-    assert.deepEqual(rep, ["4,6", "4,7"], deck);
-    assert.match(r.content[0].text, /Pictures used on more than one slide/);
-  }
+  // a pptx with one photo on slides 1 and 3
+  const r = await call("deck_check", { deck: join(root, "server", "test", "fixtures", "repeat-photo.pptx") });
+  assert.deepEqual(json(r).repeated_pictures.map((x) => x.slides.join(",")), ["1,3"]);
+  assert.match(r.content[0].text, /Pictures used on more than one slide/);
+  // a /slides project whose closing slide reuses the cover photo
+  const proj = join(tmp, "project", "repeat-slides");
+  cpSync(join(lib, "expedition", "template", "project"), proj, { recursive: true });
+  const close = join(proj, "slides", "next-season.html");
+  writeFileSync(close, readFileSync(close, "utf8").replace("images/reel-in.jpg", "images/diver-measures.jpg"));
+  assert.deepEqual(json(await call("deck_check", { deck: proj })).repeated_pictures.map((x) => x.slides.join(",")), ["1,7"]);
+  // the shipped Expedition uses each photo once; Ledger has none
+  assert.deepEqual(json(await call("deck_check", { deck: join(lib, "expedition", "template.pptx") })).repeated_pictures, []);
   const none = await call("deck_check", { deck: join(lib, "ledger", "template.pptx") });
   assert.deepEqual(json(none).repeated_pictures, []);
   assert.doesNotMatch(none.content[0].text, /more than one slide/);
