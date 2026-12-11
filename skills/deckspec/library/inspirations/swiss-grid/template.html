@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>swiss-grid</title>
+<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
+
+<style>
+html{background:#7A7F87}
+body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
+body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
+body > section *{box-sizing:border-box;margin:0}
+body > section aside{display:none}
+body > section div{position:relative}
+</style>
+<style>
+/* Swiss Grid: dense, technical, exact.
+   Signature: cool grey ground, flush-left Arial, all figures in monospace,
+   structure made of 1px hairlines (never boxes with shadows), one vermilion accent,
+   a hairline across the top of the content area with a mono slide reference. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F4F5F6; --surface:#E7E9EC; --ink:#111418; --muted:#59606A; --rule:#C6CBD2;
+  --accent:#D9480F; --data:#9AA1AB;
+  --font-display:Arial, Helvetica, sans-serif;
+  --font-body:Arial, Helvetica, sans-serif;
+  --font-mono:'Courier New', monospace;
+}
+
+section{padding:128px 128px 160px;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:28px;line-height:1.4}
+section::before{content:"";position:absolute;left:128px;right:128px;top:96px;border-top:1px solid var(--ink)}
+.ref{position:absolute;right:128px;top:56px;font-family:var(--font-mono);font-size:24px;color:var(--muted)}
+.title{font-family:var(--font-display);font-weight:700;font-size:52px;line-height:1.12;max-width:1500px;letter-spacing:-0.01em}
+.body{flex:1;display:flex;gap:64px;margin-top:56px;min-height:0}
+.footer{position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted)}
+.footer .n{font-family:var(--font-mono)}
+.mono{font-family:var(--font-mono)}
+.side{width:500px;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule)}
+.side p{font-size:28px;padding:20px 0;border-bottom:1px solid var(--rule)}
+svg text{font-family:Arial, Helvetica, sans-serif}
+svg .m{font-family:'Courier New', monospace}
+/* cover */
+.cover .title{font-size:96px;line-height:1.05;max-width:1500px;margin-top:64px}
+.cover .meta{position:absolute;left:128px;right:128px;bottom:128px;display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--rule);padding-top:20px;font-family:var(--font-mono);font-size:24px;color:var(--muted)}
+/* table */
+table.compare{width:100%;border-collapse:collapse;font-size:28px}
+.compare th,.compare td{text-align:left;padding:24px 20px;border-bottom:1px solid var(--rule)}
+.compare th{font-weight:700;border-bottom:2px solid var(--ink)}
+.compare td.num{font-family:var(--font-mono)}
+.compare .win{color:var(--accent)}
+.compare tr.verdict td{font-weight:700;border-bottom:none}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);width:100%;border-top:1px solid var(--ink)}
+.kpi{padding:28px 32px 0 0}
+.kpi .fig{font-family:var(--font-mono);font-size:96px;line-height:1;font-weight:700}
+.kpi .fig.ev{color:var(--accent)}
+.kpi .lab{margin-top:24px;font-size:28px}
+.kpi .delta{margin-top:8px;font-size:24px;color:var(--muted)}
+
+/* charts: the drawing is an svg; its labels are text pinned over it */
+.chart p{position:absolute;margin:0;white-space:nowrap}
+
+</style>
+</head>
+<body>
+<section class="cover" id="cover">
+  <span class="ref">ARB-2026-11</span>
+  <h1 class="title">One event bus makes order changes safe to ship weekly</h1>
+  <div class="meta"><span>Architecture review</span><span>Order platform</span><span>Proposal v3 · 2026-11-20</span></div>
+<aside>This is architecture review ARB-2026-11. The proposal in one line: one event bus makes order changes safe to ship weekly instead of monthly.
+
+Evidence: the proposal and its review metadata · Source: proposal v3, 20 November 2026</aside>
+</section>
+
+<section id="today">
+  <span class="ref">ARB-2026-11 / 02</span>
+  <h2 class="title">Fourteen point-to-point links now connect six services</h2>
+  <div class="body">
+    <div class="chart" style="position:relative;flex:none;width:1100px;height:600px"><svg width="1100" height="600" viewBox="0 0 1100 600" aria-label="Current topology: six services, Orders, Payments, Inventory, Shipping, Billing and Notifications, joined by fourteen direct links" style="position:absolute;left:0;top:0">
+      <g stroke="#9AA1AB" stroke-width="2">
+        <line x1="160" y1="110" x2="550" y2="110"></line><line x1="160" y1="110" x2="940" y2="110"></line><line x1="160" y1="110" x2="160" y2="490"></line><line x1="160" y1="110" x2="550" y2="490"></line>
+        <line x1="550" y1="110" x2="940" y2="110"></line><line x1="550" y1="110" x2="160" y2="490"></line><line x1="550" y1="110" x2="550" y2="490"></line><line x1="550" y1="110" x2="940" y2="490"></line>
+        <line x1="940" y1="110" x2="160" y2="490"></line><line x1="940" y1="110" x2="550" y2="490"></line><line x1="940" y1="110" x2="940" y2="490"></line>
+        <line x1="160" y1="490" x2="550" y2="490"></line><line x1="160" y1="490" x2="940" y2="490"></line><line x1="550" y1="490" x2="940" y2="490"></line>
+      </g>
+      <g fill="#F4F5F6" stroke="#111418" stroke-width="1.5">
+        <rect x="40" y="60" width="240" height="100"></rect><rect x="430" y="60" width="240" height="100"></rect><rect x="820" y="60" width="240" height="100"></rect>
+        <rect x="40" y="440" width="240" height="100"></rect><rect x="430" y="440" width="240" height="100"></rect><rect x="820" y="440" width="240" height="100"></rect>
+      </g>
+      
+    </svg><p style="left:105px;top:93px;width:110px;text-align:center;font-size:28px;line-height:35px;color:#111418">Orders</p><p style="left:476px;top:93px;width:149px;text-align:center;font-size:28px;line-height:35px;color:#111418">Payments</p><p style="left:870px;top:93px;width:140px;text-align:center;font-size:28px;line-height:35px;color:#111418">Inventory</p><p style="left:94px;top:473px;width:133px;text-align:center;font-size:28px;line-height:35px;color:#111418">Shipping</p><p style="left:501px;top:473px;width:99px;text-align:center;font-size:28px;line-height:35px;color:#111418">Billing</p><p style="left:852px;top:473px;width:177px;text-align:center;font-size:28px;line-height:35px;color:#111418">Notifications</p></div>
+    <div class="side">
+      <p><span class="mono">14</span> links, each with its own contract and retry logic.</p>
+      <p>A change to Orders touches <span class="mono">4</span> other services on average.</p>
+      <p>Release cadence: <span class="mono">1</span> coordinated release per month.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Service map from tracing data, Oct 2026</span><span class="n">02</span></div>
+<aside>Today six services are joined by fourteen direct links, each with its own contract and retry logic. A change to Orders touches four other services on average, so we release once a month, all together.
+
+Evidence: the current service map with 14 links · Source: tracing data, October 2026</aside>
+</section>
+
+<section id="incidents">
+  <span class="ref">ARB-2026-11 / 03</span>
+  <h2 class="title">Two-thirds of order incidents start at an integration seam</h2>
+  <div class="body">
+    <div class="chart" data-chart='{"type":"bar","categories":["Integration seam","Configuration","Capacity","Code defect"],"series":[{"name":"Share of incidents","values":[66,14,11,9],"color":"data"}],"highlight":[0],"suffix":"%","gap":60}' style="position:relative;flex:none;width:1664px;height:560px"><svg width="1664" height="560" viewBox="0 0 1664 560" aria-label="Order incidents by root cause: integration seam 66%, configuration 14%, capacity 11%, code defect 9%" style="position:absolute;left:0;top:0">
+      <line x1="420" y1="20" x2="420" y2="540" stroke="#111418"></line>
+      <rect x="420" y="40" width="1000" height="80" fill="#D9480F"></rect>
+      <g fill="#9AA1AB"><rect x="420" y="170" width="212" height="80"></rect><rect x="420" y="300" width="167" height="80"></rect><rect x="420" y="430" width="136" height="80"></rect></g>
+      
+      
+    </svg><p style="left:0px;top:63px;width:248px;font-size:28px;line-height:35px;color:#D9480F;font-weight:700">Integration seam</p><p style="left:0px;top:193px;width:191px;font-size:28px;line-height:35px;color:#111418">Configuration</p><p style="left:0px;top:323px;width:134px;font-size:28px;line-height:35px;color:#111418">Capacity</p><p style="left:0px;top:453px;width:175px;font-size:28px;line-height:35px;color:#111418">Code defect</p><p style="left:1444px;top:61px;width:88px;font-size:32px;line-height:40px;color:#D9480F;font-weight:700">66%</p><p style="left:656px;top:191px;width:88px;font-size:32px;line-height:40px;color:#59606A">14%</p><p style="left:611px;top:321px;width:86px;font-size:32px;line-height:40px;color:#59606A">11%</p><p style="left:580px;top:451px;width:70px;font-size:32px;line-height:40px;color:#59606A">9%</p></div>
+  </div>
+  <div class="footer"><span>Root cause of 112 order incidents, Jan–Oct 2026. Source: incident reviews</span><span class="n">03</span></div>
+<aside>Two-thirds of order incidents this year started at an integration seam, far more than configuration, capacity or code defects.
+
+Evidence: root cause of 112 order incidents, January to October 2026 · Source: incident reviews</aside>
+</section>
+
+<section id="event-bus">
+  <span class="ref">ARB-2026-11 / 04</span>
+  <h2 class="title">An event bus cuts the links from 14 to 6</h2>
+  <div class="body">
+    <div class="chart" style="position:relative;flex:none;width:1100px;height:600px"><svg width="1100" height="600" viewBox="0 0 1100 600" aria-label="Target topology: the six services each connect once to a shared event bus" style="position:absolute;left:0;top:0">
+      <g stroke="#59606A" stroke-width="2">
+        <line x1="160" y1="160" x2="160" y2="300"></line><line x1="550" y1="160" x2="550" y2="300"></line><line x1="940" y1="160" x2="940" y2="300"></line>
+        <line x1="160" y1="300" x2="160" y2="440"></line><line x1="550" y1="300" x2="550" y2="440"></line><line x1="940" y1="300" x2="940" y2="440"></line>
+      </g>
+      <rect x="20" y="284" width="1060" height="32" fill="#D9480F"></rect>
+      
+      <g fill="#F4F5F6" stroke="#111418" stroke-width="1.5">
+        <rect x="40" y="60" width="240" height="100"></rect><rect x="430" y="60" width="240" height="100"></rect><rect x="820" y="60" width="240" height="100"></rect>
+        <rect x="40" y="440" width="240" height="100"></rect><rect x="430" y="440" width="240" height="100"></rect><rect x="820" y="440" width="240" height="100"></rect>
+      </g>
+      
+    </svg><p style="left:941px;top:333px;width:139px;text-align:right;font-size:24px;line-height:30px;color:#D9480F;font-weight:700">Event bus</p><p style="left:105px;top:93px;width:110px;text-align:center;font-size:28px;line-height:35px;color:#111418">Orders</p><p style="left:476px;top:93px;width:149px;text-align:center;font-size:28px;line-height:35px;color:#111418">Payments</p><p style="left:870px;top:93px;width:140px;text-align:center;font-size:28px;line-height:35px;color:#111418">Inventory</p><p style="left:94px;top:473px;width:133px;text-align:center;font-size:28px;line-height:35px;color:#111418">Shipping</p><p style="left:501px;top:473px;width:99px;text-align:center;font-size:28px;line-height:35px;color:#111418">Billing</p><p style="left:852px;top:473px;width:177px;text-align:center;font-size:28px;line-height:35px;color:#111418">Notifications</p></div>
+    <div class="side">
+      <p>Each service publishes and subscribes once.</p>
+      <p>A change to Orders touches <span class="mono">0</span> other services if the event schema holds.</p>
+      <p>Schema registry enforces compatible changes.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Target design, proposal v3</span><span class="n">04</span></div>
+<aside>With an event bus, each service publishes and subscribes once: six links instead of fourteen. A change to Orders touches no other service as long as the event schema holds, and a schema registry enforces that.
+
+Evidence: the target topology · Source: proposal v3</aside>
+</section>
+
+<section id="options">
+  <span class="ref">ARB-2026-11 / 05</span>
+  <h2 class="title">The bus beats an API gateway on coupling and cost</h2>
+  <div class="body" style="flex-direction:column">
+    <table class="compare">
+      <tbody><tr><th>Criterion</th><th class="win">Event bus</th><th>API gateway</th><th>Status quo</th></tr>
+      <tr><td>Links to maintain</td><td class="num win">6</td><td class="num">6</td><td class="num">14</td></tr>
+      <tr><td>Coupling between services</td><td class="win">Low (async)</td><td>Medium (sync calls)</td><td>High</td></tr>
+      <tr><td>Run cost per month</td><td class="num win">€4.1k</td><td class="num">€6.8k</td><td class="num">€2.0k</td></tr>
+      <tr><td>Migration effort</td><td class="num">2 quarters</td><td class="num">2 quarters</td><td class="num">—</td></tr>
+      <tr class="verdict"><td>Verdict</td><td class="win">Recommended</td><td>Fallback</td><td>Not sustainable</td></tr>
+    </tbody></table>
+  </div>
+  <div class="footer"><span>Cost estimates at current traffic, managed services, list prices</span><span class="n">05</span></div>
+<aside>We compared the bus with an API gateway and with doing nothing. Both new options cut the links to six, but the bus decouples services and costs less to run, so it is our recommendation, with the gateway as the fallback.
+
+Evidence: three options compared on links, coupling, run cost and effort · Source: cost estimates at current traffic, list prices</aside>
+</section>
+
+<section id="phases">
+  <span class="ref">ARB-2026-11 / 06</span>
+  <h2 class="title">Three phases move traffic without a big-bang cutover</h2>
+  <div class="body" style="align-items:center">
+    <div class="chart" style="position:relative;flex:none;width:1664px;height:420px"><svg width="1664" height="420" viewBox="0 0 1664 420" aria-label="Phases: Q1 shadow events, Q2 dual write, Q3 cutover service by service" style="position:absolute;left:0;top:0">
+      <rect x="0" y="120" width="540" height="90" fill="#D9480F"></rect>
+      <g fill="#E7E9EC"><rect x="562" y="120" width="540" height="90"></rect><rect x="1124" y="120" width="540" height="90"></rect></g>
+      
+      
+      
+      
+    </svg><p style="left:0px;top:73px;width:116px;font-size:24px;line-height:30px;color:#59606A">Q1 2027</p><p style="left:562px;top:73px;width:116px;font-size:24px;line-height:30px;color:#59606A">Q2 2027</p><p style="left:1124px;top:73px;width:116px;font-size:24px;line-height:30px;color:#59606A">Q3 2027</p><p style="left:24px;top:147px;width:303px;font-size:32px;line-height:40px;color:#F4F5F6;font-weight:700">1 · Shadow events</p><p style="left:586px;top:147px;width:223px;font-size:32px;line-height:40px;color:#111418;font-weight:700">2 · Dual write</p><p style="left:1148px;top:147px;width:202px;font-size:32px;line-height:40px;color:#111418;font-weight:700">3 · Cut over</p><p style="left:0px;top:243px;width:334px;font-size:28px;line-height:35px;color:#111418">Publish events alongside</p><p style="left:0px;top:281px;width:307px;font-size:28px;line-height:35px;color:#111418">existing calls; compare</p><p style="left:562px;top:243px;width:402px;font-size:28px;line-height:35px;color:#111418">Consumers read from the bus;</p><p style="left:562px;top:281px;width:327px;font-size:28px;line-height:35px;color:#111418">old links kept as fallback</p><p style="left:1124px;top:243px;width:292px;font-size:28px;line-height:35px;color:#111418">Remove old links one</p><p style="left:1124px;top:281px;width:228px;font-size:28px;line-height:35px;color:#111418">service at a time</p><p style="left:0px;top:347px;width:289px;font-size:24px;line-height:30px;color:#59606A">Gate: 99.9% event parity</p><p style="left:562px;top:347px;width:349px;font-size:24px;line-height:30px;color:#59606A">Gate: 2 weeks without fallback</p><p style="left:1124px;top:347px;width:306px;font-size:24px;line-height:30px;color:#59606A">Gate: incident rate ≤ today</p></div>
+  </div>
+  <div class="footer"><span>Each gate is reviewed by the architecture board</span><span class="n">06</span></div>
+<aside>We move traffic in three phases with no big-bang cutover: shadow events in Q1, dual writes in Q2, then cut over one service at a time in Q3. Each phase has a gate the architecture board reviews.
+
+Evidence: three phases with exit gates · Source: migration plan</aside>
+</section>
+
+<section id="the-ask">
+  <span class="ref">ARB-2026-11 / 07</span>
+  <h2 class="title">Phase one needs two engineers for one quarter</h2>
+  <div class="body" style="align-items:center">
+    <div class="kpis">
+      <div class="kpi"><div class="fig ev">2</div><div class="lab">Engineers</div><div class="delta">from the platform team</div></div>
+      <div class="kpi"><div class="fig">1Q</div><div class="lab">Duration</div><div class="delta">Q1 2027</div></div>
+      <div class="kpi"><div class="fig">€4.1k</div><div class="lab">Run cost per month</div><div class="delta">from phase 2</div></div>
+      <div class="kpi"><div class="fig">0</div><div class="lab">Planned downtime</div><div class="delta">shadow mode only</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Decision requested today</span><span class="n">07</span></div>
+<aside>The decision we need today: two engineers from the platform team for one quarter. Run cost from phase two is about four thousand euros a month, and there is no planned downtime.
+
+Evidence: resources, duration, run cost and downtime for phase one · Source: proposal v3</aside>
+</section>
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* Warm Studio: human, collaborative, workshop-ready.
+   Signature: stone ground and sand cards with soft 20px corners, humanist sans throughout,
+   forest green as the one accent (and as the cover ground), rounded bar ends,
+   generous spacing, plain-spoken titles. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F2EFEA; --surface:#E6DFD4; --ink:#26302B; --muted:#646B66; --rule:#D3CBBE;
+  --accent:#2F6B4F; --data:#B5AC9D; --on-accent:#F2EFEA;
+  --font-display:'Carlito', Calibri, Arial, sans-serif;
+  --font-body:'Carlito', Calibri, Arial, sans-serif;
+  --radius:20px;
+}
+
+section{padding:128px 128px 160px;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:30px;line-height:1.45}
+.title{font-family:var(--font-display);font-weight:700;font-size:56px;line-height:1.12;max-width:1500px}
+.body{flex:1;display:flex;gap:72px;margin-top:64px;min-height:0}
+.footer{position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted)}
+.side{width:520px;display:flex;flex-direction:column;gap:24px}
+.card{background:var(--surface);border-radius:var(--radius);padding:32px 36px}
+.card p{font-size:28px}
+svg text{font-family:'Carlito', Calibri, Arial, sans-serif}
+/* cover */
+.cover{background:var(--accent);color:var(--on-accent);justify-content:flex-end}
+.cover .title{font-size:96px;line-height:1.06;max-width:1450px}
+.cover .meta{margin-top:40px;font-size:30px;color:#C9DCCF}
+/* bars */
+.bars{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.bar{display:grid;grid-template-columns:380px 1fr;align-items:center;gap:28px}
+.bar .track{display:flex;align-items:center;gap:20px}
+.bar .fill{height:48px;border-radius:24px;background:var(--data)}
+.bar .val{color:var(--muted);font-size:28px}
+.bar.ev .fill{background:var(--accent)}
+.bar.ev .lab,.bar.ev .val{color:var(--accent);font-weight:700}
+/* week cards */
+.week{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;width:100%;align-self:center}
+.week .card{min-height:300px;display:flex;flex-direction:column;gap:16px}
+.week .day{font-size:28px;color:var(--muted)}
+.week h3{font-size:36px;line-height:1.15}
+.week .card.ev{background:var(--accent);color:var(--on-accent)}
+.week .card.ev .day{color:#C9DCCF}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;width:100%;align-self:center}
+.kpis .card{padding:48px 44px}
+.kpis .fig{font-size:104px;font-weight:700;line-height:1}
+.kpis .ev .fig{color:var(--accent)}
+.kpis .lab{margin-top:20px;font-size:30px}
+.kpis .delta{margin-top:8px;font-size:24px;color:var(--muted)}
+/* closing */
+.close{background:var(--surface);justify-content:center}
+.close .title{font-size:88px;line-height:1.08;max-width:1400px}
+.close .meta{margin-top:40px;font-size:30px;color:var(--muted)}
+
+/* charts: the drawing is an svg; its labels are text pinned over it */
+.chart p{position:absolute;margin:0;white-space:nowrap}

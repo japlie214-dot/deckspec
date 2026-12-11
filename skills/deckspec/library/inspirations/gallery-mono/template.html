@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>gallery-mono</title>
+<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black:wght@400&display=swap">
+<style>
+html{background:#7A7F87}
+body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
+body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
+body > section *{box-sizing:border-box;margin:0}
+body > section aside{display:none}
+body > section div{position:relative}
+</style>
+<style>
+/* Gallery Mono: a creative portfolio that lets the work speak.
+   Black and white, the work as large as the slide allows, captions like a gallery wall label,
+   oversized type used sparingly, and one signal red for the detail worth stopping at.
+   Artwork here is drawn in SVG as stand-ins for the user's own images. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FFFFFF; --ink:#0A0A0A; --muted:#6B6B6B; --rule:#DDDDDD; --dark:#0A0A0A;
+  --accent:#E10600;
+  --font-display:'Archivo Black', 'Arial Black', Arial, Helvetica, sans-serif;
+  --font-body:Arial, Helvetica, sans-serif;
+}
+
+section{padding:96px;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:28px;line-height:1.4}
+.label{font-size:24px;line-height:1.5;color:var(--muted)}
+.label b{color:var(--ink);font-weight:700}
+.n{position:absolute;right:96px;bottom:64px;font-size:24px;color:var(--muted)}
+.cover{background:var(--dark);color:#fff;justify-content:space-between}
+.cover h1{font-family:var(--font-display);font-size:220px;line-height:.86;letter-spacing:-0.04em}
+.cover h1 span{color:var(--accent)}
+.cover .meta{font-size:30px;color:#A8A8A8;display:flex;justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;flex:1}
+.grid figure{display:flex;flex-direction:column;gap:16px}
+.grid svg{width:100%;height:auto;display:block}
+.split{display:grid;grid-template-columns:1160px 1fr;gap:80px;height:100%}
+.split .text{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:32px}
+.split h2{font-family:var(--font-display);font-size:64px;line-height:1.02;letter-spacing:-0.02em}
+.split p{margin-top:32px;font-size:30px}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:48px}
+.process div{border-top:4px solid var(--ink);padding-top:20px}
+.process div.on{border-top-color:var(--accent)}
+.process b{font-size:30px;display:block;margin-bottom:8px}
+.process span{color:var(--muted);font-size:26px}
+.head{font-family:var(--font-display);font-size:72px;line-height:1;letter-spacing:-0.02em;max-width:1600px}
+.quote{background:var(--dark);color:#fff;justify-content:center}
+.quote blockquote{font-family:var(--font-display);font-size:88px;line-height:1.02;letter-spacing:-0.02em;max-width:1600px}
+.quote cite{display:block;margin-top:56px;font-family:var(--font-body);font-style:normal;font-size:30px;color:#A8A8A8}
+.close{justify-content:flex-end}
+.close h2{font-family:var(--font-display);font-size:160px;line-height:.9;letter-spacing:-0.04em}
+.close .meta{margin-top:48px;font-size:32px;display:flex;gap:96px}
+
+/* charts: the drawing is an svg; its labels are text pinned over it */
+.chart p{position:absolute;margin:0;white-space:nowrap}
+
+</style>
+</head>
+<body>
+<section class="cover" id="cover">
+  <div class="meta"><span>Portfolio 2024–2027</span><span>Studio Oriel (fictional)</span></div>
+  <h1>Signs<br>people<br>actually<br>read<span>.</span></h1>
+<aside>We are Studio Oriel. We design signs and maps people actually read, and these are three projects from the last three years.
+
+Evidence: the studio's promise and the portfolio period · Source: Studio Oriel</aside>
+</section>
+
+<section id="selected-work">
+  <div class="grid">
+    <figure>
+      <div class="chart" style="position:relative;flex:none;width:555px;height:693px"><svg viewBox="0 0 560 700" aria-label="Wayfinding sign mock-up for a hospital" style="position:absolute;left:0;top:0"><rect width="560" height="700" fill="#0A0A0A"></rect><rect x="60" y="80" width="440" height="12" fill="#fff"></rect><circle cx="420" cy="560" r="60" fill="#E10600"></circle></svg><p style="left:58px;top:125px;width:224px;font-size:72px;line-height:90px;color:#FFFFFF;font-family:'Arial Black', Arial">Ward</p><p style="left:59px;top:214px;width:127px;font-size:72px;line-height:90px;color:#FFFFFF;font-family:'Arial Black', Arial">C4</p></div>
+      <figcaption class="label"><b>Kessling Hospital</b><br>Wayfinding system, 2026</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 560 700" aria-label="Transit map poster"><rect width="560" height="700" fill="#F0F0F0"></rect><g fill="none" stroke="#0A0A0A" stroke-width="14"><path d="M60 120 H300 L420 240 V640"></path><path d="M60 420 H500"></path></g><circle cx="420" cy="420" r="26" fill="#fff" stroke="#0A0A0A" stroke-width="10"></circle></svg>
+      <figcaption class="label"><b>Valley Line</b><br>Network map, 2025</figcaption>
+    </figure>
+    <figure>
+      <div class="chart" style="position:relative;flex:none;width:555px;height:693px"><svg viewBox="0 0 560 700" aria-label="Museum exhibition title wall" style="position:absolute;left:0;top:0"><rect width="560" height="700" fill="#fff" stroke="#DDD" stroke-width="2"></rect><rect x="40" y="420" width="200" height="10" fill="#0A0A0A"></rect></svg><p style="left:40px;top:204px;width:420px;font-size:150px;line-height:188px;color:#0A0A0A;font-family:'Arial Black', Arial;letter-spacing:-8px">SALT</p><p style="left:40px;top:464px;width:331px;font-size:32px;line-height:40px;color:#6B6B6B;font-family:Arial">a history in 40 objects</p></div>
+      <figcaption class="label"><b>Harbour Museum</b><br>Exhibition identity, 2027</figcaption>
+    </figure>
+  </div>
+  <span class="n">02</span>
+<aside>Three projects: a wayfinding system for Kessling Hospital, a network map for the Valley Line, and the exhibition identity for the Harbour Museum's history of salt.
+
+Evidence: three recent projects with client, discipline and year · Source: Studio Oriel portfolio</aside>
+</section>
+
+<section id="case-study">
+  <div class="split">
+    <div class="chart" style="position:relative;flex:none;width:1160px;height:888px"><svg viewBox="0 0 1160 888" aria-label="Hospital corridor with the new ward signs" style="position:absolute;left:0;top:0"><rect width="1160" height="888" fill="#E9E9E9"></rect><polygon points="0,888 380,300 780,300 1160,888" fill="#D4D4D4"></polygon><rect x="380" y="140" width="400" height="160" fill="#0A0A0A"></rect><circle cx="720" cy="220" r="26" fill="#E10600"></circle></svg><p style="left:420px;top:165px;width:246px;font-size:80px;line-height:100px;color:#FFFFFF;font-family:'Arial Black', Arial">C4 →</p></div>
+    <div class="text">
+      <p class="label"><b>Kessling Hospital</b> · wayfinding · 2026</p>
+      <h2>Visitors stopped asking for directions</h2>
+      <p>One colour per floor, one red dot for “you are here”, and ward names large enough to read from the lift doors. Help-desk direction questions fell 58% in three months.</p>
+    </div>
+  </div>
+  <span class="n">03</span>
+<aside>At Kessling Hospital, visitors stopped asking for directions. One colour per floor, one red dot for you are here, and ward names big enough to read from the lift doors. Help-desk direction questions fell fifty-eight percent in three months.
+
+Evidence: the hospital signs and the drop in direction questions · Source: Kessling Hospital help-desk log</aside>
+</section>
+
+<section id="how-we-work">
+  <h2 class="head">How we work: we watch before we draw</h2>
+  <div class="process">
+    <div><b>Watch</b><span>Two days on site, following real visitors</span></div>
+    <div class="on"><b>Prototype</b><span>Paper signs taped up on day three</span></div>
+    <div><b>Refine</b><span>Three rounds, tested with people in a hurry</span></div>
+    <div><b>Install</b><span>We stay until the last sign is up</span></div>
+  </div>
+  <span class="n">04</span>
+<aside>We watch before we draw. Two days on site following real visitors, paper signs taped up on day three, three rounds of testing with people in a hurry, and we stay until the last sign is up.
+
+Evidence: the four steps of the studio's method · Source: Studio Oriel</aside>
+</section>
+
+<section class="quote" id="client-quote">
+  <blockquote>“The first agency that walked the building before showing us a logo.”
+    <cite>Facilities director, Kessling Hospital</cite></blockquote>
+<aside>The facilities director at Kessling put it better than we could: the first agency that walked the building before showing them a logo.
+
+Evidence: client testimonial · Source: facilities director, Kessling Hospital</aside>
+</section>
+
+<section id="results">
+  <h2 class="head">Three projects, three numbers our clients still quote</h2>
+  <div class="grid" style="margin-top:80px">
+    <div><p style="font-family:var(--font-display);font-size:150px;line-height:1;color:var(--accent)">−58%</p><p class="label"><b>Kessling Hospital</b><br>direction questions at the help desk</p></div>
+    <div><p style="font-family:var(--font-display);font-size:150px;line-height:1">2 min</p><p class="label"><b>Valley Line</b><br>median time to plan a trip, down from 5</p></div>
+    <div><p style="font-family:var(--font-display);font-size:150px;line-height:1">+31%</p><p class="label"><b>Harbour Museum</b><br>visitors in the exhibition’s first month</p></div>
+  </div>
+  <span class="n">06</span>
+<aside>Three projects, three numbers our clients still quote: fifty-eight percent fewer direction questions, trip planning down from five minutes to two, and thirty-one percent more museum visitors in the first month.
+
+Evidence: one result per project · Source: client figures</aside>
+</section>
+
+<section class="close" id="close">
+  <h2>Let’s walk your building.</h2>
+  <div class="meta"><span>studio@oriel.example</span><span>Rotterdam · Leeds</span></div>
+<aside>So, let's walk your building. Write to us at studio@oriel.example; we work from Rotterdam and Leeds.
+
+Evidence: the invitation and contact details · Source: Studio Oriel</aside>
+</section>
+</body>
+</html>

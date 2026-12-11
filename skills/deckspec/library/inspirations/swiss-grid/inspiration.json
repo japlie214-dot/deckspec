@@ -1,6 +1,7 @@
 {
-  "schema": 2,
+  "schema": 3,
   "id": "swiss-grid",
+  "name": "Swiss Grid",
   "tags": [
     "architecture review",
     "technical spec",
@@ -20,67 +21,69 @@
     "hairlines"
   ],
   "density": "dense",
-  "swatches": [
-    {
-      "role": "bg",
-      "hex": "#F4F5F6"
-    },
-    {
-      "role": "surface",
-      "hex": "#E7E9EC"
-    },
-    {
-      "role": "ink",
-      "hex": "#111418"
-    },
-    {
-      "role": "muted",
-      "hex": "#59606A"
-    },
-    {
-      "role": "accent",
-      "hex": "#D9480F"
-    },
-    {
-      "role": "data",
-      "hex": "#9AA1AB"
-    }
+  "featured": [
+    "cover",
+    "today",
+    "event-bus",
+    "options"
   ],
+  "theme": {
+    "name": "Swiss Grid",
+    "heading": "Arial",
+    "body": "Arial",
+    "colors": {
+      "dk1": "111418",
+      "lt1": "F4F5F6",
+      "dk2": "59606A",
+      "lt2": "E7E9EC",
+      "accent1": "D9480F",
+      "accent2": "9AA1AB",
+      "accent3": "C6CBD2"
+    },
+    "ground": "F4F5F6"
+  },
   "slides": [
     {
-      "id": "s1",
+      "id": "cover",
+      "kind": "cover",
       "title": "One event bus makes order changes safe to ship weekly",
-      "kind": "cover"
+      "lesson": "A document reference, the proposal as one sentence, and the review metadata ruled beneath: a cover that files itself."
     },
     {
-      "id": "s2",
+      "id": "today",
+      "kind": "process",
       "title": "Fourteen point-to-point links now connect six services",
-      "kind": "process"
+      "lesson": "The current system drawn as it is, with the three facts that make it painful beside it in monospace."
     },
     {
-      "id": "s3",
+      "id": "incidents",
+      "kind": "ranked bars",
       "title": "Two-thirds of order incidents start at an integration seam",
-      "kind": "ranked bars"
+      "lesson": "Root causes ranked as bars; the dominant cause, the one the proposal removes, in vermilion."
     },
     {
-      "id": "s4",
+      "id": "event-bus",
+      "kind": "process",
       "title": "An event bus cuts the links from 14 to 6",
-      "kind": "process"
+      "lesson": "The target system on the same layout as today's: the improvement is visible as fewer lines."
     },
     {
-      "id": "s5",
+      "id": "options",
+      "kind": "comparison",
       "title": "The bus beats an API gateway on coupling and cost",
-      "kind": "comparison"
+      "lesson": "A decision matrix: options across, criteria down, the recommended column marked; every cell can be challenged."
     },
     {
-      "id": "s6",
+      "id": "phases",
+      "kind": "timeline",
       "title": "Three phases move traffic without a big-bang cutover",
-      "kind": "timeline"
+      "lesson": "Three phases on a timeline, each with the gate that must pass before the next: risk made visible and managed."
     },
     {
-      "id": "s7",
+      "id": "the-ask",
+      "kind": "headline figures",
       "title": "Phase one needs two engineers for one quarter",
-      "kind": "headline figures"
+      "lesson": "The decision as four numbers: people, time, cost, downtime."
     }
   ]
 }

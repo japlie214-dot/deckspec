@@ -75,20 +75,30 @@ export function loadLibrary(root, source) {
     if (!statSync(folder).isDirectory() || !existsSync(join(folder, "inspiration.json"))) continue;
     try {
       const tags = JSON.parse(read(join(folder, "inspiration.json")));
-      const character = existsSync(join(folder, "character.md")) ? parseCharacter(read(join(folder, "character.md"))) : { name: id, summary: "", believes: [], shows: [], palette: "" };
+      // inspiration.md is the full teaching text; character.md is the older, shorter form.
+      const textFile = ["inspiration.md", "character.md"].map((f) => join(folder, f)).find(existsSync);
+      const text = textFile ? read(textFile) : "";
+      const character = text ? parseCharacter(text) : { name: id, summary: "", believes: [], shows: [], palette: "" };
+      const lessons = bullets(section(text, "Design lessons"));
       const slideDir = join(folder, "slides");
-      const pngs = existsSync(slideDir) ? readdirSync(slideDir).filter((f) => f.endsWith(".png")).sort((a, b) => parseInt(a.slice(1)) - parseInt(b.slice(1))) : [];
+      const pngs = existsSync(slideDir) ? readdirSync(slideDir).filter((f) => f.endsWith(".png")).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })) : [];
       const slides = tags.slides?.length ? tags.slides : pngs.map((f) => ({ id: f.replace(/\.png$/, ""), title: "", kind: "other" }));
+      const ids = slides.map((s) => s.id);
+      const featured = (tags.featured || []).filter((f) => ids.includes(f));
+      const file = (...p) => (existsSync(join(folder, ...p)) ? join(folder, ...p) : null);
       out.push({
         id, source, folder,
         name: tags.name || character.name,
         summary: tags.summary || character.summary,
-        believes: character.believes, shows: character.shows, palette: character.palette,
+        believes: character.believes, shows: character.shows.length ? character.shows : lessons, palette: character.palette, lessons,
         swatches: tags.swatches || [],
+        theme: tags.theme || null,
         tags: (tags.tags || []).map(String), density: ["dense", "medium", "sparse"].includes(tags.density) ? tags.density : "medium",
         slides: slides.map((s) => ({ ...s, image: pngs.includes(`${s.id}.png`) ? join(slideDir, `${s.id}.png`) : null })),
-        thumb: existsSync(join(folder, "thumb.png")) ? join(folder, "thumb.png") : null,
-        characterText: existsSync(join(folder, "character.md")) ? read(join(folder, "character.md")) : "",
+        featured: featured.length ? featured : ids.slice(0, 4),
+        thumb: file("thumb.png"),
+        templates: { pptx: file("template.pptx"), html: file("template.html"), slides: file("template", "project") },
+        characterText: text,
       });
     } catch (err) {
       out.push({ id, source, error: String(err.message || err) });

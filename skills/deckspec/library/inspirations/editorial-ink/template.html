@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>editorial-ink</title>
+<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+<style>
+html{background:#7A7F87}
+body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
+body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
+body > section *{box-sizing:border-box;margin:0}
+body > section aside{display:none}
+body > section div{position:relative}
+</style>
+<style>
+/* Editorial Ink: narrative, research, a well-made report you present.
+   Signature: warm archival paper on purpose, large regular-weight serif titles,
+   numbered figure captions, terracotta only on the evidence, a charcoal divider. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F8F5F0; --surface:#EFE9DF; --ink:#2B2926; --muted:#6E675E; --rule:#D8CFC2;
+  --accent:#B5523B; --data:#B9AFA2; --dark:#2B2926; --on-dark:#F8F5F0;
+  --font-display:'Caladea', Cambria, Georgia, serif;
+  --font-body:'Carlito', Calibri, Arial, sans-serif;
+}
+
+section{padding:128px 128px 160px;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:28px;line-height:1.5}
+.title{font-family:var(--font-display);font-weight:400;font-size:60px;line-height:1.12;max-width:1500px}
+.body{flex:1;display:flex;gap:96px;margin-top:64px;min-height:0}
+.footer{position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted)}
+.footer .fig{font-family:var(--font-display)}
+.side{width:460px;display:flex;flex-direction:column;gap:28px;padding-top:4px}
+.side p{font-size:28px}
+svg text{font-family:var(--font-body)}
+/* cover */
+.cover .title{font-size:104px;line-height:1.04;max-width:1500px;margin-top:40px}
+.cover .meta{position:absolute;left:128px;bottom:96px;font-size:28px;color:var(--muted)}
+/* bars */
+.bars{flex:1;display:flex;flex-direction:column;gap:30px;justify-content:center}
+.bar{display:grid;grid-template-columns:400px 1fr;align-items:center;gap:32px}
+.bar .lab{font-size:28px}
+.bar .track{display:flex;align-items:center;gap:20px}
+.bar .fill{height:44px;background:var(--data)}
+.bar .val{font-size:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar.ev .fill{background:var(--accent)}
+.bar.ev .val,.bar.ev .lab{color:var(--accent);font-weight:700}
+/* quote */
+.quote{justify-content:center}
+.quote blockquote{font-family:var(--font-display);font-size:64px;line-height:1.2;max-width:1400px}
+.quote cite{display:block;margin-top:48px;font-style:normal;font-size:28px;color:var(--muted)}
+/* divider */
+.divider{background:var(--dark);color:var(--on-dark);justify-content:flex-end}
+.divider .title{font-size:96px;line-height:1.06;max-width:1450px}
+.divider .meta{margin-top:40px;color:#B9AFA2}
+
+/* charts: the drawing is an svg; its labels are text pinned over it */
+.chart p{position:absolute;margin:0;white-space:nowrap}
+
+</style>
+</head>
+<body>
+<section class="cover" id="cover">
+  <h1 class="title">Field teams lose a third of their working day to bad connectivity</h1>
+  <p class="meta">The State of Field Work 2026 · Research briefing · Fieldnote Institute (fictional)</p>
+<aside>Our 2026 survey of more than two thousand field technicians found that they lose a third of their working day to bad connectivity. This briefing shows where that time goes and what has changed.
+
+Evidence: the headline finding of the survey · Source: Fieldnote Institute, The State of Field Work 2026</aside>
+</section>
+
+<section id="offline-growth">
+  <h2 class="title">Offline work has grown every year since 2021</h2>
+  <div class="body">
+    <div class="chart" style="position:relative;flex:none;width:1100px;height:600px"><svg width="1100" height="600" viewBox="0 0 1100 600" aria-label="Share of field jobs done with no signal: 18% in 2021 rising each year to 32% in 2026" style="position:absolute;left:0;top:0">
+      <g stroke="#D8CFC2"><line x1="60" y1="520" x2="1040" y2="520"></line><line x1="60" y1="280" x2="1040" y2="280" stroke-dasharray="4 6"></line></g>
+      
+      <polyline fill="none" stroke="#B5523B" stroke-width="6" points="60,304 256,268 452,232 648,196 844,160 1040,136"></polyline>
+      <g fill="#B5523B"><circle cx="60" cy="304" r="8"></circle><circle cx="1040" cy="136" r="11"></circle></g>
+      
+      
+    </svg><p style="left:0px;top:505px;width:60px;font-size:24px;line-height:30px;color:#6E675E">0%</p><p style="left:0px;top:265px;width:65px;font-size:24px;line-height:30px;color:#6E675E">20%</p><p style="left:24px;top:543px;width:73px;text-align:center;font-size:24px;line-height:30px;color:#6E675E">2021</p><p style="left:220px;top:543px;width:73px;text-align:center;font-size:24px;line-height:30px;color:#6E675E">2022</p><p style="left:416px;top:543px;width:73px;text-align:center;font-size:24px;line-height:30px;color:#6E675E">2023</p><p style="left:612px;top:543px;width:73px;text-align:center;font-size:24px;line-height:30px;color:#6E675E">2024</p><p style="left:808px;top:543px;width:73px;text-align:center;font-size:24px;line-height:30px;color:#6E675E">2025</p><p style="left:1004px;top:543px;width:73px;text-align:center;font-size:24px;line-height:30px;color:#6E675E">2026</p><p style="left:24px;top:323px;width:72px;text-align:center;font-size:28px;line-height:35px;color:#6E675E">18%</p><p style="left:997px;top:70px;width:87px;text-align:center;font-size:36px;line-height:45px;color:#B5523B;font-weight:700">32%</p></div>
+    <div class="side">
+      <p>Jobs have moved to sites networks don't reach: substations, basements, rural lines.</p>
+      <p>The share has nearly doubled in five years and is still rising.</p>
+    </div>
+  </div>
+  <div class="footer"><span><span class="fig">Figure 1 —</span> Share of field jobs completed with no mobile signal. Survey of 2,140 technicians</span><span>2</span></div>
+<aside>The share of field jobs done with no signal has grown every year, from eighteen percent in 2021 to thirty-two percent this year, because the work is moving to substations, basements and rural lines.
+
+Evidence: Figure 1, share of jobs completed with no mobile signal, 2021 to 2026 · Source: survey of 2,140 technicians</aside>
+</section>
+
+<section id="lost-time">
+  <h2 class="title">Re-entering data, not waiting, causes most of the lost time</h2>
+  <div class="body">
+    <div class="bars">
+      <div class="bar ev"><span class="lab">Re-entering data later</span><span class="track"><span class="fill" style="width:900px"></span><span class="val">41%</span></span></div>
+      <div class="bar"><span class="lab">Waiting for a sync</span><span class="track"><span class="fill" style="width:483px"></span><span class="val">22%</span></span></div>
+      <div class="bar"><span class="lab">Calling the office</span><span class="track"><span class="fill" style="width:395px"></span><span class="val">18%</span></span></div>
+      <div class="bar"><span class="lab">Lost or duplicate records</span><span class="track"><span class="fill" style="width:241px"></span><span class="val">11%</span></span></div>
+      <div class="bar"><span class="lab">Other</span><span class="track"><span class="fill" style="width:176px"></span><span class="val">8%</span></span></div>
+    </div>
+  </div>
+  <div class="footer"><span><span class="fig">Figure 2 —</span> Causes of time lost to connectivity, share of reported hours</span><span>3</span></div>
+<aside>It is not the waiting that costs most. Forty-one percent of the lost time is re-entering data later, typing up what was written on paper on site.
+
+Evidence: Figure 2, causes of time lost to connectivity, share of reported hours · Source: technician survey</aside>
+</section>
+
+<section class="quote" id="field-voice">
+  <blockquote>“I write my notes on paper at the site and type them all in again at night.”
+    <cite>Line technician, regional utility, interviewed March 2026</cite></blockquote>
+  <div class="footer"><span><span class="fig">Interview 14 of 38</span></span><span>4</span></div>
+<aside>This is what that forty-one percent sounds like. A line technician told us she writes her notes on paper at the site and types them all in again at night.
+
+Evidence: interview 14 of 38 · Source: technician interviews, March 2026</aside>
+</section>
+
+<section id="sector-matrix">
+  <h2 class="title">Utilities and telecom feel the gap most</h2>
+  <div class="body">
+    <div class="chart" style="position:relative;flex:none;width:780px;height:620px"><svg width="780" height="620" viewBox="0 0 780 620" aria-label="Industries plotted by share of jobs offline and cost of a lost hour: utilities and telecom are high on both" style="position:absolute;left:0;top:0">
+      <rect x="400" y="10" width="360" height="280" fill="#EFE9DF"></rect>
+      <g stroke="#D8CFC2"><line x1="40" y1="570" x2="760" y2="570"></line><line x1="40" y1="10" x2="40" y2="570"></line><line x1="400" y1="10" x2="400" y2="570" stroke-dasharray="4 6"></line><line x1="40" y1="290" x2="760" y2="290" stroke-dasharray="4 6"></line></g>
+      
+      <g fill="#B5523B"><circle cx="640" cy="90" r="14"></circle><circle cx="530" cy="190" r="14"></circle></g>
+      
+      <g fill="#2B2926"><circle cx="250" cy="160" r="11"></circle><circle cx="600" cy="420" r="11"></circle><circle cx="180" cy="460" r="11"></circle></g>
+      
+    </svg><p style="left:250px;top:587px;width:300px;text-align:center;font-size:24px;line-height:30px;color:#6E675E">Share of jobs done offline →</p><p style="left:-93px;top:275px;width:213px;text-align:center;transform:rotate(-90deg);font-size:24px;line-height:30px;color:#6E675E">Cost of a lost hour →</p><p style="left:603px;top:113px;width:114px;text-align:center;font-size:28px;line-height:35px;color:#B5523B;font-weight:700">Utilities</p><p style="left:469px;top:213px;width:121px;text-align:center;font-size:28px;line-height:35px;color:#B5523B;font-weight:700">Telecom</p><p style="left:147px;top:181px;width:205px;text-align:center;font-size:28px;line-height:35px;color:#2B2926">Medical devices</p><p style="left:525px;top:441px;width:150px;text-align:center;font-size:28px;line-height:35px;color:#2B2926">Agriculture</p><p style="left:119px;top:481px;width:121px;text-align:center;font-size:28px;line-height:35px;color:#2B2926">Facilities</p></div>
+    <div class="side" style="width:620px">
+      <p>Utilities do <b>58%</b> of jobs offline, at an average of €190 per lost hour.</p>
+      <p>Medical device service is costly but mostly connected, so it gains less from offline tools.</p>
+    </div>
+  </div>
+  <div class="footer"><span><span class="fig">Figure 3 —</span> Industries by offline share and cost per lost hour. Survey and operator interviews</span><span>5</span></div>
+<aside>Utilities and telecom feel the gap most: utilities do fifty-eight percent of jobs offline at about a hundred and ninety euros per lost hour. Medical device service is costly but mostly connected, so it gains less.
+
+Evidence: Figure 3, industries by offline share and cost per lost hour · Source: survey and operator interviews</aside>
+</section>
+
+<section id="decade-timeline">
+  <h2 class="title">Field tools moved from paper to offline-first in a decade</h2>
+  <div class="body" style="align-items:center">
+    <div class="chart" style="position:relative;flex:none;width:1664px;height:400px"><svg width="1664" height="400" viewBox="0 0 1664 400" aria-label="Timeline: 2016 paper forms, 2018 mobile apps, 2021 cloud sync, 2024 offline caches, 2026 offline-first" style="position:absolute;left:0;top:0">
+      <line x1="0" y1="200" x2="1664" y2="200" stroke="#B9AFA2" stroke-width="2"></line>
+      <g fill="#2B2926"><circle cx="40" cy="200" r="10"></circle><circle cx="420" cy="200" r="10"></circle><circle cx="800" cy="200" r="10"></circle><circle cx="1180" cy="200" r="10"></circle></g>
+      <circle cx="1560" cy="200" r="15" fill="#B5523B"></circle>
+      
+      
+      
+      
+      
+      
+    </svg><p style="left:40px;top:108px;width:113px;font-size:44px;line-height:55px;color:#2B2926">2016</p><p style="left:420px;top:108px;width:113px;font-size:44px;line-height:55px;color:#2B2926">2018</p><p style="left:800px;top:108px;width:113px;font-size:44px;line-height:55px;color:#2B2926">2021</p><p style="left:1180px;top:108px;width:113px;font-size:44px;line-height:55px;color:#2B2926">2024</p><p style="left:1447px;top:108px;width:113px;text-align:right;font-size:44px;line-height:55px;color:#B5523B">2026</p><p style="left:40px;top:233px;width:162px;font-size:28px;line-height:35px;color:#2B2926">Paper forms</p><p style="left:420px;top:233px;width:164px;font-size:28px;line-height:35px;color:#2B2926">Mobile apps</p><p style="left:800px;top:233px;width:146px;font-size:28px;line-height:35px;color:#2B2926">Cloud sync</p><p style="left:1180px;top:233px;width:183px;font-size:28px;line-height:35px;color:#2B2926">Offline caches</p><p style="left:1404px;top:233px;width:157px;text-align:right;font-size:28px;line-height:35px;color:#B5523B;font-weight:700">Offline-first</p><p style="left:40px;top:275px;width:184px;font-size:24px;line-height:30px;color:#6E675E">typed in at night</p><p style="left:420px;top:275px;width:132px;font-size:24px;line-height:30px;color:#6E675E">online only</p><p style="left:800px;top:275px;width:218px;font-size:24px;line-height:30px;color:#6E675E">needs signal to save</p><p style="left:1180px;top:275px;width:185px;font-size:24px;line-height:30px;color:#6E675E">read-only offline</p><p style="left:1346px;top:275px;width:214px;text-align:right;font-size:24px;line-height:30px;color:#6E675E">full work, sync later</p></div>
+  </div>
+  <div class="footer"><span><span class="fig">Figure 4 —</span> Dominant field-tool model by year. Vendor and operator interviews</span><span>6</span></div>
+<aside>Field tools have moved from paper to offline-first in ten years. Each step fixed the last one's limit, and the newest tools let people do the full job offline and sync later.
+
+Evidence: Figure 4, dominant field-tool model by year · Source: vendor and operator interviews</aside>
+</section>
+
+<section class="divider" id="close">
+  <h2 class="title">Offline-first is now the baseline field teams expect</h2>
+  <p class="meta">Full report and method at the back of this briefing</p>
+<aside>So offline-first is no longer a feature; it is the baseline field teams expect. The full report and method are at the back of this briefing.
+
+Evidence: the conclusion of the briefing · Source: Fieldnote Institute</aside>
+</section>
+</body>
+</html>

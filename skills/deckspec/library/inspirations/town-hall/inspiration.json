@@ -1,6 +1,7 @@
 {
-  "schema": 2,
+  "schema": 3,
   "id": "town-hall",
+  "name": "Town Hall",
   "tags": [
     "all-hands",
     "kick-off",
@@ -20,67 +21,70 @@
     "retrospective"
   ],
   "density": "sparse",
-  "swatches": [
-    {
-      "role": "bg",
-      "hex": "#FFFFFF"
-    },
-    {
-      "role": "surface",
-      "hex": "#FFF0EC"
-    },
-    {
-      "role": "ink",
-      "hex": "#1B1B1F"
-    },
-    {
-      "role": "muted",
-      "hex": "#5F5F66"
-    },
-    {
-      "role": "accent",
-      "hex": "#D9472F"
-    },
-    {
-      "role": "data",
-      "hex": "#C9C4C0"
-    }
+  "featured": [
+    "cover",
+    "hero-launch",
+    "people",
+    "review"
   ],
+  "theme": {
+    "name": "Town Hall",
+    "colors": {
+      "dk1": "1B1B1F",
+      "lt1": "FFFFFF",
+      "dk2": "5F5F66",
+      "lt2": "FFF0EC",
+      "accent1": "D9472F",
+      "accent2": "C9C4C0",
+      "accent3": "E5E1DE",
+      "accent4": "1B1B1F"
+    },
+    "heading": "Open Sans",
+    "body": "Open Sans",
+    "ground": "FFFFFF"
+  },
   "slides": [
     {
-      "id": "s1",
+      "id": "cover",
+      "kind": "cover",
       "title": "We shipped the thing we said we would",
-      "kind": "cover"
+      "lesson": "Full-bleed company colour and one plain sentence: the cover sets the mood of the room."
     },
     {
-      "id": "s2",
+      "id": "hero-launch",
+      "kind": "hero number",
       "title": "Shared calendars are live for every customer",
-      "kind": "hero number"
+      "lesson": "One hero number with its benchmark: a win the whole room can repeat."
     },
     {
-      "id": "s3",
+      "id": "people",
+      "kind": "people",
       "title": "Four people carried the launch over the line",
-      "kind": "people"
+      "lesson": "Four people, each with initials and one specific deed: credit by name, not by team."
     },
     {
-      "id": "s4",
+      "id": "review",
+      "kind": "comparison",
       "title": "What went well, and what we’ll do differently",
-      "kind": "comparison"
+      "lesson": "Went well and do differently in two equal columns: honesty given the same weight as success."
     },
     {
-      "id": "s5",
+      "id": "section-next",
+      "kind": "section opener",
       "title": "Make it fast on every phone",
-      "kind": "section opener"
+      "lesson": "A coral section slide with the next chapter's goal as its title: the room knows the topic has changed."
     },
     {
-      "id": "s6",
+      "id": "goals",
+      "kind": "timeline",
       "title": "Three goals for Q1, each with one owner",
-      "kind": "timeline"
+      "lesson": "Three goals on a quarter timeline, each with one owner and the reason it matters."
     },
     {
-      "id": "s7",
+      "id": "close",
+      "kind": "closing and ask",
       "title": "Thank you. Questions?",
-      "kind": "closing and ask"
+      "lesson": "A dark close that hands the room over: thanks, questions, and how to ask anonymously."
     }
   ]
 }

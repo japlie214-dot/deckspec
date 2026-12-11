@@ -1,0 +1,43 @@
+/* Editorial Ink: narrative, research, a well-made report you present.
+   Signature: warm archival paper on purpose, large regular-weight serif titles,
+   numbered figure captions, terracotta only on the evidence, a charcoal divider. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F8F5F0; --surface:#EFE9DF; --ink:#2B2926; --muted:#6E675E; --rule:#D8CFC2;
+  --accent:#B5523B; --data:#B9AFA2; --dark:#2B2926; --on-dark:#F8F5F0;
+  --font-display:'Caladea', Cambria, Georgia, serif;
+  --font-body:'Carlito', Calibri, Arial, sans-serif;
+}
+
+section{padding:128px 128px 160px;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:28px;line-height:1.5}
+.title{font-family:var(--font-display);font-weight:400;font-size:60px;line-height:1.12;max-width:1500px}
+.body{flex:1;display:flex;gap:96px;margin-top:64px;min-height:0}
+.footer{position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted)}
+.footer .fig{font-family:var(--font-display)}
+.side{width:460px;display:flex;flex-direction:column;gap:28px;padding-top:4px}
+.side p{font-size:28px}
+svg text{font-family:var(--font-body)}
+/* cover */
+.cover .title{font-size:104px;line-height:1.04;max-width:1500px;margin-top:40px}
+.cover .meta{position:absolute;left:128px;bottom:96px;font-size:28px;color:var(--muted)}
+/* bars */
+.bars{flex:1;display:flex;flex-direction:column;gap:30px;justify-content:center}
+.bar{display:grid;grid-template-columns:400px 1fr;align-items:center;gap:32px}
+.bar .lab{font-size:28px}
+.bar .track{display:flex;align-items:center;gap:20px}
+.bar .fill{height:44px;background:var(--data)}
+.bar .val{font-size:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar.ev .fill{background:var(--accent)}
+.bar.ev .val,.bar.ev .lab{color:var(--accent);font-weight:700}
+/* quote */
+.quote{justify-content:center}
+.quote blockquote{font-family:var(--font-display);font-size:64px;line-height:1.2;max-width:1400px}
+.quote cite{display:block;margin-top:48px;font-style:normal;font-size:28px;color:var(--muted)}
+/* divider */
+.divider{background:var(--dark);color:var(--on-dark);justify-content:flex-end}
+.divider .title{font-size:96px;line-height:1.06;max-width:1450px}
+.divider .meta{margin-top:40px;color:#B9AFA2}
+
+/* charts: the drawing is an svg; its labels are text pinned over it */
+.chart p{position:absolute;margin:0;white-space:nowrap}

@@ -1,6 +1,7 @@
 {
-  "schema": 2,
+  "schema": 3,
   "id": "field-guide",
+  "name": "Field Guide",
   "tags": [
     "training",
     "onboarding",
@@ -22,67 +23,69 @@
     "worked example"
   ],
   "density": "medium",
-  "swatches": [
-    {
-      "role": "bg",
-      "hex": "#FFFFFF"
-    },
-    {
-      "role": "surface",
-      "hex": "#FAF3E6"
-    },
-    {
-      "role": "ink",
-      "hex": "#2D2A26"
-    },
-    {
-      "role": "muted",
-      "hex": "#6F675C"
-    },
-    {
-      "role": "accent",
-      "hex": "#A86413"
-    },
-    {
-      "role": "data",
-      "hex": "#CFC4B2"
-    }
+  "featured": [
+    "cover",
+    "five-checks",
+    "worked-example",
+    "check-yourself"
   ],
+  "theme": {
+    "name": "Field Guide",
+    "heading": "Georgia",
+    "body": "Verdana",
+    "colors": {
+      "dk1": "2D2A26",
+      "lt1": "FFFFFF",
+      "dk2": "6F675C",
+      "lt2": "FAF3E6",
+      "accent1": "A86413",
+      "accent2": "CFC4B2",
+      "accent3": "E6DCCB"
+    },
+    "ground": "FFFFFF"
+  },
   "slides": [
     {
-      "id": "s1",
+      "id": "cover",
+      "kind": "cover",
       "title": "Reading a supplier invoice in five steps",
-      "kind": "cover"
+      "lesson": "The cover says what skill, how long, and what to bring: a learner knows what kind of session this is before it starts."
     },
     {
-      "id": "s2",
+      "id": "goal",
+      "kind": "teaching",
       "title": "By the end you can approve a routine invoice without asking anyone",
-      "kind": "teaching"
+      "lesson": "Learning goals written as things the learner will be able to do, not topics the trainer will cover."
     },
     {
-      "id": "s3",
+      "id": "five-checks",
+      "kind": "process",
       "title": "Five checks, always in this order",
-      "kind": "process"
+      "lesson": "A real sequence, numbered, each step with the one reason it matters; the step where most errors hide is the accent."
     },
     {
-      "id": "s4",
+      "id": "worked-example",
+      "kind": "teaching",
       "title": "Worked example: the unit price is where this invoice goes wrong",
-      "kind": "teaching"
+      "lesson": "The rule shown working: the purchase order and the invoice side by side, the one wrong line in ochre, the result stated plainly."
     },
     {
-      "id": "s5",
+      "id": "check-yourself",
+      "kind": "teaching",
       "title": "An invoice matches its PO exactly and totals €6,200. What do you do?",
-      "kind": "teaching"
+      "lesson": "A question with plausible wrong answers, asked before the answer is shown: the learner has to retrieve the rule."
     },
     {
-      "id": "s6",
+      "id": "answer",
+      "kind": "teaching",
       "title": "B: anything over €5,000 goes to your manager, even when it matches",
-      "kind": "teaching"
+      "lesson": "The answer on its own slide, the same options with the right one marked, and the reason behind the rule."
     },
     {
-      "id": "s7",
+      "id": "practice",
+      "kind": "closing and ask",
       "title": "Take your own invoice through the five checks",
-      "kind": "closing and ask"
+      "lesson": "The deck ends with the learner doing the skill on their own material, with a time box and what happens next."
     }
   ]
 }

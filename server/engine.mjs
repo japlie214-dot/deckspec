@@ -17,7 +17,7 @@ export class Engine {
     this.db.exec("CREATE VIRTUAL TABLE docs USING fts5(key UNINDEXED, name, tags, body, tokenize='porter unicode61')");
     const ins = this.db.prepare("INSERT INTO docs (key, name, tags, body) VALUES (?, ?, ?, ?)");
     for (const i of this.items) {
-      const body = [i.summary, ...i.believes, ...i.shows, i.palette, ...i.slides.map((s) => `${s.title} ${s.kind}`)].join(" ");
+      const body = [i.summary, ...i.believes, ...i.shows, ...(i.lessons || []), i.palette, ...i.slides.map((s) => `${s.title} ${s.kind} ${s.lesson || ""}`)].join(" ");
       ins.run(this.key(i), i.name, [...i.tags, i.density].join(" "), body);
     }
   }

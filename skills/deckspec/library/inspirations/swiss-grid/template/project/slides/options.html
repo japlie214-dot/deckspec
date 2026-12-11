@@ -1,0 +1,18 @@
+<section id="options">
+  <span class="ref">ARB-2026-11 / 05</span>
+  <h2 class="title">The bus beats an API gateway on coupling and cost</h2>
+  <div class="body" style="flex-direction:column">
+    <table class="compare">
+      <tbody><tr><th>Criterion</th><th class="win">Event bus</th><th>API gateway</th><th>Status quo</th></tr>
+      <tr><td>Links to maintain</td><td class="num win">6</td><td class="num">6</td><td class="num">14</td></tr>
+      <tr><td>Coupling between services</td><td class="win">Low (async)</td><td>Medium (sync calls)</td><td>High</td></tr>
+      <tr><td>Run cost per month</td><td class="num win">€4.1k</td><td class="num">€6.8k</td><td class="num">€2.0k</td></tr>
+      <tr><td>Migration effort</td><td class="num">2 quarters</td><td class="num">2 quarters</td><td class="num">—</td></tr>
+      <tr class="verdict"><td>Verdict</td><td class="win">Recommended</td><td>Fallback</td><td>Not sustainable</td></tr>
+    </tbody></table>
+  </div>
+  <div class="footer"><span>Cost estimates at current traffic, managed services, list prices</span><span class="n">05</span></div>
+<aside>We compared the bus with an API gateway and with doing nothing. Both new options cut the links to six, but the bus decouples services and costs less to run, so it is our recommendation, with the gateway as the fallback.
+
+Evidence: three options compared on links, coupling, run cost and effort · Source: cost estimates at current traffic, list prices</aside>
+</section>

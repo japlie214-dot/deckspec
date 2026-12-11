@@ -1,6 +1,7 @@
 {
-  "schema": 2,
+  "schema": 3,
   "id": "warm-studio",
+  "name": "Warm Studio",
   "tags": [
     "workshop",
     "roadmap",
@@ -22,67 +23,69 @@
     "offsite"
   ],
   "density": "medium",
-  "swatches": [
-    {
-      "role": "bg",
-      "hex": "#F2EFEA"
-    },
-    {
-      "role": "surface",
-      "hex": "#E6DFD4"
-    },
-    {
-      "role": "ink",
-      "hex": "#26302B"
-    },
-    {
-      "role": "muted",
-      "hex": "#646B66"
-    },
-    {
-      "role": "accent",
-      "hex": "#2F6B4F"
-    },
-    {
-      "role": "data",
-      "hex": "#B5AC9D"
-    }
+  "featured": [
+    "cover",
+    "waiting",
+    "fix-matrix",
+    "first-week"
   ],
+  "theme": {
+    "name": "Warm Studio",
+    "heading": "Carlito",
+    "body": "Carlito",
+    "colors": {
+      "dk1": "26302B",
+      "lt1": "F2EFEA",
+      "dk2": "646B66",
+      "lt2": "E6DFD4",
+      "accent1": "2F6B4F",
+      "accent2": "B5AC9D",
+      "accent3": "D3CBBE"
+    },
+    "ground": "F2EFEA"
+  },
   "slides": [
     {
-      "id": "s1",
+      "id": "cover",
+      "kind": "cover",
       "title": "Three changes get new customers live in two weeks instead of six",
-      "kind": "cover"
+      "lesson": "The workshop's goal as the title on the forest green ground: everyone knows what the session is for."
     },
     {
-      "id": "s2",
+      "id": "waiting",
+      "kind": "ranked bars",
       "title": "Most onboarding time is spent waiting for data access",
-      "kind": "ranked bars"
+      "lesson": "Stages ranked by time with rounded bars, the largest in green: agree on the problem first."
     },
     {
-      "id": "s3",
+      "id": "fix-matrix",
+      "kind": "2x2 matrix",
       "title": "Self-serve data connectors are the quickest high-impact fix",
-      "kind": "2x2 matrix"
+      "lesson": "Ideas on an impact/effort matrix; the quick win sits top-left in green, and the notes say why."
     },
     {
-      "id": "s4",
+      "id": "first-week",
+      "kind": "process",
       "title": "A guided first week replaces four separate hand-offs",
-      "kind": "process"
+      "lesson": "The proposed journey as five day-cards in a row: a process change people can picture."
     },
     {
-      "id": "s5",
+      "id": "roadmap",
+      "kind": "timeline",
       "title": "We ship the three changes across Q1 and Q2",
-      "kind": "timeline"
+      "lesson": "A roadmap of rounded bars by month with one line on what ships, marked as a draft for discussion."
     },
     {
-      "id": "s6",
+      "id": "success",
+      "kind": "headline figures",
       "title": "Success means go-live in two weeks with fewer support tickets",
-      "kind": "headline figures"
+      "lesson": "Three targets, each with its baseline: what success means, in numbers we can check."
     },
     {
-      "id": "s7",
+      "id": "close",
+      "kind": "closing and ask",
       "title": "Today we agree one owner for each change",
-      "kind": "closing and ask"
+      "lesson": "The close is the decision the session must make, not a thank-you."
     }
   ]
 }

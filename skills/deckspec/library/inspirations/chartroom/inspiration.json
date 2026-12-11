@@ -1,6 +1,7 @@
 {
-  "schema": 2,
+  "schema": 3,
   "id": "chartroom",
+  "name": "Chartroom",
   "tags": [
     "data report",
     "analytics readout",
@@ -22,67 +23,69 @@
     "annotations"
   ],
   "density": "dense",
-  "swatches": [
-    {
-      "role": "bg",
-      "hex": "#FFFFFF"
-    },
-    {
-      "role": "surface",
-      "hex": "#F4F4F2"
-    },
-    {
-      "role": "ink",
-      "hex": "#1F1F1F"
-    },
-    {
-      "role": "muted",
-      "hex": "#666666"
-    },
-    {
-      "role": "accent",
-      "hex": "#C2185B"
-    },
-    {
-      "role": "data",
-      "hex": "#BDBDB8"
-    }
+  "featured": [
+    "cover",
+    "district-recovery",
+    "route-punctuality",
+    "peak-gap"
   ],
+  "theme": {
+    "name": "Chartroom",
+    "colors": {
+      "dk1": "1F1F1F",
+      "lt1": "FFFFFF",
+      "dk2": "666666",
+      "lt2": "F4F4F2",
+      "accent1": "C2185B",
+      "accent2": "BDBDB8",
+      "accent3": "E0E0DC"
+    },
+    "heading": "Arial",
+    "body": "Arial",
+    "ground": "FFFFFF"
+  },
   "slides": [
     {
-      "id": "s1",
+      "id": "cover",
+      "kind": "cover",
       "title": "Bus ridership is back above 2019 in every district but the Harbor",
-      "kind": "cover"
+      "lesson": "Even the cover is a chart: the recovery line under the headline makes the finding visible before the first slide."
     },
     {
-      "id": "s2",
+      "id": "district-recovery",
+      "kind": "line over time",
       "title": "Five districts recovered; the Harbor is still a fifth below 2019",
-      "kind": "line over time"
+      "lesson": "Small multiples on one scale with the 2019 line dashed: the one panel below the line, in raspberry, is found before it is read."
     },
     {
-      "id": "s3",
+      "id": "harbor-stall",
+      "kind": "line over time",
       "title": "Harbor ridership stalled when the ferry link was cut, not before",
-      "kind": "line over time"
+      "lesson": "An annotated line: the event is written on the chart where the trend breaks, so cause and effect are seen together."
     },
     {
-      "id": "s4",
+      "id": "route-punctuality",
+      "kind": "specialist chart",
       "title": "Route 14 lost the most riders and also has the worst punctuality",
-      "kind": "specialist chart"
+      "lesson": "A dumbbell shows before and after on one row per route; only the route that matters is coloured, and its change is labelled."
     },
     {
-      "id": "s5",
+      "id": "peak-gap",
+      "kind": "specialist chart",
       "title": "The lost Harbor riders were commuters: the gap is all at peak hours",
-      "kind": "specialist chart"
+      "lesson": "A heat strip answers 'when?': darker cells are bigger losses, and the annotation names the two peaks so no one has to decode the scale."
     },
     {
-      "id": "s6",
+      "id": "ferry-options",
+      "kind": "table",
       "title": "Restoring the ferry would recover more riders than any bus change",
-      "kind": "table"
+      "lesson": "A ranked table compares options on the numbers a decision needs; the winning row is the only coloured one."
     },
     {
-      "id": "s7",
+      "id": "close",
+      "kind": "closing and ask",
       "title": "The Harbor’s recovery depends on the water, not the roads",
-      "kind": "closing and ask"
+      "lesson": "The finding restated as a line to remember, then three plain actions: a report that ends in decisions."
     }
   ]
 }

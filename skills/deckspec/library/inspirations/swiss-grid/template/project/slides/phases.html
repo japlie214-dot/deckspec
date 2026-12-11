@@ -1,0 +1,18 @@
+<section id="phases">
+  <span class="ref">ARB-2026-11 / 06</span>
+  <h2 class="title">Three phases move traffic without a big-bang cutover</h2>
+  <div class="body" style="align-items:center">
+    <div class="chart" style="position:relative;flex:none;width:1664px;height:420px"><svg width="1664" height="420" viewBox="0 0 1664 420" aria-label="Phases: Q1 shadow events, Q2 dual write, Q3 cutover service by service" style="position:absolute;left:0;top:0">
+      <rect x="0" y="120" width="540" height="90" fill="#D9480F"></rect>
+      <g fill="#E7E9EC"><rect x="562" y="120" width="540" height="90"></rect><rect x="1124" y="120" width="540" height="90"></rect></g>
+      
+      
+      
+      
+    </svg><p style="left:0px;top:73px;width:116px;font-size:24px;line-height:30px;color:#59606A">Q1 2027</p><p style="left:562px;top:73px;width:116px;font-size:24px;line-height:30px;color:#59606A">Q2 2027</p><p style="left:1124px;top:73px;width:116px;font-size:24px;line-height:30px;color:#59606A">Q3 2027</p><p style="left:24px;top:147px;width:303px;font-size:32px;line-height:40px;color:#F4F5F6;font-weight:700">1 · Shadow events</p><p style="left:586px;top:147px;width:223px;font-size:32px;line-height:40px;color:#111418;font-weight:700">2 · Dual write</p><p style="left:1148px;top:147px;width:202px;font-size:32px;line-height:40px;color:#111418;font-weight:700">3 · Cut over</p><p style="left:0px;top:243px;width:334px;font-size:28px;line-height:35px;color:#111418">Publish events alongside</p><p style="left:0px;top:281px;width:307px;font-size:28px;line-height:35px;color:#111418">existing calls; compare</p><p style="left:562px;top:243px;width:402px;font-size:28px;line-height:35px;color:#111418">Consumers read from the bus;</p><p style="left:562px;top:281px;width:327px;font-size:28px;line-height:35px;color:#111418">old links kept as fallback</p><p style="left:1124px;top:243px;width:292px;font-size:28px;line-height:35px;color:#111418">Remove old links one</p><p style="left:1124px;top:281px;width:228px;font-size:28px;line-height:35px;color:#111418">service at a time</p><p style="left:0px;top:347px;width:289px;font-size:24px;line-height:30px;color:#59606A">Gate: 99.9% event parity</p><p style="left:562px;top:347px;width:349px;font-size:24px;line-height:30px;color:#59606A">Gate: 2 weeks without fallback</p><p style="left:1124px;top:347px;width:306px;font-size:24px;line-height:30px;color:#59606A">Gate: incident rate ≤ today</p></div>
+  </div>
+  <div class="footer"><span>Each gate is reviewed by the architecture board</span><span class="n">06</span></div>
+<aside>We move traffic in three phases with no big-bang cutover: shadow events in Q1, dual writes in Q2, then cut over one service at a time in Q3. Each phase has a gate the architecture board reviews.
+
+Evidence: three phases with exit gates · Source: migration plan</aside>
+</section>

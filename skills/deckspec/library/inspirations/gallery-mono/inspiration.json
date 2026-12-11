@@ -1,6 +1,7 @@
 {
-  "schema": 2,
+  "schema": 3,
   "id": "gallery-mono",
+  "name": "Gallery Mono",
   "tags": [
     "portfolio",
     "agency credentials",
@@ -20,63 +21,70 @@
     "studio"
   ],
   "density": "sparse",
-  "swatches": [
-    {
-      "role": "bg",
-      "hex": "#FFFFFF"
-    },
-    {
-      "role": "ink",
-      "hex": "#0A0A0A"
-    },
-    {
-      "role": "muted",
-      "hex": "#6B6B6B"
-    },
-    {
-      "role": "dark",
-      "hex": "#0A0A0A"
-    },
-    {
-      "role": "accent",
-      "hex": "#E10600"
-    }
+  "featured": [
+    "cover",
+    "selected-work",
+    "case-study",
+    "results"
   ],
+  "theme": {
+    "name": "Gallery Mono",
+    "heading": "Archivo Black",
+    "body": "Arial",
+    "colors": {
+      "dk1": "0A0A0A",
+      "lt1": "FFFFFF",
+      "dk2": "6B6B6B",
+      "accent1": "E10600",
+      "accent3": "DDDDDD",
+      "accent4": "0A0A0A",
+      "lt2": "F2F2F2",
+      "accent2": "BDBDBD"
+    },
+    "ground": "FFFFFF"
+  },
   "slides": [
     {
-      "id": "s1",
+      "id": "cover",
+      "kind": "cover",
       "title": "Signspeopleactuallyread.",
-      "kind": "cover"
+      "lesson": "Four heavy words stacked like a poster with a red full stop: the studio's promise as an image, used once."
     },
     {
-      "id": "s2",
+      "id": "selected-work",
+      "kind": "showcase",
       "title": "Ward C4: Kessling Hospital wayfinding system, 2026",
-      "kind": "showcase"
+      "lesson": "Three projects as three equal frames with wall-label captions: the overview before the deep dive."
     },
     {
-      "id": "s3",
+      "id": "case-study",
+      "kind": "showcase",
       "title": "Visitors stopped asking for directions",
-      "kind": "showcase"
+      "lesson": "One big image, one claim, one result: the asymmetric split sends the eye to the work first and the proof second."
     },
     {
-      "id": "s4",
+      "id": "how-we-work",
+      "kind": "process",
       "title": "How we work: we watch before we draw",
-      "kind": "process"
+      "lesson": "A four-step method as a row of short statements under thin rules, the distinctive step marked in red."
     },
     {
-      "id": "s5",
+      "id": "client-quote",
+      "kind": "quote",
       "title": "“The first agency that walked the building before showing us a logo.”",
-      "kind": "quote"
+      "lesson": "A client's sentence, full slide, black ground, no marks: the strongest credential is someone else saying it."
     },
     {
-      "id": "s6",
+      "id": "results",
+      "kind": "headline figures",
       "title": "Three projects, three numbers our clients still quote",
-      "kind": "headline figures"
+      "lesson": "Three numbers, each tied to a project and what it measures; one in red to lead the eye."
     },
     {
-      "id": "s7",
+      "id": "close",
+      "kind": "closing and ask",
       "title": "Let’s walk your building.",
-      "kind": "closing and ask"
+      "lesson": "The ask as an invitation in the display face, with only the contact details beneath."
     }
   ]
 }

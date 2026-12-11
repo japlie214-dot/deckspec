@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>signal-pitch</title>
+<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+<style>
+html{background:#7A7F87}
+body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
+body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
+body > section *{box-sizing:border-box;margin:0}
+body > section aside{display:none}
+body > section div{position:relative}
+</style>
+<style>
+/* Signal Pitch: a sales pitch that is about the customer, not the seller.
+   Their problem in their numbers, a peer's voice, the outcome as the hero, one clear ask.
+   Cobalt marks the customer's win; everything else stays ink and grey. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FFFFFF; --surface:#EEF2FB; --ink:#0E1B2C; --muted:#5C6B7E; --rule:#D7DEEA;
+  --accent:#2350E6; --data:#B8C2D3;
+  --font:'Open Sans', 'Segoe UI', Arial, sans-serif;
+}
+
+section{padding:128px 128px 160px;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);font-family:var(--font);font-size:30px;line-height:1.4}
+.title{font-weight:600;font-size:58px;line-height:1.12;max-width:1500px;letter-spacing:-0.01em}
+.body{flex:1;display:flex;gap:96px;margin-top:72px;min-height:0}
+.foot{position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted)}
+svg text{font-family:"Segoe UI", Arial, sans-serif}
+.cover{background:var(--ink);color:#fff;justify-content:space-between}
+.cover .for{font-size:30px;color:#AFC0FF}
+.cover .title{font-size:104px;line-height:1.04;max-width:1500px;letter-spacing:-0.02em}
+.cover .meta{font-size:28px;color:#A9B4C6}
+.quote{background:var(--surface);justify-content:center}
+.quote blockquote{font-size:64px;font-weight:600;line-height:1.2;max-width:1450px;letter-spacing:-0.01em}
+.quote cite{display:block;margin-top:48px;font-style:normal;font-weight:400;font-size:30px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;width:100%;align-self:center}
+.steps .n{font-size:28px;color:var(--muted)}
+.steps h3{font-size:40px;font-weight:600;margin:16px 0 16px}
+.steps p{color:var(--muted)}
+.steps .on h3{color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;width:100%;align-self:center}
+.kpis .fig{font-size:144px;font-weight:600;line-height:1;letter-spacing:-0.03em}
+.kpis .on .fig{color:var(--accent)}
+.kpis .lbl{margin-top:24px;font-size:32px}
+.kpis .d{margin-top:8px;font-size:26px;color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;width:100%}
+.plan{border:2px solid var(--rule);border-radius:12px;padding:48px}
+.plan.on{border:3px solid var(--accent)}
+.plan .tag{font-size:26px;color:var(--accent);height:36px}
+.plan h3{font-size:40px;font-weight:600;margin-top:8px}
+.plan .price{font-size:56px;font-weight:600;margin:24px 0}
+.plan .price span{font-size:28px;font-weight:400;color:var(--muted)}
+.plan li{list-style:none;padding:12px 0;border-top:1px solid var(--rule);font-size:28px}
+.close{background:var(--accent);color:#fff;justify-content:center}
+.close .title{font-size:96px;line-height:1.05;max-width:1500px;letter-spacing:-0.02em}
+.close .meta{margin-top:48px;font-size:32px;color:#DCE4FF}
+
+/* charts: the drawing is an svg; its labels are text pinned over it */
+.chart p{position:absolute;margin:0;white-space:nowrap}
+
+</style>
+</head>
+<body>
+<section class="cover" id="cover">
+  <p class="for">Prepared for Norvik Foods (fictional)</p>
+  <h1 class="title">Norvik can drive 1 in 5 fewer delivery miles by summer</h1>
+  <p class="meta">Brightroute · route planning for fresh-food distribution · March 2027</p>
+<aside>Thank you for the time. This is about Norvik, not about us: we think Norvik can drive one in five fewer delivery miles by summer, and the next few minutes show why.
+
+Evidence: the outcome for Norvik · Source: Brightroute analysis of Norvik's telematics</aside>
+</section>
+
+<section id="wasted-miles">
+  <h2 class="title">Most of Norvik’s wasted miles come from static routes</h2>
+  <div class="body" style="align-items:center">
+    <div class="chart" data-chart='{"type":"bar","categories":["Static routes","Missed drop windows","Depot imbalance","Driver detours"],"series":[{"name":"Wasted miles per week","values":[4200,1500,900,400],"color":"data"}],"highlight":[0],"numberFormat":"#,##0","gap":60}' style="position:relative;flex:none;width:1664px;height:520px"><svg width="1664" height="520" viewBox="0 0 1664 520" aria-label="Wasted miles per week by cause: static routes 4,200, failed drop windows 1,500, depot imbalance 900, driver detours 400" style="position:absolute;left:0;top:0">
+      
+      <rect x="420" y="40" width="1000" height="64" fill="#2350E6"></rect>
+      <rect x="420" y="160" width="357" height="64" fill="#B8C2D3"></rect>
+      <rect x="420" y="280" width="214" height="64" fill="#B8C2D3"></rect>
+      <rect x="420" y="400" width="95" height="64" fill="#B8C2D3"></rect>
+      
+    </svg><p style="left:0px;top:47px;width:187px;font-size:30px;line-height:38px;color:#0E1B2C;font-family:'Segoe UI', Arial, sans-serif">Static routes</p><p style="left:0px;top:167px;width:312px;font-size:30px;line-height:38px;color:#0E1B2C;font-family:'Segoe UI', Arial, sans-serif">Missed drop windows</p><p style="left:0px;top:287px;width:249px;font-size:30px;line-height:38px;color:#0E1B2C;font-family:'Segoe UI', Arial, sans-serif">Depot imbalance</p><p style="left:0px;top:407px;width:213px;font-size:30px;line-height:38px;color:#0E1B2C;font-family:'Segoe UI', Arial, sans-serif">Driver detours</p><p style="left:1444px;top:51px;width:141px;font-size:30px;line-height:38px;color:#2350E6;font-weight:700;font-family:'Segoe UI', Arial, sans-serif">4,200 mi</p><p style="left:801px;top:171px;width:93px;font-size:30px;line-height:38px;color:#5C6B7E;font-weight:700;font-family:'Segoe UI', Arial, sans-serif">1,500</p><p style="left:658px;top:291px;width:74px;font-size:30px;line-height:38px;color:#5C6B7E;font-weight:700;font-family:'Segoe UI', Arial, sans-serif">900</p><p style="left:539px;top:411px;width:75px;font-size:30px;line-height:38px;color:#5C6B7E;font-weight:700;font-family:'Segoe UI', Arial, sans-serif">400</p></div>
+  </div>
+  <div class="foot"><span>Wasted miles per week, Norvik telematics export, Jan–Feb 2027</span><span>2</span></div>
+<aside>Your telematics show about seven thousand wasted miles a week. Most of it, four thousand two hundred, comes from static routes planned once and reused while orders change.
+
+Evidence: wasted miles per week by cause · Source: Norvik telematics export, January to February 2027</aside>
+</section>
+
+<section class="quote" id="customer-quote">
+  <blockquote>“We stopped planning routes on Sunday night. The routes plan themselves every morning now.”
+    <cite>Head of logistics, Ostra Dairy (fictional) · customer since 2025</cite></blockquote>
+<aside>Ostra Dairy had the same problem. Their head of logistics told us they stopped planning routes on Sunday night; the routes plan themselves every morning now.
+
+Evidence: customer testimonial · Source: head of logistics, Ostra Dairy, customer since 2025</aside>
+</section>
+
+<section id="how-it-works">
+  <h2 class="title">Routes rebuild every morning from that day’s orders</h2>
+  <div class="body">
+    <div class="steps">
+      <div><p class="n">Step 1</p><h3>Orders land</h3><p>Brightroute reads the day’s orders and drop windows at 5 am.</p></div>
+      <div class="on"><p class="n">Step 2</p><h3>Routes rebuild</h3><p>Every route is re-planned around today’s stops, not last month’s.</p></div>
+      <div><p class="n">Step 3</p><h3>Drivers go</h3><p>Each driver gets the route on the cab tablet they already use.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Works with Norvik’s current order system and tablets</span><span>4</span></div>
+<aside>Here is how it works. At five each morning we read the day's orders, rebuild every route around today's stops, and send each driver the route on the cab tablet they already use.
+
+Evidence: three steps of the daily routing cycle · Source: Brightroute product</aside>
+</section>
+
+<section id="results">
+  <h2 class="title">Distributors like Norvik cut miles by a fifth in their first quarter</h2>
+  <div class="body">
+    <div class="kpis">
+      <div class="on"><div class="fig">−21%</div><p class="lbl">delivery miles</p><p class="d">median, 9 distributors</p></div>
+      <div><div class="fig">−14%</div><p class="lbl">fuel spend</p><p class="d">same group, same quarter</p></div>
+      <div><div class="fig">+9</div><p class="lbl">stops per driver-day</p><p class="d">from 31 to 40</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Brightroute customers with 20–80 vehicles, first 90 days, 2025–2026</span><span>5</span></div>
+<aside>Distributors like Norvik cut delivery miles by twenty-one percent in their first quarter, fuel spend by fourteen percent, and fit nine more stops into each driver-day.
+
+Evidence: median results for nine distributors · Source: Brightroute customers with 20 to 80 vehicles, first 90 days, 2025 to 2026</aside>
+</section>
+
+<section id="plans">
+  <h2 class="title">The Depot plan covers both of Norvik’s depots for less than one week of wasted fuel</h2>
+  <div class="body">
+    <div class="plans">
+      <div class="plan"><p class="tag"></p><h3>Starter</h3><p class="price">€1,900<span> / month</span></p><ul><li>One depot</li><li>Up to 25 vehicles</li><li>Email support</li></ul></div>
+      <div class="plan on"><p class="tag">Recommended for Norvik</p><h3>Depot</h3><p class="price">€3,400<span> / month</span></p><ul><li>Two depots</li><li>Up to 80 vehicles</li><li>A named route engineer</li></ul></div>
+      <div class="plan"><p class="tag"></p><h3>Network</h3><p class="price">Custom</p><ul><li>Unlimited depots</li><li>Cross-depot balancing</li><li>24/7 support</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>Norvik’s wasted fuel today: about €4,100 per week</span><span>6</span></div>
+<aside>We recommend the Depot plan: it covers both your depots for three thousand four hundred euros a month, less than one week of the fuel you lose today.
+
+Evidence: three plans with the recommended one marked, against weekly wasted fuel · Source: Brightroute price list; Norvik fuel data</aside>
+</section>
+
+<section class="close" id="the-ask">
+  <h2 class="title">Start a six-week pilot on both depots in April</h2>
+  <p class="meta">We set it up in a week. You keep the routes either way.</p>
+<aside>So our ask is small: a six-week pilot on both depots in April. We set it up in a week, and you keep the routes either way.
+
+Evidence: the proposed pilot · Source: Brightroute</aside>
+</section>
+</body>
+</html>

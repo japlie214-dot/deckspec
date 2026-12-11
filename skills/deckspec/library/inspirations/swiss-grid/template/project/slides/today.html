@@ -1,0 +1,28 @@
+<section id="today">
+  <span class="ref">ARB-2026-11 / 02</span>
+  <h2 class="title">Fourteen point-to-point links now connect six services</h2>
+  <div class="body">
+    <div class="chart" style="position:relative;flex:none;width:1100px;height:600px"><svg width="1100" height="600" viewBox="0 0 1100 600" aria-label="Current topology: six services, Orders, Payments, Inventory, Shipping, Billing and Notifications, joined by fourteen direct links" style="position:absolute;left:0;top:0">
+      <g stroke="#9AA1AB" stroke-width="2">
+        <line x1="160" y1="110" x2="550" y2="110"></line><line x1="160" y1="110" x2="940" y2="110"></line><line x1="160" y1="110" x2="160" y2="490"></line><line x1="160" y1="110" x2="550" y2="490"></line>
+        <line x1="550" y1="110" x2="940" y2="110"></line><line x1="550" y1="110" x2="160" y2="490"></line><line x1="550" y1="110" x2="550" y2="490"></line><line x1="550" y1="110" x2="940" y2="490"></line>
+        <line x1="940" y1="110" x2="160" y2="490"></line><line x1="940" y1="110" x2="550" y2="490"></line><line x1="940" y1="110" x2="940" y2="490"></line>
+        <line x1="160" y1="490" x2="550" y2="490"></line><line x1="160" y1="490" x2="940" y2="490"></line><line x1="550" y1="490" x2="940" y2="490"></line>
+      </g>
+      <g fill="#F4F5F6" stroke="#111418" stroke-width="1.5">
+        <rect x="40" y="60" width="240" height="100"></rect><rect x="430" y="60" width="240" height="100"></rect><rect x="820" y="60" width="240" height="100"></rect>
+        <rect x="40" y="440" width="240" height="100"></rect><rect x="430" y="440" width="240" height="100"></rect><rect x="820" y="440" width="240" height="100"></rect>
+      </g>
+      
+    </svg><p style="left:105px;top:93px;width:110px;text-align:center;font-size:28px;line-height:35px;color:#111418">Orders</p><p style="left:476px;top:93px;width:149px;text-align:center;font-size:28px;line-height:35px;color:#111418">Payments</p><p style="left:870px;top:93px;width:140px;text-align:center;font-size:28px;line-height:35px;color:#111418">Inventory</p><p style="left:94px;top:473px;width:133px;text-align:center;font-size:28px;line-height:35px;color:#111418">Shipping</p><p style="left:501px;top:473px;width:99px;text-align:center;font-size:28px;line-height:35px;color:#111418">Billing</p><p style="left:852px;top:473px;width:177px;text-align:center;font-size:28px;line-height:35px;color:#111418">Notifications</p></div>
+    <div class="side">
+      <p><span class="mono">14</span> links, each with its own contract and retry logic.</p>
+      <p>A change to Orders touches <span class="mono">4</span> other services on average.</p>
+      <p>Release cadence: <span class="mono">1</span> coordinated release per month.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Service map from tracing data, Oct 2026</span><span class="n">02</span></div>
+<aside>Today six services are joined by fourteen direct links, each with its own contract and retry logic. A change to Orders touches four other services on average, so we release once a month, all together.
+
+Evidence: the current service map with 14 links · Source: tracing data, October 2026</aside>
+</section>

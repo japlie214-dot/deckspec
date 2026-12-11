@@ -1,6 +1,7 @@
 {
-  "schema": 2,
+  "schema": 3,
   "id": "obsidian-keynote",
+  "name": "Obsidian Keynote",
   "tags": [
     "keynote",
     "product launch",
@@ -22,67 +23,69 @@
     "event"
   ],
   "density": "sparse",
-  "swatches": [
-    {
-      "role": "bg",
-      "hex": "#111317"
-    },
-    {
-      "role": "surface",
-      "hex": "#1C1F25"
-    },
-    {
-      "role": "ink",
-      "hex": "#F2F0EB"
-    },
-    {
-      "role": "muted",
-      "hex": "#8E939B"
-    },
-    {
-      "role": "accent",
-      "hex": "#F2A93B"
-    },
-    {
-      "role": "data",
-      "hex": "#5A606A"
-    }
+  "featured": [
+    "cover",
+    "hero-third",
+    "offline-mode",
+    "hero-visits"
   ],
+  "theme": {
+    "name": "Obsidian Keynote",
+    "heading": "Arial",
+    "body": "Carlito",
+    "colors": {
+      "dk1": "111317",
+      "lt1": "F2F0EB",
+      "dk2": "1C1F25",
+      "lt2": "8E939B",
+      "accent1": "F2A93B",
+      "accent2": "5A606A",
+      "accent3": "2E323A"
+    },
+    "ground": "111317"
+  },
   "slides": [
     {
-      "id": "s1",
+      "id": "cover",
+      "kind": "cover",
       "title": "Work doesn’t stop when the signal does",
-      "kind": "cover"
+      "lesson": "A one-line promise on a dark ground, nothing else: the title slide sets the tone of the talk."
     },
     {
-      "id": "s2",
+      "id": "hero-third",
+      "kind": "hero number",
       "title": "Field teams spend a third of their day without signal",
-      "kind": "hero number"
+      "lesson": "One giant number, left-aligned, with one line saying what it counts and the source small beneath."
     },
     {
-      "id": "s3",
+      "id": "field-quote",
+      "kind": "quote",
       "title": "“I write notes on paper and type them in at night.”",
-      "kind": "quote"
+      "lesson": "A single human sentence, large, after a number: the number says how much, the voice says what it feels like."
     },
     {
-      "id": "s4",
+      "id": "offline-mode",
+      "kind": "comparison",
       "title": "Offline mode keeps every feature working with no connection",
-      "kind": "comparison"
+      "lesson": "Before and after in two columns: the pain in grey, the fix in light ink under an amber header."
     },
     {
-      "id": "s5",
+      "id": "sync",
+      "kind": "process",
       "title": "Changes sync in seconds when the signal returns",
-      "kind": "process"
+      "lesson": "Three steps on one line, the last one, the outcome, in amber with its number."
     },
     {
-      "id": "s6",
+      "id": "hero-visits",
+      "kind": "hero number",
       "title": "Pilot teams logged 41% more site visits",
-      "kind": "hero number"
+      "lesson": "The payoff as a second giant number, mirroring the problem slide, so the talk closes its own loop."
     },
     {
-      "id": "s7",
+      "id": "close",
+      "kind": "closing and ask",
       "title": "Offline mode ships today, free on every plan",
-      "kind": "closing and ask"
+      "lesson": "The close is the announcement itself, as plain as the cover: what ships, when, and for whom."
     }
   ]
 }

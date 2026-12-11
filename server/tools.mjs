@@ -1,7 +1,7 @@
 // deckspec's MCP tools. The same handlers serve Claude (stdio) and the web app (HTTP /mcp).
 // Claude reads `content`: short text plus images, written for an agent. The web app reads `structuredContent`:
 // the same answer as data, with URLs and a tag cloud an agent doesn't need.
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { isAbsolute, join, relative, resolve } from "node:path";
 
 const png = (path) => ({ type: "image", data: readFileSync(path).toString("base64"), mimeType: "image/png" });
@@ -31,17 +31,32 @@ export function toolDefinitions() {
     {
       name: "inspiration_get",
       title: "Study an Inspiration",
-      description: "Open one Inspiration to study before building: what it believes, how it shows, its palette, and its slides as images. Take its temperament and where it spends emphasis; never copy coordinates.",
+      description: "Open one Inspiration before building: its full teaching text (what it believes, the design lessons behind its layout, type and colour, slide by slide), four featured slides as images, and the paths to its templates: an editable .pptx for /pptx and a /slides project (plus one HTML file).",
       inputSchema: {
         type: "object", additionalProperties: false, required: ["id"],
         properties: {
           id: { type: "string", description: "From inspiration_search." },
           source: { type: "string", enum: ["built-in", "project"] },
-          slides: { type: "array", items: { type: "string" }, description: "Only these slides as images, e.g. [\"s1\",\"s4\"]. Default: all." },
+          slides: { type: "array", items: { type: "string" }, description: "Slide ids to show as images instead of the four featured ones, e.g. [\"margin-bridge\"], or [\"all\"]." },
           images: { type: "boolean", default: true },
         },
       },
       annotations: READ,
+    },
+    {
+      name: "template_copy",
+      title: "Copy an Inspiration's template into the project",
+      description: "Copy an Inspiration's template into the user's project folder to adapt it: format pptx (an editable PowerPoint for /pptx), slides (a /slides project folder) or html (one file). Returns the new paths. Never overwrites.",
+      inputSchema: {
+        type: "object", additionalProperties: false, required: ["id", "format"],
+        properties: {
+          id: { type: "string", description: "From inspiration_search." },
+          source: { type: "string", enum: ["built-in", "project"] },
+          format: { type: "string", enum: ["pptx", "slides", "html"] },
+          to: { type: "string", description: "Folder inside the project, relative to it. Default: deck" },
+        },
+      },
+      annotations: WRITE,
     },
     {
       name: "inspiration_save",
@@ -87,8 +102,8 @@ export const WORKFLOW = `# Making a deck with deckspec
 1. Work in the user's slide builder (/slides or /pptx) by its own rules.
 2. Storyline: write one action title per slide (a claim the slide proves) and the evidence that proves it. Show the user the titles alone, in order, and ask once whether the argument lands. Topics storyline, titles and evidence help.
 3. Search: inspiration_search with the deck described in plain words. Show the best fit and the contrast with their thumbnails and why. Take the best fit if the user has no preference.
-4. Study: inspiration_get the chosen one.
-5. Build every slide in the builder, in the Inspiration's spirit, with each slide's notes in its speaker notes.
+4. Study: inspiration_get the chosen one: its design lessons and four featured slides.
+5. Build in the builder. Start from its template when the builder takes one (template_copy: pptx for /pptx, slides for /slides), keep its theme and the slide kinds you need, and replace every word, figure and chart datum with the user's. Each slide's notes go in its speaker notes.
 6. Review the rendered slides: each proves its title, the deck has a direction of its own, nothing looks machine-made (topic tells, read only now). Fix and re-render.`;
 
 export const SPEAKER_NOTES = `# Speaker notes
@@ -125,9 +140,17 @@ export async function callTool(name, args, ctx) {
     else if (!result.results.length) lines.push(`No Inspiration matches "${result.q}". Describe the deck differently, or more broadly.`);
     for (const r of result.results) {
       const head = r.role === "best fit" ? "Best fit" : r.role === "contrast" ? "Contrast" : "Also";
-      lines.push(`${head}: ${ref(r)}, ${r.density}. ${r.summary}\n  Why: ${r.why.join("; ")}.`);
+      let extra = "";
+      if (r.role) {
+        const it = engine.get(r.id, r.source);
+        const th = it?.theme;
+        const tpl = Object.entries({ pptx: it?.templates?.pptx, slides: it?.templates?.slides }).filter(([, v]) => v).map(([k]) => k);
+        if (th) extra += `\n  Look: ${th.heading}${th.body && th.body !== th.heading ? ` + ${th.body}` : ""}; accent #${th.colors?.accent1} on #${th.ground || th.colors?.lt1}.`;
+        if (tpl.length) extra += ` Templates: ${tpl.join(", ")}.`;
+      }
+      lines.push(`${head}: ${ref(r)}, ${r.density}. ${r.summary}\n  Why: ${r.why.join("; ")}.${extra}`);
     }
-    lines.push(`${result.total} of ${engine.items.length} matched by ${result.ranking}.${membNote ? ` ${membNote}.` : ""} Next: inspiration_get an id to study it.`);
+    lines.push(`${result.total} of ${engine.items.length} matched by ${result.ranking}.${membNote ? ` ${membNote}.` : ""} Next: inspiration_get the chosen id for its design lessons, four slides and templates.`);
     const content = [text(lines.join("\n"))];
     if (args.images !== false) {
       for (const r of result.results.filter((x) => x.role)) {
@@ -141,28 +164,38 @@ export async function callTool(name, args, ctx) {
   if (name === "inspiration_get") {
     const item = engine.get(args.id, args.source);
     if (!item) return unknown(engine, args.id);
+    const wantAll = args.slides?.includes("all");
+    const shownIds = wantAll ? item.slides.map((s) => s.id) : args.slides?.length ? args.slides : item.featured;
+    const url = (p) => `/library/${item.source}/${item.id}/${p}`;
+    const t = item.templates || {};
     const data = {
-      id: item.id, source: item.source, name: item.name, summary: item.summary, believes: item.believes, shows: item.shows,
-      palette: item.palette, swatches: item.swatches, tags: item.tags, density: item.density,
-      slides: item.slides.map((s) => ({ id: s.id, title: s.title, kind: s.kind, image_url: s.image ? `/library/${item.source}/${item.id}/slides/${s.id}.png` : null })),
+      id: item.id, source: item.source, name: item.name, summary: item.summary, believes: item.believes, shows: item.shows, lessons: item.lessons,
+      palette: item.palette, swatches: item.swatches, theme: item.theme, tags: item.tags, density: item.density, featured: item.featured, text: item.characterText,
+      slides: item.slides.map((s) => ({ id: s.id, title: s.title, kind: s.kind, lesson: s.lesson || null, image_url: s.image ? url(`slides/${s.id}.png`) : null })),
+      templates: { pptx: t.pptx, html: t.html, slides_project: t.slides, pptx_url: t.pptx ? url("template.pptx") : null, html_url: t.html ? url("template.html") : null },
     };
+    const textBody = (item.characterText || `# ${item.name}\n\n${item.summary}`).trim();
+    const slideList = item.slides.map((s) => `- ${s.id} (${s.kind})${shownIds.includes(s.id) ? " [image below]" : ""}: ${s.title}${s.lesson ? `\n  Why it works: ${s.lesson}` : ""}`).join("\n");
+    const tpl = [];
+    if (t.pptx) tpl.push(`- pptx, for /pptx: an editable PowerPoint. Its theme holds the palette and fonts, titles are title placeholders, charts are native with their data, and each slide's speaker notes show the format. Adapt it with the /pptx skill's template steps.\n  ${t.pptx}`);
+    if (t.slides) tpl.push(`- slides, for /slides: a complete /slides project (deck.json, deck.css with the whole look as classes and --variables, one file per slide with an <aside> of speaker notes). Rewrite the slides' content and keep deck.css.\n  ${t.slides}`);
+    if (t.html) tpl.push(`- html: the same deck as one file, for any HTML builder or a browser.\n  ${t.html}`);
     const body = [
-      `# ${ref(item)}`, item.summary, `${item.density} · ${item.tags.join(", ")}`,
-      item.believes.length && `What it believes:\n${item.believes.map((b) => `- ${b}`).join("\n")}`,
-      item.shows.length && `How it shows:\n${item.shows.map((b) => `- ${b}`).join("\n")}`,
-      item.palette && `Palette: ${item.palette}`,
-      `Slides:\n${item.slides.map((s) => `- ${s.id} ${s.kind}: ${s.title}`).join("\n")}`,
-      "Take its temperament and where it spends emphasis, through your builder's own means. Notes go in each slide's speaker notes (deckspec_guide speaker-notes).",
+      `${ref(item)} · ${item.density}`,
+      textBody,
+      `## Slides\n${slideList}`,
+      tpl.length ? `## Templates\n${tpl.join("\n")}\nTo use one, call template_copy with this id and the format: it copies the template into the user's project and returns the path to work on. A template gives you the look and the slide kinds; the storyline, words and numbers are always the user's.` : "",
+      "Make the deck your own: take what it teaches, keep its discipline, change what the user's brand or content asks for. Notes go in each slide's speaker notes (deckspec_guide speaker-notes).",
     ].filter(Boolean).join("\n\n");
     const content = [text(body)];
     if (args.images !== false) {
-      const wanted = args.slides?.length ? item.slides.filter((s) => args.slides.includes(s.id)) : item.slides;
-      for (const s of wanted) if (s.image) { content.push(text(`${s.id} · ${s.kind}`)); content.push(png(s.image)); }
+      for (const s of item.slides.filter((x) => shownIds.includes(x.id))) if (s.image) { content.push(text(`${s.id} · ${s.kind}: ${s.title}`)); content.push(png(s.image)); }
     }
     return { content, structuredContent: data };
   }
 
   if (name === "inspiration_save") return saveInspiration(args, ctx);
+  if (name === "template_copy") return copyTemplate(args, ctx);
 
   if (name === "deckspec_guide") {
     if (args.topic === "status") { const s = ctx.status(); return { content: [text(JSON.stringify(s))], structuredContent: s }; }
@@ -182,6 +215,37 @@ export async function callTool(name, args, ctx) {
   }
 
   return err(`Unknown tool ${name}.`);
+}
+
+function copyTemplate(a, ctx) {
+  const item = ctx.engine.get(a.id, a.source);
+  if (!item) return unknown(ctx.engine, a.id);
+  const t = item.templates || {};
+  const src = a.format === "pptx" ? t.pptx : a.format === "html" ? t.html : t.slides;
+  if (!src) return err(`${item.name} has no ${a.format} template. It has: ${Object.entries({ pptx: t.pptx, slides: t.slides, html: t.html }).filter(([, v]) => v).map(([k]) => k).join(", ") || "none"}.`);
+  const base = resolve(ctx.projectDir);
+  const dest = resolve(base, a.to || "deck");
+  const rel = relative(base, dest);
+  if (rel.startsWith("..") || isAbsolute(rel)) return err(`"${a.to}" is outside the project folder ${base}. Give a folder inside it.`);
+  mkdirSync(dest, { recursive: true });
+  const written = [];
+  if (a.format === "slides") {
+    const target = join(dest, "project");
+    if (existsSync(target)) return err(`${target} already exists. Pick another folder with to.`);
+    cpSync(src, target, { recursive: true });
+    written.push(target);
+  } else {
+    const target = join(dest, `${item.id}-template.${a.format}`);
+    if (existsSync(target)) return err(`${target} already exists. Pick another folder with to.`);
+    copyFileSync(src, target);
+    written.push(target);
+  }
+  const how = a.format === "pptx"
+    ? "Adapt it with the /pptx skill's template steps: thumbnail and read it, duplicate or delete slides first, then replace the text, chart data and notes. Keep the theme. Save the finished deck under a new name."
+    : a.format === "slides"
+      ? "project/ holds deck.json, deck.css and slides/<id>.html. Rewrite the slides' content for your deck (keep deck.css's classes), update deck.json's title, order and sections, then publish or render it the /slides way."
+      : "Open it in a browser to see the deck; reuse its CSS and markup in your builder.";
+  return { content: [text(`Copied ${item.name}'s ${a.format} template to ${written[0]}\n${how}`)], structuredContent: { copied: written, format: a.format, id: item.id } };
 }
 
 async function saveInspiration(a, ctx) {

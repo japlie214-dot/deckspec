@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>warm-studio</title>
+<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+<style>
+html{background:#7A7F87}
+body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
+body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
+body > section *{box-sizing:border-box;margin:0}
+body > section aside{display:none}
+body > section div{position:relative}
+</style>
+<style>
+/* Warm Studio: human, collaborative, workshop-ready.
+   Signature: stone ground and sand cards with soft 20px corners, humanist sans throughout,
+   forest green as the one accent (and as the cover ground), rounded bar ends,
+   generous spacing, plain-spoken titles. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F2EFEA; --surface:#E6DFD4; --ink:#26302B; --muted:#646B66; --rule:#D3CBBE;
+  --accent:#2F6B4F; --data:#B5AC9D; --on-accent:#F2EFEA;
+  --font-display:'Carlito', Calibri, Arial, sans-serif;
+  --font-body:'Carlito', Calibri, Arial, sans-serif;
+  --radius:20px;
+}
+
+section{padding:128px 128px 160px;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:30px;line-height:1.45}
+.title{font-family:var(--font-display);font-weight:700;font-size:56px;line-height:1.12;max-width:1500px}
+.body{flex:1;display:flex;gap:72px;margin-top:64px;min-height:0}
+.footer{position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted)}
+.side{width:520px;display:flex;flex-direction:column;gap:24px}
+.card{background:var(--surface);border-radius:var(--radius);padding:32px 36px}
+.card p{font-size:28px}
+svg text{font-family:'Carlito', Calibri, Arial, sans-serif}
+/* cover */
+.cover{background:var(--accent);color:var(--on-accent);justify-content:flex-end}
+.cover .title{font-size:96px;line-height:1.06;max-width:1450px}
+.cover .meta{margin-top:40px;font-size:30px;color:#C9DCCF}
+/* bars */
+.bars{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.bar{display:grid;grid-template-columns:380px 1fr;align-items:center;gap:28px}
+.bar .track{display:flex;align-items:center;gap:20px}
+.bar .fill{height:48px;border-radius:24px;background:var(--data)}
+.bar .val{color:var(--muted);font-size:28px}
+.bar.ev .fill{background:var(--accent)}
+.bar.ev .lab,.bar.ev .val{color:var(--accent);font-weight:700}
+/* week cards */
+.week{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;width:100%;align-self:center}
+.week .card{min-height:300px;display:flex;flex-direction:column;gap:16px}
+.week .day{font-size:28px;color:var(--muted)}
+.week h3{font-size:36px;line-height:1.15}
+.week .card.ev{background:var(--accent);color:var(--on-accent)}
+.week .card.ev .day{color:#C9DCCF}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;width:100%;align-self:center}
+.kpis .card{padding:48px 44px}
+.kpis .fig{font-size:104px;font-weight:700;line-height:1}
+.kpis .ev .fig{color:var(--accent)}
+.kpis .lab{margin-top:20px;font-size:30px}
+.kpis .delta{margin-top:8px;font-size:24px;color:var(--muted)}
+/* closing */
+.close{background:var(--surface);justify-content:center}
+.close .title{font-size:88px;line-height:1.08;max-width:1400px}
+.close .meta{margin-top:40px;font-size:30px;color:var(--muted)}
+
+/* charts: the drawing is an svg; its labels are text pinned over it */
+.chart p{position:absolute;margin:0;white-space:nowrap}
+
+</style>
+</head>
+<body>
+<section class="cover" id="cover">
+  <h1 class="title">Three changes get new customers live in two weeks instead of six</h1>
+  <p class="meta">Onboarding roadmap workshop · Customer Success · January 2027 (fictional)</p>
+<aside>Thanks for coming. Today's goal is in the title: three changes that get new customers live in two weeks instead of six. By the end we want one owner for each.
+
+Evidence: the session goal · Source: Customer Success onboarding workshop, January 2027</aside>
+</section>
+
+<section id="waiting">
+  <h2 class="title">Most onboarding time is spent waiting for data access</h2>
+  <div class="body">
+    <div class="bars">
+      <div class="bar ev"><span class="lab">Waiting for data access</span><span class="track"><span class="fill" style="width:880px"></span><span class="val">2.4 wks</span></span></div>
+      <div class="bar"><span class="lab">Account setup</span><span class="track"><span class="fill" style="width:403px"></span><span class="val">1.1 wks</span></span></div>
+      <div class="bar"><span class="lab">Training</span><span class="track"><span class="fill" style="width:330px"></span><span class="val">0.9 wks</span></span></div>
+      <div class="bar"><span class="lab">Configuration</span><span class="track"><span class="fill" style="width:293px"></span><span class="val">0.8 wks</span></span></div>
+      <div class="bar"><span class="lab">Sign-off</span><span class="track"><span class="fill" style="width:220px"></span><span class="val">0.6 wks</span></span></div>
+    </div>
+  </div>
+  <div class="footer"><span>Median weeks per stage, 84 customers onboarded in 2026. Source: CS platform</span><span>2</span></div>
+<aside>Here is where onboarding time goes today. The biggest stage is waiting for data access, two point four weeks at the median, more than any other step.
+
+Evidence: median weeks per stage for 84 customers onboarded in 2026 · Source: CS platform</aside>
+</section>
+
+<section id="fix-matrix">
+  <h2 class="title">Self-serve data connectors are the quickest high-impact fix</h2>
+  <div class="body">
+    <div class="chart" style="position:relative;flex:none;width:780px;height:620px"><svg width="780" height="620" viewBox="0 0 780 620" aria-label="Ideas plotted by effort and weeks saved: self-serve connectors save the most for the least effort" style="position:absolute;left:0;top:0">
+      <rect x="40" y="10" width="360" height="280" rx="20" fill="#E6DFD4"></rect>
+      <g stroke="#D3CBBE" stroke-width="2"><line x1="40" y1="570" x2="760" y2="570"></line><line x1="40" y1="10" x2="40" y2="570"></line></g>
+      
+      <circle cx="170" cy="90" r="16" fill="#2F6B4F"></circle>
+      <g fill="#26302B"><circle cx="560" cy="170" r="12"></circle><circle cx="250" cy="380" r="12"></circle><circle cx="620" cy="480" r="12"></circle></g>
+      
+    </svg><p style="left:308px;top:587px;width:185px;text-align:center;font-size:24px;line-height:30px;color:#646B66">Effort to build →</p><p style="left:-67px;top:275px;width:161px;text-align:center;transform:rotate(-90deg);font-size:24px;line-height:30px;color:#646B66">Weeks saved →</p><p style="left:45px;top:117px;width:289px;text-align:center;font-size:30px;line-height:38px;color:#2F6B4F;font-weight:700">Self-serve connectors</p><p style="left:441px;top:193px;width:238px;text-align:center;font-size:30px;line-height:38px;color:#26302B">Guided first week</p><p style="left:139px;top:403px;width:223px;text-align:center;font-size:30px;line-height:38px;color:#26302B">Setup templates</p><p style="left:470px;top:503px;width:260px;text-align:center;font-size:30px;line-height:38px;color:#26302B">New training portal</p></div>
+    <div class="side">
+      <div class="card"><p><b>Connectors</b> remove the 2.4-week wait: customers grant access themselves.</p></div>
+      <div class="card"><p><b>Guided week</b> and <b>templates</b> together save about a week more.</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>Team estimates from the December discovery sprint</span><span>3</span></div>
+<aside>We plotted the ideas from the discovery sprint by effort and weeks saved. Self-serve data connectors are the quick win: customers grant access themselves and the two-week wait disappears. A guided week and setup templates save about a week more.
+
+Evidence: four ideas by effort and weeks saved · Source: team estimates from the December discovery sprint</aside>
+</section>
+
+<section id="first-week">
+  <h2 class="title">A guided first week replaces four separate hand-offs</h2>
+  <div class="body">
+    <div class="week">
+      <div class="card"><span class="day">Day 1</span><h3>Kick-off with one named guide</h3><p>Goals and owners agreed</p></div>
+      <div class="card"><span class="day">Day 2</span><h3>Connect data</h3><p>Self-serve connectors</p></div>
+      <div class="card"><span class="day">Day 3–4</span><h3>Configure from a template</h3><p>Industry presets</p></div>
+      <div class="card ev"><span class="day">Day 5</span><h3>First live report</h3><p>Customer sees value in week one</p></div>
+    </div>
+  </div>
+  <div class="footer"><span>Proposed flow; today customers meet sales, implementation, support and training separately</span><span>4</span></div>
+<aside>This is the first week we propose. Day one, a kick-off with one named guide. Day two, data connected. Days three and four, configured from a template. Day five, the first live report.
+
+Evidence: the proposed first-week flow · Source: proposal; today customers meet four separate teams</aside>
+</section>
+
+<section id="roadmap">
+  <h2 class="title">We ship the three changes across Q1 and Q2</h2>
+  <div class="body" style="align-items:center">
+    <div class="chart" style="position:relative;flex:none;width:1664px;height:440px"><svg width="1664" height="440" viewBox="0 0 1664 440" aria-label="Roadmap: connectors January to March, guided week February to May, templates April to June" style="position:absolute;left:0;top:0">
+      
+      <g stroke="#D3CBBE" stroke-width="1"><line x1="380" y1="50" x2="380" y2="420"></line><line x1="794" y1="50" x2="794" y2="420" stroke-dasharray="4 6"></line><line x1="1208" y1="50" x2="1208" y2="420" stroke-dasharray="4 6"></line><line x1="1622" y1="50" x2="1622" y2="420"></line></g>
+      
+      <rect x="380" y="90" width="621" height="56" rx="28" fill="#2F6B4F"></rect>
+      <rect x="587" y="210" width="828" height="56" rx="28" fill="#B5AC9D"></rect>
+      <rect x="1001" y="330" width="621" height="56" rx="28" fill="#B5AC9D"></rect>
+      
+      
+    </svg><p style="left:379px;top:7px;width:60px;font-size:24px;line-height:30px;color:#646B66">Jan</p><p style="left:587px;top:7px;width:60px;font-size:24px;line-height:30px;color:#646B66">Feb</p><p style="left:794px;top:7px;width:65px;font-size:24px;line-height:30px;color:#646B66">Mar</p><p style="left:1001px;top:7px;width:60px;font-size:24px;line-height:30px;color:#646B66">Apr</p><p style="left:1208px;top:7px;width:67px;font-size:24px;line-height:30px;color:#646B66">May</p><p style="left:1414px;top:7px;width:60px;font-size:24px;line-height:30px;color:#646B66">Jun</p><p style="left:0px;top:99px;width:226px;font-size:30px;line-height:38px;color:#2F6B4F;font-weight:700">Data connectors</p><p style="left:0px;top:219px;width:238px;font-size:30px;line-height:38px;color:#26302B">Guided first week</p><p style="left:0px;top:339px;width:223px;font-size:30px;line-height:38px;color:#26302B">Setup templates</p><p style="left:408px;top:103px;width:342px;font-size:24px;line-height:30px;color:#F2EFEA">Beta in Feb, all customers in Mar</p><p style="left:615px;top:223px;width:253px;font-size:24px;line-height:30px;color:#26302B">Pilot with 10 customers</p><p style="left:1029px;top:343px;width:225px;font-size:24px;line-height:30px;color:#26302B">Five industry presets</p></div>
+  </div>
+  <div class="footer"><span>Draft roadmap for discussion</span><span>5</span></div>
+<aside>We ship the three changes across Q1 and Q2: connectors in beta in February and for everyone in March, a guided-week pilot with ten customers, then five industry templates by June.
+
+Evidence: the draft roadmap for the three changes · Source: draft roadmap for discussion</aside>
+</section>
+
+<section id="success">
+  <h2 class="title">Success means go-live in two weeks with fewer support tickets</h2>
+  <div class="body">
+    <div class="kpis">
+      <div class="card ev"><div class="fig">2 wks</div><div class="lab">Median time to go-live</div><div class="delta">from 6 weeks today</div></div>
+      <div class="card"><div class="fig">−30%</div><div class="lab">Onboarding tickets</div><div class="delta">per new customer</div></div>
+      <div class="card"><div class="fig">+15</div><div class="lab">Admin NPS</div><div class="delta">at day 30</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Targets for customers starting from July 2027</span><span>6</span></div>
+<aside>Success means a two-week median go-live, down from six; thirty percent fewer onboarding tickets per customer; and admin NPS up fifteen points at day thirty.
+
+Evidence: three targets with baselines · Source: targets for customers starting from July 2027</aside>
+</section>
+
+<section class="close" id="close">
+  <h2 class="title">Today we agree one owner for each change</h2>
+  <p class="meta">Workshop · 45 minutes · decisions captured on the last page</p>
+<aside>So the one thing we need from this room today: one owner for each change. We'll capture the decisions on the last page.
+
+Evidence: the decision the workshop must reach · Source: workshop plan</aside>
+</section>
+</body>
+</html>

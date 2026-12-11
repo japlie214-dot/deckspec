@@ -1,0 +1,36 @@
+/* Chartroom: a data report with a data journalist's habits.
+   The chart is the slide. Headlines state the finding, a short subhead says what is plotted,
+   annotations sit on the data in italic serif, and one raspberry marks the series the story is about. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FFFFFF; --surface:#F4F4F2; --ink:#1F1F1F; --muted:#666666; --rule:#E0E0DC;
+  --accent:#C2185B; --data:#BDBDB8;
+  --font:Arial, Helvetica, sans-serif;
+  --font-note:Georgia, "Times New Roman", serif;
+}
+
+section{padding:112px 128px 152px;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);font-family:var(--font);font-size:28px;line-height:1.4}
+.title{font-weight:700;font-size:54px;line-height:1.12;max-width:1560px;letter-spacing:-0.01em}
+.dek{margin-top:16px;font-size:30px;color:var(--muted)}
+.body{flex:1;display:flex;gap:64px;margin-top:48px;min-height:0}
+.foot{position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted);border-top:1px solid var(--rule);padding-top:16px}
+svg text{font-family:Arial, Helvetica, sans-serif}
+svg .note{font-family:Georgia, "Times New Roman", serif;font-style:italic}
+.cover .title{font-size:84px;line-height:1.06;max-width:1500px}
+.cover .meta{margin-top:24px;font-size:28px;color:var(--muted)}
+.multi{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 64px;width:100%}
+.multi h3{font-size:28px;font-weight:700;margin-bottom:8px}
+.multi .on h3{color:var(--accent)}
+table{border-collapse:collapse;width:100%}
+th{text-align:right;font-weight:400;font-size:26px;color:var(--muted);padding:0 0 14px 24px;border-bottom:2px solid var(--ink)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td{text-align:right;padding:18px 0 18px 24px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+tr.on td{color:var(--accent);font-weight:700}
+.close{justify-content:center}
+.close .title{font-size:72px;max-width:1450px}
+.close ol{margin-top:56px;padding-left:44px;font-size:34px;max-width:1400px}
+.close li{margin-bottom:20px}
+
+/* charts: the drawing is an svg; its labels are text pinned over it */
+.chart p{position:absolute;margin:0;white-space:nowrap}

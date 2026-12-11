@@ -1,0 +1,41 @@
+/* Ledger: an investor update with the discipline of a set of accounts.
+   Ruled lines, right-aligned tabular figures, a double rule under totals,
+   serif titles, and one green that marks the number the update is about. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FFFFFF; --surface:#F3F5F2; --ink:#1A1C1A; --muted:#626862; --rule:#D5D9D4;
+  --accent:#13795B; --data:#B7BEB8;
+  --font-display:Georgia, "Times New Roman", serif;
+  --font-body:Arial, Helvetica, sans-serif;
+}
+
+section{padding:128px 128px 160px;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:28px;line-height:1.4;
+  font-variant-numeric:tabular-nums}
+.title{font-family:var(--font-display);font-weight:400;font-size:56px;line-height:1.15;max-width:1560px;padding-bottom:32px;border-bottom:1px solid var(--ink)}
+.body{flex:1;display:flex;gap:96px;margin-top:56px;min-height:0}
+.foot{position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted)}
+svg text{font-family:Arial, Helvetica, sans-serif}
+.cover{justify-content:flex-end}
+.cover .co{font-size:28px;color:var(--muted);letter-spacing:0.02em}
+.cover .title{font-size:88px;line-height:1.08;border:0;padding:0;margin-top:24px;max-width:1500px}
+.cover .meta{margin-top:40px;padding-top:24px;border-top:3px double var(--ink);font-size:28px;color:var(--muted);width:100%}
+table{border-collapse:collapse;width:100%}
+th{font-weight:400;color:var(--muted);text-align:right;padding:0 0 16px 32px;border-bottom:1px solid var(--ink);font-size:26px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td{text-align:right;padding:20px 0 20px 32px;border-bottom:1px solid var(--rule)}
+tr.total td{border-bottom:4px double var(--ink);font-weight:700}
+td.on{color:var(--accent);font-weight:700}
+.notes{width:460px;flex-shrink:0}
+.notes p{margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--rule)}
+.notes b{font-weight:700}
+.asks{list-style:none;width:100%;counter-reset:a}
+.asks li{display:grid;grid-template-columns:96px 1fr 360px;padding:28px 0;border-bottom:1px solid var(--rule);font-size:32px;align-items:baseline}
+.asks li::before{counter-increment:a;content:counter(a);font-family:var(--font-display);color:var(--muted)}
+.asks .who{color:var(--muted);font-size:26px;text-align:right}
+.close{justify-content:center}
+.close .title{font-size:80px;border:0;max-width:1400px}
+.close .meta{margin-top:32px;font-size:30px;color:var(--muted)}
+
+/* charts: the drawing is an svg; its labels are text pinned over it */
+.chart p{position:absolute;margin:0;white-space:nowrap}

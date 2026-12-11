@@ -1,6 +1,7 @@
 {
-  "schema": 2,
+  "schema": 3,
   "id": "lab-notes",
+  "name": "Lab Notes",
   "tags": [
     "research readout",
     "experiment result",
@@ -22,67 +23,69 @@
     "uncertainty"
   ],
   "density": "dense",
-  "swatches": [
-    {
-      "role": "bg",
-      "hex": "#FFFFFF"
-    },
-    {
-      "role": "surface",
-      "hex": "#F2F5F9"
-    },
-    {
-      "role": "ink",
-      "hex": "#1C2430"
-    },
-    {
-      "role": "muted",
-      "hex": "#5D6877"
-    },
-    {
-      "role": "accent",
-      "hex": "#2F6FB3"
-    },
-    {
-      "role": "data",
-      "hex": "#A9B3C1"
-    }
+  "featured": [
+    "cover",
+    "method",
+    "conversion",
+    "limits"
   ],
+  "theme": {
+    "name": "Lab Notes",
+    "colors": {
+      "dk1": "1C2430",
+      "lt1": "FFFFFF",
+      "dk2": "5D6877",
+      "lt2": "F2F5F9",
+      "accent1": "2F6FB3",
+      "accent2": "A9B3C1",
+      "accent3": "DCE2EA"
+    },
+    "heading": "Carlito",
+    "body": "Carlito",
+    "ground": "FFFFFF"
+  },
   "slides": [
     {
-      "id": "s1",
+      "id": "cover",
+      "kind": "cover",
       "title": "Showing the delivery fee earlier did not reduce orders",
-      "kind": "cover"
+      "lesson": "The answer is the title and the question sits beneath it, with the experiment's reference in monospace."
     },
     {
-      "id": "s2",
+      "id": "method",
+      "kind": "headline figures",
       "title": "We ran a four-week A/B test on all new sessions in two cities",
-      "kind": "headline figures"
+      "lesson": "Method in three columns, who, what changed, what was measured, each with its number, and the pre-registration date at the foot."
     },
     {
-      "id": "s3",
+      "id": "conversion",
+      "kind": "specialist chart",
       "title": "Conversion was the same within half a point, and fee complaints fell by a third",
-      "kind": "specialist chart"
+      "lesson": "Two lettered panels compare two measures of one experiment, each with its interval written out beneath."
     },
     {
-      "id": "s4",
+      "id": "segments",
+      "kind": "specialist chart",
       "title": "No segment showed a meaningful drop, including first-time customers",
-      "kind": "specialist chart"
+      "lesson": "A forest plot: one row per segment, every interval drawn against a zero line."
     },
     {
-      "id": "s5",
+      "id": "limits",
+      "kind": "list of points",
       "title": "Three limits on how far this result travels",
-      "kind": "list of points"
+      "lesson": "Limits named plainly, each with why it matters: the slide that makes the result credible."
     },
     {
-      "id": "s6",
+      "id": "recommendation",
+      "kind": "closing and ask",
       "title": "Recommendation: show the fee early everywhere with flat fees",
-      "kind": "closing and ask"
+      "lesson": "The recommendation as one sentence with its three reasons, scoped to where the evidence holds."
     },
     {
-      "id": "s7",
+      "id": "next-test",
+      "kind": "closing and ask",
       "title": "Test the same change where fees depend on distance",
-      "kind": "closing and ask"
+      "lesson": "Every readout ends with the next question, its design and its start date."
     }
   ]
 }

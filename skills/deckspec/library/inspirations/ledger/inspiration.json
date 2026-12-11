@@ -1,6 +1,7 @@
 {
-  "schema": 2,
+  "schema": 3,
   "id": "ledger",
+  "name": "Ledger",
   "tags": [
     "investor update",
     "fundraising pitch",
@@ -22,67 +23,69 @@
     "accounts"
   ],
   "density": "dense",
-  "swatches": [
-    {
-      "role": "bg",
-      "hex": "#FFFFFF"
-    },
-    {
-      "role": "surface",
-      "hex": "#F3F5F2"
-    },
-    {
-      "role": "ink",
-      "hex": "#1A1C1A"
-    },
-    {
-      "role": "muted",
-      "hex": "#626862"
-    },
-    {
-      "role": "accent",
-      "hex": "#13795B"
-    },
-    {
-      "role": "data",
-      "hex": "#B7BEB8"
-    }
+  "featured": [
+    "cover",
+    "quarter",
+    "arr-trend",
+    "asks"
   ],
+  "theme": {
+    "name": "Ledger",
+    "heading": "Georgia",
+    "body": "Arial",
+    "colors": {
+      "dk1": "1A1C1A",
+      "lt1": "FFFFFF",
+      "dk2": "626862",
+      "lt2": "F3F5F2",
+      "accent1": "13795B",
+      "accent2": "B7BEB8",
+      "accent3": "D5D9D4"
+    },
+    "ground": "FFFFFF"
+  },
   "slides": [
     {
-      "id": "s1",
+      "id": "cover",
+      "kind": "cover",
       "title": "ARR passed €10M, and we have 22 months of runway",
-      "kind": "cover"
+      "lesson": "The cover carries the two numbers investors check first, ARR and runway, as a sentence; the double rule under it is the accounts' sign-off."
     },
     {
-      "id": "s2",
+      "id": "quarter",
+      "kind": "table",
       "title": "Revenue grew 18% in the quarter while burn fell for the second time",
-      "kind": "table"
+      "lesson": "The whole quarter in one table: time across, metrics down, the headline figure and its change in green, totals over a double rule."
     },
     {
-      "id": "s3",
+      "id": "arr-trend",
+      "kind": "line over time",
       "title": "ARR has compounded at about 5% a month for a year",
-      "kind": "line over time"
+      "lesson": "A line only where the shape over time is the message; one end point labelled, the notes beside it explain where the growth came from."
     },
     {
-      "id": "s4",
+      "id": "runway",
+      "kind": "ranked bars",
       "title": "At today’s burn, cash lasts until July 2029 without new funding",
-      "kind": "ranked bars"
+      "lesson": "Runway as bars of months: the reader sees it stay flat then grow, and the latest bar is the only green one."
     },
     {
-      "id": "s5",
+      "id": "pnl",
+      "kind": "table",
       "title": "Operating loss narrowed as gross profit nearly doubled year on year",
-      "kind": "table"
+      "lesson": "A profit and loss table read like accounts: costs in brackets, the operating loss as the double-ruled total, its improvement the one green figure."
     },
     {
-      "id": "s6",
+      "id": "asks",
+      "kind": "list of points",
       "title": "Three introductions would speed up the next two quarters",
-      "kind": "list of points"
+      "lesson": "Asks are numbered, specific and addressed: what we need, and who on the list can help."
     },
     {
-      "id": "s7",
+      "id": "close",
+      "kind": "closing and ask",
       "title": "Next update in January, with the first enterprise pilot results",
-      "kind": "closing and ask"
+      "lesson": "The close promises the next update and what it will contain: a ritual that builds trust quarter after quarter."
     }
   ]
 }

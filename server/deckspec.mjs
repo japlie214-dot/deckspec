@@ -36,7 +36,7 @@ const log = (...a) => process.stderr.write(`[deckspec] ${a.join(" ")}\n`);
 /* ---------- engine ---------- */
 let webUrl = null;
 const ctx = {
-  skillRoot, projectLibrary,
+  skillRoot, projectLibrary, projectDir,
   get baseUrl() { return webUrl || `http://127.0.0.1:${port}`; },
   engine: null,
   memb: new Memb({ stateDir }),
@@ -123,7 +123,7 @@ if (!webOnly) {
 }
 
 /* ---------- HTTP: web app + /mcp ---------- */
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".png": "image/png", ".json": "application/json", ".svg": "image/svg+xml" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".png": "image/png", ".json": "application/json", ".svg": "image/svg+xml", ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation" };
 function sendFile(res, root, rel) {
   const full = normalize(join(root, rel));
   if (!full.startsWith(normalize(root) + sep) && full !== normalize(root)) { res.writeHead(403).end(); return; }

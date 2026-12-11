@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>lab-notes</title>
+<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cousine:wght@400;700&display=swap">
+<style>
+html{background:#7A7F87}
+body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
+body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
+body > section *{box-sizing:border-box;margin:0}
+body > section aside{display:none}
+body > section div{position:relative}
+</style>
+<style>
+/* Lab Notes: a research readout that shows its working.
+   Question, method, result with its uncertainty, limits, next experiment.
+   Figure panels lettered A and B, error bars always drawn, monospace for numbers and n,
+   and one blue for the result the readout is about. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FFFFFF; --surface:#F2F5F9; --ink:#1C2430; --muted:#5D6877; --rule:#DCE2EA;
+  --accent:#2F6FB3; --data:#A9B3C1;
+  --font:'Carlito', Calibri, "Segoe UI", Arial, sans-serif;
+  --font-mono:'Cousine', 'Courier New', monospace;
+}
+
+section{padding:128px 128px 160px;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);font-family:var(--font);font-size:30px;line-height:1.4}
+.title{font-weight:700;font-size:56px;line-height:1.12;max-width:1560px}
+.body{flex:1;display:flex;gap:80px;margin-top:56px;min-height:0}
+.foot{position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted);font-family:var(--font-mono)}
+.mono{font-family:var(--font-mono)}
+svg text{font-family:'Carlito', Calibri, "Segoe UI", Arial, sans-serif}
+svg .m{font-family:'Cousine', 'Courier New', monospace}
+.cover{justify-content:center}
+.cover .q{font-family:var(--font-mono);font-size:28px;color:var(--muted)}
+.cover .title{font-size:84px;line-height:1.08;margin-top:24px;max-width:1500px}
+.cover .meta{margin-top:48px;font-size:28px;color:var(--muted)}
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;width:100%}
+.method div{border-top:2px solid var(--ink);padding-top:24px}
+.method h3{font-size:34px;margin-bottom:12px}
+.method p{color:var(--muted)}
+.method .big{font-family:var(--font-mono);font-size:56px;color:var(--ink);margin:8px 0}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:64px;width:100%}
+.panel .lab{font-family:var(--font-mono);font-weight:700;font-size:30px}
+.panel .cap{font-size:26px;color:var(--muted);margin-top:8px}
+.limits{list-style:none;width:100%;max-width:1400px}
+.limits li{padding:26px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:420px 1fr;gap:40px}
+.limits b{font-weight:700}
+.limits span{color:var(--muted)}
+.next{background:var(--surface);justify-content:center}
+.next .title{font-size:72px;max-width:1450px}
+.next .meta{margin-top:40px;font-size:32px;color:var(--muted);max-width:1300px}
+
+/* charts: the drawing is an svg; its labels are text pinned over it */
+.chart p{position:absolute;margin:0;white-space:nowrap}
+
+</style>
+</head>
+<body>
+<section class="cover" id="cover">
+  <p class="q">Readout · EXP-212 · Halvard Labs (fictional)</p>
+  <h1 class="title">Showing the delivery fee earlier did not reduce orders</h1>
+  <p class="meta">Question: does showing the fee on the menu page, not at checkout, lower conversion?</p>
+<aside>Short answer first: showing the delivery fee on the menu page instead of at checkout did not reduce orders. Here is how we know, and how far the result travels.
+
+Evidence: the experiment's question and result · Source: EXP-212 readout</aside>
+</section>
+
+<section id="method">
+  <h2 class="title">We ran a four-week A/B test on all new sessions in two cities</h2>
+  <div class="body">
+    <div class="method">
+      <div><h3>Who</h3><p class="big">n = 182,406</p><p>new sessions, randomised 50/50 by device</p></div>
+      <div><h3>What changed</h3><p class="big">1 line</p><p>the fee shown under the restaurant name instead of at checkout</p></div>
+      <div><h3>Measured</h3><p class="big">orders</p><p>per session, pre-registered; basket size and complaints secondary</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Pre-registration: 2027-08-02 · analysis plan v1.1</span><span>2</span></div>
+<aside>We ran a four-week A/B test on all new sessions in two cities: a hundred and eighty-two thousand sessions, randomised fifty-fifty. The only change was one line showing the fee under the restaurant name. The primary measure, orders per session, was pre-registered.
+
+Evidence: sample size, the change and the measures · Source: pre-registration 2027-08-02, analysis plan v1.1</aside>
+</section>
+
+<section id="conversion">
+  <h2 class="title">Conversion was the same within half a point, and fee complaints fell by a third</h2>
+  <div class="body">
+    <div class="panels">
+      <div class="panel"><p class="lab">A · Orders per session</p>
+        <div class="chart" style="position:relative;flex:none;width:760px;height:460px"><svg width="760" height="460" viewBox="0 0 760 460" aria-label="Orders per session: control 11.8 percent, fee shown early 11.6 percent, confidence intervals overlap" style="position:absolute;left:0;top:0">
+          <line x1="60" y1="380" x2="740" y2="380" stroke="#1C2430" stroke-width="2"></line>
+          <rect x="140" y="104" width="180" height="276" fill="#A9B3C1"></rect><rect x="440" y="109" width="180" height="271" fill="#A9B3C1"></rect>
+          <g stroke="#1C2430" stroke-width="3"><line x1="230" y1="92" x2="230" y2="116"></line><line x1="214" y1="92" x2="246" y2="92"></line><line x1="214" y1="116" x2="246" y2="116"></line><line x1="530" y1="96" x2="530" y2="122"></line><line x1="514" y1="96" x2="546" y2="96"></line><line x1="514" y1="122" x2="546" y2="122"></line></g>
+          
+          
+        </svg><p style="left:186px;top:51px;width:89px;text-align:center;font-size:26px;line-height:33px;color:#1C2430">11.8%</p><p style="left:486px;top:55px;width:89px;text-align:center;font-size:26px;line-height:33px;color:#1C2430">11.6%</p><p style="left:135px;top:395px;width:190px;text-align:center;font-size:26px;line-height:33px;color:#5D6877">Fee at checkout</p><p style="left:449px;top:395px;width:162px;text-align:center;font-size:26px;line-height:33px;color:#5D6877">Fee on menu</p></div>
+        <p class="cap">Difference −0.2 pts, 95% CI −0.5 to +0.1</p></div>
+      <div class="panel"><p class="lab">B · Fee complaints per 1,000 orders</p>
+        <div class="chart" style="position:relative;flex:none;width:760px;height:460px"><svg width="760" height="460" viewBox="0 0 760 460" aria-label="Fee complaints per thousand orders: 4.2 control, 2.8 with fee shown early" style="position:absolute;left:0;top:0">
+          <line x1="60" y1="380" x2="740" y2="380" stroke="#1C2430" stroke-width="2"></line>
+          <rect x="140" y="128" width="180" height="252" fill="#A9B3C1"></rect><rect x="440" y="212" width="180" height="168" fill="#2F6FB3"></rect>
+          <g stroke="#1C2430" stroke-width="3"><line x1="230" y1="110" x2="230" y2="146"></line><line x1="214" y1="110" x2="246" y2="110"></line><line x1="214" y1="146" x2="246" y2="146"></line><line x1="530" y1="196" x2="530" y2="228"></line><line x1="514" y1="196" x2="546" y2="196"></line><line x1="514" y1="228" x2="546" y2="228"></line></g>
+          
+          
+        </svg><p style="left:200px;top:69px;width:60px;text-align:center;font-size:26px;line-height:33px;color:#1C2430">4.2</p><p style="left:500px;top:155px;width:60px;text-align:center;font-size:26px;line-height:33px;color:#2F6FB3;font-weight:700">2.8</p><p style="left:135px;top:395px;width:190px;text-align:center;font-size:26px;line-height:33px;color:#5D6877">Fee at checkout</p><p style="left:449px;top:395px;width:162px;text-align:center;font-size:26px;line-height:33px;color:#5D6877">Fee on menu</p></div>
+        <p class="cap">−33%, 95% CI −41% to −24%</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Error bars: 95% confidence intervals, bootstrap, 10,000 resamples</span><span>3</span></div>
+<aside>Panel A: conversion was eleven point eight percent with the fee at checkout and eleven point six with it on the menu; the interval for the difference includes zero. Panel B: fee complaints fell by a third.
+
+Evidence: orders per session and complaints per thousand orders, with 95% intervals · Source: EXP-212, bootstrap with 10,000 resamples</aside>
+</section>
+
+<section id="segments">
+  <h2 class="title">No segment showed a meaningful drop, including first-time customers</h2>
+  <div class="body" style="align-items:center">
+    <div class="chart" style="position:relative;flex:none;width:1664px;height:500px"><svg width="1664" height="500" viewBox="0 0 1664 500" aria-label="Difference in conversion by segment, all intervals include zero" style="position:absolute;left:0;top:0">
+      <line x1="900" y1="20" x2="900" y2="440" stroke="#1C2430" stroke-width="2"></line>
+      
+      
+      <g stroke="#A9B3C1" stroke-width="4"><line x1="760" y1="60" x2="960" y2="60"></line><line x1="840" y1="160" x2="930" y2="160"></line><line x1="800" y1="260" x2="940" y2="260"></line><line x1="780" y1="360" x2="1010" y2="360"></line></g>
+      <g fill="#1C2430"><circle cx="860" cy="60" r="12"></circle><circle cx="885" cy="160" r="12"></circle><circle cx="870" cy="260" r="12"></circle><circle cx="895" cy="360" r="12"></circle></g>
+      
+    </svg><p style="left:824px;top:457px;width:153px;text-align:center;font-size:24px;line-height:30px;color:#5D6877">no difference</p><p style="left:0px;top:41px;width:273px;font-size:30px;line-height:38px;color:#1C2430">First-time customers</p><p style="left:0px;top:141px;width:276px;font-size:30px;line-height:38px;color:#1C2430">Returning customers</p><p style="left:0px;top:241px;width:110px;font-size:30px;line-height:38px;color:#1C2430">Mobile</p><p style="left:0px;top:341px;width:124px;font-size:30px;line-height:38px;color:#1C2430">Desktop</p><p style="left:1060px;top:45px;width:183px;font-size:24px;line-height:30px;color:#5D6877">−0.4 [−1.4, +0.6]</p><p style="left:1060px;top:145px;width:195px;font-size:24px;line-height:30px;color:#5D6877">−0.15 [−0.6, +0.3]</p><p style="left:1060px;top:245px;width:183px;font-size:24px;line-height:30px;color:#5D6877">−0.3 [−1.0, +0.4]</p><p style="left:1060px;top:345px;width:195px;font-size:24px;line-height:30px;color:#5D6877">−0.05 [−1.2, +1.1]</p></div>
+  </div>
+  <div class="foot"><span>Difference in orders per session, percentage points, 95% CI</span><span>4</span></div>
+<aside>No segment showed a meaningful drop, including first-time customers. Every interval includes zero.
+
+Evidence: difference in orders per session by segment, with 95% intervals · Source: EXP-212</aside>
+</section>
+
+<section id="limits">
+  <h2 class="title">Three limits on how far this result travels</h2>
+  <div class="body">
+    <ul class="limits">
+      <li><b>Two cities only</b><span>Both have flat fees; cities with distance-based fees may react differently.</span></li>
+      <li><b>Four weeks</b><span>Long enough for conversion, too short to see effects on reorder rates.</span></li>
+      <li><b>New sessions only</b><span>Logged-in regulars were excluded to avoid contamination.</span></li>
+    </ul>
+  </div>
+  <div class="foot"><span>Halvard Labs · EXP-212</span><span>5</span></div>
+<aside>Three limits. Both cities have flat fees, so distance-based fees may behave differently. Four weeks is too short to see reorder effects. And we excluded logged-in regulars.
+
+Evidence: three limits of the experiment · Source: EXP-212 analysis plan</aside>
+</section>
+
+<section class="next" id="recommendation">
+  <h2 class="title">Recommendation: show the fee early everywhere with flat fees</h2>
+  <p class="meta">No cost to conversion, a third fewer complaints, and a clearer promise to customers.</p>
+<aside>We recommend showing the fee early everywhere we charge flat fees: it costs no conversion, cuts complaints by a third, and is a clearer promise to customers.
+
+Evidence: the decision and its three reasons · Source: EXP-212</aside>
+</section>
+
+<section class="cover" id="next-test">
+  <p class="q">Next · EXP-219</p>
+  <h2 class="title">Test the same change where fees depend on distance</h2>
+  <p class="meta">Three cities, six weeks, reorder rate as a secondary measure. Starts 2028-01-10.</p>
+<aside>Next, EXP-219 tests the same change where fees depend on distance: three cities, six weeks, with reorder rate as a secondary measure, starting on the tenth of January.
+
+Evidence: the next experiment's design · Source: research plan</aside>
+</section>
+</body>
+</html>

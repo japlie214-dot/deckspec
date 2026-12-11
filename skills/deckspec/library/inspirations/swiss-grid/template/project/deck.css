@@ -1,0 +1,47 @@
+/* Swiss Grid: dense, technical, exact.
+   Signature: cool grey ground, flush-left Arial, all figures in monospace,
+   structure made of 1px hairlines (never boxes with shadows), one vermilion accent,
+   a hairline across the top of the content area with a mono slide reference. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F4F5F6; --surface:#E7E9EC; --ink:#111418; --muted:#59606A; --rule:#C6CBD2;
+  --accent:#D9480F; --data:#9AA1AB;
+  --font-display:Arial, Helvetica, sans-serif;
+  --font-body:Arial, Helvetica, sans-serif;
+  --font-mono:'Courier New', monospace;
+}
+
+section{padding:128px 128px 160px;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:28px;line-height:1.4}
+section::before{content:"";position:absolute;left:128px;right:128px;top:96px;border-top:1px solid var(--ink)}
+.ref{position:absolute;right:128px;top:56px;font-family:var(--font-mono);font-size:24px;color:var(--muted)}
+.title{font-family:var(--font-display);font-weight:700;font-size:52px;line-height:1.12;max-width:1500px;letter-spacing:-0.01em}
+.body{flex:1;display:flex;gap:64px;margin-top:56px;min-height:0}
+.footer{position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted)}
+.footer .n{font-family:var(--font-mono)}
+.mono{font-family:var(--font-mono)}
+.side{width:500px;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule)}
+.side p{font-size:28px;padding:20px 0;border-bottom:1px solid var(--rule)}
+svg text{font-family:Arial, Helvetica, sans-serif}
+svg .m{font-family:'Courier New', monospace}
+/* cover */
+.cover .title{font-size:96px;line-height:1.05;max-width:1500px;margin-top:64px}
+.cover .meta{position:absolute;left:128px;right:128px;bottom:128px;display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--rule);padding-top:20px;font-family:var(--font-mono);font-size:24px;color:var(--muted)}
+/* table */
+table.compare{width:100%;border-collapse:collapse;font-size:28px}
+.compare th,.compare td{text-align:left;padding:24px 20px;border-bottom:1px solid var(--rule)}
+.compare th{font-weight:700;border-bottom:2px solid var(--ink)}
+.compare td.num{font-family:var(--font-mono)}
+.compare .win{color:var(--accent)}
+.compare tr.verdict td{font-weight:700;border-bottom:none}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);width:100%;border-top:1px solid var(--ink)}
+.kpi{padding:28px 32px 0 0}
+.kpi .fig{font-family:var(--font-mono);font-size:96px;line-height:1;font-weight:700}
+.kpi .fig.ev{color:var(--accent)}
+.kpi .lab{margin-top:24px;font-size:28px}
+.kpi .delta{margin-top:8px;font-size:24px;color:var(--muted)}
+
+/* charts: the drawing is an svg; its labels are text pinned over it */
+.chart p{position:absolute;margin:0;white-space:nowrap}

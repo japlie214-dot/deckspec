@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Consulting Slate: freight hedge board pre-read</title>
+<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+<style>
+html{background:#7A7F87}
+body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
+body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
+body > section *{box-sizing:border-box;margin:0}
+body > section aside{display:none}
+body > section div{position:relative}
+</style>
+<style>
+/* Consulting Slate — a board pre-read a director can skim in two minutes and trust in twenty.
+   One accent (teal) means "look here" on every slide; everything else steps back in greys.
+   Type scale: 88 / 56 / 32 / 28 / 24. Caladea and Carlito are metric twins of Cambria and Calibri,
+   so this deck lays out the same in the browser and in PowerPoint. */
+:root{
+  --bg:#FBFBFA; --surface:#F1F3F6; --ink:#14213D; --muted:#5B6474; --rule:#D5DAE1;
+  --accent:#0F766E; --data:#A9B1BD; --dark:#14213D; --on-dark:#F4F6F8; --on-dark-muted:#AAB4C3;
+  --font-display:'Caladea', Georgia, serif;
+  --font-body:'Carlito', Arial, sans-serif;
+}
+section{padding:128px 128px 160px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:28px;line-height:1.4}
+h1,h2{font-family:var(--font-display);font-weight:700;color:var(--ink)}
+h2{font-size:56px;line-height:1.12;max-width:1560px}
+p{font-size:28px;line-height:1.4}
+.body{flex:1;display:flex;gap:72px;margin-top:56px;min-height:0}
+.notes{flex:1;display:flex;flex-direction:column;gap:28px;padding-top:8px}
+.notes .muted{color:var(--muted)}
+.footer{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between}
+.footer p{font-size:24px;line-height:1.3;color:var(--muted)}
+/* cover */
+.cover{background:var(--dark);justify-content:flex-end;padding-bottom:144px}
+.cover h1{font-size:88px;line-height:1.06;max-width:1400px;color:var(--on-dark)}
+.cover .meta{margin-top:40px;font-size:28px;color:var(--on-dark-muted)}
+/* charts: an svg for the marks, labels as text pinned over it */
+.chart{position:relative;flex:none}
+.chart svg{position:absolute;left:0;top:0}
+.chart p{position:absolute;font-size:24px;line-height:32px;color:var(--muted);white-space:nowrap}
+.chart .c{text-align:center}
+.chart .r{text-align:right}
+.chart .val{color:var(--ink);font-size:28px;line-height:36px}
+.chart .ev{color:var(--accent);font-weight:700;font-size:32px;line-height:40px}
+/* table */
+table.compare{width:100%;font-size:28px;color:var(--ink);border-collapse:collapse}
+.compare th,.compare td{text-align:left;padding:22px 24px;border-bottom:1px solid var(--rule)}
+.compare th{font-weight:700}
+.compare thead tr{background:var(--surface)}
+.compare .num{text-align:right}
+.compare .win{color:var(--accent)}
+.compare .verdict td{color:var(--ink);border-bottom:none}
+.compare .verdict .win{color:var(--accent)}
+/* 2x2 matrix */
+.matrix{position:relative;width:760px;height:640px;flex:none}
+.matrix p{position:absolute;font-size:28px;line-height:36px;text-align:center}
+.matrix .axis{font-size:24px;line-height:32px;color:var(--muted)}
+.dot{position:absolute;border-radius:50%}
+/* timeline */
+.timeline{position:relative;display:flex;width:1664px;margin-top:150px}
+.track{position:absolute;left:0;top:56px;width:1664px;height:56px;background:var(--surface)}
+.step{flex:1;display:flex;flex-direction:column;gap:0}
+.step .date{font-size:24px;color:var(--muted);height:40px}
+.step .pin{width:22px;height:22px;border-radius:50%;background:var(--ink);margin:33px 0 33px 0}
+.step .what{font-size:28px;font-weight:700;margin-top:24px}
+.step .sub{font-size:24px;color:var(--muted)}
+.step.now .pin{background:var(--accent);width:32px;height:32px;margin:28px 0 28px -5px}
+.step.now .what{color:var(--accent)}
+/* figures */
+.kpis{display:flex;width:100%;margin-top:120px}
+.kpi{flex:1;padding:8px 40px 0;border-left:1px solid var(--rule)}
+.kpi.first{border-left:none;padding-left:0}
+.kpi .fig{font-family:var(--font-display);font-size:88px;line-height:1;font-weight:700}
+.kpi .fig.ev{color:var(--accent)}
+.kpi .lab{margin-top:20px;font-size:28px}
+.kpi .delta{margin-top:8px;font-size:24px;color:var(--muted)}
+
+</style>
+</head>
+<body>
+<section id="cover" class="cover">
+<h1>Hedging 60% of freight protects 2027 margin for €2.4M</h1>
+<p class="meta">Board pre-read · Q3 2026 review · Northwind Freight (fictional)</p>
+<aside>This is a decision paper, so the answer is the title: we recommend hedging 60% of next year’s freight for €2.4M. The next pages show why margin fell, why hedging beats the alternatives, and what we need from the board today.
+
+Evidence: the governing recommendation, stated as the deck’s first line · Source: finance and treasury, October 2026</aside>
+</section>
+
+<section id="margin-trend">
+<h2>Revenue is on plan, but margin fell 4 points in Q3</h2>
+<div class="body">
+<div class="chart" style="width:1040px;height:600px" data-chart='{"type":"line","categories":["Q2 25","Q3 25","Q4 25","Q1 26","Q2 26","Q3 26"],"series":[{"name":"Operating margin","values":[11.9,12.2,12.6,12.4,12.3,8.3]}],"y":{"min":6,"max":14,"gridlines":[10]},"numberFormat":"0.0\"%\"","labels":[4,5],"highlight":{"from":4,"color":"accent"}}'>
+<svg width="1040" height="600" viewBox="0 0 1040 600" aria-label="Operating margin by quarter, Q2 2025 to Q3 2026: steady near 12% then falling to 8.3% in Q3 2026">
+<line x1="60" y1="500" x2="1000" y2="500" stroke="#D5DAE1" stroke-width="2"/>
+<line x1="60" y1="300" x2="1000" y2="300" stroke="#D5DAE1" stroke-width="2" stroke-dasharray="6 8"/>
+<polyline fill="none" stroke="#A9B1BD" stroke-width="5" stroke-linejoin="round" points="60,205 248,190 436,170 624,180 812,185"/>
+<line x1="812" y1="185" x2="1000" y2="385" stroke="#0F766E" stroke-width="6"/>
+<circle cx="812" cy="185" r="9" fill="#A9B1BD"/>
+<circle cx="1000" cy="385" r="12" fill="#0F766E"/>
+</svg>
+<p class="r" style="left:0;top:484px;width:48px">6%</p>
+<p class="r" style="left:0;top:284px;width:48px">10%</p>
+<p class="c" style="left:0;top:524px;width:120px">Q2 25</p>
+<p class="c" style="left:188px;top:524px;width:120px">Q3 25</p>
+<p class="c" style="left:376px;top:524px;width:120px">Q4 25</p>
+<p class="c" style="left:564px;top:524px;width:120px">Q1 26</p>
+<p class="c" style="left:752px;top:524px;width:120px">Q2 26</p>
+<p class="c" style="left:940px;top:524px;width:120px">Q3 26</p>
+<p class="c val" style="left:752px;top:132px;width:120px">12.3%</p>
+<p class="r ev" style="left:860px;top:404px;width:120px">8.3%</p>
+</div>
+<div class="notes">
+<p><b>Revenue grew 6%</b> year on year, in line with plan.</p>
+<p><b>Operating margin</b> dropped from 12.3% to 8.3% in one quarter.</p>
+<p class="muted">The next page shows where the 4 points went.</p>
+</div>
+</div>
+<div class="footer"><p>Operating margin, % of revenue. Source: management accounts, Q2 2025 – Q3 2026</p><p>2</p></div>
+<aside>Top line first: revenue is exactly where we planned it. The problem is below the line. Operating margin held around twelve percent for five quarters and then lost four points in Q3 alone.
+
+Evidence: margin line, flat then a sharp drop in the latest quarter, the drop in teal · Source: management accounts, Q2 2025 – Q3 2026</aside>
+</section>
+
+<section id="margin-bridge">
+<h2>Freight explains 3.1 of the 4 lost margin points</h2>
+<div class="body">
+<div class="chart" style="width:1080px;height:600px" data-chart='{"type":"waterfall","categories":["Q2 margin","Freight","Labour","Mix","Pricing","Q3 margin"],"values":[12.3,-3.1,-0.6,-0.5,0.2,8.3],"totals":[0,5],"highlight":[1],"numberFormat":"0.0","totalSuffix":"%"}'>
+<svg width="1080" height="600" viewBox="0 0 1080 600" aria-label="Margin bridge from 12.3% in Q2 to 8.3% in Q3: freight minus 3.1, labour minus 0.6, mix minus 0.5, pricing plus 0.2">
+<line x1="20" y1="520" x2="1060" y2="520" stroke="#D5DAE1" stroke-width="2"/>
+<rect x="30" y="102" width="120" height="418" fill="#14213D"/>
+<rect x="210" y="102" width="120" height="105" fill="#0F766E"/>
+<rect x="390" y="207" width="120" height="21" fill="#A9B1BD"/>
+<rect x="570" y="228" width="120" height="17" fill="#A9B1BD"/>
+<rect x="750" y="238" width="120" height="7" fill="#A9B1BD"/>
+<rect x="930" y="238" width="120" height="282" fill="#14213D"/>
+<g stroke="#A9B1BD" stroke-width="2" stroke-dasharray="4 5">
+<line x1="150" y1="102" x2="210" y2="102"/><line x1="330" y1="207" x2="390" y2="207"/><line x1="510" y1="228" x2="570" y2="228"/><line x1="690" y1="245" x2="750" y2="245"/><line x1="870" y1="238" x2="930" y2="238"/>
+</g>
+</svg>
+<p class="c val" style="left:30px;top:56px;width:120px">12.3%</p>
+<p class="c ev" style="left:210px;top:52px;width:120px">−3.1</p>
+<p class="c val" style="left:390px;top:162px;width:120px">−0.6</p>
+<p class="c val" style="left:570px;top:183px;width:120px">−0.5</p>
+<p class="c val" style="left:750px;top:192px;width:120px">+0.2</p>
+<p class="c val" style="left:930px;top:192px;width:120px"><b>8.3%</b></p>
+<p class="c" style="left:20px;top:540px;width:140px">Q2 margin</p>
+<p class="c" style="left:200px;top:540px;width:140px">Freight</p>
+<p class="c" style="left:380px;top:540px;width:140px">Labour</p>
+<p class="c" style="left:560px;top:540px;width:140px">Mix</p>
+<p class="c" style="left:740px;top:540px;width:140px">Pricing</p>
+<p class="c" style="left:920px;top:540px;width:140px">Q3 margin</p>
+</div>
+<div class="notes">
+<p><b>Spot freight rates doubled</b> on our two main lanes after the September capacity cut.</p>
+<p>Labour and mix together cost 1.1 points, within the normal seasonal range.</p>
+</div>
+</div>
+<div class="footer"><p>Margin change, percentage points, Q2 → Q3 2026. Source: finance bridge analysis</p><p>3</p></div>
+<aside>Here is where the four points went. Three of them are freight: spot rates on our two main lanes doubled after carriers cut capacity in September. Labour and mix are normal seasonal noise. So this is one problem, not four.
+
+Evidence: margin bridge, Q2 12.3% to Q3 8.3%, freight −3.1 highlighted · Source: finance bridge analysis</aside>
+</section>
+
+<section id="hedge-options">
+<h2>A 60% hedge caps the downside at under 1 point of margin</h2>
+<div class="body" style="flex-direction:column;gap:0">
+<table class="compare">
+<thead><tr><th style="width:40%">Share of freight hedged</th><th class="num">0%</th><th class="num">40%</th><th class="num win">60%</th><th class="num">80%</th></tr></thead>
+<tr><td>Worst-case margin impact, 2027</td><td class="num">−4.2 pts</td><td class="num">−2.1 pts</td><td class="num win">−0.9 pts</td><td class="num">−0.6 pts</td></tr>
+<tr><td>Program cost</td><td class="num">€0</td><td class="num">€1.6M</td><td class="num win">€2.4M</td><td class="num">€3.4M</td></tr>
+<tr><td>Flexibility to use cheaper spot capacity</td><td class="num">High</td><td class="num">High</td><td class="num win">Medium</td><td class="num">Low</td></tr>
+<tr class="verdict"><td>Verdict</td><td class="num">Exposed</td><td class="num">Partial</td><td class="num win">Recommended</td><td class="num">Over-insured</td></tr>
+</table>
+</div>
+<div class="footer"><p>Scenario model, 90th-percentile freight rates. Source: treasury, broker quotes Oct 2026</p><p>4</p></div>
+<aside>We modelled four hedge levels against a bad year, the 90th percentile for freight rates. Sixty percent is the knee of the curve: it takes the worst case from over four points to under one, and going to eighty buys little more protection for another million.
+
+Evidence: four hedge levels compared on worst case, cost and flexibility; 60% marked in teal · Source: treasury scenario model, broker quotes October 2026</aside>
+</section>
+
+<section id="option-matrix">
+<h2>Hedging is the only option that is both effective and quick to execute</h2>
+<div class="body">
+<div class="matrix">
+<div style="position:absolute;left:400px;top:0;width:360px;height:290px;background:var(--surface)"></div>
+<div style="position:absolute;left:40px;top:0;width:720px;height:580px;border:1px solid var(--rule)"></div>
+<div style="position:absolute;left:400px;top:0;width:1px;height:580px;background:var(--rule)"></div>
+<div style="position:absolute;left:40px;top:290px;width:720px;height:1px;background:var(--rule)"></div>
+<div class="dot" style="left:626px;top:76px;width:28px;height:28px;background:var(--accent)"></div>
+<div class="dot" style="left:158px;top:98px;width:24px;height:24px;background:var(--ink)"></div>
+<div class="dot" style="left:318px;top:368px;width:24px;height:24px;background:var(--ink)"></div>
+<div class="dot" style="left:648px;top:488px;width:24px;height:24px;background:var(--data)"></div>
+<p style="left:500px;top:116px;width:280px;color:var(--accent);font-weight:700">Hedge 60%</p>
+<p style="left:40px;top:136px;width:280px">Reprice accounts</p>
+<p style="left:180px;top:406px;width:300px">Renegotiate carriers</p>
+<p style="left:520px;top:526px;width:280px;color:var(--muted)">Do nothing</p>
+<p class="axis" style="left:40px;top:596px;width:720px">Speed of execution →</p>
+<p class="axis" style="left:-274px;top:274px;width:580px;transform:rotate(-90deg)">Margin protection →</p>
+</div>
+<div class="notes">
+<p><b>Repricing</b> protects margin but takes two contract cycles and puts two key accounts at risk.</p>
+<p><b>Carrier renegotiation</b> helps from 2028, when current contracts end.</p>
+<p><b>Hedging</b> can be in place before the January tender.</p>
+</div>
+</div>
+<div class="footer"><p>Assessment by finance and commercial teams, October 2026</p><p>5</p></div>
+<aside>We looked at three ways out. Repricing works but takes two contract cycles and risks two big accounts. Renegotiating carriers only helps once current contracts end in 2028. Hedging is the one option that protects margin and can be done before January.
+
+Evidence: options placed by speed and protection; only the hedge sits top right · Source: finance and commercial assessment, October 2026</aside>
+</section>
+
+<section id="plan">
+<h2>Approve €2.4M today to lock rates before the January tender</h2>
+<div class="timeline">
+<div class="track"></div>
+<div class="step now"><p class="date">14 Nov</p><div class="pin"></div><p class="what">Board approves</p><p class="sub">€2.4M program</p></div>
+<div class="step"><p class="date">28 Nov</p><div class="pin"></div><p class="what">Broker selected</p><p class="sub">3 quotes in hand</p></div>
+<div class="step"><p class="date">12 Dec</p><div class="pin"></div><p class="what">Contracts signed</p><p class="sub">Rates locked</p></div>
+<div class="step"><p class="date">9 Jan</p><div class="pin"></div><p class="what">Carrier tender</p><p class="sub">Hedged rates apply</p></div>
+<div class="step"><p class="date">Q1 2027</p><div class="pin"></div><p class="what">Hedge active</p><p class="sub">60% of volume</p></div>
+</div>
+<div class="footer"><p>Plan agreed with treasury and procurement</p><p>6</p></div>
+<aside>The timing matters more than the price. Carriers tender on the ninth of January, and rates must be locked before then. That means a decision today, a broker by the end of the month and signed contracts by mid-December.
+
+Evidence: five dated steps from today’s approval to a live hedge; today in teal · Source: treasury and procurement plan</aside>
+</section>
+
+<section id="payback">
+<h2>The program pays for itself if freight rises more than 8% in 2027</h2>
+<div class="kpis">
+<div class="kpi first"><p class="fig">€2.4M</p><p class="lab">Program cost</p><p class="delta">0.3% of revenue</p></div>
+<div class="kpi"><p class="fig ev">8%</p><p class="lab">Break-even freight rise</p><p class="delta">Forecasts range 6–19%</p></div>
+<div class="kpi"><p class="fig">0.9 pt</p><p class="lab">Worst-case margin hit</p><p class="delta">vs 4.2 pts unhedged</p></div>
+<div class="kpi"><p class="fig">60%</p><p class="lab">Volume covered</p><p class="delta">Spot market for the rest</p></div>
+</div>
+<div class="footer"><p>Scenario model, base and 90th-percentile cases. Source: treasury</p><p>7</p></div>
+<aside>Four numbers to take into the vote. It costs €2.4M, a third of a percent of revenue. It pays for itself if freight rises more than eight percent, and every forecast we have sits between six and nineteen. In the bad case it keeps the hit under one point.
+
+Evidence: cost, break-even, worst case and coverage; the break-even in teal · Source: treasury scenario model</aside>
+</section>
+</body>
+</html>

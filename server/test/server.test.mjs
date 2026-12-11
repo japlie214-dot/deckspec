@@ -1,7 +1,7 @@
 // End-to-end tests: start the real server over stdio, as Claude Code does, and over HTTP, as the web app does.
 // memb runs against a temporary data folder so a real memory store is never touched.
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
@@ -46,9 +46,9 @@ before(async () => {
 });
 after(() => { proc?.kill(); rmSync(tmp, { recursive: true, force: true }); });
 
-test("tools/list exposes four tools, and search takes a plain description", async () => {
+test("tools/list exposes five tools, and search takes a plain description", async () => {
   const { result } = await rpc("tools/list", {});
-  assert.deepEqual(result.tools.map((t) => t.name).sort(), ["deckspec_guide", "inspiration_get", "inspiration_save", "inspiration_search"]);
+  assert.deepEqual(result.tools.map((t) => t.name).sort(), ["deckspec_guide", "inspiration_get", "inspiration_save", "inspiration_search", "template_copy"]);
   const search = result.tools.find((t) => t.name === "inspiration_search");
   assert.deepEqual(Object.keys(search.inputSchema.properties).sort(), ["images", "limit", "q", "source"], "no tag lists for the agent to learn");
 });
@@ -77,19 +77,40 @@ test("search is deterministic", async () => {
 });
 
 test("nothing relevant gives an empty answer that says what to do", async () => {
-  const r = await call("inspiration_search", { q: "zebra crossing xylophone" });
+  const r = await call("inspiration_search", { q: "zebra xylophone quokka" });
   assert.equal(json(r).total, 0);
   assert.match(said(r), /Describe the deck differently/);
 });
 
 test("inspiration_get returns character and slide images", async () => {
-  const r = await call("inspiration_get", { id: "town-hall", slides: ["s1", "s2"] });
+  const r = await call("inspiration_get", { id: "town-hall", slides: ["cover", "people"] });
   const data = json(r);
   assert.equal(data.name, "Town Hall");
   assert.equal(data.slides.length, 7);
   assert.ok(data.believes.length > 0 && data.tags.length >= 3);
   assert.equal(r.content.filter((c) => c.type === "image").length, 2);
   assert.match(said(r), /What it believes/);
+});
+
+test("inspiration_get teaches, shows four featured slides and points at its templates", async () => {
+  const r = await call("inspiration_get", { id: "consulting-slate" });
+  const data = json(r);
+  assert.equal(r.content.filter((c) => c.type === "image").length, 4, "four featured slides by default");
+  assert.deepEqual(data.featured.length, 4);
+  assert.match(said(r), /## Design lessons/, "the full teaching text");
+  assert.match(said(r), /Why it works:/, "a lesson per slide");
+  for (const f of ["pptx", "html", "slides_project"]) assert.ok(data.templates[f] && existsSync(data.templates[f]), `${f} template exists`);
+  const all = await call("inspiration_get", { id: "consulting-slate", slides: ["all"] });
+  assert.equal(all.content.filter((c) => c.type === "image").length, data.slides.length);
+});
+
+test("template_copy copies a template into the project, never outside it, never over a file", async () => {
+  const r = json(await call("template_copy", { id: "consulting-slate", format: "pptx", to: "out" }));
+  assert.ok(existsSync(r.copied[0]) && r.copied[0].startsWith(join(tmp, "project")), r.copied[0]);
+  assert.equal((await call("template_copy", { id: "consulting-slate", format: "pptx", to: "out" })).isError, true, "no overwrite");
+  const s = json(await call("template_copy", { id: "consulting-slate", format: "slides", to: "out" }));
+  assert.ok(existsSync(join(s.copied[0], "deck.json")) && existsSync(join(s.copied[0], "slides", "cover.html")));
+  assert.equal((await call("template_copy", { id: "consulting-slate", format: "html", to: "../../escape" })).isError, true, "stays in the project");
 });
 
 test("errors are answers, not crashes", async () => {

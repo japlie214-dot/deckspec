@@ -1,0 +1,26 @@
+# Field Guide
+
+Training that respects the learner. One skill at a time, real steps, a worked example, and a question to check it landed.
+
+**Density:** medium, step by step · **Suits:** training, onboarding, how-to sessions, classes, workshops that teach a skill · **Less suited to:** board decks, pitches
+
+## What it believes
+- People learn by doing, so the deck ends with them doing it.
+- A worked example teaches more than a list of rules.
+- Checking understanding is part of the lesson, not a test after it.
+
+## Design lessons
+- **Start with the goal, in the learner's words.** "By the end you can approve a routine invoice without asking anyone" is an outcome a learner can picture. Telling people where they are going lets them sort what they hear into what matters.
+- **Number only what is truly a sequence.** The five checks are numbered because the order matters (no point checking prices on an invoice with no PO). Numbering a list that isn't ordered teaches a false order.
+- **Worked example beside the rule.** The purchase order and the invoice side by side, the one wrong line singled out: learners see the mistake the rule exists to catch. Cognitive-load research is clear that novices learn more from studied examples than from rules alone.
+- **Ask before you tell (retrieval practice).** A question slide, then a separate answer slide with the reason. Pulling the answer out of memory makes it stick far better than reading it; the reason turns a rule into judgement.
+- **Georgia for headings, Verdana for text.** Verdana was designed for legibility on screens: wide letters, open shapes, generous spacing. Both are basic faces, so the deck looks the same everywhere it is taught.
+- **A warm tint for doing, white for teaching.** The cover, questions and practice sit on pale ochre; explanation sits on white. Learners feel the change of mode before anyone says "your turn".
+- **Ochre marks where to look now.** The step that matters, the wrong figure, the right answer. In teaching, the accent is a pointer.
+
+## Adapting it
+- Keep: the outcome slide, real sequences numbered, one worked example, a question before its answer, a practice slide at the end.
+- Change freely: the subject, the tint and accent hues, the number of steps.
+- Watch: more than one new idea per slide overloads novices; split it. Never put the answer on the question slide.
+
+**The palette:** white and a pale ochre tint `#FAF3E6`, warm ink `#2D2A26`, ochre `#A86413` on the step that matters, warm greys `#6F675C` (text), `#CFC4B2` and `#E6DCCB` (lines). Georgia headings, Verdana text.
