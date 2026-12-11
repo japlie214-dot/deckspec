@@ -7,6 +7,7 @@ import { imageSave, imageSearch } from "./images.mjs";
 import { readDeck, readSource, traceFigures } from "./deckread.mjs";
 import { renderDeck } from "./render.mjs";
 import { inProject } from "./paths.mjs";
+import { drawChart } from "./chart.mjs";
 
 const png = (path) => ({ type: "image", data: readFileSync(path).toString("base64"), mimeType: "image/png" });
 const text = (t) => ({ type: "text", text: t });
@@ -47,6 +48,28 @@ export function toolDefinitions(ctx = {}) {
         },
       },
       annotations: READ,
+    },
+    {
+      name: "chart_draw",
+      title: "Draw a chart for a /slides or HTML deck",
+      description: "Turn values into a ready chart for a /slides or HTML slide: a .chart div with the marks as svg and every label as text pinned over it (the Slides format), drawn to scale, with the data kept in data-chart. Paste it into a slide instead of placing bars by hand. bar = horizontal bars (rankings, long labels), column = vertical bars (a few periods or groups), line = change over time (one or more series, named at their ends). Mark the one value the title is about with highlight. For PowerPoint, use native charts in your builder instead.",
+      inputSchema: {
+        type: "object", additionalProperties: false, required: ["type", "categories", "series"],
+        properties: {
+          type: { type: "string", enum: ["bar", "column", "line"] },
+          categories: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 40 },
+          series: { type: "array", minItems: 1, maxItems: 4, items: { type: "object", additionalProperties: false, required: ["name", "values"], properties: { name: { type: "string" }, values: { type: "array", items: { type: "number" } }, color: { type: "string", description: "A colour name from colors, or a hex." } } } },
+          highlight: { type: "array", items: { type: "integer", minimum: 0 }, description: "Indexes of the bars to draw in the accent." },
+          width: { type: "integer", minimum: 300, maximum: 1664, default: 1100 },
+          height: { type: "integer", minimum: 200, maximum: 824, default: 560 },
+          numberFormat: { type: "string", description: "0, 0.0, #,##0 or 0.0% style." },
+          prefix: { type: "string" }, suffix: { type: "string" },
+          y: { type: "object", additionalProperties: false, properties: { min: { type: "number" }, max: { type: "number" } } },
+          colors: { type: "object", description: "Hexes from the deck's palette: data, accent, ink, muted, rule.", additionalProperties: { type: "string" } },
+          description: { type: "string", description: "One sentence of what the chart shows, for screen readers." },
+        },
+      },
+      annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
     },
     {
       name: "deck_render",
@@ -169,7 +192,7 @@ For a short deck (up to about 8 slides) do steps 2 to 6 quickly; never skip 3 an
 2. Storyline: decide how the deck argues (topic arguments: pyramid, narrative, instructional, showcase or briefing), then write one action title per slide (a claim the slide proves) and the evidence that proves it. Digest the source: pick what this audience needs, turn comparisons into charts, scale into analogies, sequences into timelines. Show the user the titles alone and ask once whether the argument lands. Topics storyline, titles and evidence help.
 3. Search: inspiration_search with the deck described in plain words. Show the best fit and the contrast with their thumbnails and why. Take the best fit if the user has no preference.
 4. Study: inspiration_get the chosen one: its design lessons, type, four featured slides and templates.
-5. Build from its template: template_copy (pptx for PowerPoint builds, slides for /slides). Adapt its slides or use it as a skeleton, keep its theme, and make every word, figure and chart datum the user's. Each slide's notes go in its speaker notes (topic speaker-notes). Where a real photo or logo helps the point, image_search and image_save; credit each one.
+5. Build from its template: template_copy (pptx for PowerPoint builds, slides for /slides). Adapt its slides or use it as a skeleton, keep its theme, and make every word, figure and chart datum the user's. Charts: native charts in PowerPoint; for /slides or HTML, chart_draw turns values into a chart drawn to scale. Each slide's notes go in its speaker notes (topic speaker-notes). Where a real photo or logo helps the point, image_search and image_save; credit each one.
 6. Check: render every slide and look at it (topic review), then deck_check the deck against the source: titles alone, notes, and every figure traced. Fix and re-render.`;
 
 export const SPEAKER_NOTES = `# Speaker notes
@@ -233,7 +256,7 @@ export async function callTool(name, args, ctx) {
         const th = it?.theme;
         const tpl = Object.entries({ pptx: it?.templates?.pptx, slides: it?.templates?.slides }).filter(([, v]) => v).map(([k]) => k);
         if (th) extra += `\n  Look: ${th.heading}${th.body && th.body !== th.heading ? ` + ${th.body}` : ""}; accent #${th.colors?.accent1} on #${th.ground || th.colors?.lt1}.`;
-        if (tpl.length) extra += ` Templates: ${tpl.join(", ")}.`;
+        if (tpl.length) extra += ` Templates (${it.slides.length} slides; keep the kinds you need): ${tpl.join(", ")}.`;
       }
       lines.push(`${head}: ${ref(r)}, ${r.density}${r.argument ? `, ${r.argument}` : ""}. ${r.summary}\n  Why: ${r.why.join("; ")}.${extra}`);
     }
@@ -284,6 +307,15 @@ export async function callTool(name, args, ctx) {
 
   if (name === "inspiration_save") return saveInspiration(args, ctx);
   if (name === "template_copy") return copyTemplate(args, ctx);
+
+  if (name === "chart_draw") {
+    try {
+      for (const se of args.series) if (se.values.length !== args.categories.length) return err(`Series "${se.name}" has ${se.values.length} values for ${args.categories.length} categories.`);
+      if (args.type !== "line" && args.series.length > 1) return err("bar and column take one series; use line for several, or one chart per series.");
+      const r = drawChart(args);
+      return { content: [text(`Paste this into the slide where the chart goes. Style its <p> labels from deck.css if you like (the inline styles are a working default); keep the numbers as drawn.\n\n${r.html}`)], structuredContent: r };
+    } catch (e) { return err(e.message); }
+  }
 
   if (name === "deck_render") {
     try {

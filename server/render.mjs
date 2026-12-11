@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSy
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { launch } from "./browser.mjs";
+import { readText } from "./deckread.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
 
@@ -19,10 +20,10 @@ body > section div{position:relative}`;
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 /** One HTML file from a /slides project folder (deck.json, deck.css, slides/<id>.html). */
 export function assembleHtml(projectDir, note = "") {
-  const deck = JSON.parse(readFileSync(join(projectDir, "deck.json"), "utf8"));
-  const css = existsSync(join(projectDir, "deck.css")) ? readFileSync(join(projectDir, "deck.css"), "utf8") : "";
+  const deck = JSON.parse(readText(join(projectDir, "deck.json")));
+  const css = existsSync(join(projectDir, "deck.css")) ? readText(join(projectDir, "deck.css")) : "";
   const links = [...new Set(Object.values(deck.faces || {}).map((f) => f.href).filter(Boolean))].map((h) => `<link rel="stylesheet" href="${h}">`).join("\n");
-  const slides = deck.order.map((id) => readFileSync(join(projectDir, "slides", `${id}.html`), "utf8").trim()).join("\n\n");
+  const slides = deck.order.map((id) => readText(join(projectDir, "slides", `${id}.html`)).trim()).join("\n\n");
   const html = `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>${esc(deck.title || "deck")}</title>\n${note}${links}\n<style>\n${PREVIEW}\n</style>\n<style>\n${css}\n</style>\n</head>\n<body>\n${slides}\n</body>\n</html>\n`;
   return { html, deck };
 }

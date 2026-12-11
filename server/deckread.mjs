@@ -4,6 +4,9 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { inflateRawSync } from "node:zlib";
 
+/** A text file without the byte-order mark Windows PowerShell 5 writes. */
+export const readText = (p) => readFileSync(p, "utf8").replace(/^\uFEFF/, "");
+
 /** Minimal zip reader: { name -> Buffer } for every entry. */
 export function unzip(buf) {
   let eocd = -1;
@@ -55,8 +58,9 @@ function readPptx(file) {
 const stripHtml = (h) => decode(h.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|h\d|li|tr|td|th)>/gi, "\n").replace(/<[^>]+>/g, " ")).replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
 function readSections(htmls) {
   return htmls.map((h, i) => {
-    const aside = (h.match(/<aside[^>]*>([\s\S]*?)<\/aside>/i) || [])[1] || "";
-    const body = h.replace(/<aside[\s\S]*?<\/aside>/gi, "");
+    // the closing </aside> is optional in HTML: the notes then run to the end of the section
+    const aside = (h.match(/<aside[^>]*>([\s\S]*?)(?:<\/aside>|<\/section>|$)/i) || [])[1] || "";
+    const body = h.replace(/<aside[\s\S]*?(?:<\/aside>|(?=<\/section>)|$)/gi, "");
     const t = (body.match(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/i) || [])[1];
     // a slide whose lead text is a question or a statement may have no heading: use its first line of text
     const lead = t ? "" : stripHtml(body).split("\n").find((l) => l.trim().length > 3) || "";
@@ -71,10 +75,10 @@ export function readDeck(path) {
   let dir = statSync(path).isDirectory() ? path : dirname(path);
   if (/\.json$/i.test(path) || statSync(path).isDirectory()) {
     if (existsSync(join(dir, "project", "deck.json"))) dir = join(dir, "project");
-    const deck = JSON.parse(readFileSync(join(dir, "deck.json"), "utf8"));
-    return readSections(deck.order.map((id) => readFileSync(join(dir, "slides", `${id}.html`), "utf8")));
+    const deck = JSON.parse(readText(join(dir, "deck.json")));
+    return readSections(deck.order.map((id) => readText(join(dir, "slides", `${id}.html`))));
   }
-  if (/\.html?$/i.test(path)) return readSections([...readFileSync(path, "utf8").matchAll(/<section\b[\s\S]*?<\/section>/gi)].map((m) => m[0]));
+  if (/\.html?$/i.test(path)) return readSections([...readText(path).matchAll(/<section\b[\s\S]*?<\/section>/gi)].map((m) => m[0]));
   throw new Error("Give a .pptx, a /slides project folder (or its deck.json) or an .html deck.");
 }
 
@@ -117,6 +121,6 @@ export function traceFigures(slides, sourceText) {
 /** Plain text of a source file: markdown, text, HTML, JSON or CSV. */
 export function readSource(path) {
   if (!existsSync(path)) throw new Error(`No source file ${path}`);
-  const raw = readFileSync(path, "utf8");
+  const raw = readText(path);
   return /\.html?$/i.test(path) ? stripHtml(raw) : raw;
 }
