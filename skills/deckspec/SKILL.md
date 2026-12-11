@@ -1,6 +1,6 @@
 ---
 name: deckspec
-description: Curated deck inspiration through the deckspec tools, alongside a slide builder such as /slides or /pptx. Use when making a presentation, pitch or keynote, restyling a deck, looking for slide design inspiration, or saving a deck as inspiration.
+description: Curated, editable deck templates and design lessons through the deckspec tools, for any slide builder (/slides, /pptx, python-pptx, HTML). Use before building any presentation, pitch, keynote, training or report deck, when restyling a deck, looking for slide design ideas, or saving a deck as inspiration.
 ---
 
 # deckspec

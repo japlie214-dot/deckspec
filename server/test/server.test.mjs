@@ -46,9 +46,9 @@ before(async () => {
 });
 after(() => { proc?.kill(); rmSync(tmp, { recursive: true, force: true }); });
 
-test("tools/list exposes five tools, and search takes a plain description", async () => {
+test("tools/list exposes seven tools, and search takes a plain description", async () => {
   const { result } = await rpc("tools/list", {});
-  assert.deepEqual(result.tools.map((t) => t.name).sort(), ["deckspec_guide", "inspiration_get", "inspiration_save", "inspiration_search", "template_copy"]);
+  assert.deepEqual(result.tools.map((t) => t.name).sort(), ["deckspec_guide", "image_save", "image_search", "inspiration_get", "inspiration_save", "inspiration_search", "template_copy"]);
   const search = result.tools.find((t) => t.name === "inspiration_search");
   assert.deepEqual(Object.keys(search.inputSchema.properties).sort(), ["images", "limit", "q", "source"], "no tag lists for the agent to learn");
 });
@@ -111,6 +111,22 @@ test("template_copy copies a template into the project, never outside it, never 
   const s = json(await call("template_copy", { id: "consulting-slate", format: "slides", to: "out" }));
   assert.ok(existsSync(join(s.copied[0], "deck.json")) && existsSync(join(s.copied[0], "slides", "cover.html")));
   assert.equal((await call("template_copy", { id: "consulting-slate", format: "html", to: "../../escape" })).isError, true, "stays in the project");
+});
+
+test("image_search finds free images and logos with credits; image_save files them with CREDITS.md", { skip: !process.env.DECKSPEC_NET_TESTS && "set DECKSPEC_NET_TESTS=1 (needs the internet)" }, async () => {
+  const r = await call("image_search", { q: "James Webb Space Telescope mirror", limit: 4, thumbnails: 2 });
+  const d = json(r);
+  assert.ok(d.results.length >= 2, "found images");
+  for (const x of d.results) assert.ok(x.license && x.credit && x.page_url && x.download_url, JSON.stringify(x));
+  assert.ok(r.content.filter((c) => c.type === "image").length >= 1, "thumbnails");
+  assert.ok(r.content.filter((c) => c.type === "image").every((c) => c.data.length < 400000), "thumbnails stay small");
+  const logo = json(await call("image_search", { q: "Nvidia", kind: "logo", limit: 2, thumbnails: 0 }));
+  assert.match(logo.results[0].title, /logo/i, "logos first for kind logo");
+  const saved = json(await call("image_save", { id: logo.results[0].id, to: "deck/images" }));
+  assert.ok(existsSync(saved.file) && saved.file.startsWith(join(tmp, "project")), saved.file);
+  assert.ok(existsSync(join(tmp, "project", "deck", "images", "CREDITS.md")));
+  assert.equal((await call("image_save", { id: logo.results[0].id, to: "../../out" })).isError, true, "stays in the project");
+  assert.equal((await call("image_save", { url: "http://example.com/a.png" })).isError, true, "https only");
 });
 
 test("errors are answers, not crashes", async () => {

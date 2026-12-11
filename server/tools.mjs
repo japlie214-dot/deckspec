@@ -3,6 +3,7 @@
 // the same answer as data, with URLs and a tag cloud an agent doesn't need.
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { isAbsolute, join, relative, resolve } from "node:path";
+import { imageSave, imageSearch } from "./images.mjs";
 
 const png = (path) => ({ type: "image", data: readFileSync(path).toString("base64"), mimeType: "image/png" });
 const text = (t) => ({ type: "text", text: t });
@@ -42,6 +43,37 @@ export function toolDefinitions() {
         },
       },
       annotations: READ,
+    },
+    {
+      name: "image_search",
+      title: "Find free-to-use images",
+      description: "Find photos, illustrations and logos that may be used in slides, from Wikimedia Commons and Openverse (free licences, public domain, commercial use allowed). Each result has its licence and a ready credit line; the first few come with thumbnails. Use a real photo only where it helps the point; credit it on the slide or in the notes.",
+      inputSchema: {
+        type: "object", additionalProperties: false, required: ["q"],
+        properties: {
+          q: { type: "string", minLength: 2, description: "What the picture shows, in plain words, e.g. 'James Webb telescope mirror' or 'Nvidia'." },
+          kind: { type: "string", enum: ["any", "photo", "logo", "icon"], default: "any" },
+          limit: { type: "integer", minimum: 1, maximum: 12, default: 6 },
+          thumbnails: { type: "integer", minimum: 0, maximum: 6, default: 4 },
+        },
+      },
+      annotations: { readOnlyHint: true, idempotentHint: false, openWorldHint: true },
+    },
+    {
+      name: "image_save",
+      title: "Save a found image into the project",
+      description: "Download an image_search result into the user's project folder (default deck/images) and add its credit line to CREDITS.md there. Returns the file path and the credit to show.",
+      inputSchema: {
+        type: "object", additionalProperties: false,
+        properties: {
+          id: { type: "string", description: "An image_search result id." },
+          url: { type: "string", description: "Instead of id: an https image url you have the right to use." },
+          credit: { type: "string", description: "With url: its credit line." },
+          to: { type: "string", description: "Folder inside the project. Default: deck/images" },
+          name: { type: "string", description: "File name without extension." },
+        },
+      },
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     },
     {
       name: "template_copy",
@@ -196,6 +228,25 @@ export async function callTool(name, args, ctx) {
 
   if (name === "inspiration_save") return saveInspiration(args, ctx);
   if (name === "template_copy") return copyTemplate(args, ctx);
+
+  if (name === "image_search") {
+    ctx.imageCache ||= new Map();
+    const r = await imageSearch(args, ctx.imageCache);
+    const lines = r.results.map((x) => `- ${x.id} · ${x.title} · ${x.width}×${x.height} · ${x.license} · ${x.source}${x.notes ? ` · ${x.notes}` : ""}\n  Credit: ${x.credit}`);
+    const head = r.results.length ? `${r.results.length} free-to-use images for "${r.q}":` : `No free-to-use images found for "${r.q}". Try plainer words, or kind any.`;
+    const tail = r.results.length ? "Next: image_save with an id puts the file in the project and records its credit. Show the credit on the slide or in its speaker notes." : "";
+    const content = [text([head, ...lines, r.errors.length ? `(Some sources failed: ${r.errors.join("; ")})` : "", tail].filter(Boolean).join("\n"))];
+    for (const t of r.thumbs) { content.push(text(t.id)); content.push({ type: "image", data: t.data, mimeType: t.mimeType }); }
+    return { content, structuredContent: { q: r.q, kind: r.kind, results: r.results, errors: r.errors } };
+  }
+
+  if (name === "image_save") {
+    ctx.imageCache ||= new Map();
+    try {
+      const s = await imageSave(args, ctx.imageCache, ctx.projectDir);
+      return { content: [text(`Saved ${s.file} (${Math.round(s.bytes / 1024)} KB). Credit: ${s.credit}${s.notes ? `\nNote: ${s.notes}.` : ""}`)], structuredContent: s };
+    } catch (e) { return err(e.message); }
+  }
 
   if (name === "deckspec_guide") {
     if (args.topic === "status") { const s = ctx.status(); return { content: [text(JSON.stringify(s))], structuredContent: s }; }
