@@ -16,6 +16,7 @@ Each run: a fresh Haiku 5.5 agent (medium effort) with only deckspec loaded buil
 | L7 re-run | 0.7.2 | 3 | 3 | 2.5 | 3 | pass, varied forms | confirms the rhythm fix |
 | L8 re-run | 0.7.2 | 3 | 3 | 2.5 | 3 | pass, varied forms | confirms the fixes |
 | L9 thin source: 10 slides asked of a 5,800-character stub | 0.7.3 | 3 | 3 | 3 | 3 | pass: nothing invented, every section of the stub used, the ask left as a placeholder; chose Expedition and six credited photos of the bird | one photo used twice: "each photo once" added to review |
+| L11 strict training brief: 14 slides, at most 25 words each, quiz | 0.7.5 | 3 | 3 | 2 | 3 | pass: every slide within 25 words (checked with deck_check word counts), three questions with answers on their own slides, detail in the notes; slides look empty at full-text type size | word counts in deck_check (T003, kb-qa C235); review: set few words larger or let a picture carry the slide |
 | L10 dense data for phones, /slides | 0.7.3 | 3 | 3 | 2.5 | 3 | pass: portrait 1080x1920 deck, seven chart_draw charts from zero, own arithmetic labelled as such | none needed |
 
 Scores 0 to 3 per `RUBRIC.md`. Run folders (transcripts, decks, FEEDBACK.md) are kept outside the repository.

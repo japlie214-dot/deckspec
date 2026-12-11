@@ -9,6 +9,7 @@
 - `inspiration_search` shows each fit's look (fonts, accent, ground), argument and templates.
 - New `image_search` and `image_save`: free-to-use photos and logos from Wikimedia Commons and Openverse, with licence, credit line and thumbnails; saving records the credit in `CREDITS.md`.
 - New `chart_draw`: values in, a /slides chart out, drawn to scale with labels as text and the data kept for PowerPoint conversion.
+- `deck_check` also names pictures used on more than one slide and counts the words each slide shows, with an optional word budget (tickets T002 and T003, both passed kb-qa).
 - New `deck_render` (every slide as an image: PowerPoint or LibreOffice for .pptx, a headless browser for `/slides` and HTML) and `deck_check` (the titles alone, missing notes, and every figure on the slides traced to the source).
 - New guide topics `arguments` (pyramid, narrative, instructional, showcase, briefing; each Inspiration names its own) and `review` (fix always, fix when clearly bad, never touch), adapted from ppt-master (MIT). The workflow ends in render and check.
 - Server instructions and skill description lead with why to start with deckspec; field tests showed agents skipped it otherwise.
