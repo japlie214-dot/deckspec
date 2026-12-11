@@ -19,7 +19,7 @@ from lxml import etree
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
-from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_MARKER_STYLE
+from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_MARKER_STYLE, XL_TICK_LABEL_POSITION
 from pptx.enum.dml import MSO_LINE_DASH_STYLE, MSO_THEME_COLOR
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
@@ -247,6 +247,7 @@ def quiet_axes(chart, pal, spec, show_values=True):
     cat.has_major_gridlines = False
     cat.format.line.color.rgb = rgb(pal["rule"])
     cat.tick_labels.font.size = Pt(12)
+    cat.tick_label_position = XL_TICK_LABEL_POSITION.LOW  # at the bottom even when values go below zero
     y = spec.get("y", {})
     val.has_major_gridlines = bool(y.get("gridlines"))
     if val.has_major_gridlines:
@@ -261,8 +262,13 @@ def quiet_axes(chart, pal, spec, show_values=True):
     if y.get("gridlines"):
         g = y["gridlines"]
         val.major_unit = (g[0] - y.get("min", 0)) if len(g) == 1 else g[1] - g[0]
-    if spec.get("numberFormat"):
-        val.tick_labels.number_format = spec["numberFormat"].replace("0.0", "0")
+    if spec.get("numberFormat") or spec.get("suffix") or spec.get("prefix"):
+        nf = (spec.get("numberFormat") or "0").replace("0.0", "0")
+        if spec.get("suffix") and "%" not in nf:
+            nf = nf + '"' + spec["suffix"] + '"'
+        if spec.get("prefix"):
+            nf = '"' + spec["prefix"] + '"' + nf
+        val.tick_labels.number_format = nf
         val.tick_labels.number_format_is_linked = False
 
 
@@ -303,7 +309,8 @@ def add_chart(slide, it, pal, body_font):
     chart.font.size = Pt(12)
     chart.font.color.rgb = rgb(muted)
     chart.has_title = False
-    chart.has_legend = kind != "waterfall" and len(spec.get("series", [])) > 1
+    # lines are named at their ends instead of in a legend
+    chart.has_legend = kind not in ("waterfall", "line") and len(spec.get("series", [])) > 1
     if chart.has_legend:
         chart.legend.include_in_layout = False
 
@@ -333,6 +340,8 @@ def add_chart(slide, it, pal, body_font):
                     last = i == n - 1
                     label(pt, fmt(spec["series"][si]["values"][i], spec), 16 if last else 14, mc if last else ink, last,
                           XL_LABEL_POSITION.BELOW if hot else XL_LABEL_POSITION.ABOVE)
+            if len(spec["series"]) > 1 and (n - 1) not in spec.get("labels", []):
+                label(s.points[n - 1], spec["series"][si]["name"], 14, col, True, XL_LABEL_POSITION.RIGHT)
     elif kind == "waterfall":
         quiet_axes(chart, pal, spec, show_values=False)
         chart.plots[0].gap_width = 50

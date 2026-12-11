@@ -1,0 +1,20 @@
+{
+  "schema": 3,
+  "id": "atlas",
+  "name": "Atlas",
+  "tags": ["science explainer", "public talk", "public consultation", "museum", "science cafe", "classroom", "students", "curious adults", "non-experts", "how it works", "infrastructure", "energy", "environment", "presented live", "light slides", "diagrams", "cutaway", "cycle", "scale analogy", "friendly", "clear", "visual", "instructional argument"],
+  "density": "sparse",
+  "argument": "instructional",
+  "featured": ["scale", "how-it-works", "cycle", "tide-chart"],
+  "theme": { "name": "Atlas", "heading": "Trebuchet MS", "body": "Arial", "ground": "F3F6F8",
+    "colors": { "dk1": "14213D", "lt1": "F3F6F8", "dk2": "3A7CA5", "lt2": "BFD7E6", "accent1": "E4572E", "accent2": "9AA4B1", "accent3": "5B6577" } },
+  "slides": [
+    { "id": "cover", "kind": "cover", "title": "How the tide at Port Avel could light 40,000 homes", "lesson": "The cover asks the audience's own question (how could the tide light our homes?) and draws the subject, so curiosity starts before the first word." },
+    { "id": "scale", "kind": "scale analogy", "title": "The lagoon wall would be twice as long as a big airport's runway", "lesson": "A number nobody can picture is set beside things everybody has seen, on one scale, so the size is felt rather than read." },
+    { "id": "how-it-works", "kind": "annotated cutaway", "title": "At high tide the sea stands 4 m above the lagoon, and that drop turns the turbines", "lesson": "One cutaway explains the mechanism: the parts are labelled where they are, the one quantity that matters is marked in the accent, and the words beside it only narrate the picture." },
+    { "id": "cycle", "kind": "cycle diagram", "title": "Each tide turns the turbines twice, coming in and going out", "lesson": "A process that repeats is drawn as a ring, not a list: the eye goes round with the tide, and the stages that make power are the accent." },
+    { "id": "tide-chart", "kind": "line chart", "title": "The power comes on a timetable: the gap between the two lines is the drop", "lesson": "The chart's title tells the audience how to read it (the gap is the power), and the lines are labelled at their ends instead of with a legend." },
+    { "id": "fish", "kind": "known and unknown", "title": "What we know about fish, and what we are still measuring", "lesson": "Honest uncertainty earns trust: what the evidence shows beside what it cannot yet show, the open questions in the accent." },
+    { "id": "timeline", "kind": "timeline", "title": "If consent comes next year, the lagoon could make power by 2032", "lesson": "A timeline that marks 'you are here' turns a schedule into the audience's place in the story." }
+  ]
+}

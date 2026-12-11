@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>atlas</title>
+<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
+
+<style>
+html{background:#7A7F87}
+body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
+body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
+body > section *{box-sizing:border-box;margin:0}
+body > section aside{display:none}
+body > section div{position:relative}
+</style>
+<style>
+/* Atlas: the science explainer for a curious public.
+   Pictures carry the explanation and words label them: a scale analogy, an annotated cutaway, a cycle, one honest chart.
+   Sea blue is the subject (the water itself, wherever it appears); vermilion is the pointer (what to look at now).
+   Trebuchet MS titles (friendly, humanist), Arial labels (plain, compact). */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F3F6F8;--ink:#14213D;--muted:#5B6577;--rule:#D3DAE2;--sea:#3A7CA5;--sea-light:#BFD7E6;--wall:#9AA4B1;
+  --accent:#E4572E;--navy:#14213D;--font-display:'Trebuchet MS', Arial, sans-serif;--font-body:Arial, Helvetica, sans-serif}
+section{padding:128px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:30px;line-height:1.45}
+h1,h2{font-family:var(--font-display);font-weight:700;font-size:60px;line-height:1.12;max-width:1560px}
+.body{flex:1;display:flex;gap:80px;margin-top:56px;min-height:0;align-items:center}
+.footer{position:absolute;left:128px;right:128px;bottom:56px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted)}
+.lead{font-size:34px;line-height:1.4;max-width:520px}
+.lead b{color:var(--accent)}
+.side{width:480px;flex:none;display:flex;flex-direction:column;gap:28px}
+.side p{font-size:28px}
+.side .key{font-family:var(--font-display);font-size:40px;line-height:1.15;color:var(--accent);font-weight:700}
+/* cover: the subject drawn, the title over calm water */
+.cover{background:var(--navy);color:#FFFFFF;justify-content:flex-end;padding-bottom:300px}
+.cover h1{font-size:100px;line-height:1.04;max-width:1400px}
+.cover .meta{margin-top:36px;font-size:30px;color:#A9C4D8}
+.cover .sea{position:absolute;left:0;right:0;bottom:0;height:240px}
+/* charts and diagrams: svg for the marks, labels as text pinned over it */
+.chart{position:relative;flex:none}
+.chart svg{position:absolute;left:0;top:0}
+.chart p{position:absolute;font-size:26px;line-height:34px;color:var(--muted);white-space:nowrap}
+.chart .c{text-align:center}
+.chart .r{text-align:right}
+.chart .lab{color:var(--ink);font-weight:700}
+.chart .ev{color:var(--accent);font-weight:700;font-size:30px;line-height:38px}
+.chart .on-sea{color:#FFFFFF;font-weight:700}
+/* evidence in two honest columns */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:72px;width:100%;align-self:stretch;margin-top:8px}
+.col h3{font-family:var(--font-display);font-size:36px;padding-bottom:20px;border-bottom:4px solid var(--sea);margin-bottom:12px}
+.col.open h3{border-bottom-color:var(--accent)}
+.col li{list-style:none;padding:18px 0;border-bottom:1px solid var(--rule);font-size:28px}
+.col li b{font-weight:700}
+/* timeline */
+.tl{position:relative;width:100%;height:420px;align-self:center}
+.tl .line{position:absolute;left:0;right:0;top:120px;height:6px;background:var(--rule)}
+.tl .done{position:absolute;left:0;width:25%;top:120px;height:6px;background:var(--sea)}
+.tl .m{position:absolute;top:96px;width:340px}
+.tl .dot{width:54px;height:54px;border-radius:50%;background:var(--bg);border:6px solid var(--sea);margin-bottom:28px}
+.tl .m.now .dot{background:var(--accent);border-color:var(--accent)}
+.tl .m b{display:block;font-family:var(--font-display);font-size:40px;line-height:1.1;margin-bottom:10px}
+.tl .m span{font-size:26px;color:var(--muted);display:block;max-width:300px}
+.tl .m.now b{color:var(--accent)}
+
+</style>
+</head>
+<body>
+<section class="cover" id="cover">
+  <h1>How the tide at Port Avel could light 40,000 homes</h1>
+  <p class="meta">A public evening on the proposed tidal lagoon · Port Avel Library · May 2027 (fictional)</p>
+  <svg class="sea" width="1920" height="240" viewBox="0 0 1920 240" aria-label="Drawn sea"><path d="M0 70 C160 30 320 30 480 70 S800 110 960 70 1280 30 1440 70 1760 110 1920 70 V240 H0Z" fill="#3A7CA5"/><path d="M0 130 C160 95 320 95 480 130 S800 165 960 130 1280 95 1440 130 1760 165 1920 130 V240 H0Z" fill="#2E6A8F"/></svg>
+<aside>Thank you for coming. Tonight is about one idea: the tide that comes into Port Avel twice a day could power about forty thousand homes. We'll see how, how big it is, and what we don't know yet.
+
+Evidence: the evening's question · Source: Port Avel Tidal Lagoon proposal, 2027 (fictional)</aside>
+</section>
+
+<section id="scale">
+  <h2>The lagoon wall would be twice as long as a big airport's runway</h2>
+  <div class="body">
+    <div class="chart" style="width:1180px;height:520px" data-chart='{"type":"bar","categories":["A football pitch","A long airport runway","The lagoon wall"],"series":[{"name":"Length","values":[0.1,3,6.3],"color":"data"}],"highlight":[2],"numberFormat":"0.0","suffix":" km","gap":60}'>
+      <svg width="1180" height="520" viewBox="0 0 1180 520" aria-label="Lengths compared: football pitch 0.1 km, airport runway 3 km, lagoon wall 6.3 km">
+        <rect x="400" y="50" width="11" height="96" fill="#9AA4B1"/>
+        <rect x="400" y="212" width="333" height="96" fill="#9AA4B1"/>
+        <rect x="400" y="374" width="700" height="96" fill="#E4572E"/>
+      </svg>
+      <p class="r lab" style="left:0;top:81px;width:370px">A football pitch</p>
+      <p class="r lab" style="left:0;top:243px;width:370px">A long airport runway</p>
+      <p class="r lab" style="left:0;top:405px;width:370px">The lagoon wall</p>
+      <p style="left:428px;top:81px">0.1 km</p>
+      <p style="left:752px;top:243px">3 km</p>
+      <p class="ev" style="left:920px;top:403px;color:#FFFFFF">6.3 km</p>
+    </div>
+    <div class="side">
+      <p class="key">63 pitches end to end</p>
+      <p>Nobody can picture 6.3 kilometres. Everyone has stood on a football pitch, and many have taxied down a runway.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Lengths in kilometres · Source: lagoon proposal, 2027 (fictional)</span><span>2</span></div>
+<aside>Six point three kilometres is hard to picture, so here it is against things you know. A football pitch is a sliver. A long runway is about three kilometres. The wall would be more than twice that: sixty-three pitches end to end.
+
+Evidence: lengths compared on one scale, the wall in vermilion · Source: lagoon proposal, 2027 (fictional)</aside>
+</section>
+
+<section id="how-it-works">
+  <h2>At high tide the sea stands 4 m above the lagoon, and that drop turns the turbines</h2>
+  <div class="body">
+    <div class="chart" style="width:1240px;height:560px">
+      <svg width="1240" height="560" viewBox="0 0 1240 560" aria-label="Cutaway: the sea on the left is 4 metres higher than the lagoon on the right; water flows through a turbine in the wall between them">
+        <rect x="0" y="520" width="1240" height="40" fill="#D9CDB4"/>
+        <rect x="0" y="150" width="575" height="370" fill="#3A7CA5"/>
+        <rect x="665" y="330" width="575" height="190" fill="#3A7CA5"/>
+        <path d="M560 520 L600 110 L640 110 L680 520 Z" fill="#9AA4B1"/>
+        <rect x="566" y="420" width="108" height="64" fill="#5B6577"/>
+        <circle cx="620" cy="452" r="26" fill="#E4572E"/>
+        <path d="M460 452 H770" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 18"/>
+        <path d="M754 434 L780 452 L754 470" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="575" y1="150" x2="1210" y2="150" stroke="#3A7CA5" stroke-width="3" stroke-dasharray="8 10"/>
+        <line x1="1190" y1="160" x2="1190" y2="320" stroke="#E4572E" stroke-width="5"/>
+        <path d="M1176 176 L1190 156 L1204 176 M1176 304 L1190 324 L1204 304" fill="none" stroke="#E4572E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p class="on-sea" style="left:40px;top:190px">Sea at high tide</p>
+      <p class="on-sea" style="left:870px;top:370px">Lagoon</p>
+      <p class="c lab" style="left:520px;top:58px;width:200px">Wall</p>
+      <p class="ev r" style="left:960px;top:220px;width:210px">4 m drop</p>
+      <p class="on-sea" style="left:40px;top:470px;font-weight:400">Water rushes through the turbine</p>
+    </div>
+    <div class="side">
+      <p class="lead">The wall holds the tide back for a few hours. When the sea is <b>4 m higher</b> than the lagoon, gates open and the falling water spins the turbines.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Not to scale · Source: lagoon proposal, 2027 (fictional)</span><span>3</span></div>
+<aside>This is the whole idea in one picture. The wall lets the sea rise outside while the lagoon stays low. When there's a four metre difference, gates open and the water rushes through the turbines in the wall, the same way water drives a mill wheel.
+
+Evidence: cutaway of sea, wall, turbine and lagoon, the drop marked in vermilion · Source: lagoon proposal, 2027 (fictional)</aside>
+</section>
+
+<section id="cycle">
+  <h2>Each tide turns the turbines twice, coming in and going out</h2>
+  <div class="body" style="justify-content:center">
+    <div class="chart" style="width:1400px;height:640px">
+      <svg width="1400" height="640" viewBox="0 0 1400 640" aria-label="A cycle of four stages around a ring; stages two and four make power">
+        <circle cx="700" cy="320" r="210" fill="none" stroke="#BFD7E6" stroke-width="14"/>
+        <path d="M865 471 L839 478 L846 452" fill="none" stroke="#3A7CA5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M549 485 L542 459 L568 466" fill="none" stroke="#3A7CA5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M535 169 L561 162 L554 188" fill="none" stroke="#3A7CA5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M851 155 L858 181 L832 174" fill="none" stroke="#3A7CA5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="700" cy="110" r="22" fill="#3A7CA5"/>
+        <circle cx="910" cy="320" r="26" fill="#E4572E"/>
+        <circle cx="700" cy="530" r="22" fill="#3A7CA5"/>
+        <circle cx="490" cy="320" r="26" fill="#E4572E"/>
+      </svg>
+      <p class="c" style="left:450px;top:20px;width:500px"><b style="color:#14213D">1 · Tide comes in.</b> Gates shut; the lagoon waits</p>
+      <p style="left:960px;top:286px;white-space:normal;width:420px"><b class="ev" style="position:static;font-size:28px">2 · Power.</b> Gates open; the sea pours in</p>
+      <p class="c" style="left:450px;top:572px;width:500px"><b style="color:#14213D">3 · Tide goes out.</b> Gates shut; the lagoon holds</p>
+      <p class="r" style="left:20px;top:286px;white-space:normal;width:420px"><b class="ev" style="position:static;font-size:28px">4 · Power.</b> Gates open; the lagoon pours out</p>
+      <p class="c lab" style="left:550px;top:286px;width:300px">Two tides a day</p>
+    </div>
+  </div>
+  <div class="footer"><span>Source: lagoon proposal, 2027 (fictional)</span><span>4</span></div>
+<aside>The clever part is that it works both ways. As the tide comes in, the gates stay shut until the sea is high enough, then the water pours in through the turbines. As the tide goes out, the lagoon holds its water, then pours out. Two tides a day means four bursts of power.
+
+Evidence: the four-stage cycle, the two power stages in vermilion · Source: lagoon proposal, 2027 (fictional)</aside>
+</section>
+
+<section id="tide-chart">
+  <h2>The power comes on a timetable: the gap between the two lines is the drop</h2>
+  <div class="body">
+    <div class="chart" style="width:1180px;height:540px" data-chart='{"type":"line","categories":["00:00","02:00","04:00","06:00","08:00","10:00","12:00","14:00","16:00","18:00","20:00","22:00","24:00"],"series":[{"name":"Sea","values":[3.5,1.9,-1.5,-3.5,-2.1,1.2,3.4,2.4,-0.9,-3.3,-2.7,0.5,3.2],"color":"#3A7CA5"},{"name":"Lagoon","values":[0,1.5,1.6,0.2,-1.4,-1.7,-0.4,1.3,1.7,0.5,-1.2,-1.8,-0.7],"color":"accent"}],"y":{"min":-4,"max":4,"gridlines":[0]},"numberFormat":"0","suffix":" m"}'>
+<svg width="1180" height="540" viewBox="0 0 1180 540" aria-label="Sea and lagoon water levels over 24 hours: the sea swings 3.5 m above and below average, the lagoon follows later and less">
+<line x1="90" y1="250" x2="1020" y2="250" stroke="#D3DAE2" stroke-width="2" stroke-dasharray="6 8"/>
+<polyline fill="none" stroke="#3A7CA5" stroke-width="6" stroke-linejoin="round" points="90,68 168,151 245,328 323,432 400,359 478,188 555,73 633,125 710,297 788,422 865,390 943,224 1020,84"/>
+<polyline fill="none" stroke="#E4572E" stroke-width="6" stroke-linejoin="round" points="90,250 168,172 245,167 323,240 400,323 478,338 555,271 633,182 710,162 788,224 865,312 943,344 1020,286"/>
+</svg>
+<p class="r" style="left:0;top:25px;width:70px">4 m</p>
+<p class="r" style="left:0;top:233px;width:70px">0 m</p>
+<p class="r" style="left:0;top:441px;width:70px">−4 m</p>
+<p class="c" style="left:30px;top:500px;width:120px">00:00</p>
+<p class="c" style="left:263px;top:500px;width:120px">06:00</p>
+<p class="c" style="left:495px;top:500px;width:120px">12:00</p>
+<p class="c" style="left:728px;top:500px;width:120px">18:00</p>
+<p class="c" style="left:960px;top:500px;width:120px">24:00</p>
+<p class="lab" style="left:1040px;top:67px;color:#3A7CA5">Sea</p>
+<p class="ev" style="left:1040px;top:267px">Lagoon</p>
+</div>
+    <div class="side">
+      <p class="key">Known years ahead</p>
+      <p>Tides follow the Moon, so every burst of power can be forecast to the minute, unlike wind or sun.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Modelled water level over one day, metres from average · Source: lagoon proposal, 2027 (fictional)</span><span>5</span></div>
+<aside>Here is a day of water levels. The blue line is the sea, swinging three and a half metres above and below average. The vermilion line is the lagoon, which follows later and less. Wherever the gap between them is big, the turbines run. And because tides follow the Moon, this chart can be drawn for any day, years ahead.
+
+Evidence: modelled sea and lagoon levels over 24 hours · Source: lagoon proposal, 2027 (fictional)</aside>
+</section>
+
+<section id="fish">
+  <h2>What we know about fish, and what we are still measuring</h2>
+  <div class="body" style="align-items:stretch">
+    <div class="cols">
+      <div class="col"><h3>What the studies show</h3><ul>
+        <li><b>Slow turbines:</b> the blades turn about 50 times a minute, slower than a ship's propeller</li>
+        <li><b>Fish passes:</b> two open channels in the wall stay open at every tide</li>
+        <li><b>Salmon:</b> a two-year tagging study found most fish went round the wall, not through it</li>
+      </ul></div>
+      <div class="col open"><h3>Still being measured</h3><ul>
+        <li><b>Eels</b> migrate at night and were too few to count in the study</li>
+        <li><b>Mud and sand</b> may build up inside the lagoon over decades</li>
+        <li><b>Wading birds</b> could lose feeding ground at low tide</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="footer"><span>Source: environmental statement, 2026 (fictional)</span><span>6</span></div>
+<aside>The question we get most is about fish. Here is what the studies show, and, just as important, what they can't tell us yet. The open questions are in vermilion on purpose: they are what the next stage of monitoring is for.
+
+Evidence: findings and open questions, side by side · Source: environmental statement, 2026 (fictional)</aside>
+</section>
+
+<section id="timeline">
+  <h2>If consent comes next year, the lagoon could make power by 2032</h2>
+  <div class="body">
+    <div class="tl">
+      <div class="line"></div><div class="done"></div>
+      <div class="m" style="left:0"><div class="dot"></div><b>2026</b><span>Surveys and environmental studies done</span></div>
+      <div class="m now" style="left:24%"><div class="dot"></div><b>2027</b><span>Public consultation: tonight is part of it</span></div>
+      <div class="m" style="left:50%"><div class="dot"></div><b>2028</b><span>Decision on consent</span></div>
+      <div class="m" style="left:76%"><div class="dot"></div><b>2032</b><span>Wall built, first power</span></div>
+    </div>
+  </div>
+  <div class="footer"><span>Source: lagoon proposal, 2027 (fictional)</span><span>7</span></div>
+<aside>Where are we now? The studies are done. We are here, in the consultation, and what you say tonight goes into it. A decision on consent is due next year, and if it's yes, the wall takes about four years to build.
+
+Evidence: the four milestones, today in vermilion · Source: lagoon proposal, 2027 (fictional)</aside>
+</section>
+</body>
+</html>
