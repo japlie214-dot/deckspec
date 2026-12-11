@@ -2,10 +2,11 @@
 // Claude reads `content`: short text plus images, written for an agent. The web app reads `structuredContent`:
 // the same answer as data, with URLs and a tag cloud an agent doesn't need.
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { isAbsolute, join, relative, resolve } from "node:path";
+import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { imageSave, imageSearch } from "./images.mjs";
 import { readDeck, readSource, traceFigures } from "./deckread.mjs";
 import { renderDeck } from "./render.mjs";
+import { inProject } from "./paths.mjs";
 
 const png = (path) => ({ type: "image", data: readFileSync(path).toString("base64"), mimeType: "image/png" });
 const text = (t) => ({ type: "text", text: t });
@@ -183,11 +184,23 @@ The talk track comes first. Missing figures stay as [placeholders] and are liste
 
 // Google Fonts the /slides templates load -> the Office font PowerPoint templates use (same widths where noted).
 const OFFICE = { Caladea: "Cambria", Carlito: "Calibri", Arimo: "Arial", Tinos: "Times New Roman", Cousine: "Courier New", "Archivo Black": "Arial Black", "Barlow Semi Condensed": "Bahnschrift", "Open Sans": "Segoe UI" };
+// The template's type scale in both units: /slides is 1920 px wide, PowerPoint 960 pt, so pt = px / 2.
+function typeScale(item) {
+  try {
+    const css = readFileSync(join(item.templates.slides, "deck.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const size = (sel) => { const m = css.match(new RegExp("(^|\\})\\s*" + sel.replace(/[.]/g, "\\.") + "\\s*\\{[^}]*?font-size:\\s*(\\d+)px")); return m ? +m[2] : null; };
+    const first = (...sels) => sels.map(size).find(Boolean);
+    const rows = [["cover title", first(".cover .title", ".cover h1", ".cover h2")], ["slide title", first(".title", "h2", "h1")], ["body text", first("section", "p", "body")]].filter(([, v]) => v);
+    if (!rows.length) return "";
+    return `\nScale: ${rows.map(([k, v]) => `${k} ${v / 2} pt in PowerPoint (${v} px in /slides)`).join(", ")}. Nothing below 12 pt (24 px). Long titles: cut words before shrinking type.`;
+  } catch { return ""; }
+}
+
 function typeLine(item) {
   const th = item.theme;
   if (!th?.heading) return "";
   const pair = (f) => (OFFICE[f] ? `${OFFICE[f]} in PowerPoint, ${f} in /slides and HTML` : `${f} everywhere`);
-  return `## Type\nTitles: ${pair(th.heading)}. Text: ${pair(th.body || th.heading)}. The pptx template's theme already sets the PowerPoint fonts; a python-pptx or pptxgenjs build should name those, not the web ones.`;
+  return `## Type\nTitles: ${pair(th.heading)}. Text: ${pair(th.body || th.heading)}. The pptx template's theme already sets the PowerPoint fonts; a python-pptx or pptxgenjs build should name those, not the web ones.${typeScale(item)}`;
 }
 
 const ref = (r) => `${r.name} (id ${r.id}${r.source === "project" ? ", your library" : ""})`;
@@ -276,9 +289,9 @@ export async function callTool(name, args, ctx) {
     try {
       const base = resolve(ctx.projectDir || process.cwd());
       const deck = isAbsolute(args.deck) ? args.deck : resolve(base, args.deck);
-      const out = resolve(base, args.to || "deck-render");
+      const out = inProject(base, args.to, "deck-render");
       const rel = relative(base, out);
-      if (!rel || rel.startsWith("..") || isAbsolute(rel)) return err(`"${args.to}" must be a folder inside the project folder ${base}.`);
+      if (!rel || rel.startsWith("..") || isAbsolute(rel)) return err(`"${args.to}" must be a folder inside the project folder ${base}, other than the project folder itself.`);
       const r = await renderDeck(deck, out, { width: args.width || 960 });
       const show = new Set(args.slides?.length ? args.slides : r.files.map((_, i) => i + 1).slice(0, 16));
       const content = [text(`${r.files.length} slides rendered with ${r.via} into ${out}. Look at each one now: does it prove its title, does anything overflow, collide or go unread? (deckspec_guide review)`)];
@@ -294,7 +307,7 @@ export async function callTool(name, args, ctx) {
       const trace = args.source ? traceFigures(slides, readSource(at(args.source))) : null;
       const noNotes = slides.filter((s) => !s.notes.trim()).map((s) => s.n);
       const lines = [`${slides.length} slides in ${args.deck}.`, "", "Titles alone (read them in order: they should make the whole argument):"];
-      for (const s of slides) lines.push(`${s.n}. ${s.title || "(no title)"}${s.titleIsPlaceholder ? "" : " [not in a title placeholder]"}${s.charts ? ` · ${s.charts} chart` : ""}${s.pictures ? ` · ${s.pictures} picture` : ""}`);
+      for (const s of slides) lines.push(`${s.n}. ${s.title || "(no title)"}${s.titleIsPlaceholder ? "" : s.title ? " [first text: the slide has no heading]" : ""}${s.charts ? ` · ${s.charts} chart` : ""}${s.pictures ? ` · ${s.pictures} picture` : ""}`);
       lines.push("", noNotes.length ? `No speaker notes on slide ${noNotes.join(", ")}.` : "Every slide has speaker notes.");
       if (trace) {
         const flagged = trace.filter((r) => r.missing.length);
@@ -345,6 +358,20 @@ export async function callTool(name, args, ctx) {
   return err(`Unknown tool ${name}.`);
 }
 
+// What each slide file is built from: its kind and the deck.css classes it uses, so an agent can write new slides without reading every sample.
+function slideBlocks(project, item) {
+  try {
+    const deck = JSON.parse(readFileSync(join(project, "deck.json"), "utf8"));
+    const lines = deck.order.map((id) => {
+      const html = readFileSync(join(project, "slides", `${id}.html`), "utf8").replace(/<aside[\s\S]*?<\/aside>/gi, "");
+      const classes = [...new Set([...html.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/)))].slice(0, 12);
+      const kind = item.slides.find((x) => x.id === id)?.kind || "";
+      return `- slides/${id}.html${kind ? ` (${kind})` : ""}: ${classes.map((c) => "." + c).join(" ")}`;
+    });
+    return `\n\nBuilding blocks (copy a file to make another slide of that kind; every class is styled in deck.css):\n${lines.join("\n")}\nEvery slide is one <section id> with its speaker notes in an <aside>. To start from a clean skeleton, keep the files whose kinds you need and replace all their text.`;
+  } catch { return ""; }
+}
+
 function copyTemplate(a, ctx) {
   const item = ctx.engine.get(a.id, a.source);
   if (!item) return unknown(ctx.engine, a.id);
@@ -352,14 +379,15 @@ function copyTemplate(a, ctx) {
   const src = a.format === "pptx" ? t.pptx : a.format === "html" ? t.html : t.slides;
   if (!src) return err(`${item.name} has no ${a.format} template. It has: ${Object.entries({ pptx: t.pptx, slides: t.slides, html: t.html }).filter(([, v]) => v).map(([k]) => k).join(", ") || "none"}.`);
   const base = resolve(ctx.projectDir);
-  const dest = resolve(base, a.to || "deck");
+  const dest = inProject(base, a.to, "deck");
   const rel = relative(base, dest);
   if (rel.startsWith("..") || isAbsolute(rel)) return err(`"${a.to}" is outside the project folder ${base}. Give a folder inside it.`);
   mkdirSync(dest, { recursive: true });
   const written = [];
   if (a.format === "slides") {
-    const target = join(dest, "project");
-    if (existsSync(target)) return err(`${target} already exists. Pick another folder with to.`);
+    // to: "x/project" means that folder is the project; any other folder gets a project/ inside it
+    const target = basename(dest) === "project" ? dest : join(dest, "project");
+    if (existsSync(join(target, "deck.json"))) return err(`${target} already holds a deck. Pick another folder with to.`);
     cpSync(src, target, { recursive: true });
     written.push(target);
   } else {
@@ -373,7 +401,8 @@ function copyTemplate(a, ctx) {
     : a.format === "slides"
       ? "project/ holds deck.json, deck.css and slides/<id>.html. Rewrite the slides' content for your deck (keep deck.css's classes), update deck.json's title, order and sections, then publish or render it the /slides way."
       : "Open it in a browser to see the deck; reuse its CSS and markup in your builder.";
-  return { content: [text(`Copied ${item.name}'s ${a.format} template to ${written[0]}\n${how}`)], structuredContent: { copied: written, format: a.format, id: item.id } };
+  const blocks = a.format === "slides" ? slideBlocks(written[0], item) : "";
+  return { content: [text(`Copied ${item.name}'s ${a.format} template to ${written[0]}\n${how}${blocks}`)], structuredContent: { copied: written, format: a.format, id: item.id } };
 }
 
 async function saveInspiration(a, ctx) {

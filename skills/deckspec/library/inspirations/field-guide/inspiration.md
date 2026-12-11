@@ -11,6 +11,7 @@ Training that respects the learner. One skill at a time, real steps, a worked ex
 
 ## Design lessons
 - **Start with the goal, in the learner's words.** "By the end you can approve a routine invoice without asking anyone" is an outcome a learner can picture. Telling people where they are going lets them sort what they hear into what matters.
+- **Draw the process before you teach the steps.** A learner who can see the whole journey (supplier, you, manager, payment) knows why their part matters and where it ends. A flow reads left to right like a sentence; arrows carry the direction, so the boxes need only a name and one line. This works for any process: an invoice, a cell making sugar from light, a law passing parliament. Turn "A then B then C" in the source into boxes and arrows, and mark the learner's stop, or the stage the lesson is about, in the accent.
 - **Number only what is truly a sequence.** The five checks are numbered because the order matters (no point checking prices on an invoice with no PO). Numbering a list that isn't ordered teaches a false order.
 - **Worked example beside the rule.** The purchase order and the invoice side by side, the one wrong line singled out: learners see the mistake the rule exists to catch. Cognitive-load research is clear that novices learn more from studied examples than from rules alone.
 - **Ask before you tell (retrieval practice).** A question slide, then a separate answer slide with the reason. Pulling the answer out of memory makes it stick far better than reading it; the reason turns a rule into judgement.
@@ -19,7 +20,7 @@ Training that respects the learner. One skill at a time, real steps, a worked ex
 - **Ochre marks where to look now.** The step that matters, the wrong figure, the right answer. In teaching, the accent is a pointer.
 
 ## Adapting it
-- Keep: the outcome slide, real sequences numbered, one worked example, a question before its answer, a practice slide at the end.
+- Keep: the outcome slide, a drawn overview of any process, real sequences numbered, one worked example, a question before its answer, a practice slide at the end.
 - Change freely: the subject, the tint and accent hues, the number of steps.
 - Watch: more than one new idea per slide overloads novices; split it. Never put the answer on the question slide.
 

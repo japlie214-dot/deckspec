@@ -3,6 +3,7 @@
 // the search words go to those two services and nothing else is sent.
 import { appendFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { isAbsolute, join, relative, resolve } from "node:path";
+import { inProject } from "./paths.mjs";
 
 const UA = "deckspec/0.7 (+https://github.com/japlie214-dot/deckspec)";
 const strip = (h) => String(h || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
@@ -94,7 +95,7 @@ export async function imageSave({ id, url, credit: given, to = "deck/images", na
   const src = hit?.download_url || url;
   if (!src || !/^https:\/\//.test(src)) throw new Error("Give the id of an image_search result, or an https url with its credit.");
   const base = resolve(projectDir);
-  const dir = resolve(base, to);
+  const dir = inProject(base, to, "deck/images");
   const rel = relative(base, dir);
   if (rel.startsWith("..") || isAbsolute(rel)) throw new Error(`"${to}" is outside the project folder ${base}.`);
   const r = await fetch(src, { headers: { "user-agent": UA }, redirect: "follow", signal: AbortSignal.timeout(60000) });

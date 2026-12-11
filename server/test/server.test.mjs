@@ -151,14 +151,23 @@ test("deck_render shows every slide of a /slides project and a pptx, inside the 
   const lib = join(root, "skills", "deckspec", "library", "inspirations", "field-guide");
   const r = await call("deck_render", { deck: join(lib, "template", "project"), to: "render-html", slides: [1, 2] });
   const d = json(r);
-  assert.equal(d.files.length, 7, JSON.stringify(d));
+  assert.equal(d.files.length, 8, JSON.stringify(d));
   assert.equal(r.content.filter((c) => c.type === "image").length, 2);
   assert.ok(d.files.every((f) => existsSync(f) && f.startsWith(join(tmp, "project"))));
   assert.equal((await call("deck_render", { deck: join(lib, "template", "project"), to: "../outside" })).isError, true);
   if (process.platform === "win32" && !process.env.DECKSPEC_SKIP_POWERPOINT) {
     const p = await call("deck_render", { deck: join(lib, "template.pptx"), to: "render-pptx", slides: [1] });
-    if (!p.isError) assert.equal(json(p).files.length, 7);
+    if (!p.isError) assert.equal(json(p).files.length, 8);
   }
+});
+
+test("naming the project folder itself copies into it, not into a nested copy; type scale comes in pt and px", async () => {
+  const d = json(await call("template_copy", { id: "ledger", format: "pptx", to: "project" }));
+  assert.equal(d.copied[0], join(tmp, "project", "ledger-template.pptx"));
+  const s = json(await call("template_copy", { id: "ledger", format: "slides", to: "project/ledger-slides/project" }));
+  assert.equal(s.copied[0], join(tmp, "project", "ledger-slides", "project"));
+  const g = await call("inspiration_get", { id: "consulting-slate", images: false });
+  assert.match(g.content[0].text, /slide title 28 pt in PowerPoint \(56 px in \/slides\)/);
 });
 
 test("errors are answers, not crashes", async () => {

@@ -21,13 +21,17 @@
     "steps",
     "teaching",
     "worked example",
-    "instructional argument"
+    "instructional argument",
+    "diagrams",
+    "process",
+    "science lessons",
+    "students"
   ],
   "density": "medium",
   "argument": "instructional",
   "featured": [
     "cover",
-    "five-checks",
+    "invoice-journey",
     "worked-example",
     "check-yourself"
   ],
@@ -58,6 +62,12 @@
       "kind": "teaching",
       "title": "By the end you can approve a routine invoice without asking anyone",
       "lesson": "Learning goals written as things the learner will be able to do, not topics the trainer will cover."
+    },
+    {
+      "id": "invoice-journey",
+      "kind": "flow diagram",
+      "title": "Every invoice makes the same four-stop journey, and you are stop two",
+      "lesson": "A process the learner must picture is drawn, not listed: stops left to right like a sentence, arrows for the direction, and the learner's own stop in ochre so they see where they fit before learning their part."
     },
     {
       "id": "five-checks",

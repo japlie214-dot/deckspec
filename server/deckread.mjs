@@ -57,8 +57,10 @@ function readSections(htmls) {
   return htmls.map((h, i) => {
     const aside = (h.match(/<aside[^>]*>([\s\S]*?)<\/aside>/i) || [])[1] || "";
     const body = h.replace(/<aside[\s\S]*?<\/aside>/gi, "");
-    const t = (body.match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/i) || [])[1];
-    return { n: i + 1, title: t ? stripHtml(t) : "", titleIsPlaceholder: !!t, text: stripHtml(body), notes: stripHtml(aside), pictures: (body.match(/<img\b/gi) || []).length, charts: (body.match(/data-chart=|<svg\b/gi) || []).length };
+    const t = (body.match(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/i) || [])[1];
+    // a slide whose lead text is a question or a statement may have no heading: use its first line of text
+    const lead = t ? "" : stripHtml(body).split("\n").find((l) => l.trim().length > 3) || "";
+    return { n: i + 1, title: t ? stripHtml(t) : lead, titleIsPlaceholder: !!t, text: stripHtml(body), notes: stripHtml(aside), pictures: (body.match(/<img\b/gi) || []).length, charts: (body.match(/data-chart=|<svg\b/gi) || []).length };
   });
 }
 
