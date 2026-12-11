@@ -77,6 +77,13 @@
    "builder": "slides",
    "brief": "Turn article.md into a 6-slide data story for a newspaper's readers, who will swipe through it on their phones. Every number must be exact, and the charts must be honest. Build it as a /slides project in this folder.",
    "probes": "dense data, a small screen, honest charts, the /slides builder with chart_draw"
+  },
+  {
+   "id": "L11-strict-training",
+   "article": "Hand washing",
+   "builder": "slides",
+   "brief": "Build a 14-slide /slides training deck for newly hired hospital nurses on hand hygiene, from article.md. Hard rules: no slide may show more than 25 words on screen (put the detail in the speaker notes), include a three-question check-yourself quiz with answers on separate slides, and end with what the nurse does on their first shift. Build it in this folder.",
+   "probes": "a demanding brief with hard limits: word budget per slide, quiz structure, instructional argument, the notes carrying the detail"
   }
  ]
 }
