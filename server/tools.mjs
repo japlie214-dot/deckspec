@@ -280,7 +280,7 @@ export async function callTool(name, args, ctx) {
     const t = item.templates || {};
     const data = {
       id: item.id, source: item.source, name: item.name, summary: item.summary, believes: item.believes, shows: item.shows, lessons: item.lessons,
-      palette: item.palette, swatches: item.swatches, theme: item.theme, tags: item.tags, density: item.density, featured: item.featured, text: item.characterText,
+      palette: item.palette, swatches: item.swatches, theme: item.theme, tags: item.tags, density: item.density, argument: item.argument || null, featured: item.featured, text: item.characterText,
       slides: item.slides.map((s) => ({ id: s.id, title: s.title, kind: s.kind, lesson: s.lesson || null, image_url: s.image ? url(`slides/${s.id}.png`) : null })),
       templates: { pptx: t.pptx, html: t.html, slides_project: t.slides, pptx_url: t.pptx ? url("template.pptx") : null, html_url: t.html ? url("template.html") : null },
     };

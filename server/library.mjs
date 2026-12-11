@@ -91,7 +91,7 @@ export function loadLibrary(root, source) {
         name: tags.name || character.name,
         summary: tags.summary || character.summary,
         believes: character.believes, shows: character.shows.length ? character.shows : lessons, palette: character.palette, lessons,
-        swatches: tags.swatches || [],
+        swatches: tags.swatches?.length ? tags.swatches : themeSwatches(tags.theme),
         theme: tags.theme || null, argument: tags.argument || null,
         tags: (tags.tags || []).map(String), density: ["dense", "medium", "sparse"].includes(tags.density) ? tags.density : "medium",
         slides: slides.map((s) => ({ ...s, image: pngs.includes(`${s.id}.png`) ? join(slideDir, `${s.id}.png`) : null })),
@@ -107,3 +107,12 @@ export function loadLibrary(root, source) {
   return out;
 }
 
+
+const ROLE = { dk1: "ink", lt1: "ground", dk2: "deep", lt2: "light", accent1: "accent", accent2: "second", accent3: "third", accent4: "fourth" };
+/** Palette chips from a schema-3 theme when inspiration.json lists no swatches. */
+function themeSwatches(theme) {
+  const c = theme?.colors || {};
+  const out = Object.entries(ROLE).filter(([k]) => c[k]).map(([k, role]) => ({ role, hex: `#${String(c[k]).toUpperCase()}` }));
+  if (theme?.ground && !out.some((s) => s.hex === `#${theme.ground.toUpperCase()}`)) out.unshift({ role: "ground", hex: `#${theme.ground.toUpperCase()}` });
+  return out;
+}

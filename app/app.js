@@ -112,8 +112,19 @@ async function getItem(source, id) {
   if (!cache.has(k)) cache.set(k, (await mcp("inspiration_get", { id, source, images: false })).data);
   return cache.get(k);
 }
-function slideFigure(it, s, i) {
-  return `<figure><button type="button" class="shot" data-view="${it.source}/${it.id}" data-index="${i}" aria-label="Open slide ${i + 1}: ${esc(s.title)}"><img src="${esc(local(s.image_url))}" alt="" loading="lazy"></button><figcaption>${i + 1}. ${esc(s.title)} <span class="muted">· ${esc(s.kind)}</span></figcaption></figure>`;
+function slideFigure(it, s, i, withLesson) {
+  const star = it.featured?.includes(s.id) ? ' <span class="badge">featured</span>' : "";
+  return `<figure><button type="button" class="shot" data-view="${it.source}/${it.id}" data-index="${i}" aria-label="Open slide ${i + 1}: ${esc(s.title)}"><img src="${esc(local(s.image_url))}" alt="" loading="lazy"></button><figcaption>${i + 1}. ${esc(s.title)} <span class="muted">· ${esc(s.kind)}</span>${star}${withLesson && s.lesson ? `<span class="lesson">Why it works: ${esc(s.lesson)}</span>` : ""}</figcaption></figure>`;
+}
+function templatesCard(it) {
+  const t = it.templates || {};
+  if (!t.pptx && !t.slides_project && !t.html) return "";
+  const row = (fmt, label, href, path) => `<li><b>${label}</b>${href ? ` · <a href="${esc(local(href))}" download>download</a>` : ""} · <button type="button" class="btn ghost small" data-copy-template="${esc(it.source)}/${esc(it.id)}/${fmt}">Copy into project</button><br><code class="small">${esc(path)}</code></li>`;
+  return `<div class="card pad" style="margin-top:2rem"><h3>Templates</h3><p class="muted">Built by the builders' own rules. "Copy into project" runs the same <code>template_copy</code> tool Claude calls.</p><ul class="list">${[
+    t.pptx && row("pptx", "PowerPoint (.pptx)", t.pptx_url, t.pptx),
+    t.slides_project && row("slides", "/slides project", null, t.slides_project),
+    t.html && row("html", "HTML", t.html_url, t.html),
+  ].filter(Boolean).join("")}</ul><p class="small" data-copy-result></p></div>`;
 }
 function palette(it) {
   return `<ul class="palette" aria-label="Palette">${it.swatches.map((s) => `<li><span class="sw" style="background:${esc(s.hex)}"></span>${esc(s.role)}<br>${esc(s.hex)}</li>`).join("")}</ul><p class="muted small" style="margin-top:.6rem">${esc(it.palette)}</p>`;
@@ -122,14 +133,14 @@ async function inspirationView(source, id) {
   const it = await getItem(source, id);
   return `<p><a href="#/">← Find inspiration</a></p>
   <div class="look-head">
-    <div><p class="eyebrow">${esc(it.density)}${it.source === "project" ? " · your library" : ""}</p><h1>${esc(it.name)}</h1><p class="lede">${esc(it.summary)}</p>
+    <div><p class="eyebrow">${esc(it.density)}${it.argument ? ` · ${esc(it.argument)} argument` : ""}${it.source === "project" ? " · your library" : ""}</p><h1>${esc(it.name)}</h1><p class="lede">${esc(it.summary)}</p>
       <ul class="tags">${it.tags.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
     </div>
     <div>${palette(it)}</div>
   </div>
-  <div class="slide-grid">${it.slides.map((s, i) => slideFigure(it, s, i)).join("")}</div>
-  <div class="card pad" style="margin-top:2rem"><div class="two"><div><h3>What it believes</h3><ul class="list">${it.believes.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div><div><h3>How it shows</h3><ul class="list">${it.shows.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div></div>
-  <p class="muted" style="margin-top:1rem">${esc(it.how_to_use)}</p></div>`;
+  <div class="slide-grid">${it.slides.map((s, i) => slideFigure(it, s, i, true)).join("")}</div>
+  ${templatesCard(it)}
+  ${it.text ? `<article class="card pad prose" style="margin-top:2rem">${md(it.text.replace(/^# .*\n/, ""))}</article>` : `<div class="card pad" style="margin-top:2rem"><div class="two"><div><h3>What it believes</h3><ul class="list">${(it.believes || []).map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div><div><h3>How it shows</h3><ul class="list">${(it.shows || []).map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div></div></div>`}`;
 }
 
 async function compareView(a, b) {
@@ -142,7 +153,7 @@ async function compareView(a, b) {
 }
 
 /* ---------- guide, library, status ---------- */
-const TOPICS = [["workflow", "How Claude makes a deck"], ["speaker-notes", "Speaker notes"], ["storyline", "Storyline"], ["titles", "Action titles"], ["evidence", "Evidence"], ["principles", "Principles"], ["tells", "Tells (review only)"], ["curation", "Curation standard"]];
+const TOPICS = [["workflow", "How Claude makes a deck"], ["arguments", "Five ways to argue"], ["speaker-notes", "Speaker notes"], ["storyline", "Storyline"], ["titles", "Action titles"], ["evidence", "Evidence"], ["principles", "Principles"], ["review", "Reviewing rendered slides"], ["tells", "Tells (review only)"], ["curation", "Curation standard"]];
 async function guideView(topic = "workflow") {
   const { data } = await mcp("deckspec_guide", { topic });
   return `<div class="search-layout"><nav class="filters-side" aria-label="Guide topics"><ul class="toc">${TOPICS.map(([id, label]) => `<li><a href="#/guide/${id}"${id === topic ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}</ul></nav>
@@ -234,6 +245,13 @@ document.addEventListener("click", async (e) => {
   if (t.hasAttribute("data-clear")) { state.q = ""; save(); route(); return; }
   if (t.hasAttribute("data-compare-clear")) { state.compare = []; save(); route(); return; }
   if (t.dataset.view) { openViewer(t.dataset.view, Number(t.dataset.index)); return; }
+  if (t.dataset.copyTemplate) {
+    const [source, id, format] = t.dataset.copyTemplate.split('/');
+    const out = t.closest('.card').querySelector('[data-copy-result]');
+    try { const { data } = await mcp('template_copy', { id, source, format, to: 'deck' }); out.textContent = 'Copied to ' + data.copied[0]; }
+    catch (err) { out.textContent = err.message; }
+    return;
+  }
   if (t.id === "agent-open") { openAgent(); return; }
   if (t.type === "submit" && t.closest("form[data-save]")) saveForm(t.closest("form"));
 });
