@@ -9,7 +9,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { launch } from "./lib/browser.mjs";
 import { assembleHtml } from "../server/render.mjs";
@@ -68,9 +68,11 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       await convert(page, resolve(args[1]), resolve(out), { renders: !args.includes("--no-renders") });
       console.log(`wrote ${join(out, "template.pptx")}`);
     } else {
-      const ids = args.length ? args : readdirSync(library).filter((d) => existsSync(join(library, d, "template.html")));
-      for (const id of ids) {
-        const dir = join(library, id);
+      // --dir <inspiration folder> builds one Inspiration anywhere (a project or personal library); ids build built-ins.
+      const dirs = args[0] === "--dir" ? [resolve(args[1])]
+        : (args.length ? args : readdirSync(library).filter((d) => existsSync(join(library, d, "template.html")) || existsSync(join(library, d, "template", "project")))).map((id) => join(library, id));
+      for (const dir of dirs) {
+        const id = basename(dir);
         const meta = JSON.parse(readFileSync(join(dir, "inspiration.json"), "utf8"));
         if (existsSync(join(dir, "template", "project", "deck.json"))) assemble(join(dir, "template", "project"), join(dir, "template.html"));
         const slides = await convert(page, join(dir, "template.html"), dir, { title: meta.name || id, featured: meta.featured, theme: meta.theme });

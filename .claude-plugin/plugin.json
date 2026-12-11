@@ -1,8 +1,8 @@
 {
   "name": "deckspec",
   "displayName": "deckspec — curated deck inspiration",
-  "version": "0.6.0",
-  "description": "A curated library of deck Inspirations behind a search engine. Claude searches it by occasion, audience and how the deck will be seen, alongside /slides, /pptx or any slide builder.",
+  "version": "0.7.0",
+  "description": "Curated deck Inspirations that teach design and ship editable templates (.pptx and /slides), plus free image search and deck render and fact checks, for /slides, /pptx or any slide builder.",
   "author": {
     "name": "japlie214-dot",
     "url": "https://github.com/japlie214-dot"

@@ -1,16 +1,18 @@
 # deckspec
 
-**Curated deck inspiration for Claude.** deckspec is a library of excellent sample decks, called Inspirations, behind a search engine. Claude searches it while it builds your slides with whichever builder it uses, such as `/slides` or `/pptx`.
+**Curated deck inspiration for Claude, with templates that teach.** deckspec is a library of excellent sample decks, called Inspirations, behind a search engine. Claude searches it before it builds your slides with whichever builder it uses (`/slides`, `/pptx` or plain python-pptx), starts from the chosen Inspiration's ready template, and learns from it why the design works.
 
-Designers don't start from a blank page; they start from a wall of references. deckspec is that wall. It never overrides the builder and never dictates sizes or shapes: it shows Claude what good looks like and trusts it to make something of its own.
+Designers don't start from a blank page; they start from a wall of references. deckspec is that wall, and every piece on it explains itself: why this layout, this type scale, this pairing of typefaces, this one accent. The point is slides that convey better than the raw text they came from.
 
-- **Search:** Claude describes the deck in plain words ("investor update for the board, read before the meeting") and `inspiration_search` returns a best fit and a deliberate contrast, with thumbnails and the reasons each matched. Keywords are matched by SQLite FTS5; with memb installed, meaning is matched by its vector search.
-- **Inspire:** Claude opens the chosen Inspiration, studies its character and slides, and brings its spirit to your material in the builder's own way.
-- **Storyline:** before any styling, Claude drafts the argument as claim-style titles and asks you to confirm it. Each slide's talk track and evidence go into its speaker notes.
-- **Review:** Claude looks at the rendered slides as a design lead would and fixes what reads as machine-made.
-- **Principles:** a second skill, `/deckspec:principles`, carries a design lead's reasoning for slides: set a direction, work through hierarchy, space, color, words, type, charts and images in order, then review. It also fires on its own whenever you ask Claude to design, critique or fix slides, with or without the library.
-- **Your own library:** save your team's best decks as Inspirations in your project, and they are searched alongside the built-in ones.
-- **Learns with memb:** if the memb plugin is installed, deckspec keeps its own memb pocket mapping the library, and uses memb's vector search to rank by meaning. You never operate memb for it.
+- **Search:** Claude describes the deck in plain words ("investor update for the board, read before the meeting") and `inspiration_search` returns a best fit and a deliberate contrast, with thumbnails, each look's fonts and accent, and the reasons each matched.
+- **Learn:** `inspiration_get` gives the chosen Inspiration's full teaching text (what it believes, its design lessons, how to adapt it), its four featured slides as images with why each works, its fonts in PowerPoint and on the web, and its templates.
+- **Start from a template:** every built-in Inspiration ships an editable `template.pptx` (theme colours and fonts, title placeholders, native charts with their data, speaker notes) and a `/slides` project, both built by the builders' own rules. `template_copy` puts one in your project; Claude keeps the look and replaces every word, figure and chart datum with yours.
+- **Argue, then design:** before styling, Claude picks how the deck argues (pyramid, narrative, instructional, showcase or briefing), drafts claim-style titles and asks you to confirm them. Each slide's talk track and evidence go into its speaker notes.
+- **Pictures with credits:** `image_search` finds free-to-use photos and logos on Wikimedia Commons and Openverse, with licence and credit line; `image_save` puts one in your project and records its credit.
+- **Check what the audience sees:** `deck_render` renders every slide to an image (PowerPoint or LibreOffice for .pptx, a headless browser for `/slides` and HTML). `deck_check` reads the deck back: the titles alone, slides without notes, and every figure on the slides that your source doesn't contain.
+- **Principles:** a second skill, `/deckspec:principles`, carries a design lead's reasoning for slides. It fires on its own whenever you ask Claude to design, critique or fix slides.
+- **Your own library:** save your team's best decks as Inspirations in your project, and they are searched alongside the built-in ones and win when they fit.
+- **Learns with memb:** if the memb plugin is installed, deckspec keeps its own memb pocket mapping the library and uses memb's vector search to rank by meaning.
 
 ## Install
 
@@ -46,7 +48,7 @@ Say "save this deck as inspiration" about a deck your team owns, and Claude rend
 
 ## The library
 
-Thirteen original Inspirations, each shipped as its slide images, a thumbnail, a note on its character and tags, plus three sample storylines. No HTML, PowerPoint files or scripts ship: an Inspiration is something to look at, not a template to run. All companies and figures in them are fictional.
+Thirteen original Inspirations. Each ships its teaching text (`inspiration.md`), slide images with a lesson per slide, a thumbnail, tags, an editable `template.pptx`, a `/slides` project and the same deck as `template.html`. All companies and figures in them are fictional.
 
 | | Inspiration | For |
 | :-- | :-- | :-- |
@@ -85,7 +87,10 @@ claude --plugin-dir .                         # load for one session
 claude plugin validate --strict .             # check manifest and structure
 node --test "server/test/*.test.mjs"          # server end to end (stdio, HTTP, memb in a temp store)
 python scripts/check-library.py               # every Inspiration has its files, tags and slide titles
-powershell -File scripts/render-thumbs.ps1    # slide images + thumbnails from specimens/ (Edge or Chrome)
+node scripts/build-templates.mjs [ids]        # template.html, template.pptx, slide images and thumbnail from each template/project
+node scripts/build-templates.mjs --dir <dir>  # the same for an Inspiration in any library
+powershell -File scripts/check-templates.ps1  # PowerPoint renders of every template.pptx, scored against the HTML
+node scripts/field-test.mjs <level>           # a fresh Haiku agent builds a deck from a Wikipedia article (evals/field)
 claude plugin eval . --scaffold --allow-tools Write Edit   # behavioral evals (uses model calls)
 ```
 
@@ -93,7 +98,7 @@ New Inspirations must meet the curation standard in `skills/deckspec/references/
 
 ## Privacy
 
-Everything runs on your machine. The web app listens on `127.0.0.1` only and refuses other hosts and origins. deckspec makes no network calls of its own and sends no telemetry. With memb installed, it keeps a `deckspec` pocket in your memb store.
+Everything runs on your machine. The web app listens on `127.0.0.1` only and refuses other hosts and origins. deckspec sends no telemetry. It goes online only when an agent calls `image_search` or `image_save`: the search words go to Wikimedia Commons and Openverse, and the chosen image is downloaded from its host. Google Fonts are loaded only when a `/slides` or HTML template is rendered. With memb installed, it keeps a `deckspec` pocket in your memb store.
 
 ## License
 

@@ -1,19 +1,33 @@
-# Curation standard
+# What makes a good Inspiration
 
-What earns an Inspiration its place in a deckspec library, built-in or the user's own. A library is only as good as its weakest sample, so every sample is held to this.
+What earns an Inspiration its place in a deckspec library, built-in or the user's own. An Inspiration is a deck worth copying and a teacher: an agent should leave it with a template to start from and with judgment it did not have before. A library is only as good as its weakest Inspiration.
 
-## A sample earns its place when
-- **It is excellent.** Someone with taste would present it proudly. It has a clear point of view, not a safe average.
-- **It is distinct.** It differs from every other sample in temperament, not just in color. If two samples could swap names, one of them goes.
-- **It is coherent.** One direction from the first slide to the last; nothing on it is there by accident.
-- **It serves a real occasion.** You can name the audience and the moment it is for.
-- **It is honest.** Its figures add up, its titles are claims its slides prove, and its charts tell the truth.
-- **It is clean to share.** Original or owned by the user; fictional names and figures in built-in samples; no external links, scripts or tracking.
+## It earns its place when
+- **It is excellent.** Someone with taste would present it proudly. It has a point of view, not a safe average.
+- **It is distinct.** It differs from every other Inspiration in how it argues and how it looks, not just in colour. If two could swap names, one goes. Before adding one, set its thumbnail beside every other thumbnail.
+- **It serves a real occasion.** You can name the audience, the moment and how it is seen (presented, read alone, on a phone, on a wall).
+- **It is honest.** Titles are claims its slides prove, figures add up, charts start where they should and say where their numbers come from.
+- **It teaches.** Every choice it makes can be explained as a reason a reader can reuse elsewhere.
+- **It is clean to share.** Original or owned by the user; fictional names and figures in built-in Inspirations; no real brands, scraped work or tracking.
 
-## Every sample ships with
-- `inspiration.json`: its tags in plain words people would search with (occasions, audiences, how it is seen, mood, look), its density (dense, medium or sparse), and each slide's title. Good tags are what make it findable.
-- `character.md`: what it believes, how it shows, its palette and typefaces.
-- Its slides as images, `slides/s1.png…` (seven or so slides showing the range of the direction), plus `thumb.png`.
+## Teaching, not explaining
+A lesson names a choice, the reason, and when the reason applies, so the reader can make the same call on a different deck:
+- Weak: "The title is large and bold." (describes)
+- Weak: "Typography is important for hierarchy." (preaches)
+- Strong: "Titles are full-sentence claims at twice the body size, set left where a reader's eye starts (the top-left of a Z-pattern), so the deck can be skimmed by its titles alone."
+Teach the things an agent gets wrong by default: one accent used only where the eye should land; a type pair with a reason (a serif for authority in titles, a plain sans for numbers); a scale with few steps and big jumps; space that groups; charts chosen for the comparison (change over time, parts of a whole, ranking); text that a picture or chart can replace. Lessons exist to build skill: if a sentence would not change what the reader does next time, cut it.
+
+## Every Inspiration ships with
+- `inspiration.json`: tags in plain words people search with (occasions, audiences, how it is seen, mood, look, argument), density (dense, medium or sparse), argument (pyramid, narrative, instructional, showcase or briefing), four `featured` slide ids, a `theme` (name, heading and body fonts, colours dk1, lt1, dk2, lt2, accent1… and ground) and, per slide, its id, kind, claim title and one-sentence `lesson`.
+- `inspiration.md`: a short opening on its character, then `## What it believes` (its convictions about this kind of deck), `## Design lessons` (the reusable reasons, as above), `## Adapting it` (what to keep, what to change for a brand or another occasion) and a `**The palette:**` line.
+- `template/project/`: a `/slides` project built by the /slides rules (deck.json, deck.css holding the whole look as classes and variables, one file per slide with its speaker notes in an `<aside>`). Five to eight slides that show the range: a cover, the evidence kinds the occasion needs, and a close.
+- `template.pptx` and `template.html`, generated from the project by `node scripts/build-templates.mjs` (built-ins) or `--dir <folder>` (any library): theme colours and fonts, title placeholders, native charts with their data (`data-chart` specs), speaker notes. Fonts are Office fonts or their metric twins, so the PowerPoint keeps its line breaks.
+- `slides/<id>.png` and `thumb.png` (the four featured slides), generated by the same build.
+
+## Checks before it ships
+- `python scripts/check-library.py`: files, schema, fonts at 24px or more, one section per slide file, notes, template slide and note counts.
+- `powershell -File scripts/check-templates.ps1 -Only <id>`: the PowerPoint renders match the HTML.
+- Look at every slide image yourself, then read the titles alone in order: they should make the argument.
 
 ## Pruning
-Remove or replace a sample when a newer one does the same job better, when it has started to look dated, or when it is never the right recommendation. Fewer, better samples beat a long list.
+Remove or replace an Inspiration when a newer one does the same job better, when it looks dated, or when it is never the right recommendation. Fewer, better Inspirations beat a long list.

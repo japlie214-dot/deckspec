@@ -11,7 +11,7 @@ deckspec is a curated library of excellent sample decks, called Inspirations, be
 
 ## 1. Storyline
 
-Work inside the user's builder. Read all of the user's material, then plan one slide per claim: an **action title** (the claim the slide proves) and the **evidence** the audience will see. `deckspec_guide` with `storyline`, `titles` or `evidence` helps. Figures come only from the material; write missing ones as `[placeholders]`.
+Work inside the user's builder. Read all of the user's material and decide how the deck argues (`deckspec_guide arguments`: pyramid, narrative, instructional, showcase or briefing). **Digest** it for this audience: choose what they need, turn comparisons into charts, scale into analogies, sequences into timelines. Then plan one slide per claim: an **action title** (the claim the slide proves) and the **evidence** the audience will see. `deckspec_guide` with `storyline`, `titles` or `evidence` helps. Figures come only from the material; write missing ones as `[placeholders]`.
 
 Show the user the action titles alone, in order, and ask once: does this argument land? If they asked you to go ahead without them, state your assumptions in one line.
 
@@ -27,12 +27,12 @@ Call `inspiration_get` on the chosen one: read its design lessons and look at it
 
 ## 3. Build
 
-Start from the template when the builder takes one: `template_copy` with format `pptx` for `/pptx` or `slides` for `/slides`, then adapt the copy by the builder's template steps. Keep its theme and the slide kinds your storyline needs; delete the rest; replace every word, figure, chart datum and note with the user's. Without a template, build in its spirit. Either way use the passes of the `principles` skill (its direction comes from the Inspiration). Write each slide's notes in its **speaker notes**: the talk track first, then `Evidence: … · Source: …` (`deckspec_guide` `speaker-notes`).
+Start from the template when the builder takes one: `template_copy` with format `pptx` for `/pptx` or `slides` for `/slides`, then adapt the copy by the builder's template steps. Keep its theme and the slide kinds your storyline needs; delete the rest; replace every word, figure, chart datum and note with the user's. Without a template, build in its spirit. Where a real photo or logo helps the point, `image_search` then `image_save`, and credit it on the slide or in its notes. Either way use the passes of the `principles` skill (its direction comes from the Inspiration). Write each slide's notes in its **speaker notes**: the talk track first, then `Evidence: … · Source: …` (`deckspec_guide` `speaker-notes`).
 
 **Done when** every slide exists, says its claim, and carries its speaker notes.
 
 ## 4. Review
 
-Review with the `principles` skill's review: render, then squint, glance, grayscale, swap and tells, on every slide. Also check that each slide proves its title and that the deck reads as its own, not a copy of the Inspiration. Fix, re-render, and report one line per changed slide.
+Render every slide with `deck_render` (or the builder's own way) and look at each image (`deckspec_guide review`; the `principles` skill's squint, glance, grayscale, swap and tells). Then `deck_check` the deck with the source file: the titles alone must make the argument, every slide needs notes, and every flagged figure must be one you can defend. Fix, re-render, and report one line per changed slide.
 
 **Done when** every slide has been checked and every fix re-rendered.

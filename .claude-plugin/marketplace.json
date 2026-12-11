@@ -8,8 +8,8 @@
     {
       "name": "deckspec",
       "source": "./",
-      "description": "Curated deck inspiration for /slides, /pptx or any slide builder: samples Claude browses, recommends and learns from.",
-      "version": "0.6.0",
+      "description": "Curated deck Inspirations that teach design and ship editable templates, for /slides, /pptx or any slide builder.",
+      "version": "0.7.0",
       "category": "design"
     }
   ]

@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 — Inspirations that teach, with templates
+- Every built-in Inspiration is now a **teacher with a template**: `inspiration.md` (what it believes, design lessons, how to adapt it), a lesson for every slide, four featured slides, a theme, and templates built by the builders' own rules: an editable `template.pptx` (theme colours and fonts, title placeholders, native line, bar, column and waterfall charts with their data, speaker notes), a `/slides` project and `template.html`. Metric-twin fonts keep PowerPoint's line breaks the same as the browser's.
+- `inspiration_get` returns the full teaching text, the four featured slides with why each works, each look's fonts in PowerPoint and on the web, and the template paths. New `template_copy` puts a template in the user's project (never outside it, never overwriting).
+- `inspiration_search` shows each fit's look (fonts, accent, ground), argument and templates.
+- New `image_search` and `image_save`: free-to-use photos and logos from Wikimedia Commons and Openverse, with licence, credit line and thumbnails; saving records the credit in `CREDITS.md`.
+- New `deck_render` (every slide as an image: PowerPoint or LibreOffice for .pptx, a headless browser for `/slides` and HTML) and `deck_check` (the titles alone, missing notes, and every figure on the slides traced to the source).
+- New guide topics `arguments` (pyramid, narrative, instructional, showcase, briefing; each Inspiration names its own) and `review` (fix always, fix when clearly bad, never touch), adapted from ppt-master (MIT). The workflow ends in render and check.
+- Server instructions and skill description lead with why to start with deckspec; field tests showed agents skipped it otherwise.
+- Field tests (`evals/field`): eight levels where a fresh Haiku agent builds a deck from a real Wikipedia article, judged on truth, digestion, design and process (`evals/field/RUBRIC.md`).
+- Maintainer tooling: `scripts/build-templates.mjs` (HTML to editable PPTX through headless Chrome and python-pptx), `check-templates.ps1` (PowerPoint renders scored against the HTML), `author-inspiration.mjs`, `migrate-to-slides.mjs`. `render-thumbs.ps1` and `specimens/` are gone; `character.md` became `inspiration.md`.
 - New built-in Inspiration **Granary**: the house style of a large integrated food company: warm, sure-footed, grounded; a drawn sunrise over fields and a mill, a logo (a half-sun over furrows) that becomes the cover scene and the dividers and appears nowhere else, one orange per slide, a quieter technical register. Original and fictional (Kalimaya Agro), safe to publish.
 - New skill **`principles`** (`/deckspec:principles`): a design lead's reasoning for slides. It sets a direction first (moment, character, moments, signature), then works through passes in order (argument, space, color, words, type, evidence, images), then reviews with squint, glance, grayscale and swap checks and the tells. Drawn from power-design (MIT), re-expressed as reasons without measurements, and from unslop (CC BY 4.0). It fires on its own for designing, critiquing or fixing slides.
 - deckspec's principles and tells now live in that skill, so there's one source; `deckspec_guide` topics `principles` and `tells` serve them from there.
