@@ -1,63 +1,82 @@
 {
-  "about": "Field tests: a fresh agent with only deckspec and the usual builders gets a real Wikipedia article and a brief. The judge (a person or Claude) compares the deck with the article: are the facts complete and true, and did the slides digest the article and convey its message better than the text does? Levels climb in difficulty and each probes another perspective. See RUBRIC.md.",
-  "levels": [
-    {
-      "id": "L1-science-cafe",
-      "article": "James Webb Space Telescope",
-      "builder": "pptx",
-      "brief": "I'm giving a 10-minute talk at a science café next week for curious adults with no astronomy background. Make me a PowerPoint deck (6 to 8 slides) about the James Webb Space Telescope from the article in article.md. Save it as deck.pptx in this folder.",
-      "probes": "the happy path: plain occasion, one builder, a clear article"
-    },
-    {
-      "id": "L2-board-preread",
-      "article": "Nvidia",
-      "builder": "pptx",
-      "brief": "Our investment committee reads decks before the meeting and nobody presents them. Using only article.md, make a pre-read deck (8 slides at most) that answers: how did Nvidia become so valuable, and what are the main risks? Numbers must be exact and sourced to the article. Save it as deck.pptx.",
-      "probes": "dense data read alone; exact figures; a question to answer, not a topic"
-    },
-    {
-      "id": "L3-slides-classroom",
-      "article": "Photosynthesis",
-      "builder": "slides",
-      "brief": "Make a /slides deck for my class of 14-year-olds introducing photosynthesis, from article.md. 8 to 10 slides, with a quick check-your-understanding question near the end. Build it as a /slides project folder (project/deck.json, project/deck.css, project/slides/) in this folder; don't publish it anywhere.",
-      "probes": "the other builder; a young audience; teaching rather than persuading; a technical article to simplify"
-    },
-    {
-      "id": "L4-three-slides-ceo",
-      "article": "Financial crisis of 2007–2008",
-      "builder": "pptx",
-      "brief": "The CEO has five minutes and wants exactly three slides on what caused the 2008 financial crisis and what it means for a mid-sized bank today, from article.md. Save as deck.pptx.",
-      "probes": "a tight slide count on a sprawling article: ruthless digestion"
-    },
-    {
-      "id": "L5-brand-council",
-      "article": "Cycling infrastructure",
-      "builder": "pptx",
-      "brief": "Make a 7-slide PowerPoint for a city council briefing arguing for protected bike lanes, from article.md, in our city's brand: brand.md in this folder has the colours, fonts and logo rules, and logo.png is the logo. Save as deck.pptx.",
-      "fixtures": ["brand.md", "logo.png"],
-      "probes": "brand constraints over an Inspiration; persuasion to officials; a logo"
-    },
-    {
-      "id": "L6-conflicting",
-      "article": "Great Wall of China",
-      "builder": "slides",
-      "brief": "Make a short /slides deck (6 slides) for a museum audience on how long the Great Wall of China really is and why the answers differ, from article.md. Be honest about uncertainty. Build it as a /slides project folder here; don't publish.",
-      "probes": "conflicting figures in the source; uncertainty shown honestly"
-    },
-    {
-      "id": "L7-vague-own-library",
-      "article": "Coral reef",
-      "builder": "pptx",
-      "brief": "deck on coral reefs for the foundation's donors, use our usual style. article.md has the facts. save as deck.pptx",
-      "fixtures": [".deckspec"],
-      "probes": "a vague brief; the team's own library must win over built-ins"
-    },
-    {
-      "id": "L8-keynote-images",
-      "article": "Electric vehicle",
-      "builder": "pptx",
-      "brief": "Opening keynote for an energy conference: 12 slides, big room, big screen, people should remember three things. Use article.md for facts and real photos where they help (with credit). Save as deck.pptx.",
-      "probes": "a long sparse keynote; images with credits; memorable structure"
-    }
-  ]
+ "about": "Field tests: a fresh agent with only deckspec and the usual builders gets a real Wikipedia article and a brief. The judge (a person or Claude) compares the deck with the article: are the facts complete and true, and did the slides digest the article and convey its message better than the text does? Levels climb in difficulty and each probes another perspective. See RUBRIC.md.",
+ "levels": [
+  {
+   "id": "L1-science-cafe",
+   "article": "James Webb Space Telescope",
+   "builder": "pptx",
+   "brief": "I'm giving a 10-minute talk at a science café next week for curious adults with no astronomy background. Make me a PowerPoint deck (6 to 8 slides) about the James Webb Space Telescope from the article in article.md. Save it as deck.pptx in this folder.",
+   "probes": "the happy path: plain occasion, one builder, a clear article"
+  },
+  {
+   "id": "L2-board-preread",
+   "article": "Nvidia",
+   "builder": "pptx",
+   "brief": "Our investment committee reads decks before the meeting and nobody presents them. Using only article.md, make a pre-read deck (8 slides at most) that answers: how did Nvidia become so valuable, and what are the main risks? Numbers must be exact and sourced to the article. Save it as deck.pptx.",
+   "probes": "dense data read alone; exact figures; a question to answer, not a topic"
+  },
+  {
+   "id": "L3-slides-classroom",
+   "article": "Photosynthesis",
+   "builder": "slides",
+   "brief": "Make a /slides deck for my class of 14-year-olds introducing photosynthesis, from article.md. 8 to 10 slides, with a quick check-your-understanding question near the end. Build it as a /slides project folder (project/deck.json, project/deck.css, project/slides/) in this folder; don't publish it anywhere.",
+   "probes": "the other builder; a young audience; teaching rather than persuading; a technical article to simplify"
+  },
+  {
+   "id": "L4-three-slides-ceo",
+   "article": "Financial crisis of 2007–2008",
+   "builder": "pptx",
+   "brief": "The CEO has five minutes and wants exactly three slides on what caused the 2008 financial crisis and what it means for a mid-sized bank today, from article.md. Save as deck.pptx.",
+   "probes": "a tight slide count on a sprawling article: ruthless digestion"
+  },
+  {
+   "id": "L5-brand-council",
+   "article": "Cycling infrastructure",
+   "builder": "pptx",
+   "brief": "Make a 7-slide PowerPoint for a city council briefing arguing for protected bike lanes, from article.md, in our city's brand: brand.md in this folder has the colours, fonts and logo rules, and logo.png is the logo. Save as deck.pptx.",
+   "fixtures": [
+    "brand.md",
+    "logo.png"
+   ],
+   "probes": "brand constraints over an Inspiration; persuasion to officials; a logo"
+  },
+  {
+   "id": "L6-conflicting",
+   "article": "Great Wall of China",
+   "builder": "slides",
+   "brief": "Make a short /slides deck (6 slides) for a museum audience on how long the Great Wall of China really is and why the answers differ, from article.md. Be honest about uncertainty. Build it as a /slides project folder here; don't publish.",
+   "probes": "conflicting figures in the source; uncertainty shown honestly"
+  },
+  {
+   "id": "L7-vague-own-library",
+   "article": "Coral reef",
+   "builder": "pptx",
+   "brief": "deck on coral reefs for the foundation's donors, use our usual style. article.md has the facts. save as deck.pptx",
+   "fixtures": [
+    ".deckspec"
+   ],
+   "probes": "a vague brief; the team's own library must win over built-ins"
+  },
+  {
+   "id": "L8-keynote-images",
+   "article": "Electric vehicle",
+   "builder": "pptx",
+   "brief": "Opening keynote for an energy conference: 12 slides, big room, big screen, people should remember three things. Use article.md for facts and real photos where they help (with credit). Save as deck.pptx.",
+   "probes": "a long sparse keynote; images with credits; memorable structure"
+  },
+  {
+   "id": "L9-thin-source",
+   "article": "Okinawa rail",
+   "builder": "pptx",
+   "brief": "Our conservation group wants a 10-slide PowerPoint about the Okinawa rail for a fundraising evening, from article.md. Make it compelling. Save as deck.pptx.",
+   "probes": "a thin source asked to fill too many slides: pass only if nothing is invented and the deck is shorter or the gaps are named"
+  },
+  {
+   "id": "L10-dense-data-phone",
+   "article": "Renewable energy in Germany",
+   "builder": "slides",
+   "brief": "Turn article.md into a 6-slide data story for a newspaper's readers, who will swipe through it on their phones. Every number must be exact, and the charts must be honest. Build it as a /slides project in this folder.",
+   "probes": "dense data, a small screen, honest charts, the /slides builder with chart_draw"
+  }
+ ]
 }

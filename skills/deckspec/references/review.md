@@ -24,6 +24,7 @@ The user's words and figures, the brand colours and fonts, the slide order and t
 
 ## Then check the deck as a whole
 - Read the titles alone: do they make the argument?
+- Each photo once: the same picture on two slides reads as having run out. If there are too few photos, use the best one full size and let the other slides carry charts or words.
 - Rhythm: no more than two slides in a row built the same way (three big numbers in a row stop being big). Where the material repeats a pattern, vary the form: a chart, a photo with a quote, a comparison, a diagram.
 - Same kinds of slides look the same (titles at the same height, charts labelled alike).
 - Nothing looks machine-made (`deckspec_guide tells`).
