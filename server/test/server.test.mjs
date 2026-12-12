@@ -284,6 +284,19 @@ test("a council briefing finds Civic, whose street drawing is native shapes that
   assert.equal((street.match(/nodeType="clickEffect"/g) || []).length, 2, "proposed row, then its notes");
 });
 
+test("template_copy says what to keep and what to replace, and maps the slides of a pptx", async () => {
+  const r = await call("template_copy", { id: "civic", format: "pptx", to: "civic-keep" });
+  const t = r.content[0].text;
+  assert.match(t, /topic, words, numbers and photos are an example, so replace all of them/);
+  assert.match(t, /layouts, drawings, diagrams, charts and builds are what to keep/);
+  assert.match(t, /3\. the-street \(to-scale cross-section that builds\)/);
+  assert.match(t, /Edit the copy in place: with python-pptx/);
+  const sl = (await call("template_copy", { id: "civic", format: "slides", to: "civic-keep-slides" })).content[0].text;
+  assert.match(sl, /are what to keep/);
+  assert.match(sl, /Building blocks/);
+  assert.doesNotMatch((await call("template_copy", { id: "civic", format: "html", to: "civic-keep-html" })).content[0].text, /what to keep/);
+});
+
 test("errors are answers, not crashes", async () => {
   assert.equal((await call("inspiration_get", { id: "nope" })).isError, true);
   const empty = await call("inspiration_search", { images: false });

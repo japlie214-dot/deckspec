@@ -383,6 +383,12 @@ export async function callTool(name, args, ctx) {
 }
 
 // What each slide file is built from: its kind and the deck.css classes it uses, so an agent can write new slides without reading every sample.
+function pptxBlocks(item) {
+  if (!item.slides?.length) return "";
+  const lines = item.slides.map((x, i) => `${i + 1}. ${x.id}${x.kind && x.kind !== "other" ? ` (${x.kind})` : ""}${x.title ? `: "${x.title}"` : ""}`);
+  return `\n\nSlides in the copy (keep the ones your storyline needs, in your order; duplicate one to get another of its kind):\n${lines.join("\n")}\nEdit the copy in place: with python-pptx open it, change each shape's text (and a drawn shape's width or a chart's data), delete or reorder slides; or with ppt-mcp in PowerPoint. Drawings are native shapes and text, so they stay editable.`;
+}
+
 function slideBlocks(project, item) {
   try {
     const deck = JSON.parse(readFileSync(join(project, "deck.json"), "utf8"));
@@ -422,6 +428,7 @@ function copyTemplate(a, ctx) {
     copyFileSync(src, target);
     written.push(target);
   }
+  const keep = "\nKeep and replace: the template's topic, words, numbers and photos are an example, so replace all of them with the user's. Its layouts, drawings, diagrams, charts and builds are what to keep: change their labels, sizes and data rather than rebuilding them. Rebuilding from scratch loses them.";
   const how = a.format === "pptx"
     ? "Adapt it with the /pptx skill's template steps: thumbnail and read it, duplicate or delete slides first, then replace the text, chart data and notes. Keep the theme. Save the finished deck under a new name."
     : a.format === "slides"
@@ -435,8 +442,8 @@ function copyTemplate(a, ctx) {
     else branded = ["html copies are not re-skinned: use format pptx or slides"];
   }
   const brandLine = branded ? `\nIn the user's brand: ${branded.join(", ") || "nothing matched"}. Put the logo where the brand's rules say. Brand fonts can be wider than the template's: render every slide and fix any text that now overflows. The Inspiration's layouts and lessons still apply: the brand sets the look, the template shows how to arrange and picture the material.` : "";
-  const blocks = a.format === "slides" ? slideBlocks(written[0], item) : "";
-  return { content: [text(`Copied ${item.name}'s ${a.format} template to ${written[0]}\n${how}${brandLine}${blocks}`)], structuredContent: { copied: written, format: a.format, id: item.id, branded } };
+  const blocks = a.format === "slides" ? slideBlocks(written[0], item) : a.format === "pptx" ? pptxBlocks(item) : "";
+  return { content: [text(`Copied ${item.name}'s ${a.format} template to ${written[0]}\n${how}${a.format === "html" ? "" : keep}${brandLine}${blocks}`)], structuredContent: { copied: written, format: a.format, id: item.id, branded } };
 }
 
 async function saveInspiration(a, ctx) {
