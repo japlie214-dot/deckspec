@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.2
+
+- The search reply tells an agent that stops there to open the chosen Inspiration even under a user brand, and to draw, diagram or photograph anything the audience could see (field test L5 re-run).
+- `deck_check` names slides with words only (no picture, drawing or chart).
+
 ## 0.8.1 — Lightbox: pictures that build
 
 - New built-in Inspiration **Lightbox**, the visual-first explainer: labels on a close-up photo instead of a list, a process drawn and built one step at a time, a cutaway where no photo can show the inside, one chart for the one number that changes, a face for the discovery, scale in kitchen units, a recap made of the pictures already seen. Public-domain photos, original drawings.

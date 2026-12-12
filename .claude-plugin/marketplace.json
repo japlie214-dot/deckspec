@@ -9,7 +9,7 @@
       "name": "deckspec",
       "source": "./",
       "description": "Curated deck Inspirations that teach design and ship editable templates, for /slides, /pptx or any slide builder.",
-      "version": "0.8.1",
+      "version": "0.8.2",
       "category": "design"
     }
   ]
