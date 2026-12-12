@@ -223,6 +223,20 @@ test("Lightbox's PowerPoint template builds its pictures one click per step, in 
   assert.ok(title && !targets.includes(title));
 });
 
+test("search tells an agent that stops there to draw what can be seen; deck_check names words-only slides", async () => {
+  const t = (await call("inspiration_search", { q: "council briefing on bike lanes in our own brand", images: false })).content[0].text;
+  assert.match(t, /the brand wins on the look; the Inspiration still teaches the layouts/);
+  assert.match(t, /anything the audience could see .* goes on its slide as a drawing, diagram or photo/);
+  const lib = join(root, "skills", "deckspec", "library", "inspirations");
+  const fixture = json(await call("deck_check", { deck: join(root, "server", "test", "fixtures", "repeat-photo.pptx") }));
+  assert.deepEqual(fixture.words_only, [2], "the slide without the photo");
+  assert.deepEqual(json(await call("deck_check", { deck: join(lib, "lightbox", "template.pptx") })).words_only, []);
+  assert.deepEqual(json(await call("deck_check", { deck: join(lib, "lightbox", "template", "project") })).words_only, []);
+  const r = await call("deck_check", { deck: join(lib, "ledger", "template.pptx") });
+  assert.deepEqual(json(r).words_only, [1, 2, 5, 6, 7]);
+  assert.match(r.content[0].text, /Words only on slide 1, 2, 5, 6, 7/);
+});
+
 test("errors are answers, not crashes", async () => {
   assert.equal((await call("inspiration_get", { id: "nope" })).isError, true);
   const empty = await call("inspiration_search", { images: false });
