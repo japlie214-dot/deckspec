@@ -297,6 +297,17 @@ test("template_copy says what to keep and what to replace, and maps the slides o
   assert.doesNotMatch((await call("template_copy", { id: "civic", format: "html", to: "civic-keep-html" })).content[0].text, /what to keep/);
 });
 
+test("a native chart on a dark-ground template labels itself in the text colour, not the ground", () => {
+  const z = unzip(readFileSync(join(root, "skills", "deckspec", "library", "inspirations", "expedition", "template.pptx")));
+  const chart = Object.keys(z).filter((k) => /^ppt\/charts\/chart\d+\.xml$/.test(k)).map((k) => z[k].toString("utf8")).join("");
+  assert.ok(chart, "Expedition has a native chart");
+  assert.match(chart, /srgbClr val="EAF1F2"/, "labels in Expedition's near-white text");
+  assert.doesNotMatch(chart, /srgbClr val="0C1A1E"/, "nothing in the chart is painted in the ground colour");
+  const light = unzip(readFileSync(join(root, "skills", "deckspec", "library", "inspirations", "consulting-slate", "template.pptx")));
+  const lc = Object.keys(light).filter((k) => /^ppt\/charts\/chart\d+\.xml$/.test(k)).map((k) => light[k].toString("utf8")).join("");
+  assert.match(lc, /srgbClr val="14213D"/, "a light template still labels in its dark ink");
+});
+
 test("errors are answers, not crashes", async () => {
   assert.equal((await call("inspiration_get", { id: "nope" })).isError, true);
   const empty = await call("inspiration_search", { images: false });

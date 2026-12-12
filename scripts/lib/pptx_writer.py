@@ -510,6 +510,9 @@ def write(layout_path, out, renders=None, slides_out=None):
     c = theme.get("colors", {})
     pal = {"accent": c.get("accent1", "0F766E"), "ink": c.get("dk1", "222222"), "muted": c.get("dk2", "666666"),
            "data": c.get("accent2", "AAAAAA"), "rule": c.get("accent3", "DDDDDD")}
+    # a dark-ground theme keeps its ground in dk1 and its text in lt1: chart labels take the text colours
+    if (theme.get("ground") or "").upper() == c.get("dk1", "").upper() and c.get("lt1"):
+        pal.update(ink=c["lt1"], muted=c.get("lt2", c["lt1"]), rule=c.get("dk2", pal["rule"]))
     body_font = office(theme.get("body", "Calibri"))
     title_only, blank = prs.slide_layouts[5], prs.slide_layouts[6]
     for s in data["slides"]:
