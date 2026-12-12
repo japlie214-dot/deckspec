@@ -32,7 +32,7 @@ The decks fresh Haiku 5.5 agents built in the field tests, one per level (the fi
 
 **Probes:** the other builder; a young audience; teaching rather than persuading; a technical article to simplify
 
-**Verdict:** Pass, but text-heavy: the classroom slides lean on words more than diagrams.
+**Verdict:** Pass (re-run on 0.8.1). Chose Lightbox and drew the chloroplast, inputs and outputs, and both stages; equation and a quiz. The first run was text-heavy.
 
 [/slides project](L3-slides-classroom/deck) · [agent feedback](L3-slides-classroom/FEEDBACK.md)
 
@@ -56,7 +56,7 @@ The decks fresh Haiku 5.5 agents built in the field tests, one per level (the fi
 
 **Probes:** brand constraints over an Inspiration; persuasion to officials; a logo
 
-**Verdict:** Pass. The council's colours and logo, applied without bending the argument.
+**Verdict:** Pass with Sonnet 5.5 (0.8.5). Haiku runs kept the content in text boxes; Sonnet chose Civic and drew painted versus protected lanes as cross-sections. Council brand throughout.
 
 [deck.pptx](L5-brand-council/deck.pptx) · [agent feedback](L5-brand-council/FEEDBACK.md)
 
@@ -114,7 +114,7 @@ The decks fresh Haiku 5.5 agents built in the field tests, one per level (the fi
 
 **Brief:** Turn article.md into a 6-slide data story for a newspaper's readers, who will swipe through it on their phones. Every number must be exact, and the charts must be honest. Build it as a /slides project in this folder.
 
-**Probes:** dense data, a small screen, honest charts, the /slides builder with chart_draw
+**Probes:** dense data, a small screen, honest charts, the /slides builder drawing its own charts
 
 **Verdict:** Pass. A portrait phone deck; every chart starts from zero, the agent's own arithmetic labelled.
 

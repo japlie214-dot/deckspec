@@ -1,37 +1,31 @@
-# Feedback on the tools, skills and plugins used for this deck
+# Feedback on the tools used for deck.pptx
 
 ## What I used
-
-- **deckspec plugin** (`inspiration_search`, `inspiration_get`, `template_copy`, `deckspec_guide` with topic `workflow`, `deck_render`, `deck_check`).
-- **python-pptx 1.0.2** through PowerShell, with the build script kept outside the work folder. This is what produced `deck.pptx`.
-- **Not used:** the `powerpoint` MCP server (it was still connecting when I started and I did not need it), the `pptx` skill (listed, but I did not open it), and browser-use.
+- Read: brand.md, article.md, logo.png.
+- deckspec plugin: `deckspec_guide` (workflow), `inspiration_search`, `inspiration_get` (Civic), `template_copy` (with brand), `deck_check`.
+- ppt-mcp (PowerPoint, via `ppt_describe` / `ppt_run_steps`): open, export images, close.
+- python-pptx, run from PowerShell, to build the actual deck.
 
 ## What helped
-
-- `deck_render` was the most useful check. It caught a real problem the other checks missed: body text on slide 4 ran into the source footer. It also showed an unwanted auto-title on the chart on slide 5.
-- `deck_check` with `source` traced figures back to the article and flagged nothing that was not in it. That is a useful guard against invented numbers.
-- `inspiration_search` gave a sensible structural recommendation (answer-first titles, one accent colour, a source line on every evidence slide). I took the structure and dropped the look.
-- `deckspec_guide` with topic `workflow` was short and clear.
+- **Civic's design lessons** (show the thing being decided, gains and gives-up together, concerns as a Q&A, close on numbered resolution wording) gave me the storyline fast. Two of the slides follow it directly.
+- **`template_copy` with a brand** worked and told me which roles it couldn't map (`dark` wasn't separable). That message was honest and useful.
+- **`deck_check` against the source** returned no untraced figures, which was a good last check. It also confirmed every slide has notes.
+- **ppt-mcp `ppt_export_images`** gave me real PowerPoint renders. That caught a wrapped cost figure and a diagram running off the slide, which I wouldn't have seen otherwise.
 
 ## What confused me or cost time
+- **I did not use the Civic template in the end.** It is 9 slides, built around fictional Hollin/Mill Street content, in Bahnschrift/Arial. I judged that stripping and re-skinning it would take longer than building 7 slides in python-pptx. I never opened the copied file. The deckspec workflow assumes you adapt the template, so I'm not sure I used it as intended. A "show me the template's layouts and shape names" step would have made adapting it easier to judge.
+- **Stale render from a read-only open.** After rebuilding the file, I reopened it with `ppt_open_presentation` and got the old version. PowerPoint still had the first copy open, so the "fixed" slides looked unchanged and I wasted a round. The open call returned `success: true` with no hint that it reused an already-open document. Reopening should reload from disk, or warn.
+- **Deferred-tool loading took several round trips.** I needed `ToolSearch` to load deckspec schemas, then again for ppt-mcp, then `ppt_describe` for the sub-tool schemas, then `ppt_describe` again to find `ppt_close_presentation`. A single "list names and params" call would save a few turns.
+- **Encoding bug of my own making.** I patched my build script with PowerShell 5.1 `Get-Content` / `Set-Content`, which silently corrupted `€` and `–` into mojibake. I only noticed in the render. Nothing in the tools is to blame, but Windows PowerShell 5.1 is a trap for UTF-8 files. Using the Edit tool would have avoided it.
+- **`deck_render` can't render a .pptx.** Its description says to use ppt-mcp instead. That is fine, but I'd rather a single render tool that takes any format.
 
-- **The template did not fit the brand.** `template_copy` gave me a deck built on Caladea/Carlito with a teal accent. Corvale's rules say Trebuchet MS headings, Verdana body and Corvale Green. Re-theming the template would have cost more than building it directly, so I built the deck from scratch and kept only the lessons. The workflow assumes you adapt a template, which is awkward when the brand fonts and colours are fixed. A "brand override" step, or a way to pass a brand file in, would help.
-- **The search returned a board pre-read** for a council briefing. The "best fit" was a reasonable structural match but a poor tonal one. The search does not take tone or audience strongly enough.
-- **The workflow asks you to check the storyline with the user before building.** Proactive mode made me skip that. I put the storyline in the final message instead.
-- **`deck_check` did not catch the text overflow.** Only the rendered image did. I would like the check to report estimated text overflow per shape.
-- **Path handling:** the deckspec tools resolve paths relative to the project folder. I passed `work/deck.pptx` and got a doubled path in the error. The right form is `deck.pptx`. The error message did not make that clear.
-- The `pptx` skill is listed as the default for `.pptx` work. I did not use it, and I do not know whether it would have changed anything.
+## What I wished they did
+- `template_copy` with brand could also strip the sample content and keep only the layouts. That would suit a user who wants their own storyline in 7 slides.
+- `deck_check` could also flag text under 14 pt and fonts that differ from the brand. The brand file had a hard 14 pt minimum, and I only kept to it by checking the code by hand.
+- `ppt_export_images` could say whether it is rendering the file on disk or an in-memory document.
 
-## What I wish the tools did
-
-- Read `brand.md` directly and apply its fonts, colours and logo rules to a template or to a new deck.
-- Check the brand's minimum font size (14 pt here) and logo clear space automatically, not just by reading the rules.
-- Flag overflow and collisions in `deck_check`, so a render is not the only way to find them.
-- Accept a tone or audience description in `inspiration_search` that weights tone above structure.
-
-## Content caveats (not tool issues)
-
-- Every figure comes from one Wikipedia article (CC BY-SA 4.0, retrieved 11 Dec 2026), and the article's own sources are not checked here. The deck says so on each evidence slide. Verify against the primary studies before the vote.
-- The cost range is a benchmark for bicycle superhighways in euros, not a Corvale estimate. The deck asks for a costed plan instead of stating a Corvale cost.
-- The junction design rule and the three closing actions are my proposals, not figures from the source.
-- Speaker notes are included on every slide.
+## Content notes you should know about
+- **No Corvale figures exist in the source.** The article is a general Wikipedia piece, so there is no local cost, crash or ridership data. The cost slide uses the article's Dutch/Danish €300,000–800,000 per km reference range, and the deck says Corvale's own costing is still to come. brand.md says "say what it costs", so Corvale's number is the main gap to fill before the briefing.
+- The article's evidence is mixed (a Cochrane review found limited evidence; junction risk; city mode-share figures reflect whole policy packages). I put these on the slides rather than hiding them.
+- Wikipedia is the only source cited, since it's the only one provided. Councillors may want the underlying studies.
+- Logo is on the cover and closing slide only, with a white plate on green, as brand.md says. The bar-chart colours follow the brand rule (Groningen in green, the rest grey). Yellow appears once per slide, as a rule or marker, never as text.

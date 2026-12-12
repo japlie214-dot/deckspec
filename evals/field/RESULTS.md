@@ -19,6 +19,8 @@ See every deck the agents built, slide by slide: [decks](decks/README.md).
 | L8 re-run | 0.7.2 | 3 | 3 | 2.5 | 3 | pass, varied forms | confirms the fixes |
 | L9 thin source: 10 slides asked of a 5,800-character stub | 0.7.3 | 3 | 3 | 3 | 3 | pass: nothing invented, every section of the stub used, the ask left as a placeholder; chose Expedition and six credited photos of the bird | one photo used twice: "each photo once" added to review |
 | L11 strict training brief: 14 slides, at most 25 words each, quiz | 0.7.5 | 3 | 3 | 2 | 3 | pass: every slide within 25 words (checked with deck_check word counts), three questions with answers on their own slides, detail in the notes; slides look empty at full-text type size | word counts in deck_check (T003, kb-qa C235); review: set few words larger or let a picture carry the slide |
+| L3 re-run (photosynthesis) | 0.8.1 | 3 | 3 | 2.5 | 3 | pass: chose Lightbox; chloroplast, inputs/outputs and both stages drawn; equation and quiz | user review: draw what can be seen; Lightbox (pictures that build) |
+| L5 re-runs (council bike lanes) | 0.8.0–0.8.5 | 3 | 2–2.5 | 2 | 2–3 | Haiku x4 fail on digestion: lane types in text or not at all, though the rule reached it; Sonnet on 0.8.2 skipped deckspec, on 0.8.5 pass: Civic, painted vs protected lanes drawn as cross-sections | see-it rule in search; deck_check words-only; brand re-skin in template_copy; Civic; keep-and-replace guidance |
 | L10 dense data for phones, /slides | 0.7.3 | 3 | 3 | 2.5 | 3 | pass: portrait 1080x1920 deck, seven chart_draw charts from zero, own arithmetic labelled as such | none needed |
 
 Scores 0 to 3 per `RUBRIC.md`. Run folders (transcripts, decks, FEEDBACK.md) are kept outside the repository.
