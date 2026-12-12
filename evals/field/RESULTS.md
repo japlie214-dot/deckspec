@@ -2,6 +2,8 @@
 
 Each run: a fresh Haiku 5.5 agent (medium effort) with only deckspec loaded builds a deck from a real Wikipedia article (`node scripts/field-test.mjs <level>`). Judged against `RUBRIC.md`: every figure on the slides was searched for in the article; digestion, design and process judged from PowerPoint or browser renders. Retry with Sonnet 5.5 was never needed: every fault found was deckspec's and was fixed.
 
+See every deck the agents built, slide by slide: [decks](decks/README.md).
+
 | Run | deckspec | Truth | Digestion | Design | Process | Verdict | What it changed in deckspec |
 |---|---|---|---|---|---|---|---|
 | L1 science café, Webb (run 2) | 0.6 | 3 | 2 | 2 | 0 | fail: never called deckspec | Server instructions and skill description lead with the payoff (a ready template) |
