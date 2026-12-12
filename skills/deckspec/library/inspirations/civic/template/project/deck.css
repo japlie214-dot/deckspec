@@ -53,7 +53,7 @@ h1,h2{font-family:var(--font-display);font-weight:700;font-size:64px;line-height
 .map .street{position:absolute;left:80px;top:260px;width:1500px;height:14px;background:var(--data)}
 .map .lane-run{position:absolute;left:480px;top:252px;width:760px;height:30px;background:var(--accent)}
 .map .stop{position:absolute;top:244px;width:46px;height:46px;border-radius:50%;background:#FFFFFF;border:8px solid var(--ink)}
-.map .stop-name{position:absolute;top:310px;width:240px;margin-left:-97px;text-align:center;font-size:26px}
+.map .stop-name{position:absolute;top:310px;width:240px;margin-left:-120px;text-align:center;font-size:26px}
 .map .call{position:absolute;font-size:28px;color:var(--accent);font-weight:700}
 
 /* photo split */

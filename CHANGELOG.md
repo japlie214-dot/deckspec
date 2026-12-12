@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.4 — Civic
+
+- New built-in Inspiration **Civic**, the public decision briefing: the change drawn to scale as a street cross-section (today above, proposed below, built on click, native PowerPoint shapes), a schematic route map, one before-and-after chart, a real built example photo, gains and gives up side by side, concerns with answers, and the resolution. Built to wear the organisation's brand through `template_copy` with `brand`. Field test L5 (a council briefing) found no Inspiration that showed the physical thing being decided.
+
 ## 0.8.3 — templates in your brand
 
 - `template_copy` takes the user's brand (heading and body fonts; background, text, muted, rule, accent, data, surface and dark colours) and returns the template re-skinned: a .pptx gets its theme rewritten, a /slides project a brand :root block. Roles the brand leaves out keep the template's colours; the reply says what changed and what has to be set by hand. Field test L5 showed Haiku and Sonnet skipping deckspec's templates whenever a brand guide was given.
