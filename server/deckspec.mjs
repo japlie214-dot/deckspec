@@ -64,7 +64,7 @@ ctx.memb.start(items.filter((i) => !i.error)).then(() => log("memb:", ctx.memb.s
 
 /* ---------- JSON-RPC / MCP ---------- */
 const PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
-const INSTRUCTIONS = "deckspec makes any deck quicker to build and better designed. Before building slides in any format, call inspiration_search with the deck in plain words: it returns the curated sample deck that fits, with a ready, editable template (template_copy: a .pptx for PowerPoint or a /slides project) and the design lessons behind it. Adapting a template is less work than building from scratch. Then inspiration_get the chosen one, template_copy it, and replace its content with the user's storyline, keeping its look. deckspec_guide workflow has the full steps.";
+const INSTRUCTIONS = "deckspec makes any deck quicker to build and better designed. Before building slides in any format, call inspiration_search with the deck in plain words: it returns the curated sample deck that fits, with a ready, editable template (template_copy: a .pptx for PowerPoint or a /slides project) and the design lessons behind it. Adapting a template is less work than building from scratch. Then inspiration_get the chosen one, template_copy it, and replace its content with the user's storyline, keeping its look. With a user brand guide, pass the brand to template_copy and the template comes out in the brand's colours and fonts. deckspec_guide workflow has the full steps.";
 
 async function handle(msg) {
   const { id, method, params } = msg;

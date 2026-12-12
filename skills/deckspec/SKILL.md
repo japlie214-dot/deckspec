@@ -1,6 +1,6 @@
 ---
 name: deckspec
-description: Curated, editable deck templates and design lessons through the deckspec tools, for any slide builder (/slides, /pptx, python-pptx, HTML). Use before building any presentation, pitch, keynote, training or report deck, when restyling a deck, looking for slide design ideas, or saving a deck as inspiration.
+description: Curated, editable deck templates and design lessons through the deckspec tools, for any slide builder (/slides, /pptx, python-pptx, HTML). Use before building any presentation, pitch, keynote, training or report deck (also in the user's own brand: templates re-skin to it), when restyling a deck, looking for slide design ideas, or saving a deck as inspiration.
 ---
 
 # deckspec
@@ -27,7 +27,7 @@ Call `inspiration_get` on the chosen one: read its design lessons and look at it
 
 ## 3. Build
 
-Start from the template when the builder takes one: `template_copy` with format `pptx` for `/pptx` or `slides` for `/slides`, then adapt the copy by the builder's template steps. Keep its theme and the slide kinds your storyline needs; delete the rest; replace every word, figure, chart datum and note with the user's. Without a template, build in its spirit. Where a real photo or logo helps the point, `image_search` then `image_save`, and credit it on the slide or in its notes. Either way use the passes of the `principles` skill (its direction comes from the Inspiration). Write each slide's notes in its **speaker notes**: the talk track first, then `Evidence: … · Source: …` (`deckspec_guide` `speaker-notes`).
+Start from the template when the builder takes one: `template_copy` with format `pptx` for `/pptx` or `slides` for `/slides` (with the user's brand guide, pass its colours and fonts as `brand` and the copy comes out re-skinned), then adapt the copy by the builder's template steps. Keep its theme and the slide kinds your storyline needs; delete the rest; replace every word, figure, chart datum and note with the user's. Without a template, build in its spirit. Where a real photo or logo helps the point, `image_search` then `image_save`, and credit it on the slide or in its notes. Either way use the passes of the `principles` skill (its direction comes from the Inspiration). Write each slide's notes in its **speaker notes**: the talk track first, then `Evidence: … · Source: …` (`deckspec_guide` `speaker-notes`).
 
 **Done when** every slide exists, says its claim, and carries its speaker notes.
 

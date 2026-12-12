@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { findMemb } from "../memb.mjs";
-import { unzip } from "../deckread.mjs";
+import { readDeck, unzip } from "../deckread.mjs";
 
 const root = resolve(import.meta.dirname, "..", "..");
 const tmp = mkdtempSync(join(tmpdir(), "deckspec-test-"));
@@ -225,7 +225,7 @@ test("Lightbox's PowerPoint template builds its pictures one click per step, in 
 
 test("search tells an agent that stops there to draw what can be seen; deck_check names words-only slides", async () => {
   const t = (await call("inspiration_search", { q: "council briefing on bike lanes in our own brand", images: false })).content[0].text;
-  assert.match(t, /the brand wins on the look; the Inspiration still teaches the layouts/);
+  assert.match(t, /template_copy with brand re-skins the template .* the Inspiration still teaches the layouts/);
   assert.match(t, /anything the audience could see .* goes on its slide as a drawing, diagram or photo/);
   const lib = join(root, "skills", "deckspec", "library", "inspirations");
   const fixture = json(await call("deck_check", { deck: join(root, "server", "test", "fixtures", "repeat-photo.pptx") }));
@@ -235,6 +235,43 @@ test("search tells an agent that stops there to draw what can be seen; deck_chec
   const r = await call("deck_check", { deck: join(lib, "ledger", "template.pptx") });
   assert.deepEqual(json(r).words_only, [1, 2, 5, 6, 7]);
   assert.match(r.content[0].text, /Words only on slide 1, 2, 5, 6, 7/);
+});
+
+test("template_copy re-skins a template in the user's brand, pptx and /slides", async () => {
+  const brand = { heading: "Trebuchet MS", body: "Verdana", background: "#FFFFFF", text: "1A1A1A", accent: "#005A4C" };
+  const r = await call("template_copy", { id: "consulting-slate", format: "pptx", to: "branded", brand });
+  const d = json(r);
+  assert.ok(d.branded.includes("accent #005A4C") && d.branded.includes("heading font Trebuchet MS"), JSON.stringify(d.branded));
+  assert.match(r.content[0].text, /In the user's brand: .*accent #005A4C/);
+  const theme = unzip(readFileSync(d.copied[0]))["ppt/theme/theme1.xml"].toString("utf8");
+  assert.match(theme, /<a:accent1><a:srgbClr val="005A4C"/);
+  assert.match(theme, /<a:lt1><a:srgbClr val="FFFFFF"/);
+  assert.match(theme, /<a:dk1><a:srgbClr val="1A1A1A"/);
+  assert.match(theme, /<a:majorFont><a:latin typeface="Trebuchet MS"/);
+  assert.match(theme, /<a:minorFont><a:latin typeface="Verdana"/);
+  assert.match(theme, /<a:dk2><a:srgbClr val="5B6474"/, "roles the brand leaves out keep the template's colour");
+  assert.equal(readDeck(d.copied[0]).length, 7, "the re-packed file is still a deck");
+  const s = json(await call("template_copy", { id: "consulting-slate", format: "slides", to: "branded-slides", brand }));
+  const css = readFileSync(join(s.copied[0], "deck.css"), "utf8");
+  assert.match(css, /:root\{[^}]*--accent:#005A4C[^}]*--font-display:"Trebuchet MS", sans-serif[^}]*\}\s*$/);
+  assert.equal((await call("template_copy", { id: "ledger", format: "pptx", to: "bad", brand: { accent: "green" } })).isError, true);
+  assert.equal(existsSync(join(tmp, "project", "bad")), false, "a refused brand writes nothing");
+  assert.equal((await call("template_copy", { id: "ledger", format: "pptx", to: "bad2", brand: { colour: "#005A4C" } })).isError, true, "unknown brand fields are refused");
+  // a dark-ground template turned light: colours painted directly on slides (photo scrims) follow the brand too
+  const e = json(await call("template_copy", { id: "expedition", format: "pptx", to: "exp-light", brand: { background: "#F4EFE6", text: "#1A1A1A", accent: "#C8102E" } }));
+  const z = unzip(readFileSync(e.copied[0]));
+  const slidesXml = Object.keys(z).filter((k) => /^ppt\/slides\/slide\d+\.xml$/.test(k)).map((k) => z[k].toString("utf8")).join("");
+  assert.equal((slidesXml.match(/srgbClr val="0C1A1E"/gi) || []).length, 0, "no dark scrim left under now-dark text");
+  assert.match(slidesXml, /srgbClr val="F4EFE6"><a:alpha/, "scrims keep their transparency");
+  // and in the /slides project: scrims written as rgba() in deck.css and colours inline in the slides follow the brand
+  const es = json(await call("template_copy", { id: "expedition", format: "slides", to: "exp-light-slides", brand: { background: "#F4EFE6", text: "#1A1A1A", accent: "#C8102E" } }));
+  const ecss = readFileSync(join(es.copied[0], "deck.css"), "utf8");
+  assert.equal((ecss.match(/rgba\(12,\s*26,\s*30/g) || []).length, 0, "no dark scrim left in deck.css");
+  assert.match(ecss, /rgba\(244,239,230,\s*\.9/, "scrims keep their transparency");
+  assert.doesNotMatch(readFileSync(join(es.copied[0], "slides", "coral-cover.html"), "utf8"), /#EAF1F2/i, "inline text colours follow the brand");
+  assert.ok(es.branded.some((c) => /^background #F4EFE6 \(also \d+ colours written directly/.test(c)), JSON.stringify(es.branded));
+  const q = json(await call("template_copy", { id: "ledger", format: "slides", to: "quoted", brand: { heading: "O'Brien Sans" } }));
+  assert.match(readFileSync(join(q.copied[0], "deck.css"), "utf8"), /--font-display:"O'Brien Sans", sans-serif/);
 });
 
 test("errors are answers, not crashes", async () => {

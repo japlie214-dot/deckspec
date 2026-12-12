@@ -8,6 +8,7 @@ import { imageSave, imageSearch } from "./images.mjs";
 import { readDeck, readSource, repeatedPictures, traceFigures } from "./deckread.mjs";
 import { renderDeck } from "./render.mjs";
 import { inProject } from "./paths.mjs";
+import { brandError, brandPptx, brandSlides, templateRoles } from "./brand.mjs";
 
 const png = (path) => ({ type: "image", data: readFileSync(path).toString("base64"), mimeType: "image/png" });
 const text = (t) => ({ type: "text", text: t });
@@ -112,7 +113,7 @@ export function toolDefinitions(ctx = {}) {
     {
       name: "template_copy",
       title: "Copy an Inspiration's template into the project",
-      description: "Copy an Inspiration's template into the user's project folder to adapt it: format pptx (an editable PowerPoint for /pptx), slides (a /slides project folder) or html (one file). Returns the new paths. Never overwrites.",
+      description: "Copy an Inspiration's template into the user's project folder to adapt it: format pptx (an editable PowerPoint for /pptx), slides (a /slides project folder) or html (one file). Returns the new paths. Never overwrites. If the user has a brand (a brand guide, colours, fonts), pass it as brand and the copy comes out in the brand's colours and fonts, ready to adapt.",
       inputSchema: {
         type: "object", additionalProperties: false, required: ["id", "format"],
         properties: {
@@ -120,6 +121,18 @@ export function toolDefinitions(ctx = {}) {
           source: { type: "string", enum: ["built-in", "project"] },
           format: { type: "string", enum: ["pptx", "slides", "html"] },
           to: { type: "string", description: `A folder relative to the project folder${proj}, e.g. "deck". Default: deck` },
+          brand: {
+            type: "object", additionalProperties: false,
+            description: "The user's brand. Each colour replaces the template colour playing that role; roles left out keep the template's. Hex colours like #005A4C.",
+            properties: {
+              heading: { type: "string", description: "Font for titles, e.g. Trebuchet MS." },
+              body: { type: "string", description: "Font for text, e.g. Verdana." },
+              background: { type: "string" }, text: { type: "string" }, muted: { type: "string", description: "Secondary text, sources." },
+              rule: { type: "string", description: "Hairlines and dividers." }, accent: { type: "string", description: "The one highlight colour." },
+              data: { type: "string", description: "Context bars and secondary marks." }, surface: { type: "string", description: "Panels and cards." },
+              dark: { type: "string", description: "Ground of dark slides such as a full-colour cover." },
+            },
+          },
         },
       },
       annotations: WRITE,
@@ -241,7 +254,7 @@ export async function callTool(name, args, ctx) {
       }
       lines.push(`${head}: ${ref(r)}, ${r.density}${r.argument ? `, ${r.argument}` : ""}. ${r.summary}\n  Why: ${r.why.join("; ")}.${extra}`);
     }
-    lines.push(`${result.total} of ${engine.items.length} matched by ${result.ranking}.${membNote ? ` ${membNote}.` : ""} Next: inspiration_get the chosen id for its design lessons, four slides and templates, also when the user's brand sets the colours and fonts (the brand wins on the look; the Inspiration still teaches the layouts and visual moves). Before you build: anything the audience could see (kinds of a physical thing, a layout, a mechanism, a process, a place, a person) goes on its slide as a drawing, diagram or photo, with the words as labels.`);
+    lines.push(`${result.total} of ${engine.items.length} matched by ${result.ranking}.${membNote ? ` ${membNote}.` : ""} Next: inspiration_get the chosen id for its design lessons, four slides and templates, also when the user has a brand: template_copy with brand re-skins the template in the brand's colours and fonts, and the Inspiration still teaches the layouts and visual moves. Before you build: anything the audience could see (kinds of a physical thing, a layout, a mechanism, a process, a place, a person) goes on its slide as a drawing, diagram or photo, with the words as labels.`);
     const content = [text(lines.join("\n"))];
     if (args.images !== false) {
       for (const r of result.results.filter((x) => x.role)) {
@@ -389,6 +402,8 @@ function copyTemplate(a, ctx) {
   const t = item.templates || {};
   const src = a.format === "pptx" ? t.pptx : a.format === "html" ? t.html : t.slides;
   if (!src) return err(`${item.name} has no ${a.format} template. It has: ${Object.entries({ pptx: t.pptx, slides: t.slides, html: t.html }).filter(([, v]) => v).map(([k]) => k).join(", ") || "none"}.`);
+  const bad = a.brand && brandError(a.brand);
+  if (bad) return err(bad);
   const base = resolve(ctx.projectDir);
   const dest = inProject(base, a.to, "deck");
   const rel = relative(base, dest);
@@ -412,8 +427,16 @@ function copyTemplate(a, ctx) {
     : a.format === "slides"
       ? "project/ holds deck.json, deck.css and slides/<id>.html. Rewrite the slides' content for your deck (keep deck.css's classes), update deck.json's title, order and sections, then publish or render it the /slides way."
       : "Open it in a browser to see the deck; reuse its CSS and markup in your builder.";
+  let branded = null;
+  if (a.brand && Object.keys(a.brand).length) {
+    const css = t.slides && join(t.slides, "deck.css");
+    if (a.format === "pptx") { const r = brandPptx(written[0], css && existsSync(css) ? templateRoles(css).colors : {}, a.brand); branded = r.changed; if (r.missed.length) branded.push(`not separable in this template's theme (absent, or sharing a colour with another role), so set by hand: ${r.missed.join(", ")}`); }
+    else if (a.format === "slides") branded = brandSlides(written[0], a.brand);
+    else branded = ["html copies are not re-skinned: use format pptx or slides"];
+  }
+  const brandLine = branded ? `\nIn the user's brand: ${branded.join(", ") || "nothing matched"}. Put the logo where the brand's rules say. Brand fonts can be wider than the template's: render every slide and fix any text that now overflows. The Inspiration's layouts and lessons still apply: the brand sets the look, the template shows how to arrange and picture the material.` : "";
   const blocks = a.format === "slides" ? slideBlocks(written[0], item) : "";
-  return { content: [text(`Copied ${item.name}'s ${a.format} template to ${written[0]}\n${how}${blocks}`)], structuredContent: { copied: written, format: a.format, id: item.id } };
+  return { content: [text(`Copied ${item.name}'s ${a.format} template to ${written[0]}\n${how}${brandLine}${blocks}`)], structuredContent: { copied: written, format: a.format, id: item.id, branded } };
 }
 
 async function saveInspiration(a, ctx) {
