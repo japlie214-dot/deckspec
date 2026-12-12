@@ -8,7 +8,6 @@ import { imageSave, imageSearch } from "./images.mjs";
 import { readDeck, readSource, repeatedPictures, traceFigures } from "./deckread.mjs";
 import { renderDeck } from "./render.mjs";
 import { inProject } from "./paths.mjs";
-import { drawChart } from "./chart.mjs";
 
 const png = (path) => ({ type: "image", data: readFileSync(path).toString("base64"), mimeType: "image/png" });
 const text = (t) => ({ type: "text", text: t });
@@ -51,31 +50,9 @@ export function toolDefinitions(ctx = {}) {
       annotations: READ,
     },
     {
-      name: "chart_draw",
-      title: "Draw a chart for a /slides or HTML deck",
-      description: "Turn values into a ready chart for a /slides or HTML slide: a .chart div with the marks as svg and every label as text pinned over it (the Slides format), drawn to scale, with the data kept in data-chart. Paste it into a slide instead of placing bars by hand. bar = horizontal bars (rankings, long labels), column = vertical bars (a few periods or groups), line = change over time (one or more series, named at their ends). Mark the one value the title is about with highlight. For PowerPoint, use native charts in your builder instead.",
-      inputSchema: {
-        type: "object", additionalProperties: false, required: ["type", "categories", "series"],
-        properties: {
-          type: { type: "string", enum: ["bar", "column", "line"] },
-          categories: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 40 },
-          series: { type: "array", minItems: 1, maxItems: 4, items: { type: "object", additionalProperties: false, required: ["name", "values"], properties: { name: { type: "string" }, values: { type: "array", items: { type: "number" } }, color: { type: "string", description: "A colour name from colors, or a hex." } } } },
-          highlight: { type: "array", items: { type: "integer", minimum: 0 }, description: "Indexes of the bars to draw in the accent." },
-          width: { type: "integer", minimum: 300, maximum: 1664, default: 1100 },
-          height: { type: "integer", minimum: 200, maximum: 824, default: 560 },
-          numberFormat: { type: "string", description: "0, 0.0, #,##0 or 0.0% style." },
-          prefix: { type: "string" }, suffix: { type: "string" },
-          y: { type: "object", additionalProperties: false, properties: { min: { type: "number" }, max: { type: "number" } } },
-          colors: { type: "object", description: "Hexes from the deck's palette: data, accent, ink, muted, rule.", additionalProperties: { type: "string" } },
-          description: { type: "string", description: "One sentence of what the chart shows, for screen readers." },
-        },
-      },
-      annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-    },
-    {
       name: "deck_render",
-      title: "Render a deck to images",
-      description: "Render every slide of a finished deck to a PNG and show them, so you can look at what the audience will see: a .pptx through PowerPoint (Windows) or LibreOffice, a /slides project or an .html deck through a headless browser. Look at each image for overflow, collisions, unreadable text and anything machine-made (deckspec_guide review), fix, and render again.",
+      title: "Render a /slides or HTML deck to images",
+      description: "Render every slide of a finished /slides project or .html deck to a PNG through a headless browser and show them, so you can look at what the audience will see. For a .pptx use ppt-mcp (bundled with deckspec): ppt_export_images, or ppt_get_slide_preview for one slide. Look at each image for overflow, collisions, unreadable text and anything machine-made (deckspec_guide review), fix, and render again.",
       inputSchema: {
         type: "object", additionalProperties: false, required: ["deck"],
         properties: {
@@ -195,8 +172,8 @@ For a short deck (up to about 8 slides) do steps 2 to 6 quickly; never skip 3 an
 2. Storyline: decide how the deck argues (topic arguments: pyramid, narrative, instructional, showcase or briefing), then write one action title per slide (a claim the slide proves) and the evidence that proves it. Digest the source: pick what this audience needs, turn comparisons into charts, scale into analogies, sequences into timelines. Show the user the titles alone and ask once whether the argument lands. Topics storyline, titles and evidence help.
 3. Search: inspiration_search with the deck described in plain words. Show the best fit and the contrast with their thumbnails and why. Take the best fit if the user has no preference.
 4. Study: inspiration_get the chosen one: its design lessons, type, four featured slides and templates.
-5. Build from its template: template_copy (pptx for PowerPoint builds, slides for /slides). Adapt its slides or use it as a skeleton, keep its theme, and make every word, figure and chart datum the user's. Charts: native charts in PowerPoint; for /slides or HTML, chart_draw turns values into a chart drawn to scale. Each slide's notes go in its speaker notes (topic speaker-notes). Where a real photo or logo helps the point, image_search and image_save; credit each one.
-6. Check: render every slide and look at it (topic review), then deck_check the deck against the source: titles alone, notes, and every figure traced. Fix and re-render.`;
+5. Build from its template: template_copy (pptx for PowerPoint builds, slides for /slides). Adapt its slides or use it as a skeleton, keep its theme, and make every word, figure and chart datum the user's. Charts: native charts in PowerPoint (ppt-mcp's ppt_add_chart, or python-pptx); in /slides, the builder's own chart. Either way drawn from zero, with the one value the title is about in the accent. Each slide's notes go in its speaker notes (topic speaker-notes). Where a real photo or logo helps the point, image_search and image_save; credit each one.
+6. Check: render every slide and look at it (topic review): deck_render for /slides or HTML, ppt-mcp's ppt_export_images for a .pptx. Then deck_check the deck against the source: titles alone, notes, and every figure traced. Fix and re-render.`;
 
 export const SPEAKER_NOTES = `# Speaker notes
 
@@ -312,17 +289,9 @@ export async function callTool(name, args, ctx) {
   if (name === "inspiration_save") return saveInspiration(args, ctx);
   if (name === "template_copy") return copyTemplate(args, ctx);
 
-  if (name === "chart_draw") {
-    try {
-      for (const se of args.series) if (se.values.length !== args.categories.length) return err(`Series "${se.name}" has ${se.values.length} values for ${args.categories.length} categories.`);
-      if (args.type !== "line" && args.series.length > 1) return err("bar and column take one series; use line for several, or one chart per series.");
-      const r = drawChart(args);
-      return { content: [text(`Paste this into the slide where the chart goes. Style its <p> labels from deck.css if you like (the inline styles are a working default); keep the numbers as drawn.\n\n${r.html}`)], structuredContent: r };
-    } catch (e) { return err(e.message); }
-  }
-
   if (name === "deck_render") {
     try {
+      if (/\.(pptx|potx|ppt)$/i.test(args.deck)) return err("deck_render renders /slides projects and HTML decks. For a .pptx use ppt-mcp, bundled with deckspec: open it with ppt_open_presentation, then ppt_export_images (every slide) or ppt_get_slide_preview (one slide).");
       const base = resolve(ctx.projectDir || process.cwd());
       const deck = isAbsolute(args.deck) ? args.deck : resolve(base, args.deck);
       const out = inProject(base, args.to, "deck-render");

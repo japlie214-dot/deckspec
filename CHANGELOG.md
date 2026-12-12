@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 — ppt-mcp bundled, duplicates pruned
+
+- ppt-mcp (ykuwai/ppt-mcp, MIT) is bundled: installing deckspec adds live PowerPoint tools in catalog mode (`uvx ppt-mcp`; Windows or macOS with PowerPoint).
+- `chart_draw` removed: native charts come from ppt-mcp or the builder, and /slides draws its own.
+- `deck_render` renders /slides projects and HTML decks; for a .pptx it points to ppt-mcp's `ppt_export_images`.
+- Field-test decks are browsable in `evals/field/decks`.
+
 ## 0.7.0 — Inspirations that teach, with templates
 - New built-in Inspiration **Expedition**: the photo essay; teaches full-bleed photos with scrims only under the type, splits instead of boxed photos, photo sequences for a method, a quiet data slide as the turn, and credits on every photo. Public-domain NOAA and USGS photographs.
 - PPTX converter: photos go in as their own files cropped like object-fit (a 27 MB template became 1.1 MB), CSS gradient scrims become native gradient fills, and titles keep their stacking order.

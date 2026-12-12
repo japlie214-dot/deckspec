@@ -37,7 +37,7 @@ storyline (argument + titles, one stop) ─▶ inspiration_search ─▶ inspira
 | Search | `inspiration_search` with the deck in plain words. Best fit and contrast, each with thumbnail, look (fonts, accent, ground), argument, templates and why. |
 | Learn | `inspiration_get`: the full teaching text, four featured slides with why each works, fonts in PowerPoint and on the web, template paths. |
 | Build | `template_copy` (pptx or slides) into the project, then adapt its slides or use it as a skeleton. Every word, figure and chart datum is the user's. Speaker notes carry the talk track and an `Evidence: … · Source: …` line. `image_search` and `image_save` for photos and logos with credits. |
-| Check | `deck_render` to look at every slide (`deckspec_guide review`), `deck_check` against the source for the titles alone, missing notes and untraced figures. Fix and render again. |
+| Check | `deck_render` (or ppt-mcp for a .pptx) to look at every slide (`deckspec_guide review`), `deck_check` against the source for the titles alone, missing notes and untraced figures. Fix and render again. |
 
 **Save as inspiration:** `inspiration_save` copies a deck the user owns, as slide images, into `.deckspec/library/inspirations/<id>/` with plain-word tags and a density, after the user confirms ownership.
 
@@ -60,7 +60,8 @@ One Node process, `server/deckspec.mjs`, started by the plugin's `.mcp.json`. Tw
 | `template_copy` | Copies an Inspiration's pptx, `/slides` project or html into the project folder; refuses paths outside it and never overwrites. |
 | `image_search` | Wikimedia Commons and Openverse, free licences only, with licence, credit line and thumbnails; logos ranked first for `kind: logo`. |
 | `image_save` | Downloads a result into the project and appends its credit to `CREDITS.md`. |
-| `deck_render` | Every slide as a PNG: PowerPoint (Windows) or LibreOffice for .pptx, headless Chrome or Edge for `/slides` and HTML (`server/render.mjs`, `server/browser.mjs`). |
+| `deck_render` | Every slide of a `/slides` project or HTML deck as a PNG, through headless Chrome or Edge (`server/render.mjs`, `server/browser.mjs`). A .pptx goes to ppt-mcp's `ppt_export_images`. |
+| ppt-mcp (bundled) | `ykuwai/ppt-mcp` (MIT) as the plugin's second server, `uvx ppt-mcp`, in catalog mode: live PowerPoint for building, charts, previews and layout checks. deckspec does not rebuild what it does. |
 | `deck_check` | Reads a .pptx (a dependency-free zip reader), `/slides` project or HTML deck back: titles alone, placeholder use, notes, and every figure on the slides not found in the source (`server/deckread.mjs`). |
 | `inspiration_save` | A user-owned deck as slide PNGs plus tags, a density and its character, into the project library, after `owner_confirmed`. |
 | `deckspec_guide` | Topics: workflow, arguments, storyline, titles, evidence, speaker-notes, principles, review, tells, curation, status. |
@@ -88,7 +89,7 @@ deckspec/
 ## 5. Testing
 
 - `claude plugin validate --strict .`
-- `node --test "server/test/*.test.mjs"`: the real server over stdio and HTTP: all nine tools, ranking, teaching text and templates in `inspiration_get`, `template_copy` confinement, `deck_check` on a pptx and a `/slides` project, `deck_render` through the browser and PowerPoint, saving, HTTP parity, origin refusal, memb in a temporary store. `DECKSPEC_NET_TESTS=1` adds the live image search.
+- `node --test "server/test/*.test.mjs"`: the real server over stdio and HTTP: all nine tools, ranking, teaching text and templates in `inspiration_get`, `template_copy` confinement, `deck_check` on a pptx and a `/slides` project, `deck_render` through the browser (a .pptx is sent to ppt-mcp), saving, HTTP parity, origin refusal, memb in a temporary store. `DECKSPEC_NET_TESTS=1` adds the live image search.
 - `python scripts/check-library.py`: the full formula for built-ins (files, schema, sections, notes, fonts ≥24px, template slide and note counts).
 - `scripts/check-templates.ps1`: PowerPoint renders of every template against the HTML.
 - **Field tests** (`node scripts/field-test.mjs <level>`): a fresh Haiku 5.5 agent with only deckspec loaded builds a deck from a real Wikipedia article; judged by `evals/field/RUBRIC.md` on truth, digestion, design and process; Sonnet 5.5 at medium effort is the one retry when the model, not deckspec, failed. Levels climb through audiences, builders, dense data, conflicting sources, brand rules, tight counts, the user's own library and vague briefs.

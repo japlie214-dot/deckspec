@@ -46,9 +46,9 @@ before(async () => {
 });
 after(() => { proc?.kill(); rmSync(tmp, { recursive: true, force: true }); });
 
-test("tools/list exposes ten tools, and search takes a plain description", async () => {
+test("tools/list exposes nine tools, and search takes a plain description", async () => {
   const { result } = await rpc("tools/list", {});
-  assert.deepEqual(result.tools.map((t) => t.name).sort(), ["chart_draw", "deck_check", "deck_render", "deckspec_guide", "image_save", "image_search", "inspiration_get", "inspiration_save", "inspiration_search", "template_copy"]);
+  assert.deepEqual(result.tools.map((t) => t.name).sort(), ["deck_check", "deck_render", "deckspec_guide", "image_save", "image_search", "inspiration_get", "inspiration_save", "inspiration_search", "template_copy"]);
   const search = result.tools.find((t) => t.name === "inspiration_search");
   assert.deepEqual(Object.keys(search.inputSchema.properties).sort(), ["images", "limit", "q", "source"], "no tag lists for the agent to learn");
 });
@@ -147,7 +147,7 @@ test("deck_check reads a pptx and a /slides project back, and traces figures to 
   assert.equal((await call("deck_check", { deck: join(tmp, "nope.pptx") })).isError, true);
 });
 
-test("deck_render shows every slide of a /slides project and a pptx, inside the project", { timeout: 240000 }, async () => {
+test("deck_render shows every slide of a /slides project inside the project, and sends a .pptx to ppt-mcp", { timeout: 240000 }, async () => {
   const lib = join(root, "skills", "deckspec", "library", "inspirations", "field-guide");
   const r = await call("deck_render", { deck: join(lib, "template", "project"), to: "render-html", slides: [1, 2] });
   const d = json(r);
@@ -155,10 +155,10 @@ test("deck_render shows every slide of a /slides project and a pptx, inside the 
   assert.equal(r.content.filter((c) => c.type === "image").length, 2);
   assert.ok(d.files.every((f) => existsSync(f) && f.startsWith(join(tmp, "project"))));
   assert.equal((await call("deck_render", { deck: join(lib, "template", "project"), to: "../outside" })).isError, true);
-  if (process.platform === "win32" && !process.env.DECKSPEC_SKIP_POWERPOINT) {
-    const p = await call("deck_render", { deck: join(lib, "template.pptx"), to: "render-pptx", slides: [1] });
-    if (!p.isError) assert.equal(json(p).files.length, 8);
-  }
+  const p = await call("deck_render", { deck: join(lib, "template.pptx"), to: "render-pptx" });
+  assert.equal(p.isError, true);
+  assert.match(p.content[0].text, /ppt_export_images/);
+  assert.equal(existsSync(join(tmp, "project", "render-pptx")), false, "nothing written for a pptx");
 });
 
 test("naming the project folder itself copies into it, not into a nested copy; type scale comes in pt and px", async () => {
@@ -256,18 +256,6 @@ test("memb: deckspec maps its library into its own pocket", { skip: !findMemb().
   assert.equal(status.status, "connected", JSON.stringify(status));
   assert.ok(status.mapped >= 12, `mapped ${status.mapped}`);
   assert.ok(json(await call("inspiration_search", { q: "investor update", images: false })).results.length > 0, "search still answers with memb connected");
-});
-
-test("chart_draw returns /slides chart markup drawn to scale, with the data for PowerPoint", async () => {
-  const r = await call("chart_draw", { type: "column", categories: ["2022", "2023", "2024"], series: [{ name: "Riders", values: [120, 180, 240] }], highlight: [2], suffix: "k" });
-  const d = json(r);
-  assert.match(d.html, /^<div class="chart"/);
-  assert.ok(!/<text/.test(d.html), "no svg text");
-  assert.match(d.html, /240k/);
-  assert.deepEqual(d.spec.series[0].values, [120, 180, 240]);
-  const line = json(await call("chart_draw", { type: "line", categories: ["a", "b", "c"], series: [{ name: "Sea", values: [1, -2, 3] }, { name: "Lagoon", values: [0, 1, 0] }] }));
-  assert.match(line.html, /Lagoon 0/);
-  assert.equal((await call("chart_draw", { type: "bar", categories: ["a"], series: [{ name: "x", values: [1, 2] }] })).isError, true);
 });
 
 test("inspiration_save takes the deck itself, renders it, and keeps it as a template", { timeout: 120000 }, async () => {

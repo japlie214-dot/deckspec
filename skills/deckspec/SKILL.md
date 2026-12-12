@@ -33,6 +33,6 @@ Start from the template when the builder takes one: `template_copy` with format 
 
 ## 4. Review
 
-Render every slide with `deck_render` (or the builder's own way) and look at each image (`deckspec_guide review`; the `principles` skill's squint, glance, grayscale, swap and tells). Then `deck_check` the deck with the source file: the titles alone must make the argument, every slide needs notes, and every flagged figure must be one you can defend. Fix, re-render, and report one line per changed slide.
+Render every slide (`deck_render` for `/slides` or HTML; ppt-mcp's `ppt_export_images` for a .pptx) and look at each image (`deckspec_guide review`; the `principles` skill's squint, glance, grayscale, swap and tells). Then `deck_check` the deck with the source file: the titles alone must make the argument, every slide needs notes, and every flagged figure must be one you can defend. Fix, re-render, and report one line per changed slide.
 
 **Done when** every slide has been checked and every fix re-rendered.
