@@ -1,0 +1,84 @@
+/* Civic: the public decision briefing that shows the thing being decided. Councillors vote on streets, sites and
+   services they can picture, so the template draws them: a street cross-section today and proposed, a route map,
+   a real built example. White ground, slate ink, one bus-lane red for what changes. Barlow Semi Condensed
+   (Bahnschrift in PowerPoint, a road-sign face) for titles, Arimo (Arial) for text. Built to be re-skinned:
+   template_copy with the council's brand swaps colours and fonts and keeps the drawings. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FFFFFF;--surface:#F2F3F5;--ink:#1F2933;--muted:#5F6B7A;--rule:#D5D9DF;--accent:#B03A2E;--data:#9AA5B1;--dark:#1F2933;
+  --road:#4B5563;--kerb:#C9CED6;
+  --font-display:'Barlow Semi Condensed', Bahnschrift, sans-serif;--font-body:'Arimo', Arial, sans-serif}
+section{padding:112px 128px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:30px;line-height:1.4}
+h1,h2{font-family:var(--font-display);font-weight:700;font-size:64px;line-height:1.08;max-width:1500px}
+.kicker{font-size:26px;font-weight:700;color:var(--accent);margin-bottom:16px}
+.page{position:absolute;right:64px;bottom:40px;font-size:22px;color:var(--muted)}
+.source{position:absolute;left:128px;bottom:40px;font-size:22px;color:var(--muted)}
+.credit{position:absolute;right:40px;bottom:24px;font-size:20px;color:#FFFFFF;background:rgba(31,41,51,.7);padding:4px 12px}
+.dark{background:var(--dark);color:#FFFFFF}
+.dark .kicker{color:#F2B8B0}
+.dark h1{font-size:96px;line-height:1.02;max-width:1400px}
+.dark .meta{margin-top:36px;font-size:30px;color:#D5D9DF}
+
+/* builds: on load in /slides, on click in PowerPoint */
+@keyframes build-in{from{opacity:0;transform:translateY(14px)}}
+[data-build]{animation:build-in .6s ease-out both}
+[data-build="1"]{animation-delay:.5s}
+[data-build="2"]{animation-delay:1.7s}
+[data-build="3"]{animation-delay:2.9s}
+.layer{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none}
+
+/* three numbers */
+.nums{display:flex;gap:64px;margin-top:80px}
+.nums div{flex:1;border-top:6px solid var(--rule);padding-top:28px}
+.nums div.key{border-top-color:var(--accent)}
+.nums b{display:block;font-family:var(--font-display);font-weight:700;font-size:120px;line-height:1}
+.nums div.key b{color:var(--accent)}
+.nums p{margin-top:16px;font-size:28px;color:var(--muted);max-width:440px}
+
+/* a street cross-section: each lane a box as wide as it is in metres (100 px = 1 m) */
+.xs{position:relative;margin-top:56px}
+.xs-row{position:relative;display:flex;align-items:stretch;height:150px;margin-left:200px}
+.xs-row + .xs-row{margin-top:72px}
+.xs-name{position:absolute;left:-200px;top:0;width:180px;height:150px;display:flex;align-items:center;font-family:var(--font-display);font-weight:700;font-size:36px}
+.lane{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:24px;line-height:1.25;border-right:3px dashed #FFFFFF}
+.lane:last-child{border-right:0}
+.lane b{font-size:26px}
+.walk{background:var(--kerb);color:var(--ink)}
+.park{background:var(--data);color:var(--ink)}
+.drive{background:var(--road);color:#FFFFFF}
+.bus{background:var(--accent);color:#FFFFFF}
+.xs-note{position:absolute;font-size:26px;color:var(--accent);font-weight:700}
+
+/* a route map: the street as a line, stops as dots, the change in the accent */
+.map{position:relative;flex:1;margin-top:40px}
+.map .street{position:absolute;left:80px;top:260px;width:1500px;height:14px;background:var(--data)}
+.map .lane-run{position:absolute;left:480px;top:252px;width:760px;height:30px;background:var(--accent)}
+.map .stop{position:absolute;top:244px;width:46px;height:46px;border-radius:50%;background:#FFFFFF;border:8px solid var(--ink)}
+.map .stop-name{position:absolute;top:310px;width:240px;margin-left:-97px;text-align:center;font-size:26px}
+.map .call{position:absolute;font-size:28px;color:var(--accent);font-weight:700}
+
+/* photo split */
+.split{padding:0;flex-direction:row}
+.split .pic{position:relative;flex:none;width:1060px;height:1080px;overflow:hidden}
+.split .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.split .side{flex:1;padding:112px 112px 140px 96px;display:flex;flex-direction:column;justify-content:center}
+.split .side p{margin-top:28px}
+.split .side .muted{color:var(--muted);font-size:28px}
+
+/* gains and gives up */
+.ledger2{display:flex;gap:64px;margin-top:64px}
+.ledger2 > div{flex:1}
+.ledger2 h3{font-family:var(--font-display);font-size:40px;font-weight:700;padding-bottom:16px;border-bottom:4px solid var(--rule);margin-bottom:24px}
+.ledger2 .gain h3{border-bottom-color:var(--accent)}
+.ledger2 p{font-size:28px;margin-top:20px}
+.ledger2 p b{font-family:var(--font-display);font-size:56px;line-height:1.1}
+
+/* concerns and answers */
+table.qa{width:100%;border-collapse:collapse;margin-top:112px;font-size:28px}
+table.qa th{text-align:left;font-size:24px;color:var(--muted);font-weight:700;padding:0 24px 16px 0;border-bottom:3px solid var(--ink)}
+table.qa td{padding:24px 24px 24px 0;border-bottom:2px solid var(--rule);vertical-align:top}
+table.qa td:first-child{font-weight:700;width:42%}
+
+/* the asks */
+ol.asks{list-style:none;margin-top:64px}
+ol.asks li{display:flex;gap:40px;font-size:36px;line-height:1.3;padding:28px 0;border-top:2px solid rgba(255,255,255,.25)}
+ol.asks li b{font-family:var(--font-display);font-size:56px;color:#F2B8B0;line-height:1;min-width:40px}

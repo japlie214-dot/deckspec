@@ -274,6 +274,16 @@ test("template_copy re-skins a template in the user's brand, pptx and /slides", 
   assert.match(readFileSync(join(q.copied[0], "deck.css"), "utf8"), /--font-display:"O'Brien Sans", sans-serif/);
 });
 
+test("a council briefing finds Civic, whose street drawing is native shapes that build on click", async () => {
+  const d = json(await call("inspiration_search", { q: "city council briefing arguing for a change to a street, in our own brand", images: false }));
+  assert.equal(d.results[0].id, "civic");
+  const z = unzip(readFileSync(join(root, "skills", "deckspec", "library", "inspirations", "civic", "template.pptx")));
+  const street = z["ppt/slides/slide3.xml"].toString("utf8");
+  for (const lane of ["Walk", "Parking", "Traffic", "Bus lane"]) assert.match(street, new RegExp(`<a:t>${lane}</a:t>`), `${lane} is editable text`);
+  assert.equal((street.match(/<p:pic>/g) || []).length, 0, "the cross-section is drawn with shapes, not a picture");
+  assert.equal((street.match(/nodeType="clickEffect"/g) || []).length, 2, "proposed row, then its notes");
+});
+
 test("errors are answers, not crashes", async () => {
   assert.equal((await call("inspiration_get", { id: "nope" })).isError, true);
   const empty = await call("inspiration_search", { images: false });

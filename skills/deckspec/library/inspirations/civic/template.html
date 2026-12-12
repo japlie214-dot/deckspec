@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>civic</title>
+<base href="template/project/">
+<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
+<style>
+html{background:#7A7F87}
+body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
+body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
+body > section *{box-sizing:border-box;margin:0}
+body > section aside{display:none}
+body > section div{position:relative}
+</style>
+<style>
+/* Civic: the public decision briefing that shows the thing being decided. Councillors vote on streets, sites and
+   services they can picture, so the template draws them: a street cross-section today and proposed, a route map,
+   a real built example. White ground, slate ink, one bus-lane red for what changes. Barlow Semi Condensed
+   (Bahnschrift in PowerPoint, a road-sign face) for titles, Arimo (Arial) for text. Built to be re-skinned:
+   template_copy with the council's brand swaps colours and fonts and keeps the drawings. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FFFFFF;--surface:#F2F3F5;--ink:#1F2933;--muted:#5F6B7A;--rule:#D5D9DF;--accent:#B03A2E;--data:#9AA5B1;--dark:#1F2933;
+  --road:#4B5563;--kerb:#C9CED6;
+  --font-display:'Barlow Semi Condensed', Bahnschrift, sans-serif;--font-body:'Arimo', Arial, sans-serif}
+section{padding:112px 128px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:30px;line-height:1.4}
+h1,h2{font-family:var(--font-display);font-weight:700;font-size:64px;line-height:1.08;max-width:1500px}
+.kicker{font-size:26px;font-weight:700;color:var(--accent);margin-bottom:16px}
+.page{position:absolute;right:64px;bottom:40px;font-size:22px;color:var(--muted)}
+.source{position:absolute;left:128px;bottom:40px;font-size:22px;color:var(--muted)}
+.credit{position:absolute;right:40px;bottom:24px;font-size:20px;color:#FFFFFF;background:rgba(31,41,51,.7);padding:4px 12px}
+.dark{background:var(--dark);color:#FFFFFF}
+.dark .kicker{color:#F2B8B0}
+.dark h1{font-size:96px;line-height:1.02;max-width:1400px}
+.dark .meta{margin-top:36px;font-size:30px;color:#D5D9DF}
+
+/* builds: on load in /slides, on click in PowerPoint */
+@keyframes build-in{from{opacity:0;transform:translateY(14px)}}
+[data-build]{animation:build-in .6s ease-out both}
+[data-build="1"]{animation-delay:.5s}
+[data-build="2"]{animation-delay:1.7s}
+[data-build="3"]{animation-delay:2.9s}
+.layer{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none}
+
+/* three numbers */
+.nums{display:flex;gap:64px;margin-top:80px}
+.nums div{flex:1;border-top:6px solid var(--rule);padding-top:28px}
+.nums div.key{border-top-color:var(--accent)}
+.nums b{display:block;font-family:var(--font-display);font-weight:700;font-size:120px;line-height:1}
+.nums div.key b{color:var(--accent)}
+.nums p{margin-top:16px;font-size:28px;color:var(--muted);max-width:440px}
+
+/* a street cross-section: each lane a box as wide as it is in metres (100 px = 1 m) */
+.xs{position:relative;margin-top:56px}
+.xs-row{position:relative;display:flex;align-items:stretch;height:150px;margin-left:200px}
+.xs-row + .xs-row{margin-top:72px}
+.xs-name{position:absolute;left:-200px;top:0;width:180px;height:150px;display:flex;align-items:center;font-family:var(--font-display);font-weight:700;font-size:36px}
+.lane{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:24px;line-height:1.25;border-right:3px dashed #FFFFFF}
+.lane:last-child{border-right:0}
+.lane b{font-size:26px}
+.walk{background:var(--kerb);color:var(--ink)}
+.park{background:var(--data);color:var(--ink)}
+.drive{background:var(--road);color:#FFFFFF}
+.bus{background:var(--accent);color:#FFFFFF}
+.xs-note{position:absolute;font-size:26px;color:var(--accent);font-weight:700}
+
+/* a route map: the street as a line, stops as dots, the change in the accent */
+.map{position:relative;flex:1;margin-top:40px}
+.map .street{position:absolute;left:80px;top:260px;width:1500px;height:14px;background:var(--data)}
+.map .lane-run{position:absolute;left:480px;top:252px;width:760px;height:30px;background:var(--accent)}
+.map .stop{position:absolute;top:244px;width:46px;height:46px;border-radius:50%;background:#FFFFFF;border:8px solid var(--ink)}
+.map .stop-name{position:absolute;top:310px;width:240px;margin-left:-97px;text-align:center;font-size:26px}
+.map .call{position:absolute;font-size:28px;color:var(--accent);font-weight:700}
+
+/* photo split */
+.split{padding:0;flex-direction:row}
+.split .pic{position:relative;flex:none;width:1060px;height:1080px;overflow:hidden}
+.split .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.split .side{flex:1;padding:112px 112px 140px 96px;display:flex;flex-direction:column;justify-content:center}
+.split .side p{margin-top:28px}
+.split .side .muted{color:var(--muted);font-size:28px}
+
+/* gains and gives up */
+.ledger2{display:flex;gap:64px;margin-top:64px}
+.ledger2 > div{flex:1}
+.ledger2 h3{font-family:var(--font-display);font-size:40px;font-weight:700;padding-bottom:16px;border-bottom:4px solid var(--rule);margin-bottom:24px}
+.ledger2 .gain h3{border-bottom-color:var(--accent)}
+.ledger2 p{font-size:28px;margin-top:20px}
+.ledger2 p b{font-family:var(--font-display);font-size:56px;line-height:1.1}
+
+/* concerns and answers */
+table.qa{width:100%;border-collapse:collapse;margin-top:112px;font-size:28px}
+table.qa th{text-align:left;font-size:24px;color:var(--muted);font-weight:700;padding:0 24px 16px 0;border-bottom:3px solid var(--ink)}
+table.qa td{padding:24px 24px 24px 0;border-bottom:2px solid var(--rule);vertical-align:top}
+table.qa td:first-child{font-weight:700;width:42%}
+
+/* the asks */
+ol.asks{list-style:none;margin-top:64px}
+ol.asks li{display:flex;gap:40px;font-size:36px;line-height:1.3;padding:28px 0;border-top:2px solid rgba(255,255,255,.25)}
+ol.asks li b{font-family:var(--font-display);font-size:56px;color:#F2B8B0;line-height:1;min-width:40px}
+
+</style>
+</head>
+<body>
+<section class="dark" id="cover">
+  <div style="margin-top:auto;margin-bottom:96px">
+    <p class="kicker">Hollin Town Council · Transport committee · 14 January (fictional)</p>
+    <h1>A bus lane on Mill Street would cut the 14 bus's peak trip from 22 to 15 minutes</h1>
+    <p class="meta">Decision paper: what changes on the street, what it costs, who gives up what</p>
+  </div>
+<aside>Tonight we're asking you to approve a bus lane on Mill Street. In the six-week trial it cut the peak trip on the 14 from twenty-two minutes to fifteen. I'll show you exactly what changes on the street, who gains and who gives something up, and what it costs.
+
+Evidence: the trial result in one line · Source: Hollin traffic trial report (fictional)</aside>
+</section>
+
+<section id="the-ask">
+  <p class="kicker">The decision</p>
+  <h2>We ask you to approve £1.2M to make the trial lane permanent from April</h2>
+  <div class="nums">
+    <div class="key"><b>7 min</b><p>saved on each peak trip on the 14</p></div>
+    <div><b>£1.2M</b><p>one-off cost, from the transport capital budget</p></div>
+    <div><b>April</b><p>start of works, finished by the summer timetable</p></div>
+  </div>
+  <p class="source">Source: Hollin traffic trial report; capital programme 2027 (fictional)</p>
+  <p class="page">2</p>
+<aside>Here's the decision in one slide. Seven minutes saved on every peak trip. One point two million pounds from the capital budget, one-off. Works start in April and finish before the summer timetable.
+
+Evidence: the three numbers the decision turns on, the time saved in the accent · Source: trial report and capital programme (fictional)</aside>
+</section>
+
+<section id="the-street">
+  <p class="kicker">What changes on the street</p>
+  <h2>The parking lanes become a bus lane and wider pavements; the road stays two lanes</h2>
+  <div class="xs">
+    <div class="xs-row">
+      <p class="xs-name">Today</p>
+      <div class="lane walk" style="width:200px"><b>Walk</b><br>2.0 m</div>
+      <div class="lane park" style="width:240px"><b>Parking</b><br>2.4 m</div>
+      <div class="lane drive" style="width:320px"><b>Traffic</b><br>3.2 m</div>
+      <div class="lane drive" style="width:320px"><b>Traffic</b><br>3.2 m</div>
+      <div class="lane park" style="width:240px"><b>Parking</b><br>2.4 m</div>
+      <div class="lane walk" style="width:200px"><b>Walk</b><br>2.0 m</div>
+    </div>
+    <div class="xs-row" data-build="1">
+      <p class="xs-name">Proposed</p>
+      <div class="lane walk" style="width:300px"><b>Walk</b><br>3.0 m</div>
+      <div class="lane bus" style="width:320px"><b>Bus lane</b><br>3.2 m</div>
+      <div class="lane drive" style="width:300px"><b>Traffic</b><br>3.0 m</div>
+      <div class="lane drive" style="width:300px"><b>Traffic</b><br>3.0 m</div>
+      <div class="lane walk" style="width:300px"><b>Walk</b><br>3.0 m</div>
+    </div>
+    <div class="layer" data-build="2">
+      <p class="xs-note" style="left:200px;top:392px">+1.0 m to walk</p>
+      <p class="xs-note" style="left:500px;top:392px">buses pass the queue</p>
+      <p class="xs-note" style="left:1420px;top:392px">+1.0 m to walk</p>
+    </div>
+  </div>
+  <p class="source">Same 15.2 m between building lines · Drawing to scale · Source: Mill Street design, option B (fictional)</p>
+  <p class="page">3</p>
+<aside>This is the whole change, drawn to scale. Today Mill Street has a pavement, a parking lane and a traffic lane on each side. Click: in the proposal, the parking on one side becomes a bus lane, the parking on the other side becomes pavement, and both pavements get a metre wider. Cars still have two lanes. The buses no longer sit in the queue.
+
+Evidence: a to-scale cross-section of Mill Street today and proposed, built by click · Source: Mill Street design, option B (fictional)</aside>
+</section>
+
+<section id="the-route">
+  <p class="kicker">Where</p>
+  <h2>The lane runs 1.1&nbsp;km, from Market Square to the hospital, where the queue is</h2>
+  <div class="map">
+    <div class="street"></div>
+    <div class="lane-run" data-build="1"></div>
+    <div class="stop" style="left:57px"></div><p class="stop-name" style="left:80px">Station</p>
+    <div class="stop" style="left:457px"></div><p class="stop-name" style="left:480px">Market Square</p>
+    <div class="stop" style="left:857px"></div><p class="stop-name" style="left:880px">Mill Street</p>
+    <div class="stop" style="left:1217px"></div><p class="stop-name" style="left:1240px">Hospital</p>
+    <div class="stop" style="left:1557px"></div><p class="stop-name" style="left:1580px">Riverside</p>
+    <p class="call" style="left:480px;top:150px" data-build="1">Bus lane, 1.1&nbsp;km</p>
+    <p class="call" style="left:480px;top:420px;color:var(--ink);font-weight:400" data-build="2">All 7 minutes are saved on this stretch; the rest of the route already flows.</p>
+  </div>
+  <p class="source">Route 14, schematic, not to scale · Source: Hollin traffic trial report (fictional)</p>
+  <p class="page">4</p>
+<aside>Here's where it goes. The 14 runs from the station to Riverside. Click: the lane covers only the one point one kilometres from Market Square to the hospital, because that's where the buses queue. Click: all seven minutes are saved on that stretch.
+
+Evidence: a schematic route map with the lane in the accent, built by click · Source: trial report (fictional)</aside>
+</section>
+
+<section id="the-trial">
+  <p class="kicker">The evidence</p>
+  <h2>In the six-week trial, the peak trip fell from 22 to 15 minutes</h2>
+  <div style="flex:1;display:flex;gap:112px;align-items:center;margin-top:40px">
+    <div class="chart" style="position:relative;flex:none;width:760px;height:560px" data-chart='{"type":"column","categories":["Before the trial","During the trial"],"series":[{"name":"Peak trip, minutes","values":[22,15],"color":"data"}],"suffix":" min","highlight":[1],"y":{"min":0,"max":25}}'>
+<svg width="760" height="560" viewBox="0 0 760 560" style="position:absolute;left:0;top:0" aria-label="Peak trip on route 14: 22 minutes before the trial, 15 minutes during it">
+<line x1="0" y1="504" x2="760" y2="504" stroke="#D5D9DF" stroke-width="2"/>
+<rect x="80" y="117" width="220" height="387" fill="#9AA5B1"/>
+<rect x="460" y="240" width="220" height="264" fill="#B03A2E"/>
+</svg>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:36px;line-height:44px;left:0px;top:65px;width:380px;text-align:center;color:#1F2933;font-weight:700">22 min</p>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:28px;line-height:36px;left:0px;top:516px;width:380px;text-align:center;color:#5F6B7A">Before the trial</p>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:36px;line-height:44px;left:380px;top:188px;width:380px;text-align:center;color:#B03A2E;font-weight:700">15 min</p>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:28px;line-height:36px;left:380px;top:516px;width:380px;text-align:center;color:#5F6B7A">During the trial</p>
+    </div>
+    <div style="max-width:640px">
+      <p style="font-size:32px">Measured on every weekday peak trip, 7–9 am and 4–6 pm, six weeks each.</p>
+      <p style="font-size:28px;color:var(--muted);margin-top:24px">Car journey times on Mill Street rose by under a minute.</p>
+    </div>
+  </div>
+  <p class="source">Median peak trip, Station to Riverside · Source: Hollin traffic trial report (fictional)</p>
+  <p class="page">5</p>
+<aside>This is the trial result. Before, the median peak trip took twenty-two minutes. During the six weeks with cones marking the lane, fifteen. Cars on Mill Street slowed by less than a minute.
+
+Evidence: two bars, before and during, from zero; the trial in the accent · Source: trial report (fictional)</aside>
+</section>
+
+<section class="split" id="elsewhere">
+  <div class="pic">
+    <img src="images/bus-lane.jpg" alt="A city bus on a red-painted bus lane, separated from traffic by a yellow-marked buffer">
+    <p class="credit">Photo: 4300streetcar, CC BY 4.0, via Wikimedia Commons</p>
+  </div>
+  <div class="side">
+    <p class="kicker">What it looks like</p>
+    <h2>A red surface and a marked edge keep cars out without a kerb</h2>
+    <p>A built example: Columbus Avenue, Boston. Mill Street would use the same red surfacing and markings.</p>
+    <p class="muted">Real photo of another city's lane; Mill Street details in the design pack.</p>
+  </div>
+  <p class="page">6</p>
+<aside>So you can picture it, here's a lane like this one, built. This is Columbus Avenue in Boston: a red surface and a marked edge, no kerb. We'd use the same surfacing and markings on Mill Street.
+
+Evidence: a photo of a real bus lane elsewhere, labelled as such · Source: photo by 4300streetcar, CC BY 4.0</aside>
+</section>
+
+<section id="who">
+  <p class="kicker">Who gains, who gives something up</p>
+  <h2>3,100 riders a day save time; 46 parking spaces move 200&nbsp;m</h2>
+  <div class="ledger2">
+    <div class="gain"><h3>Gains</h3>
+      <p><b>3,100</b><br>bus riders a day, 7 minutes each at peak</p>
+      <p><b>+1.0 m</b><br>of pavement on both sides, for everyone on foot</p>
+    </div>
+    <div><h3>Gives up</h3>
+      <p><b>46</b><br>on-street spaces, replaced in the Mill Lane car park, 200&nbsp;m away</p>
+      <p><b>2</b><br>loading bays move to the side streets</p>
+    </div>
+  </div>
+  <p class="source">Source: trial passenger counts; parking survey, October (fictional)</p>
+  <p class="page">7</p>
+<aside>Every street change has someone who gives something up, and you'll be asked about it. Three thousand one hundred riders a day gain seven minutes at peak, and everyone on foot gets a wider pavement. Forty-six parking spaces move to the Mill Lane car park, two hundred metres away, and two loading bays move to side streets.
+
+Evidence: gains and losses side by side, with numbers · Source: passenger counts and parking survey (fictional)</aside>
+</section>
+
+<section id="concerns">
+  <p class="kicker">What you will be asked</p>
+  <h2>The three consultation concerns have answers</h2>
+  <table class="qa">
+    <tr><th>Concern</th><th>Our answer</th></tr>
+    <tr><td>Shops lose passing trade</td><td>Footfall on Mill Street rose 4% during the trial; loading stays within 50 m of every shop.</td></tr>
+    <tr><td>Traffic moves to side streets</td><td>Side-street counts rose under 2% in the trial; we will count again after six months.</td></tr>
+    <tr><td>Disabled drivers lose access</td><td>All 6 Blue Badge bays stay on Mill Street, moved to the side-street corners.</td></tr>
+  </table>
+  <p class="source">Source: consultation report; trial footfall and traffic counts (fictional)</p>
+  <p class="page">8</p>
+<aside>These are the three concerns we heard most in consultation. Footfall actually rose four percent during the trial. Side streets saw less than two percent more traffic, and we'll count again. All six Blue Badge bays stay on Mill Street.
+
+Evidence: concerns and answers, each answer with its figure · Source: consultation report and trial counts (fictional)</aside>
+</section>
+
+<section class="dark" id="decide">
+  <p class="kicker">For decision tonight</p>
+  <h2>We ask the committee to</h2>
+  <ol class="asks">
+    <li><b>1</b>Approve the Mill Street bus lane, option B, as drawn on page 3.</li>
+    <li><b>2</b>Allocate £1.2M from the 2027 transport capital budget.</li>
+    <li><b>3</b>Require a six-month report on journey times, footfall and side-street traffic.</li>
+  </ol>
+<aside>So, three decisions for tonight: approve the lane as drawn, allocate the one point two million, and ask us back in six months with journey times, footfall and side-street counts.
+
+Evidence: the decisions, numbered, each pointing back to the evidence · Source: this paper (fictional)</aside>
+</section>
+</body>
+</html>
