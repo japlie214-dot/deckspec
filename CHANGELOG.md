@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.1 — Lightbox: pictures that build
+
+- New built-in Inspiration **Lightbox**, the visual-first explainer: labels on a close-up photo instead of a list, a process drawn and built one step at a time, a cutaway where no photo can show the inside, one chart for the one number that changes, a face for the discovery, scale in kitchen units, a recap made of the pictures already seen. Public-domain photos, original drawings.
+- Builds are real animation in both templates: `data-build="n"` fades a step in on load in /slides and on click n in PowerPoint (native entrance animations, converted by the template builder).
+- Every still deckspec renders shows the finished slide, never a frame mid-animation.
+- The skill, workflow, principles and review say: anything the audience could see becomes a picture.
+
 ## 0.8.0 — ppt-mcp bundled, duplicates pruned
 
 - ppt-mcp (ykuwai/ppt-mcp, MIT) is bundled: installing deckspec adds live PowerPoint tools in catalog mode (`uvx ppt-mcp`; Windows or macOS with PowerPoint).

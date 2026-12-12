@@ -7,6 +7,7 @@ import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { findMemb } from "../memb.mjs";
+import { unzip } from "../deckread.mjs";
 
 const root = resolve(import.meta.dirname, "..", "..");
 const tmp = mkdtempSync(join(tmpdir(), "deckspec-test-"));
@@ -201,6 +202,25 @@ test("deck_check counts the words on screen and lists slides over a word budget"
   assert.match(r.content[0].text, /Over 20 words on screen/);
   const roomy = json(await call("deck_check", { deck, max_words: 200 }));
   assert.deepEqual(roomy.over_budget, []);
+});
+
+test("Lightbox's PowerPoint template builds its pictures one click per step, in order", () => {
+  const z = unzip(readFileSync(join(root, "skills", "deckspec", "library", "inspirations", "lightbox", "template.pptx")));
+  const xml = (n) => z[`ppt/slides/slide${n}.xml`].toString("utf8");
+  const clicks = (s) => (s.match(/nodeType="clickEffect"/g) || []).length;
+  // cover: no builds; close-up: three labels; five jobs: five steps; chart: chart then the difference
+  assert.ok(!/<p:timing/.test(xml(1)));
+  assert.deepEqual([2, 3, 4, 5, 8].map((n) => clicks(xml(n))), [3, 5, 2, 3, 3]);
+  const s3 = xml(3);
+  const ids = [...s3.matchAll(/<p:cNvPr id="(\d+)" name="([^"]*)"/g)].map((m) => m[1]);
+  const targets = [...s3.matchAll(/spTgt spid="(\d+)"/g)].map((m) => m[1]);
+  assert.ok(targets.every((t) => ids.includes(t)), "every animation targets a shape on the slide");
+  // the clicks reveal the steps left to right: each click's first shape comes later on the slide than the last
+  const firsts = [...s3.matchAll(/nodeType="clickEffect">[\s\S]*?spTgt spid="(\d+)"/g)].map((m) => ids.indexOf(m[1]));
+  assert.deepEqual([...firsts].sort((a, b) => a - b), firsts);
+  // the title is never animated
+  const title = /<p:cNvPr id="(\d+)" name="Title/.exec(s3)?.[1];
+  assert.ok(title && !targets.includes(title));
 });
 
 test("errors are answers, not crashes", async () => {

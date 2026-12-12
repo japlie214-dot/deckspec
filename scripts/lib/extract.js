@@ -93,7 +93,15 @@
       }
     }
 
+    // data-build="n": everything drawn from this element appears on click n (an inner data-build wins)
     function walk(el, op) {
+      const start = out.items.length;
+      try { walkEl(el, op); } finally {
+        const b = parseInt(el.dataset?.build);
+        if (b > 0) for (let i = start; i < out.items.length; i++) if (out.items[i].build == null) out.items[i].build = b;
+      }
+    }
+    function walkEl(el, op) {
       const cs = getComputedStyle(el);
       if (cs.display === "none" || cs.visibility === "hidden") return;
       op *= parseFloat(cs.opacity) || 1;

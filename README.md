@@ -49,7 +49,7 @@ Say "save this deck as inspiration" about a deck your team owns, and Claude rend
 
 ## The library
 
-Fifteen original Inspirations. Each ships its teaching text (`inspiration.md`), slide images with a lesson per slide, a thumbnail, tags, an editable `template.pptx`, a `/slides` project and the same deck as `template.html`. All companies and figures in them are fictional.
+Sixteen original Inspirations. Each ships its teaching text (`inspiration.md`), slide images with a lesson per slide, a thumbnail, tags, an editable `template.pptx`, a `/slides` project and the same deck as `template.html`. All companies and figures in them are fictional; real photos are public domain or openly licensed and credited.
 
 | | Inspiration | For |
 | :-- | :-- | :-- |
@@ -63,6 +63,7 @@ Fifteen original Inspirations. Each ships its teaching text (`inspiration.md`), 
 | ![](skills/deckspec/library/inspirations/field-guide/thumb.png) | **Field Guide**: one skill at a time | Training, onboarding |
 | ![](skills/deckspec/library/inspirations/atlas/thumb.png) | **Atlas**: pictures explain, words label | Science explainers, public talks, consultations |
 | ![](skills/deckspec/library/inspirations/expedition/thumb.png) | **Expedition**: the photo essay | Field reports, expeditions, conservation talks |
+| ![](skills/deckspec/library/inspirations/lightbox/thumb.png) | **Lightbox**: the picture explains, words label it, steps build on click | Lessons, science talks, how-it-works |
 | ![](skills/deckspec/library/inspirations/warm-studio/thumb.png) | **Warm Studio**: decisions made together | Workshops, roadmaps |
 | ![](skills/deckspec/library/inspirations/town-hall/thumb.png) | **Town Hall**: the whole company in one room | All-hands, kick-offs |
 | ![](skills/deckspec/library/inspirations/obsidian-keynote/thumb.png) | **Obsidian Keynote**: one thing per slide | Keynotes, launches |

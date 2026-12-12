@@ -432,6 +432,47 @@ def add_chart(slide, it, pal, body_font):
 
 # ---------- theme ----------
 
+def add_builds(slide, steps, text_ids=()):
+    """Click n reveals every shape of build step n with a fade (PowerPoint entrance effect 'Fade')."""
+    if not steps:
+        return
+    ids = iter(range(3, 100000))
+    P = "http://schemas.openxmlformats.org/presentationml/2006/main"
+
+    def effect(spid, first):
+        a, b, c = next(ids), next(ids), next(ids)
+        kind = "clickEffect" if first else "withEffect"
+        return (f'<p:par><p:cTn id="{a}" presetID="10" presetClass="entr" presetSubtype="0" fill="hold" grpId="0" nodeType="{kind}">'
+                f'<p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>'
+                f'<p:set><p:cBhvr><p:cTn id="{b}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>'
+                f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl><p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr>'
+                f'<p:to><p:strVal val="visible"/></p:to></p:set>'
+                f'<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{c}" dur="500"/>'
+                f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cBhvr></p:animEffect>'
+                f'</p:childTnLst></p:cTn></p:par>')
+
+    clicks = []
+    for n in sorted(steps):
+        outer, inner = next(ids), next(ids)
+        fx = "".join(effect(sp, k == 0) for k, sp in enumerate(steps[n]))
+        clicks.append(f'<p:par><p:cTn id="{outer}" fill="hold"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst><p:childTnLst>'
+                      f'<p:par><p:cTn id="{inner}" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>{fx}'
+                      f'</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>')
+    bld = "".join(f'<p:bldP spid="{sp}" grpId="0"/>' for n in sorted(steps) for sp in steps[n] if sp in text_ids)
+    xml = (f'<p:timing xmlns:p="{P}"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>'
+           f'<p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>{"".join(clicks)}</p:childTnLst></p:cTn>'
+           f'<p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst>'
+           f'<p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>'
+           f'</p:childTnLst></p:cTn></p:par></p:tnLst>{f"<p:bldLst>{bld}</p:bldLst>" if bld else ""}</p:timing>')
+    sld = slide._element
+    ext = sld.find(qn("p:extLst"))
+    node = etree.fromstring(xml)
+    if ext is not None:
+        ext.addprevious(node)
+    else:
+        sld.append(node)
+
+
 def apply_theme(prs, theme):
     """Writes the Inspiration's colors and heading/body fonts into the deck theme."""
     if not theme:
@@ -476,29 +517,44 @@ def write(layout_path, out, renders=None, slides_out=None):
         slide = prs.slides.add_slide(title_only if has_title else blank)
         slide.background.fill.solid()
         paint(slide.background.fill.fore_color, s["bg"])
+        steps, text_ids = {}, set()
         for it in s["items"]:
-            t = it["type"]
-            if t == "rect":
-                add_rect(slide, it)
-            elif t == "line":
-                add_line(slide, it)
-            elif t == "text":
-                set_title(slide, it) if it.get("role") == "title" else add_text(slide, it)
-            elif t == "chart":
-                if add_chart(slide, it, pal, body_font) is None and it.get("file"):
-                    slide.shapes.add_picture(it["file"], e(it["x"]), e(it["y"]), e(it["w"]), e(it["h"]))
-            elif t == "picture" and it.get("file"):
-                pic = add_photo(slide, it) if it.get("src") else slide.shapes.add_picture(it["file"], e(it["x"]), e(it["y"]), e(it["w"]), e(it["h"]))
-                pic.name = "Picture: " + (it.get("alt", "")[:60] or "drawing")
-                if it.get("alt"):
-                    pic._element.nvPicPr.cNvPr.set("descr", it["alt"])
+            before = {sh.shape_id for sh in slide.shapes}
+            add_item(slide, it, pal, body_font)
+            b = it.get("build")
+            if b and it.get("role") != "title":
+                new = [sh for sh in slide.shapes if sh.shape_id not in before]
+                steps.setdefault(int(b), []).extend(sh.shape_id for sh in new)
+                text_ids.update(sh.shape_id for sh in new if sh.has_text_frame and sh.text_frame.text.strip())
+        add_builds(slide, steps, text_ids)
         if s.get("notes"):
             slide.notes_slide.notes_text_frame.text = s["notes"]
     if data.get("title"):
         prs.core_properties.title = data["title"]
     prs.core_properties.author = "deckspec"
     prs.save(out)
+    _renders(data, renders, slides_out)
 
+
+def add_item(slide, it, pal, body_font):
+    t = it["type"]
+    if t == "rect":
+        add_rect(slide, it)
+    elif t == "line":
+        add_line(slide, it)
+    elif t == "text":
+        set_title(slide, it) if it.get("role") == "title" else add_text(slide, it)
+    elif t == "chart":
+        if add_chart(slide, it, pal, body_font) is None and it.get("file"):
+            slide.shapes.add_picture(it["file"], e(it["x"]), e(it["y"]), e(it["w"]), e(it["h"]))
+    elif t == "picture" and it.get("file"):
+        pic = add_photo(slide, it) if it.get("src") else slide.shapes.add_picture(it["file"], e(it["x"]), e(it["y"]), e(it["w"]), e(it["h"]))
+        pic.name = "Picture: " + (it.get("alt", "")[:60] or "drawing")
+        if it.get("alt"):
+            pic._element.nvPicPr.cNvPr.set("descr", it["alt"])
+
+
+def _renders(data, renders, slides_out):
     if renders and slides_out:
         from PIL import Image
         ids = [s["id"] for s in data["slides"]]

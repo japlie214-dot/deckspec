@@ -1,0 +1,59 @@
+/* Lightbox: the visual-first explainer. Every slide's message is a picture (photo, drawing, diagram or chart);
+   words only label it. Warm paper ground, near-black ink, one violet "annotation" accent for labels and the
+   thing to look at. Arimo (Arial's twin) for titles and text, Cousine (Courier New's twin) for labels, like
+   tags pinned to a specimen. data-build="n" builds a picture step by step: here on load, in PowerPoint on click. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F6F4EE;--ink:#1C1C1C;--muted:#6B6B6B;--rule:#D9D5CC;--accent:#6A3FC1;--data:#B9B3A6;--honey:#E0A526;
+  --font-display:'Arimo', Arial, sans-serif;--font-body:'Arimo', Arial, sans-serif;--font-label:'Cousine', 'Courier New', monospace}
+section{padding:112px 128px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:30px;line-height:1.4}
+h1,h2{font-family:var(--font-display);font-weight:700;font-size:60px;line-height:1.1;max-width:1300px;letter-spacing:-0.5px}
+.kicker{font-family:var(--font-label);font-size:26px;color:var(--accent);margin-bottom:20px}
+.page{position:absolute;right:64px;bottom:40px;font-family:var(--font-label);font-size:22px;color:var(--muted)}
+.credit{position:absolute;right:40px;bottom:24px;font-family:var(--font-label);font-size:20px;color:#F6F4EE;background:rgba(28,28,28,.65);padding:4px 12px}
+.source{position:absolute;left:128px;bottom:40px;font-family:var(--font-label);font-size:22px;color:var(--muted)}
+
+/* labels: a tag in the label face, joined to what it names by a hairline */
+.label{position:absolute;font-family:var(--font-label);font-size:28px;line-height:1.25;color:var(--ink);background:var(--bg);padding:10px 16px;border-left:6px solid var(--accent);max-width:440px}
+.label b{color:var(--accent);font-weight:700}
+.dot{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--accent);border:4px solid #FFFFFF}
+.lead{position:absolute;height:0;border-top:3px solid var(--accent)}
+.vlead{position:absolute;width:0;border-left:3px solid var(--accent)}
+.layer{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none}
+
+/* builds: each step fades up in order; stills and print show the finished picture */
+@keyframes build-in{from{opacity:0;transform:translateY(14px)}}
+[data-build]{animation:build-in .6s ease-out both}
+[data-build="1"]{animation-delay:.5s}
+[data-build="2"]{animation-delay:1.7s}
+[data-build="3"]{animation-delay:2.9s}
+[data-build="4"]{animation-delay:4.1s}
+[data-build="5"]{animation-delay:5.3s}
+
+/* full-bleed photo with a scrim under the type */
+.bleed{padding:0;background:#1C1C1C;color:#F6F4EE}
+.bleed > img{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.bleed .scrim{position:absolute;left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,rgba(28,28,28,.9) 0%,rgba(28,28,28,.7) 40%,rgba(28,28,28,0) 68%)}
+.bleed .text{position:absolute;left:128px;bottom:160px;max-width:1000px}
+.bleed h1{font-size:96px;line-height:1.02;letter-spacing:-1px}
+.bleed .kicker{color:#C9B6F2}
+.bleed .meta{margin-top:32px;font-size:30px}
+
+/* photo on one side, full height; the words on the other */
+.split{padding:0;flex-direction:row}
+.split .pic{position:relative;flex:none;height:1080px;overflow:hidden}
+.split .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.split .side{flex:1;padding:112px 112px 140px 96px;display:flex;flex-direction:column;justify-content:center}
+.split .side p{margin-top:32px;max-width:640px}
+.split .side .muted{color:var(--muted);font-size:28px;margin-top:20px}
+
+/* a process: steps in a row, each a drawing with a verb and one line */
+.steps{position:relative;flex:1;margin-top:72px}
+.step{position:absolute;top:0;width:280px;text-align:center}
+.step svg{display:block;margin:0 auto}
+.step h3{font-family:var(--font-display);font-size:36px;font-weight:700;margin-top:28px}
+.step p{font-size:26px;line-height:1.35;color:var(--muted);margin-top:10px}
+.arrow{position:absolute;top:96px}
+
+/* the big number over a photo */
+.num{font-family:var(--font-display);font-weight:700;font-size:240px;line-height:.9;letter-spacing:-6px;color:#FFFFFF}
+.num small{font-size:96px;letter-spacing:-2px}
