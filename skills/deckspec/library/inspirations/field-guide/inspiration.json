@@ -2,102 +2,19 @@
   "schema": 3,
   "id": "field-guide",
   "name": "Field Guide",
-  "tags": [
-    "training",
-    "onboarding",
-    "how-to",
-    "workshop",
-    "learners",
-    "new joiners",
-    "teams",
-    "presented live",
-    "read alone",
-    "friendly",
-    "warm",
-    "calm",
-    "light slides",
-    "exercise",
-    "quiz",
-    "steps",
-    "teaching",
-    "worked example",
-    "instructional argument",
-    "diagrams",
-    "process",
-    "science lessons",
-    "students"
-  ],
+  "tags": ["training", "onboarding", "how-to", "workshop", "learners", "new joiners", "teams", "presented live", "read alone", "friendly", "warm", "calm", "light slides", "exercise", "quiz", "steps", "teaching", "worked example", "instructional argument", "diagrams", "process", "science lessons", "students"],
   "density": "medium",
   "argument": "instructional",
-  "featured": [
-    "cover",
-    "invoice-journey",
-    "worked-example",
-    "check-yourself"
-  ],
-  "theme": {
-    "name": "Field Guide",
-    "heading": "Georgia",
-    "body": "Verdana",
-    "colors": {
-      "dk1": "2D2A26",
-      "lt1": "FFFFFF",
-      "dk2": "6F675C",
-      "lt2": "FAF3E6",
-      "accent1": "A86413",
-      "accent2": "CFC4B2",
-      "accent3": "E6DCCB"
-    },
-    "ground": "FFFFFF"
-  },
+  "featured": ["cover", "invoice-journey", "worked-example", "check-yourself"],
+  "theme": {"name": "Field Guide", "heading": "Georgia", "body": "Verdana", "colors": {"dk1": "2D2A26", "lt1": "FFFFFF", "dk2": "6F675C", "lt2": "FAF3E6", "accent1": "A86413", "accent2": "CFC4B2", "accent3": "E6DCCB"}, "ground": "FFFFFF"},
   "slides": [
-    {
-      "id": "cover",
-      "kind": "cover",
-      "title": "Reading a supplier invoice in five steps",
-      "lesson": "The cover says what skill, how long, and what to bring: a learner knows what kind of session this is before it starts."
-    },
-    {
-      "id": "goal",
-      "kind": "teaching",
-      "title": "By the end you can approve a routine invoice without asking anyone",
-      "lesson": "Learning goals written as things the learner will be able to do, not topics the trainer will cover."
-    },
-    {
-      "id": "invoice-journey",
-      "kind": "flow diagram",
-      "title": "Every invoice makes the same four-stop journey, and you are stop two",
-      "lesson": "A process the learner must picture is drawn, not listed: stops left to right like a sentence, arrows for the direction, and the learner's own stop in ochre so they see where they fit before learning their part."
-    },
-    {
-      "id": "five-checks",
-      "kind": "process",
-      "title": "Five checks, always in this order",
-      "lesson": "A real sequence, numbered, each step with the one reason it matters; the step where most errors hide is the accent."
-    },
-    {
-      "id": "worked-example",
-      "kind": "teaching",
-      "title": "Worked example: the unit price is where this invoice goes wrong",
-      "lesson": "The rule shown working: the purchase order and the invoice side by side, the one wrong line in ochre, the result stated plainly."
-    },
-    {
-      "id": "check-yourself",
-      "kind": "teaching",
-      "title": "An invoice matches its PO exactly and totals €6,200. What do you do?",
-      "lesson": "A question with plausible wrong answers, asked before the answer is shown: the learner has to retrieve the rule."
-    },
-    {
-      "id": "answer",
-      "kind": "teaching",
-      "title": "B: anything over €5,000 goes to your manager, even when it matches",
-      "lesson": "The answer on its own slide, the same options with the right one marked, and the reason behind the rule."
-    },
-    {
-      "id": "practice",
-      "kind": "closing and ask",
-      "title": "Take your own invoice through the five checks",
-      "lesson": "The deck ends with the learner doing the skill on their own material, with a time box and what happens next."
-    }
+    {"id": "cover", "kind": "cover", "title": "Reading a supplier invoice in five steps", "lesson": "The cover says what skill, how long, and what to bring: a learner knows what kind of session this is before it starts."},
+    {"id": "goal", "kind": "teaching", "title": "By the end you can approve a routine invoice without asking anyone", "lesson": "Learning goals written as things the learner will be able to do, not topics the trainer will cover."},
+    {"id": "invoice-journey", "kind": "process in full-height panels", "title": "Every invoice makes four stops, and you are stop two", "lesson": "A process fills the slide: one tall panel per stop, edge to edge, so the order is seen at once. The learner's own stop is wider, filled and twice the size; nobody has to look for where they fit."},
+    {"id": "five-checks", "kind": "process", "title": "Five checks, always in this order", "lesson": "A real sequence, numbered, each step with the one reason it matters; the step where most errors hide is the accent."},
+    {"id": "worked-example", "kind": "teaching", "title": "Worked example: the unit price is where this invoice goes wrong", "lesson": "The rule shown working: the purchase order and the invoice side by side, the one wrong line in ochre, the result stated plainly."},
+    {"id": "check-yourself", "kind": "teaching", "title": "An invoice matches its PO exactly and totals €6,200. What do you do?", "lesson": "A question with plausible wrong answers, asked before the answer is shown: the learner has to retrieve the rule."},
+    {"id": "answer", "kind": "teaching", "title": "B: anything over €5,000 goes to your manager, even when it matches", "lesson": "The answer on its own slide, the same options with the right one marked, and the reason behind the rule."},
+    {"id": "practice", "kind": "closing and ask", "title": "Take your own invoice through the five checks", "lesson": "The deck ends with the learner doing the skill on their own material, with a time box and what happens next."}
   ]
 }

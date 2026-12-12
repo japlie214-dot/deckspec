@@ -2,112 +2,19 @@
   "schema": 3,
   "id": "granary",
   "name": "Granary",
-  "tags": [
-    "investor presentation",
-    "investor update",
-    "annual results",
-    "public expose",
-    "shareholders",
-    "company overview",
-    "financial highlights",
-    "sustainability report",
-    "corporate",
-    "agribusiness",
-    "food company",
-    "manufacturing",
-    "value chain",
-    "architecture review",
-    "data platform",
-    "internal briefing",
-    "presented live",
-    "read alone",
-    "warm",
-    "confident",
-    "grounded",
-    "sunrise",
-    "illustrated scenes",
-    "orange",
-    "earthy",
-    "bar charts",
-    "timeline",
-    "editorial",
-    "logo",
-    "brand mark",
-    "narrative argument"
-  ],
+  "tags": ["investor presentation", "investor update", "annual results", "public expose", "shareholders", "company overview", "financial highlights", "sustainability report", "corporate", "agribusiness", "food company", "manufacturing", "value chain", "architecture review", "data platform", "internal briefing", "presented live", "read alone", "warm", "confident", "grounded", "sunrise", "illustrated scenes", "orange", "earthy", "bar charts", "timeline", "editorial", "logo", "brand mark", "narrative argument"],
   "density": "medium",
   "argument": "narrative",
-  "featured": [
-    "cover",
-    "value-chain",
-    "results",
-    "data-platform"
-  ],
-  "theme": {
-    "name": "Granary",
-    "heading": "Barlow Semi Condensed",
-    "body": "Open Sans",
-    "colors": {
-      "dk1": "2A1F1A",
-      "lt1": "FFFFFF",
-      "dk2": "7A6E64",
-      "accent1": "E8622A",
-      "accent3": "E6DDD2",
-      "lt2": "F7F2EA",
-      "accent2": "D9CFC2",
-      "accent4": "2F4A6B",
-      "accent5": "7C7A45"
-    },
-    "ground": "FFFFFF"
-  },
+  "featured": ["cover", "value-chain", "results", "data-platform"],
+  "theme": {"name": "Granary", "heading": "Barlow Semi Condensed", "body": "Open Sans", "colors": {"dk1": "2A1F1A", "lt1": "FFFFFF", "dk2": "7A6E64", "accent1": "E8622A", "accent3": "E6DDD2", "lt2": "F7F2EA", "accent2": "D9CFC2", "accent4": "2F4A6B", "accent5": "7C7A45"}, "ground": "FFFFFF"},
   "slides": [
-    {
-      "id": "cover",
-      "kind": "cover",
-      "title": "Steady growth from feed to table",
-      "lesson": "The logo's idea drawn at landscape scale: sunrise, furrows and a mill. The title sits on calm sky, and a small lockup signs it."
-    },
-    {
-      "id": "section-who",
-      "kind": "section opener",
-      "title": "Who we are",
-      "lesson": "The section divider is the logo mark drawn full size, its sun carrying the section number."
-    },
-    {
-      "id": "value-chain",
-      "kind": "process",
-      "title": "We own every step from field to table, so a weak year in one step is carried by the rest",
-      "lesson": "The operation in order, one icon and one count per step, grouped upstream to downstream; the step that grew most is orange."
-    },
-    {
-      "id": "five-reasons",
-      "kind": "list of points",
-      "title": "Five reasons we keep growing through the poultry cycle",
-      "lesson": "An editorial split: the claim on the left, five numbered reasons on fine rules with their proof underneath."
-    },
-    {
-      "id": "results",
-      "kind": "comparison",
-      "title": "Revenue grew for the fifth year in a row, and profit faster than revenue",
-      "lesson": "Five years of bars with the latest in orange, beside three growth figures with what they compare to."
-    },
-    {
-      "id": "sustainability",
-      "kind": "timeline",
-      "title": "Ten years of sustainability work now pays for itself in lower feed and energy cost",
-      "lesson": "A decade as five milestones on one line, building to the one in orange: the payoff."
-    },
-    {
-      "id": "data-platform",
-      "kind": "process",
-      "title": "Every division now reports from the same trusted tables, refreshed overnight",
-      "lesson": "The internal register: a lighter title, slate outlines and line icons, one zone outlined in orange; the diagram does the explaining."
-    },
-    {
-      "id": "close",
-      "kind": "closing",
-      "title": "Kalimaya Agro: steady growth from feed to table",
-      "lesson": "The full logo lockup alone, with the line it stands for: the brand appears where it means something."
-    }
+    {"id": "cover", "kind": "cover", "title": "Steady growth from feed to table", "lesson": "The logo's idea drawn at landscape scale: sunrise, furrows and a mill. The title sits on calm sky, and a small lockup signs it."},
+    {"id": "section-who", "kind": "section opener", "title": "Who we are", "lesson": "The section divider is the logo mark drawn full size, its sun carrying the section number."},
+    {"id": "value-chain", "kind": "value chain in full-height columns", "title": "We own every step from field to table, so one weak year is carried by the rest", "lesson": "Six columns run edge to edge, each with a drawing and a count large enough to read from the back; the step that matters is wider, filled and twice the size. The same six icons in a thin row would look like decoration."},
+    {"id": "five-reasons", "kind": "list of points", "title": "Five reasons we keep growing through the poultry cycle", "lesson": "An editorial split: the claim on the left, five numbered reasons on fine rules with their proof underneath."},
+    {"id": "results", "kind": "comparison", "title": "Revenue grew for the fifth year in a row, and profit faster than revenue", "lesson": "Five years of bars with the latest in orange, beside three growth figures with what they compare to."},
+    {"id": "sustainability", "kind": "timeline", "title": "Ten years of sustainability work now pays for itself in lower feed and energy cost", "lesson": "A decade as five milestones on one line, building to the one in orange: the payoff."},
+    {"id": "data-platform", "kind": "process", "title": "Every division now reports from the same trusted tables", "lesson": "The internal register: a lighter title, slate outlines and line icons, one zone outlined in orange; the diagram does the explaining."},
+    {"id": "close", "kind": "closing", "title": "Kalimaya Agro: steady growth from feed to table", "lesson": "The full logo lockup alone, with the line it stands for: the brand appears where it means something."}
   ]
 }

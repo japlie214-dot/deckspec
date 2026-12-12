@@ -33,11 +33,47 @@ export function unzip(buf) {
 const decode = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d)).replace(/&amp;/g, "&");
 const paras = (xml) => [...xml.matchAll(/<a:p>([\s\S]*?)<\/a:p>/g)].map((m) => decode([...m[1].matchAll(/<a:t>([^<]*)<\/a:t>/g)].map((t) => t[1]).join(""))).filter((t) => t.trim());
 
+/** Share of the slide (0-100) that a set of boxes covers together, each { x, y, w, h } as fractions of the slide. */
+export function coverage(boxes, cols = 64, rows = 36) {
+  let hit = 0;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const x = (c + 0.5) / cols, y = (r + 0.5) / rows;
+    if (boxes.some((b) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h)) hit++;
+  }
+  return Math.round((100 * hit) / (cols * rows));
+}
+/** A visual that covers little of its slide, where no oversized words carry the slide instead. */
+export const isSmallVisual = (s) => (s.pictures > 0 || s.charts > 0 || s.drawings > 0) && s.visual !== null && s.visual !== undefined && s.visual < 30 && (s.largest_text || 0) < 6;
+export const smallVisualLine = (slides) => `Small visual on ${slides.map((s) => `slide ${s.n} (${s.visual}% of the slide)`).join(", ")}. A picture that matters is drawn large: give it the slide (edge to edge, cropped, or most of the area under the title), thicken its lines, cut the words around it to labels. If it is only a logo or a deliberately quiet slide, leave it; if it adds nothing, drop it.`;
+
+// Pictures, charts, drawn shapes and filled blocks of a slide, and its largest type as a share of slide height.
+function pptxVisual(xml, W, H) {
+  const boxes = [];
+  let drawings = 0;
+  // a group counts as one drawing, at the group's own box
+  const flat = xml.replace(/<p:grpSp>[\s\S]*?<\/p:grpSp>/g, (g) => `<p:pic>${(g.match(/<p:grpSpPr[\s\S]*?<\/p:grpSpPr>/) || [""])[0]}</p:pic>`);
+  for (const [, tag, body] of flat.matchAll(/<p:(pic|sp|graphicFrame)>([\s\S]*?)<\/p:\1>/g)) {
+    const m = body.match(/<a:off x="(-?\d+)" y="(-?\d+)"\/>\s*<a:ext cx="(\d+)" cy="(\d+)"/);
+    if (!m) continue;
+    const b = { x: m[1] / W, y: m[2] / H, w: m[3] / W, h: m[4] / H };
+    const drawn = tag === "sp" && (/<a:custGeom>/.test(body) || /<p:spPr[^>]*>(?:(?!<\/p:spPr>|<a:ln[ >])[\s\S])*<a:(solid|grad|blip)Fill/.test(body));
+    if (tag === "sp" && (!drawn || b.w * b.h > 0.98)) continue; // plain text, or a painted background
+    if (tag === "graphicFrame" && !/c:chart /.test(body)) continue;
+    if (tag === "sp" && /<a:custGeom>/.test(body)) drawings++;
+    boxes.push(b);
+  }
+  if (/<p:bg>[\s\S]*?<a:blip [\s\S]*?<\/p:bg>/.test(xml)) boxes.push({ x: 0, y: 0, w: 1, h: 1 });
+  const sizes = [...xml.matchAll(/<a:rPr[^>]*\bsz="(\d+)"/g)].map((m) => +m[1]);
+  drawings += (xml.match(/<p:grpSp>/g) || []).length;
+  return { drawings, visual: coverage(boxes), largest_text: sizes.length ? Math.round((1000 * Math.max(...sizes) * 127) / H) / 10 : 0 };
+}
+
 function readPptx(file) {
   const z = unzip(readFileSync(file));
   const pres = z["ppt/presentation.xml"]?.toString() || "";
   const rels = z["ppt/_rels/presentation.xml.rels"]?.toString() || "";
   const target = Object.fromEntries([...rels.matchAll(/Id="([^"]+)"[^>]*Target="([^"]+)"/g)].map((m) => [m[1], m[2]]));
+  const size = pres.match(/<p:sldSz [^>]*cx="(\d+)"[^>]*cy="(\d+)"/) || [0, 12192000, 6858000];
   const ids = [...pres.matchAll(/<p:sldId [^>]*r:id="([^"]+)"/g)].map((m) => target[m[1]]);
   return ids.map((t, i) => {
     const path = `ppt/${t.replace(/^\/?ppt\//, "")}`;
@@ -50,7 +86,7 @@ function readPptx(file) {
     const texts = shapes.flatMap(paras);
     const notes = notesXml ? [...notesXml.matchAll(/<p:sp>([\s\S]*?)<\/p:sp>/g)].map((m) => m[1]).filter((s) => /type="body"/.test(s)).flatMap(paras).join("\n") : "";
     const tables = [...xml.matchAll(/<a:tbl>([\s\S]*?)<\/a:tbl>/g)].flatMap((m) => paras(m[1]));
-    const pictures = (xml.match(/<p:pic>/g) || []).length;
+    const pictures = (xml.match(/<p:pic>/g) || []).length + (/<p:bg>[\s\S]*?<a:blip [\s\S]*?<\/p:bg>/.test(xml) ? 1 : 0); // a photo set as the background counts
     const charts = (xml.match(/c:chart /g) || []).length;
     // each picture by the content of its image, so the same photo embedded twice under two names still matches
     const relT = Object.fromEntries([...srels.matchAll(/Id="([^"]+)"[^>]*Target="([^"]+)"/g)].map((m) => [m[1], m[2]]));
@@ -58,7 +94,7 @@ function readPptx(file) {
       const data = z[`ppt/${t.replace(/^\.\.\//, "")}`];
       return { name: t.split("/").pop(), id: data ? createHash("sha1").update(data).digest("hex") : t };
     });
-    return { n: i + 1, title: titleShape ? paras(titleShape).join(" ") : texts[0] || "", titleIsPlaceholder: !!titleShape, text: [...texts, ...tables].join("\n"), notes, pictures, charts, media };
+    return { n: i + 1, title: titleShape ? paras(titleShape).join(" ") : texts[0] || "", titleIsPlaceholder: !!titleShape, text: [...texts, ...tables].join("\n"), notes, pictures, charts, media, ...pptxVisual(xml, +size[1], +size[2]) };
   });
 }
 

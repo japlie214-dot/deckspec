@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSy
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { launch } from "./browser.mjs";
-import { readText } from "./deckread.mjs";
+import { coverage, readText } from "./deckread.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
 
@@ -54,23 +54,35 @@ function renderPptx(file, outDir, width) {
   throw new Error("Rendering a .pptx needs PowerPoint (Windows) or LibreOffice with pdftoppm, and neither was found. Check the deck by reading it instead (deck_check), or render an HTML or /slides version.");
 }
 
+// Runs in the page: each slide's pictures, drawings, charts and painted blocks as fractions of the slide, and its largest type.
+const MEASURE = `(() => [...document.querySelectorAll("body > section, section.slide")].filter((s, i, a) => !a.slice(0, i).some((p) => p.contains(s))).map((sec) => {
+  const S = sec.getBoundingClientRect(), shown = [...sec.querySelectorAll("*")].filter((e) => !e.closest("aside"));
+  const box = (e) => { const r = e.getBoundingClientRect(); return { x: (r.left - S.left) / S.width, y: (r.top - S.top) / S.height, w: r.width / S.width, h: r.height / S.height }; };
+  const art = shown.filter((e) => e.matches("img, svg, canvas, video, [data-chart]") && !e.parentElement.closest("svg")).map(box).filter((b) => b.w * b.h > 0.0005);
+  const ground = getComputedStyle(sec).backgroundColor;
+  const painted = shown.filter((e) => !e.closest("svg")).filter((e) => { const c = getComputedStyle(e); return (c.backgroundColor !== "rgba(0, 0, 0, 0)" && c.backgroundColor !== ground) || c.backgroundImage !== "none"; }).map(box).filter((b) => b.w * b.h > 0.0005 && b.w * b.h < 0.98);
+  const type = shown.filter((e) => [...e.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim())).map((e) => parseFloat(getComputedStyle(e).fontSize) || 0);
+  return { art: art.length, boxes: [...art, ...painted], largest_text: Math.round(1000 * Math.max(0, ...type) / S.height) / 10 };
+}))()`;
+
 async function renderHtml(file, outDir, width) {
   const page = await launch();
   try {
     await page.open(file);
     const rects = await page.eval(`[...document.querySelectorAll("body > section, section.slide")].filter((s, i, a) => !a.slice(0, i).some((p) => p.contains(s))).map((s) => { const r = s.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; })`);
     if (!rects.length) throw new Error("No <section> slides found in the deck.");
+    const visuals = (await page.eval(MEASURE)).map((m, i) => ({ n: i + 1, pictures: m.art, charts: 0, visual: coverage(m.boxes), largest_text: m.largest_text }));
     const files = [];
     for (const [i, r] of rects.entries()) {
       const to = join(outDir, `s${i + 1}.png`);
       writeFileSync(to, await page.shot(r, { scale: width / r.w }));
       files.push(to);
     }
-    return { via: "headless browser", files };
+    return { via: "headless browser", files, visuals };
   } finally { await page.close(); }
 }
 
-/** Renders a deck to outDir/s1.png… Returns { via, files }. */
+/** Renders a deck to outDir/s1.png… Returns { via, files }, plus visuals (how much of each slide its visual fills) for HTML and /slides. */
 export async function renderDeck(path, outDir, { width = 960 } = {}) {
   if (!existsSync(path)) throw new Error(`No file or folder ${path}`);
   rmSync(outDir, { recursive: true, force: true });

@@ -26,7 +26,7 @@ section *{box-sizing:border-box;margin:0;padding:0}
   --road:#4B5563;--kerb:#C9CED6;
   --font-display:'Barlow Semi Condensed', Bahnschrift, sans-serif;--font-body:'Arimo', Arial, sans-serif}
 section{padding:112px 128px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:30px;line-height:1.4}
-h1,h2{font-family:var(--font-display);font-weight:700;font-size:64px;line-height:1.08;max-width:1500px}
+h1,h2{font-family:var(--font-display);font-weight:700;font-size:64px;line-height:1.08;max-width:1664px}
 .kicker{font-size:26px;font-weight:700;color:var(--accent);margin-bottom:16px}
 .page{position:absolute;right:64px;bottom:40px;font-size:22px;color:var(--muted)}
 .source{position:absolute;left:128px;bottom:40px;font-size:22px;color:var(--muted)}
@@ -53,26 +53,26 @@ h1,h2{font-family:var(--font-display);font-weight:700;font-size:64px;line-height
 .nums p{margin-top:16px;font-size:28px;color:var(--muted);max-width:440px}
 
 /* a street cross-section: each lane a box as wide as it is in metres (100 px = 1 m) */
-.xs{position:relative;margin-top:56px}
-.xs-row{position:relative;display:flex;align-items:stretch;height:150px;margin-left:200px}
-.xs-row + .xs-row{margin-top:72px}
-.xs-name{position:absolute;left:-200px;top:0;width:180px;height:150px;display:flex;align-items:center;font-family:var(--font-display);font-weight:700;font-size:36px}
-.lane{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:24px;line-height:1.25;border-right:3px dashed #FFFFFF}
+.xs{position:relative;margin-top:36px;margin-left:-48px}
+.xs-row{position:relative;display:flex;align-items:stretch;height:250px;width:1520px;margin-left:200px}
+.xs-row + .xs-row{margin-top:32px}
+.xs-name{position:absolute;left:-200px;top:0;width:190px;height:250px;display:flex;align-items:center;font-family:var(--font-display);font-weight:700;font-size:44px}
+.lane{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:36px;line-height:1.25;border-right:5px dashed #FFFFFF}
 .lane:last-child{border-right:0}
-.lane b{font-size:26px}
+.lane b{font-size:44px}
 .walk{background:var(--kerb);color:var(--ink)}
 .park{background:var(--data);color:var(--ink)}
 .drive{background:var(--road);color:#FFFFFF}
 .bus{background:var(--accent);color:#FFFFFF}
-.xs-note{position:absolute;font-size:26px;color:var(--accent);font-weight:700}
+.xs-note{position:absolute;font-size:32px;color:var(--accent);font-weight:700}
 
 /* a route map: the street as a line, stops as dots, the change in the accent */
 .map{position:relative;flex:1;margin-top:40px}
-.map .street{position:absolute;left:80px;top:260px;width:1500px;height:14px;background:var(--data)}
-.map .lane-run{position:absolute;left:480px;top:252px;width:760px;height:30px;background:var(--accent)}
-.map .stop{position:absolute;top:244px;width:46px;height:46px;border-radius:50%;background:#FFFFFF;border:8px solid var(--ink)}
-.map .stop-name{position:absolute;top:310px;width:240px;margin-left:-120px;text-align:center;font-size:26px}
-.map .call{position:absolute;font-size:28px;color:var(--accent);font-weight:700}
+.map .street{position:absolute;left:80px;top:250px;width:1500px;height:34px;background:var(--data)}
+.map .lane-run{position:absolute;left:480px;top:232px;width:760px;height:70px;background:var(--accent)}
+.map .stop{position:absolute;top:217px;width:100px;height:100px;border-radius:50%;background:#FFFFFF;border:18px solid var(--ink)}
+.map .stop-name{position:absolute;top:346px;width:320px;margin-left:-160px;text-align:center;font-size:40px;font-weight:700}
+.map .call{position:absolute;font-size:44px;color:var(--accent);font-weight:700}
 
 /* photo split */
 .split{padding:0;flex-direction:row}
@@ -132,7 +132,7 @@ Evidence: the three numbers the decision turns on, the time saved in the accent 
 
 <section id="the-street">
   <p class="kicker">What changes on the street</p>
-  <h2>The parking lanes become a bus lane and wider pavements; the road stays two lanes</h2>
+  <h2>Parking gives way to a bus lane and wider pavements</h2>
   <div class="xs">
     <div class="xs-row">
       <p class="xs-name">Today</p>
@@ -152,10 +152,9 @@ Evidence: the three numbers the decision turns on, the time saved in the accent 
       <div class="lane walk" style="width:300px"><b>Walk</b><br>3.0 m</div>
     </div>
     <div class="layer" data-build="2">
-      <p class="xs-note" style="left:200px;top:392px">+1.0 m to walk</p>
-      <p class="xs-note" style="left:500px;top:392px">buses pass the queue</p>
-      <p class="xs-note" style="left:860px;top:392px;color:var(--muted)">traffic lanes 3.2 → 3.0 m</p>
-      <p class="xs-note" style="left:1420px;top:392px">+1.0 m to walk</p>
+      <p class="xs-note" style="left:200px;top:548px">+1.0 m to walk</p>
+      <p class="xs-note" style="left:880px;top:548px;color:var(--muted)">traffic lanes 3.2 → 3.0 m</p>
+      <p class="xs-note" style="left:1420px;top:548px">+1.0 m to walk</p>
     </div>
   </div>
   <p class="source">Same 15.2 m between building lines · Drawing to scale · Source: Mill Street design, option B (fictional)</p>
@@ -171,13 +170,13 @@ Evidence: a to-scale cross-section of Mill Street today and proposed, built by c
   <div class="map">
     <div class="street"></div>
     <div class="lane-run" data-build="1"></div>
-    <div class="stop" style="left:57px"></div><p class="stop-name" style="left:80px">Station</p>
-    <div class="stop" style="left:457px"></div><p class="stop-name" style="left:480px">Market Square</p>
-    <div class="stop" style="left:857px"></div><p class="stop-name" style="left:880px">Mill Street</p>
-    <div class="stop" style="left:1217px"></div><p class="stop-name" style="left:1240px">Hospital</p>
-    <div class="stop" style="left:1557px"></div><p class="stop-name" style="left:1580px">Riverside</p>
-    <p class="call" style="left:480px;top:150px" data-build="1">Bus lane, 1.1&nbsp;km</p>
-    <p class="call" style="left:480px;top:420px;color:var(--ink);font-weight:400" data-build="2">All 7 minutes are saved on this stretch; the rest of the route already flows.</p>
+    <div class="stop" style="left:30px"></div><p class="stop-name" style="left:80px">Station</p>
+    <div class="stop" style="left:430px"></div><p class="stop-name" style="left:480px">Market Square</p>
+    <div class="stop" style="left:830px"></div><p class="stop-name" style="left:880px">Mill Street</p>
+    <div class="stop" style="left:1190px"></div><p class="stop-name" style="left:1240px">Hospital</p>
+    <div class="stop" style="left:1530px"></div><p class="stop-name" style="left:1580px">Riverside</p>
+    <p class="call" style="left:480px;top:130px" data-build="1">Bus lane, 1.1&nbsp;km</p>
+    <p class="call" style="left:480px;top:460px;color:var(--ink);font-weight:400" data-build="2">All 7 minutes are saved on this stretch</p>
   </div>
   <p class="source">Route 14, schematic, not to scale · Source: Hollin traffic trial report (fictional)</p>
   <p class="page">4</p>
@@ -188,25 +187,24 @@ Evidence: a schematic route map with the lane in the accent, built by click · S
 
 <section id="the-trial">
   <p class="kicker">The evidence</p>
-  <h2>In the six-week trial, the peak trip fell from 22 to 15 minutes</h2>
-  <div style="flex:1;display:flex;gap:112px;align-items:center;margin-top:40px">
-    <div class="chart" style="position:relative;flex:none;width:760px;height:560px" data-chart='{"type":"column","categories":["Before the trial","During the trial"],"series":[{"name":"Peak trip, minutes","values":[22,15],"color":"data"}],"suffix":" min","highlight":[1],"y":{"min":0,"max":25}}'>
-<svg width="760" height="560" viewBox="0 0 760 560" style="position:absolute;left:0;top:0" aria-label="Peak trip on route 14: 22 minutes before the trial, 15 minutes during it">
-<line x1="0" y1="504" x2="760" y2="504" stroke="#D5D9DF" stroke-width="2"/>
-<rect x="80" y="117" width="220" height="387" fill="#9AA5B1"/>
-<rect x="460" y="240" width="220" height="264" fill="#B03A2E"/>
+  <h2>The trial cut the peak trip from 22 to 15 minutes</h2>
+  <div class="chart" style="position:absolute;left:128px;top:300px;width:1040px;height:670px" data-chart='{"type":"column","categories":["Before the trial","During the trial"],"series":[{"name":"Peak trip, minutes","values":[22,15],"color":"data"}],"highlight":[1],"gap":20,"labelSize":96,"axisSize":40,"y":{"min":0,"max":26}}'>
+<svg width="1040" height="670" viewBox="0 0 1040 670" style="position:absolute;left:0;top:0" aria-label="Peak trip on route 14: 22 minutes before the trial, 15 minutes during it">
+<line x1="0" y1="600" x2="1040" y2="600" stroke="#1F2933" stroke-width="4"/>
+<rect x="43" y="95" width="434" height="505" fill="#9AA5B1"/>
+<rect x="563" y="256" width="434" height="344" fill="#B03A2E"/>
 </svg>
-<p style="position:absolute;margin:0;white-space:nowrap;font-size:36px;line-height:44px;left:0px;top:65px;width:380px;text-align:center;color:#1F2933;font-weight:700">22 min</p>
-<p style="position:absolute;margin:0;white-space:nowrap;font-size:28px;line-height:36px;left:0px;top:516px;width:380px;text-align:center;color:#5F6B7A">Before the trial</p>
-<p style="position:absolute;margin:0;white-space:nowrap;font-size:36px;line-height:44px;left:380px;top:188px;width:380px;text-align:center;color:#B03A2E;font-weight:700">15 min</p>
-<p style="position:absolute;margin:0;white-space:nowrap;font-size:28px;line-height:36px;left:380px;top:516px;width:380px;text-align:center;color:#5F6B7A">During the trial</p>
-    </div>
-    <div style="max-width:640px">
-      <p style="font-size:32px">The median of every weekday peak trip, 7–9 am and 4–6 pm, six weeks each.</p>
-      <p style="font-size:28px;color:var(--muted);margin-top:24px">Car journey times on Mill Street rose by under a minute.</p>
-    </div>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:96px;line-height:110px;left:0px;top:-18px;width:520px;text-align:center;color:#1F2933;font-weight:700">22</p>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:40px;line-height:46px;left:0px;top:612px;width:520px;text-align:center;color:#1F2933;font-weight:400">Before the trial</p>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:96px;line-height:110px;left:520px;top:143px;width:520px;text-align:center;color:#B03A2E;font-weight:700">15</p>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:40px;line-height:46px;left:520px;top:612px;width:520px;text-align:center;color:#1F2933;font-weight:400">During the trial</p>
   </div>
-  <p class="source">Median peak trip, Station to Riverside · Source: Hollin traffic trial report (fictional)</p>
+  <div style="position:absolute;left:1250px;top:380px;width:560px">
+    <p style="font-family:var(--font-display);font-weight:700;font-size:240px;line-height:1;color:var(--accent)">−7</p>
+    <p style="font-size:40px;line-height:1.25;margin-top:8px">minutes on the median weekday peak trip</p>
+    <p style="font-size:30px;color:var(--muted);margin-top:28px">Car trips on Mill Street rose by under a minute.</p>
+  </div>
+  <p class="source">Median peak trip in minutes, Station to Riverside · Source: Hollin traffic trial report (fictional)</p>
   <p class="page">5</p>
 <aside>This is the trial result. Before, the median peak trip took twenty-two minutes. During the six weeks with cones marking the lane, fifteen. Cars on Mill Street slowed by less than a minute.
 

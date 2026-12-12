@@ -5,7 +5,7 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync,
 import { tmpdir } from "node:os";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { imageSave, imageSearch } from "./images.mjs";
-import { readDeck, readSource, repeatedPictures, traceFigures } from "./deckread.mjs";
+import { isSmallVisual, smallVisualLine, readDeck, readSource, repeatedPictures, traceFigures } from "./deckread.mjs";
 import { renderDeck } from "./render.mjs";
 import { inProject } from "./paths.mjs";
 import { brandError, brandPptx, brandSlides, templateRoles } from "./brand.mjs";
@@ -254,7 +254,7 @@ export async function callTool(name, args, ctx) {
       }
       lines.push(`${head}: ${ref(r)}, ${r.density}${r.argument ? `, ${r.argument}` : ""}. ${r.summary}\n  Why: ${r.why.join("; ")}.${extra}`);
     }
-    lines.push(`${result.total} of ${engine.items.length} matched by ${result.ranking}.${membNote ? ` ${membNote}.` : ""} Next: inspiration_get the chosen id for its design lessons, four slides and templates, also when the user has a brand: template_copy with brand re-skins the template in the brand's colours and fonts, and the Inspiration still teaches the layouts and visual moves. Before you build: anything the audience could see (kinds of a physical thing, a layout, a mechanism, a process, a place, a person) goes on its slide as a drawing, diagram or photo, with the words as labels.`);
+    lines.push(`${result.total} of ${engine.items.length} matched by ${result.ranking}.${membNote ? ` ${membNote}.` : ""} Next: inspiration_get the chosen id for its design lessons, four slides and templates, also when the user has a brand: template_copy with brand re-skins the template in the brand's colours and fonts, and the Inspiration still teaches the layouts and visual moves. Before you build: anything the audience could see (kinds of a physical thing, a layout, a mechanism, a process, a place, a person) goes on its slide as a drawing, diagram or photo, with the words as labels. Draw it large: it fills most of the slide under the title; a small one looks unsure.`);
     const content = [text(lines.join("\n"))];
     if (args.images !== false) {
       for (const r of result.results.filter((x) => x.role)) {
@@ -313,8 +313,10 @@ export async function callTool(name, args, ctx) {
       const r = await renderDeck(deck, out, { width: args.width || 960 });
       const show = new Set(args.slides?.length ? args.slides : r.files.map((_, i) => i + 1).slice(0, 16));
       const content = [text(`${r.files.length} slides rendered with ${r.via} into ${out}. Look at each one now: does it prove its title, does anything overflow, collide or go unread? (deckspec_guide review)`)];
+      const small = (r.visuals || []).filter(isSmallVisual);
+      if (small.length) content.push(text(smallVisualLine(small)));
       r.files.forEach((f, i) => { if (show.has(i + 1)) { content.push(text(`Slide ${i + 1}`)); content.push(png(f)); } });
-      return { content, structuredContent: { via: r.via, folder: out, files: r.files } };
+      return { content, structuredContent: { via: r.via, folder: out, files: r.files, small_visuals: small.map((s) => ({ n: s.n, visual: s.visual })) } };
     } catch (e) { return err(e.message); }
   }
 
@@ -331,6 +333,8 @@ export async function callTool(name, args, ctx) {
       if (over) lines.push("", over.length ? `Over ${args.max_words} words on screen (move the detail into the speaker notes): ${over.map((o) => `slide ${o.n} (${o.words})`).join(", ")}.` : `Every slide is within ${args.max_words} words on screen.`);
       const wordsOnly = slides.filter((s) => !s.pictures && !s.charts).map((s) => s.n);
       if (wordsOnly.length) lines.push("", `Words only on slide ${wordsOnly.join(", ")} (no picture, drawing or chart found; shapes drawn in PowerPoint and tables are not counted). For each one that explains something the audience could see, would a drawing, diagram, chart or photo carry the point better?`);
+      const small = slides.filter(isSmallVisual);
+      if (small.length) lines.push("", smallVisualLine(small));
       const repeats = repeatedPictures(slides);
       if (repeats.length) lines.push("", "Pictures used on more than one slide (each photo once reads better: use another photo, or a chart or words, on the repeat):", ...repeats.map((r) => `- ${r.name}: slides ${r.slides.join(", ")}`));
       if (trace) {
@@ -339,7 +343,7 @@ export async function callTool(name, args, ctx) {
         for (const r of flagged) lines.push(`- slide ${r.n}: ${r.missing.join(", ")}`);
       }
       lines.push("", "This reads words, not pixels: still look at every rendered slide (deckspec_guide review).");
-      return { content: [text(lines.join("\n"))], structuredContent: { slides: slides.map(({ text: _t, media: _m, ...s }) => s), no_notes: noNotes, words_only: wordsOnly, over_budget: over, repeated_pictures: repeatedPictures(slides), figures_not_in_source: trace?.filter((r) => r.missing.length) || null } };
+      return { content: [text(lines.join("\n"))], structuredContent: { slides: slides.map(({ text: _t, media: _m, ...s }) => s), no_notes: noNotes, words_only: wordsOnly, small_visuals: small.map((s) => ({ n: s.n, visual: s.visual })), over_budget: over, repeated_pictures: repeatedPictures(slides), figures_not_in_source: trace?.filter((r) => r.missing.length) || null } };
     } catch (e) { return err(e.message); }
   }
 

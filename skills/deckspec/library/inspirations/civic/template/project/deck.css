@@ -8,7 +8,7 @@ section *{box-sizing:border-box;margin:0;padding:0}
   --road:#4B5563;--kerb:#C9CED6;
   --font-display:'Barlow Semi Condensed', Bahnschrift, sans-serif;--font-body:'Arimo', Arial, sans-serif}
 section{padding:112px 128px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:30px;line-height:1.4}
-h1,h2{font-family:var(--font-display);font-weight:700;font-size:64px;line-height:1.08;max-width:1500px}
+h1,h2{font-family:var(--font-display);font-weight:700;font-size:64px;line-height:1.08;max-width:1664px}
 .kicker{font-size:26px;font-weight:700;color:var(--accent);margin-bottom:16px}
 .page{position:absolute;right:64px;bottom:40px;font-size:22px;color:var(--muted)}
 .source{position:absolute;left:128px;bottom:40px;font-size:22px;color:var(--muted)}
@@ -35,26 +35,26 @@ h1,h2{font-family:var(--font-display);font-weight:700;font-size:64px;line-height
 .nums p{margin-top:16px;font-size:28px;color:var(--muted);max-width:440px}
 
 /* a street cross-section: each lane a box as wide as it is in metres (100 px = 1 m) */
-.xs{position:relative;margin-top:56px}
-.xs-row{position:relative;display:flex;align-items:stretch;height:150px;margin-left:200px}
-.xs-row + .xs-row{margin-top:72px}
-.xs-name{position:absolute;left:-200px;top:0;width:180px;height:150px;display:flex;align-items:center;font-family:var(--font-display);font-weight:700;font-size:36px}
-.lane{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:24px;line-height:1.25;border-right:3px dashed #FFFFFF}
+.xs{position:relative;margin-top:36px;margin-left:-48px}
+.xs-row{position:relative;display:flex;align-items:stretch;height:250px;width:1520px;margin-left:200px}
+.xs-row + .xs-row{margin-top:32px}
+.xs-name{position:absolute;left:-200px;top:0;width:190px;height:250px;display:flex;align-items:center;font-family:var(--font-display);font-weight:700;font-size:44px}
+.lane{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:36px;line-height:1.25;border-right:5px dashed #FFFFFF}
 .lane:last-child{border-right:0}
-.lane b{font-size:26px}
+.lane b{font-size:44px}
 .walk{background:var(--kerb);color:var(--ink)}
 .park{background:var(--data);color:var(--ink)}
 .drive{background:var(--road);color:#FFFFFF}
 .bus{background:var(--accent);color:#FFFFFF}
-.xs-note{position:absolute;font-size:26px;color:var(--accent);font-weight:700}
+.xs-note{position:absolute;font-size:32px;color:var(--accent);font-weight:700}
 
 /* a route map: the street as a line, stops as dots, the change in the accent */
 .map{position:relative;flex:1;margin-top:40px}
-.map .street{position:absolute;left:80px;top:260px;width:1500px;height:14px;background:var(--data)}
-.map .lane-run{position:absolute;left:480px;top:252px;width:760px;height:30px;background:var(--accent)}
-.map .stop{position:absolute;top:244px;width:46px;height:46px;border-radius:50%;background:#FFFFFF;border:8px solid var(--ink)}
-.map .stop-name{position:absolute;top:310px;width:240px;margin-left:-120px;text-align:center;font-size:26px}
-.map .call{position:absolute;font-size:28px;color:var(--accent);font-weight:700}
+.map .street{position:absolute;left:80px;top:250px;width:1500px;height:34px;background:var(--data)}
+.map .lane-run{position:absolute;left:480px;top:232px;width:760px;height:70px;background:var(--accent)}
+.map .stop{position:absolute;top:217px;width:100px;height:100px;border-radius:50%;background:#FFFFFF;border:18px solid var(--ink)}
+.map .stop-name{position:absolute;top:346px;width:320px;margin-left:-160px;text-align:center;font-size:40px;font-weight:700}
+.map .call{position:absolute;font-size:44px;color:var(--accent);font-weight:700}
 
 /* photo split */
 .split{padding:0;flex-direction:row}

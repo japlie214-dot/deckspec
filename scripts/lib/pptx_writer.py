@@ -247,6 +247,8 @@ def add_text(slide, it):
 
 def set_title(slide, it):
     x, y, w, h, single = text_box_geometry(it)
+    if single and it["align"] not in ("center", "right"):
+        w = max(w, it["w"])  # the title's whole column, so a wider substitute font or a longer title still fits one line
     ph = slide.shapes.title
     ph.left, ph.top, ph.width, ph.height = e(x), e(y), e(w), e(h)
     tf = ph.text_frame
@@ -409,7 +411,7 @@ def add_chart(slide, it, pal, body_font):
     else:
         quiet_axes(chart, pal, spec, show_values=False)
         chart.value_axis.minimum_scale = spec.get("y", {}).get("min", 0)  # bars start at zero, or they lie about size
-        chart.category_axis.tick_labels.font.size = Pt(14)
+        chart.category_axis.tick_labels.font.size = Pt(spec.get("axisSize", 28) / 2)
         chart.category_axis.tick_labels.font.color.rgb = rgb(ink)
         chart.plots[0].gap_width = spec.get("gap", 60)
         if kind == "bar":
@@ -423,7 +425,7 @@ def add_chart(slide, it, pal, body_font):
                 pt.format.fill.fore_color.rgb = rgb(accent if i in hi else col)
                 pt.format.line.fill.background()
                 if spec.get("valueLabels", True):
-                    label(pt, fmt(v, spec), 14, accent if i in hi else ink, i in hi, XL_LABEL_POSITION.OUTSIDE_END)
+                    label(pt, fmt(v, spec), spec.get("labelSize", 28) / 2, accent if i in hi else ink, i in hi, XL_LABEL_POSITION.OUTSIDE_END)
     gf.name = "Chart: " + (it.get("alt", "")[:60] or kind)
     if it.get("alt"):
         gf._element.nvGraphicFramePr.cNvPr.set("descr", it["alt"])

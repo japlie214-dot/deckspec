@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { findMemb } from "../memb.mjs";
-import { readDeck, unzip } from "../deckread.mjs";
+import { coverage, isSmallVisual, readDeck, smallVisualLine, unzip } from "../deckread.mjs";
 
 const root = resolve(import.meta.dirname, "..", "..");
 const tmp = mkdtempSync(join(tmpdir(), "deckspec-test-"));
@@ -306,6 +306,26 @@ test("a native chart on a dark-ground template labels itself in the text colour,
   const light = unzip(readFileSync(join(root, "skills", "deckspec", "library", "inspirations", "consulting-slate", "template.pptx")));
   const lc = Object.keys(light).filter((k) => /^ppt\/charts\/chart\d+\.xml$/.test(k)).map((k) => light[k].toString("utf8")).join("");
   assert.match(lc, /srgbClr val="14213D"/, "a light template still labels in its dark ink");
+});
+
+test("a small visual is named, with its share of the slide; a large one, a big number and a background photo are not", () => {
+  const b = (x, y, w, h) => ({ x, y, w, h });
+  assert.equal(coverage([b(0, 0, 1, 1)]), 100);
+  assert.equal(coverage([b(0, 0, 0.5, 1), b(0.25, 0, 0.25, 1)]), 50, "overlap counts once");
+  assert.equal(coverage([]), 0);
+  assert.equal(isSmallVisual({ pictures: 1, charts: 0, visual: 8, largest_text: 5 }), true);
+  assert.equal(isSmallVisual({ pictures: 1, charts: 0, visual: 60, largest_text: 5 }), false);
+  assert.equal(isSmallVisual({ pictures: 1, charts: 0, visual: 8, largest_text: 22 }), false, "a huge number carries the slide");
+  assert.equal(isSmallVisual({ pictures: 0, charts: 0, visual: 0, largest_text: 5 }), false, "no visual is words_only's business");
+  assert.match(smallVisualLine([{ n: 5, visual: 8 }]), /slide 5 \(8% of the slide\)/);
+  const lib = (id) => readDeck(join(root, "skills", "deckspec", "library", "inspirations", id, "template.pptx"));
+  for (const id of ["lightbox", "field-guide", "granary", "civic", "editorial-ink", "warm-studio"]) assert.deepEqual(lib(id).filter(isSmallVisual).map((s) => s.n), [], `${id} shows its visuals large`);
+});
+
+test("a one-line title's box is as wide as its column, so a wider substitute font does not wrap it", () => {
+  const z = unzip(readFileSync(join(root, "skills", "deckspec", "library", "inspirations", "civic", "template.pptx")));
+  const title = z["ppt/slides/slide3.xml"].toString().match(/<p:sp>(?:(?!<\/p:sp>)[\s\S])*type="title"[\s\S]*?<\/p:sp>/)[0];
+  assert.ok(+title.match(/<a:ext cx="(\d+)"/)[1] > 12192000 * 0.8);
 });
 
 test("errors are answers, not crashes", async () => {

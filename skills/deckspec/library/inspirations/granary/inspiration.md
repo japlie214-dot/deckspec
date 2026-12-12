@@ -13,12 +13,12 @@ The house style of an integrated food company that speaks with the calm confiden
 
 ## Design lessons
 - **The logo becomes the deck.** The mark (a half-sun on the horizon, furrows running to it) is drawn at landscape scale as the cover scene, full size on each section divider with the number in its sun, and alone on the close. A brand system works by repeating one idea in different sizes, not by stamping a logo in every corner, which is why the content slides carry none.
-- **Show the operation.** Six stations of the value chain, each with an icon and one count (14 feed mills, 9,400 partner farms…): an investor understands an integrated business by seeing its parts in order. The largest and fastest-growing station is the one in orange.
+- **Show the operation, large.** The value chain is six full-height columns, each with a drawing and one count (14 feed mills, 9,400 partner farms…): an investor understands an integrated business by seeing its parts in order. The largest and fastest-growing step is wider, filled orange and twice the size. Scale is the argument: a company sure of its numbers prints them big.
 - **A condensed industrial face for claims.** A DIN-style condensed face (Barlow Semi Condensed in /slides, Bahnschrift in PowerPoint) reads as engineering and infrastructure, fits long claims on two lines, and makes figures look solid. Open Sans (Segoe UI in PowerPoint) keeps body text friendly and legible.
 - **Results as a run of years.** Five years of revenue as bars, the latest in orange, beside three plain growth figures with what they compare to: the direction is seen before a number is read, and the figures carry the precision.
 - **The editorial split for reasons.** Title on the left, five numbered claims on fine rules on the right, each with its proof in small type: reasons read as a list of evidence, not bullet points.
 - **Warm paper for structure, white for evidence.** Dividers and the close sit on warm paper; data slides on white. The change tells the audience where they are in the deck.
-- **The internal register.** The technical page drops to a lighter title and slate line icons, with one zone outlined in orange: the same house, speaking quietly, so the diagram does the explaining.
+- **The internal register.** The technical page drops to a lighter title, slate tints and line icons, with one zone filled orange: the same house, speaking quietly, while the diagram still fills the slide and does the explaining.
 
 ## Adapting it
 - Keep: the logo used three times at most, one orange per slide, years as a run, the operation shown in order.

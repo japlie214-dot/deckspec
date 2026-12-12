@@ -18,6 +18,7 @@ Review what the audience will see: render every slide first (the builder's own w
 - Several colours competing where one accent was meant.
 - A caption far from its picture.
 - A slide that describes in words something the audience could see (kinds of a physical thing, a layout, a mechanism, a process, a place): draw it, diagram it or show a photo, and keep the words as labels.
+- A timid visual: small icons or a small chart adrift in empty space, thin lines, an empty bottom third. Enlarge it until it owns the slide, or cut it.
 - A slide that is mostly empty because its words are few (a word budget, a single question): set the words larger, a short statement can be twice the body size, or let a picture, diagram or chart carry the slide.
 When in doubt, leave it: fixing small things back and forth makes slides worse.
 

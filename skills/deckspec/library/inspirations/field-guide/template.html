@@ -56,17 +56,17 @@ section{padding:128px 128px 160px;display:flex;flex-direction:column;
 .ans .opts li.on{border:3px solid var(--accent)}
 .ans .opts li.on b{color:var(--accent)}
 .why{margin-top:48px;font-size:30px;max-width:1400px}
-/* flow diagram: a process read left to right like a sentence */
-.flow{display:flex;align-items:stretch;width:100%;gap:0;margin-top:24px}
-.node{flex:1;background:var(--surface);border-radius:8px;padding:40px 36px;display:flex;flex-direction:column;gap:12px}
-.node b{font-family:var(--font-display);font-size:36px;line-height:1.2}
-.node span{font-size:26px;color:var(--muted);line-height:1.4}
-.node.on{background:#fff;border:4px solid var(--accent)}
-.node.on b{color:var(--accent)}
-.arrow{width:96px;flex:none;display:flex;align-items:center;justify-content:center}
-.arrow svg{width:64px;height:40px}
-.flow-note{margin-top:56px;font-size:30px;max-width:1400px}
-.flow-note b{color:var(--accent)}
+/* a process that fills the slide: one tall panel per stop, the learner's stop wider and filled */
+.stops{position:absolute;left:0;top:300px;width:1920px;height:650px;display:flex;gap:8px}
+.stop{flex:1;background:var(--surface);padding:48px 40px;display:flex;flex-direction:column}
+.stop .no{font-family:var(--font-display);font-size:180px;line-height:.9;color:var(--accent)}
+.stop h3{font-family:var(--font-display);font-weight:700;font-size:64px;line-height:1.1;margin-top:auto}
+.stop .what{font-size:32px;line-height:1.35;margin-top:16px;color:var(--ink);min-height:132px}
+.stop.you{flex:1.7;background:var(--accent)}
+.stop.you .no,.stop.you h3,.stop.you .what{color:#fff}
+.stop.you .no{font-size:300px}
+.stop.you h3{font-size:112px}
+.stop.you .what{font-size:38px}
 
 </style>
 </head>
@@ -96,18 +96,12 @@ Evidence: three learning outcomes · Source: finance onboarding unit 3</aside>
 </section>
 
 <section id="invoice-journey">
-  <h2 class="title">Every invoice makes the same four-stop journey, and you are stop two</h2>
-  <div class="body" style="flex-direction:column;justify-content:center;gap:0;margin-top:0">
-    <div class="flow">
-      <div class="node"><b>Supplier</b><span>Sends the invoice with a PO number</span></div>
-      <div class="arrow"><svg viewBox="0 0 64 40"><path d="M0 20H54M40 6l16 14-16 14" fill="none" stroke="#CFC4B2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="node on"><b>You: accounts payable</b><span>Run the five checks</span></div>
-      <div class="arrow"><svg viewBox="0 0 64 40"><path d="M0 20H54M40 6l16 14-16 14" fill="none" stroke="#CFC4B2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="node"><b>Manager</b><span>Approves anything over €5,000</span></div>
-      <div class="arrow"><svg viewBox="0 0 64 40"><path d="M0 20H54M40 6l16 14-16 14" fill="none" stroke="#CFC4B2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="node"><b>Payment run</b><span>Paid on the next Friday</span></div>
-    </div>
-    <p class="flow-note">Most invoices go straight from <b>you</b> to the payment run. Your checks are the last chance to catch a mistake.</p>
+  <h2 class="title">Every invoice makes four stops, and you are stop two</h2>
+  <div class="stops">
+    <div class="stop"><p class="no">1</p><h3>Supplier</h3><p class="what">sends the invoice with a PO number</p></div>
+    <div class="stop you"><p class="no">2</p><h3>You</h3><p class="what">run the five checks: the last chance to catch a mistake</p></div>
+    <div class="stop"><p class="no">3</p><h3>Manager</h3><p class="what">approves anything over €5,000</p></div>
+    <div class="stop"><p class="no">4</p><h3>Paid</h3><p class="what">on the next Friday</p></div>
   </div>
   <div class="foot"><span>Finance onboarding · Unit 3</span><span>3</span></div>
 <aside>Before the checks themselves, here is where you fit. Every invoice travels the same four stops, left to right. You are stop two, and for most invoices you are the last person who looks before money leaves the company.

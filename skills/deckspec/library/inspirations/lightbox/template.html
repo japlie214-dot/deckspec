@@ -76,6 +76,20 @@ h1,h2{font-family:var(--font-display);font-weight:700;font-size:60px;line-height
 .num{font-family:var(--font-display);font-weight:700;font-size:240px;line-height:.9;letter-spacing:-6px;color:#FFFFFF}
 .num small{font-size:96px;letter-spacing:-2px}
 
+/* bold pictures: the drawing owns the slide. Bands run edge to edge and to the bottom; colour carries the change */
+.full{padding:72px 96px 0}
+.full h2{font-size:80px;max-width:1728px}
+.bands{position:absolute;left:0;top:248px;width:1920px;height:832px;display:flex}
+.band{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 24px 48px;text-align:center}
+.band svg{display:block;flex:none}
+.band h3{font-family:var(--font-display);font-weight:700;font-size:92px;line-height:1.05;margin-top:24px}
+.band p{font-size:38px;line-height:1.25;margin-top:16px;min-height:96px}
+.three .band h3{font-size:104px;margin-top:12px}
+.three .band p{font-size:48px;min-height:0}
+.label.big{font-size:36px;max-width:640px;padding:16px 24px;border-left-width:10px}
+.label.big b{font-size:48px}
+.lead.heavy{border-top-width:6px}
+
 </style>
 </head>
 <body>
@@ -112,82 +126,69 @@ Evidence: a frame of capped honey held to the light · Source: template example<
 Evidence: a close-up photo of a forager on an aster, with the tongue, honey stomach and wings labelled · Source: template example</aside>
 </section>
 
-<section id="five-jobs">
-  <p class="kicker">2 · Make</p>
-  <h2>Five jobs turn nectar into honey, each done by a different bee or step</h2>
-  <div class="steps">
-    <div class="step" style="left:0" data-build="1">
-      <svg width="200" height="200" viewBox="0 0 200 200" aria-label="A flower"><g fill="#FFFFFF" stroke="#1C1C1C" stroke-width="4"><ellipse cx="100" cy="52" rx="26" ry="38"/><ellipse cx="100" cy="148" rx="26" ry="38"/><ellipse cx="52" cy="100" rx="38" ry="26"/><ellipse cx="148" cy="100" rx="38" ry="26"/><ellipse cx="66" cy="66" rx="24" ry="34" transform="rotate(-45 66 66)"/><ellipse cx="134" cy="134" rx="24" ry="34" transform="rotate(-45 134 134)"/><ellipse cx="134" cy="66" rx="24" ry="34" transform="rotate(45 134 66)"/><ellipse cx="66" cy="134" rx="24" ry="34" transform="rotate(45 66 134)"/></g><circle cx="100" cy="100" r="24" fill="#E0A526" stroke="#1C1C1C" stroke-width="4"/></svg>
-      <h3>Drink</h3><p>A forager sips nectar: about 80% water</p>
+<section class="full" id="five-jobs">
+  <h2>Five jobs turn watery nectar into honey</h2>
+  <div class="bands">
+    <div class="band" style="background:#DCE8EC" data-build="1">
+      <svg width="336" height="336" viewBox="0 0 200 200" aria-label="A flower"><g fill="#FFFFFF" stroke="#1C1C1C" stroke-width="5"><ellipse cx="100" cy="52" rx="26" ry="38"/><ellipse cx="100" cy="148" rx="26" ry="38"/><ellipse cx="52" cy="100" rx="38" ry="26"/><ellipse cx="148" cy="100" rx="38" ry="26"/><ellipse cx="66" cy="66" rx="24" ry="34" transform="rotate(-45 66 66)"/><ellipse cx="134" cy="134" rx="24" ry="34" transform="rotate(-45 134 134)"/><ellipse cx="134" cy="66" rx="24" ry="34" transform="rotate(45 134 66)"/><ellipse cx="66" cy="134" rx="24" ry="34" transform="rotate(45 66 134)"/></g><circle cx="100" cy="100" r="24" fill="#E0A526" stroke="#1C1C1C" stroke-width="5"/></svg>
+      <h3>Drink</h3><p>nectar, 80% water</p>
     </div>
-    <div class="step" style="left:346px" data-build="2"><svg class="arrow" style="left:-58px" width="44" height="24" viewBox="0 0 44 24" aria-label="then"><path d="M0 12 H36 M28 4 L38 12 L28 20" fill="none" stroke="#6B6B6B" stroke-width="3"/></svg>
-      <svg width="200" height="200" viewBox="0 0 200 200" aria-label="A drop of nectar whose sugar splits in two"><path d="M100 20 C130 70 160 100 160 132 A60 60 0 0 1 40 132 C40 100 70 70 100 20 Z" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="4"/><circle cx="80" cy="134" r="16" fill="#E0A526"/><circle cx="120" cy="134" r="16" fill="#6A3FC1"/><path d="M100 112 V156" stroke="#1C1C1C" stroke-width="3" stroke-dasharray="6 6"/></svg>
-      <h3>Split</h3><p>An enzyme in her honey stomach splits the sugar in two</p>
+    <div class="band" style="background:#F3E7BE" data-build="2">
+      <svg width="336" height="336" viewBox="0 0 200 200" aria-label="A drop of nectar whose sugar splits in two"><path d="M100 20 C130 70 160 100 160 132 A60 60 0 0 1 40 132 C40 100 70 70 100 20 Z" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="5"/><circle cx="80" cy="134" r="16" fill="#E0A526"/><circle cx="120" cy="134" r="16" fill="#6A3FC1"/><path d="M100 112 V156" stroke="#1C1C1C" stroke-width="3" stroke-dasharray="6 6"/></svg>
+      <h3>Split</h3><p>the sugar with an enzyme</p>
     </div>
-    <div class="step" style="left:692px" data-build="3"><svg class="arrow" style="left:-58px" width="44" height="24" viewBox="0 0 44 24" aria-label="then"><path d="M0 12 H36 M28 4 L38 12 L28 20" fill="none" stroke="#6B6B6B" stroke-width="3"/></svg>
-      <svg width="200" height="200" viewBox="0 0 200 200" aria-label="Two wax cells, one being filled"><g stroke="#1C1C1C" stroke-width="4" fill="#FFFFFF"><path d="M60 40 L95 60 L95 100 L60 120 L25 100 L25 60 Z"/><path d="M140 80 L175 100 L175 140 L140 160 L105 140 L105 100 Z"/></g><path d="M140 112 L175 132 L175 140 L140 160 L105 140 L105 132 Z" fill="#E0A526"/><path d="M60 120 C80 150 100 150 118 132" fill="none" stroke="#6B6B6B" stroke-width="3" stroke-dasharray="6 6"/></svg>
-      <h3>Pass</h3><p>House bees pass it on and spread it in wax cells</p>
+    <div class="band" style="background:#EFCF74" data-build="3">
+      <svg width="336" height="336" viewBox="0 0 200 200" aria-label="Two wax cells, one being filled"><g stroke="#1C1C1C" stroke-width="5" fill="#FFFFFF"><path d="M60 40 L95 60 L95 100 L60 120 L25 100 L25 60 Z"/><path d="M140 80 L175 100 L175 140 L140 160 L105 140 L105 100 Z"/></g><path d="M140 112 L175 132 L175 140 L140 160 L105 140 L105 132 Z" fill="#E0A526"/><path d="M60 120 C80 150 100 150 118 132" fill="none" stroke="#6B6B6B" stroke-width="3" stroke-dasharray="6 6"/></svg>
+      <h3>Pass</h3><p>it on, bee to bee</p>
     </div>
-    <div class="step" style="left:1038px" data-build="4"><svg class="arrow" style="left:-58px" width="44" height="24" viewBox="0 0 44 24" aria-label="then"><path d="M0 12 H36 M28 4 L38 12 L28 20" fill="none" stroke="#6B6B6B" stroke-width="3"/></svg>
-      <svg width="200" height="200" viewBox="0 0 200 200" aria-label="Beating wings drive air across the comb"><g fill="#FFFFFF" stroke="#1C1C1C" stroke-width="4"><ellipse cx="72" cy="80" rx="44" ry="22" transform="rotate(-25 72 80)"/><ellipse cx="72" cy="120" rx="44" ry="22" transform="rotate(25 72 120)"/></g><circle cx="112" cy="100" r="10" fill="#1C1C1C"/><g stroke="#6A3FC1" stroke-width="5" stroke-linecap="round"><path d="M136 70 H184"/><path d="M136 100 H176"/><path d="M136 130 H184"/></g></svg>
-      <h3>Fan</h3><p>Wings blow air over the comb until it is about 18% water</p>
+    <div class="band" style="background:#E6B23C" data-build="4">
+      <svg width="336" height="336" viewBox="0 0 200 200" aria-label="Beating wings drive air across the comb"><g fill="#FFFFFF" stroke="#1C1C1C" stroke-width="5"><ellipse cx="72" cy="80" rx="44" ry="22" transform="rotate(-25 72 80)"/><ellipse cx="72" cy="120" rx="44" ry="22" transform="rotate(25 72 120)"/></g><circle cx="112" cy="100" r="10" fill="#1C1C1C"/><g stroke="#6A3FC1" stroke-width="9" stroke-linecap="round"><path d="M136 70 H184"/><path d="M136 100 H176"/><path d="M136 130 H184"/></g></svg>
+      <h3>Fan</h3><p>it down to 18% water</p>
     </div>
-    <div class="step" style="left:1384px" data-build="5"><svg class="arrow" style="left:-58px" width="44" height="24" viewBox="0 0 44 24" aria-label="then"><path d="M0 12 H36 M28 4 L38 12 L28 20" fill="none" stroke="#6B6B6B" stroke-width="3"/></svg>
-      <svg width="200" height="200" viewBox="0 0 200 200" aria-label="A wax cell full of honey with a wax lid"><path d="M100 34 L160 68 L160 136 L100 170 L40 136 L40 68 Z" fill="#E0A526" stroke="#1C1C1C" stroke-width="4"/><path d="M40 68 L100 34 L160 68" fill="none" stroke="#F3E6BE" stroke-width="16" stroke-linejoin="round"/><path d="M40 68 L100 34 L160 68" fill="none" stroke="#1C1C1C" stroke-width="4"/></svg>
-      <h3>Cap</h3><p>A wax lid seals each cell of ripe honey</p>
+    <div class="band" style="background:#C98A12" data-build="5">
+      <svg width="336" height="336" viewBox="0 0 200 200" aria-label="A wax cell full of honey with a wax lid"><path d="M100 34 L160 68 L160 136 L100 170 L40 136 L40 68 Z" fill="#E0A526" stroke="#1C1C1C" stroke-width="5"/><path d="M40 68 L100 34 L160 68" fill="none" stroke="#F3E6BE" stroke-width="16" stroke-linejoin="round"/><path d="M40 68 L100 34 L160 68" fill="none" stroke="#1C1C1C" stroke-width="5"/></svg>
+      <h3>Cap</h3><p>the cell with wax</p>
     </div>
   </div>
-  <p class="page">3</p>
 <aside>Here is the whole process, one job at a time. A forager drinks nectar, which is about eighty percent water. An enzyme in her honey stomach splits its sugar in two. Back at the hive, house bees pass it along and spread it in wax cells. Then the bees fan their wings over the comb until the honey is only about eighteen percent water. Finally they seal each full cell with a wax lid.
 
 Evidence: a five-step diagram that builds one step per click · Source: template example</aside>
 </section>
 
-<section id="dry-it">
-  <p class="kicker">3 · Dry</p>
-  <h2>Fanning takes nectar from about 80% water to about 18%</h2>
-  <div style="flex:1;display:flex;gap:112px;align-items:center;margin-top:40px">
-    <div class="chart" data-build="1" style="position:relative;flex:none;width:760px;height:560px" data-chart='{"type":"column","categories":["Nectar","Honey"],"series":[{"name":"Water, % by weight","values":[80,18],"color":"data"}],"suffix":"%","highlight":[1],"y":{"min":0,"max":100}}'>
-<svg width="760" height="560" viewBox="0 0 760 560" style="position:absolute;left:0;top:0" aria-label="Water content: nectar about 80%, honey about 18%">
-<line x1="0" y1="504" x2="760" y2="504" stroke="#D9D5CC" stroke-width="2"/>
-<rect x="80" y="152" width="220" height="352" fill="#B9B3A6"/>
-<rect x="460" y="425" width="220" height="79" fill="#6A3FC1"/>
+<section class="full" id="dry-it">
+  <h2>Fanning dries nectar from 80% water to 18%</h2>
+  <div class="chart" data-build="1" style="position:absolute;left:96px;top:220px;width:1080px;height:780px" data-chart='{"type":"column","categories":["Nectar","Honey"],"series":[{"name":"Water, % by weight","values":[80,18],"color":"data"}],"suffix":"%","highlight":[1],"gap":20,"labelSize":80,"axisSize":44,"y":{"min":0,"max":95}}'>
+<svg width="1080" height="780" viewBox="0 0 1080 780" style="position:absolute;left:0;top:0" aria-label="Water content: nectar about 80%, honey about 18%">
+<line x1="0" y1="704" x2="1080" y2="704" stroke="#1C1C1C" stroke-width="4"/>
+<rect x="45" y="111" width="450" height="593" fill="#B9B3A6"/>
+<rect x="585" y="571" width="450" height="133" fill="#6A3FC1"/>
 </svg>
-<p style="position:absolute;margin:0;white-space:nowrap;font-size:36px;line-height:44px;left:0px;top:100px;width:380px;text-align:center;color:#1C1C1C;font-weight:700">80%</p>
-<p style="position:absolute;margin:0;white-space:nowrap;font-size:28px;line-height:36px;left:0px;top:516px;width:380px;text-align:center;color:#6B6B6B">Nectar</p>
-<p style="position:absolute;margin:0;white-space:nowrap;font-size:36px;line-height:44px;left:380px;top:373px;width:380px;text-align:center;color:#6A3FC1;font-weight:700">18%</p>
-<p style="position:absolute;margin:0;white-space:nowrap;font-size:28px;line-height:36px;left:380px;top:516px;width:380px;text-align:center;color:#6B6B6B">Honey</p>
-    </div>
-    <div data-build="2" style="max-width:640px">
-      <p style="font-family:var(--font-display);font-weight:700;font-size:112px;line-height:1;color:var(--accent);letter-spacing:-3px">−62</p>
-      <p style="font-size:32px;margin-top:16px">points of water the bees fan away</p>
-      <p style="font-size:28px;color:var(--muted);margin-top:28px">That dry, honey is too sugary for yeasts and bacteria to grow in.</p>
-    </div>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:80px;line-height:92px;left:0px;top:12px;width:540px;text-align:center;color:#1C1C1C;font-weight:700">80%</p>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:44px;line-height:51px;left:0px;top:716px;width:540px;text-align:center;color:#1C1C1C;font-weight:400">Nectar</p>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:80px;line-height:92px;left:540px;top:472px;width:540px;text-align:center;color:#6A3FC1;font-weight:700">18%</p>
+<p style="position:absolute;margin:0;white-space:nowrap;font-size:44px;line-height:51px;left:540px;top:716px;width:540px;text-align:center;color:#1C1C1C;font-weight:400">Honey</p>
   </div>
-  <p class="source">Water, % by weight, typical values · Source: template example</p>
-  <p class="page">4</p>
+  <div data-build="2" style="position:absolute;left:1260px;top:300px;width:580px">
+    <p style="font-family:var(--font-display);font-weight:700;font-size:300px;line-height:1;color:var(--accent);letter-spacing:-10px">−62</p>
+    <p style="font-size:48px;line-height:1.2;margin-top:16px">points of water, fanned away by wings</p>
+  </div>
+  <p class="source" style="left:96px;bottom:28px">Water, % by weight, typical values · Source: template example</p>
 <aside>This is the change that makes honey. Nectar comes in at about eighty percent water. By the time the bees have fanned it, honey is about eighteen percent. That's sixty-two points of water gone, and it's why honey keeps: it is too dry and too sugary for yeasts and bacteria to grow.
 
 Evidence: a two-bar chart, nectar 80% and honey 18% water, then the difference · Source: template example (typical values)</aside>
 </section>
 
-<section id="cutaway">
-  <p class="kicker">4 · Keep</p>
+<section class="full" id="cutaway">
   <h2>A wax lid seals each cell, so the honey keeps</h2>
-  <div style="position:relative;flex:1;margin-top:24px">
-    <svg style="position:absolute;left:220px;top:20px" width="520" height="640" viewBox="0 0 520 640" aria-label="A cutaway drawing of one wax cell: wax walls, honey inside, a wax lid on top">
-      <rect x="20" y="60" width="90" height="560" fill="#F3E6BE" stroke="#1C1C1C" stroke-width="4"/>
-      <rect x="410" y="60" width="90" height="560" fill="#F3E6BE" stroke="#1C1C1C" stroke-width="4"/>
-      <rect x="110" y="120" width="300" height="500" fill="#E0A526" stroke="#1C1C1C" stroke-width="4"/>
-      <path d="M110 120 Q260 70 410 120 L410 150 Q260 100 110 150 Z" fill="#F3E6BE" stroke="#1C1C1C" stroke-width="4"/>
-      <g fill="#FFFFFF" opacity=".55"><circle cx="190" cy="300" r="10"/><circle cx="300" cy="420" r="7"/><circle cx="230" cy="520" r="8"/></g>
-      <line x1="20" y1="620" x2="500" y2="620" stroke="#1C1C1C" stroke-width="4"/>
-    </svg>
-    <div class="layer" data-build="1"><div class="lead" style="left:640px;top:118px;width:300px"></div><p class="label" style="left:940px;top:72px;max-width:640px"><b>Wax lid</b><br>keeps the damp air out, so the honey stays dry</p></div>
-    <div class="layer" data-build="2"><div class="lead" style="left:560px;top:400px;width:380px"></div><p class="label" style="left:940px;top:354px;max-width:640px"><b>Honey</b><br>about 18% water: too dry for yeasts to grow</p></div>
-    <div class="layer" data-build="3"><div class="lead" style="left:690px;top:580px;width:250px"></div><p class="label" style="left:940px;top:534px;max-width:640px"><b>Cell wall</b><br>beeswax the bees make in their own bodies</p></div>
-  </div>
-  <p class="page">5</p>
+  <svg style="position:absolute;left:0;top:240px" width="1200" height="840" viewBox="0 0 1200 840" aria-label="A cutaway through the comb, drawn large: honey fills a cell between two wax walls under a wax lid, with neighbouring cells running off the picture">
+    <g fill="#E0A526"><rect x="0" y="110" width="230" height="730"/><rect x="320" y="110" width="560" height="730"/><rect x="970" y="110" width="230" height="730"/></g>
+    <g fill="#F3E6BE" stroke="#1C1C1C" stroke-width="8"><rect x="230" y="40" width="90" height="820"/><rect x="880" y="40" width="90" height="820"/>
+      <path d="M320 110 Q600 10 880 110 L880 170 Q600 70 320 170 Z"/><path d="M-330 110 Q-50 10 230 110 L230 170 Q-50 70 -330 170 Z"/><path d="M970 110 Q1250 10 1530 110 L1530 170 Q1250 70 970 170 Z"/></g>
+    <g fill="#FFFFFF" opacity=".5"><circle cx="440" cy="390" r="22"/><circle cx="700" cy="560" r="15"/><circle cx="520" cy="690" r="18"/></g>
+  </svg>
+  <div class="layer" data-build="1"><div class="lead heavy" style="left:640px;top:332px;width:620px"></div><p class="label big" style="left:1260px;top:270px"><b>Wax lid</b><br>keeps damp air out</p></div>
+  <div class="layer" data-build="2"><div class="lead heavy" style="left:640px;top:592px;width:620px"></div><p class="label big" style="left:1260px;top:530px"><b>Honey</b><br>18% water: too dry for yeast</p></div>
+  <div class="layer" data-build="3"><div class="lead heavy" style="left:925px;top:852px;width:335px"></div><p class="label big" style="left:1260px;top:790px"><b>Cell wall</b><br>wax from the bees' bodies</p></div>
 <aside>No photo can show the inside of a sealed cell, so here is a drawing. The walls are beeswax, which the bees make in glands on their own bodies. Inside is the ripe honey, about eighteen percent water. On top the bees build a wax lid, which keeps damp air out so the honey stays dry and keeps.
 
 Evidence: a cutaway drawing of one cell with the lid, the honey and the wall labelled · Source: template example</aside>
@@ -224,24 +225,22 @@ Evidence: a portrait of Karl von Frisch and the finding he is known for · Sourc
 Evidence: one worker's lifetime output against a familiar spoon, over a photo of a busy hive · Source: template example</aside>
 </section>
 
-<section id="recap">
-  <p class="kicker">In one picture</p>
+<section class="full" id="recap">
   <h2>Nectar in, water out, wax on: that is honey</h2>
-  <div class="steps" style="margin-top:96px">
-    <div class="step" style="left:120px;width:360px" data-build="1">
-      <svg width="240" height="240" viewBox="0 0 200 200" aria-label="A flower"><g fill="#FFFFFF" stroke="#1C1C1C" stroke-width="4"><ellipse cx="100" cy="52" rx="26" ry="38"/><ellipse cx="100" cy="148" rx="26" ry="38"/><ellipse cx="52" cy="100" rx="38" ry="26"/><ellipse cx="148" cy="100" rx="38" ry="26"/><ellipse cx="66" cy="66" rx="24" ry="34" transform="rotate(-45 66 66)"/><ellipse cx="134" cy="134" rx="24" ry="34" transform="rotate(-45 134 134)"/><ellipse cx="134" cy="66" rx="24" ry="34" transform="rotate(45 134 66)"/><ellipse cx="66" cy="134" rx="24" ry="34" transform="rotate(45 66 134)"/></g><circle cx="100" cy="100" r="24" fill="#E0A526" stroke="#1C1C1C" stroke-width="4"/></svg>
+  <div class="bands three">
+    <div class="band" style="background:#DCE8EC" data-build="1">
+      <svg width="500" height="500" viewBox="0 0 200 200" aria-label="A flower"><g fill="#FFFFFF" stroke="#1C1C1C" stroke-width="5"><ellipse cx="100" cy="52" rx="26" ry="38"/><ellipse cx="100" cy="148" rx="26" ry="38"/><ellipse cx="52" cy="100" rx="38" ry="26"/><ellipse cx="148" cy="100" rx="38" ry="26"/><ellipse cx="66" cy="66" rx="24" ry="34" transform="rotate(-45 66 66)"/><ellipse cx="134" cy="134" rx="24" ry="34" transform="rotate(-45 134 134)"/><ellipse cx="134" cy="66" rx="24" ry="34" transform="rotate(45 134 66)"/><ellipse cx="66" cy="134" rx="24" ry="34" transform="rotate(45 66 134)"/></g><circle cx="100" cy="100" r="24" fill="#E0A526" stroke="#1C1C1C" stroke-width="5"/></svg>
       <h3>Nectar</h3><p>80% water</p>
     </div>
-    <div class="step" style="left:652px;width:360px" data-build="2"><svg class="arrow" style="left:-112px;top:108px" width="88" height="24" viewBox="0 0 88 24" aria-label="then"><path d="M0 12 H80 M72 4 L82 12 L72 20" fill="none" stroke="#6B6B6B" stroke-width="3"/></svg>
-      <svg width="240" height="240" viewBox="0 0 200 200" aria-label="Beating wings drive air across the comb"><g fill="#FFFFFF" stroke="#1C1C1C" stroke-width="4"><ellipse cx="72" cy="80" rx="44" ry="22" transform="rotate(-25 72 80)"/><ellipse cx="72" cy="120" rx="44" ry="22" transform="rotate(25 72 120)"/></g><circle cx="112" cy="100" r="10" fill="#1C1C1C"/><g stroke="#6A3FC1" stroke-width="5" stroke-linecap="round"><path d="M136 70 H184"/><path d="M136 100 H176"/><path d="M136 130 H184"/></g></svg>
+    <div class="band" style="background:#EFCF74" data-build="2">
+      <svg width="500" height="500" viewBox="0 0 200 200" aria-label="Beating wings drive air across the comb"><g fill="#FFFFFF" stroke="#1C1C1C" stroke-width="5"><ellipse cx="72" cy="80" rx="44" ry="22" transform="rotate(-25 72 80)"/><ellipse cx="72" cy="120" rx="44" ry="22" transform="rotate(25 72 120)"/></g><circle cx="112" cy="100" r="10" fill="#1C1C1C"/><g stroke="#6A3FC1" stroke-width="9" stroke-linecap="round"><path d="M136 70 H184"/><path d="M136 100 H176"/><path d="M136 130 H184"/></g></svg>
       <h3>Fanned</h3><p>18% water</p>
     </div>
-    <div class="step" style="left:1184px;width:360px" data-build="3"><svg class="arrow" style="left:-112px;top:108px" width="88" height="24" viewBox="0 0 88 24" aria-label="then"><path d="M0 12 H80 M72 4 L82 12 L72 20" fill="none" stroke="#6B6B6B" stroke-width="3"/></svg>
-      <svg width="240" height="240" viewBox="0 0 200 200" aria-label="A wax cell full of honey with a wax lid"><path d="M100 34 L160 68 L160 136 L100 170 L40 136 L40 68 Z" fill="#E0A526" stroke="#1C1C1C" stroke-width="4"/><path d="M40 68 L100 34 L160 68" fill="none" stroke="#F3E6BE" stroke-width="16" stroke-linejoin="round"/><path d="M40 68 L100 34 L160 68" fill="none" stroke="#1C1C1C" stroke-width="4"/></svg>
+    <div class="band" style="background:#C98A12" data-build="3">
+      <svg width="500" height="500" viewBox="0 0 200 200" aria-label="A wax cell full of honey with a wax lid"><path d="M100 34 L160 68 L160 136 L100 170 L40 136 L40 68 Z" fill="#E0A526" stroke="#1C1C1C" stroke-width="5"/><path d="M40 68 L100 34 L160 68" fill="none" stroke="#F3E6BE" stroke-width="16" stroke-linejoin="round"/><path d="M40 68 L100 34 L160 68" fill="none" stroke="#1C1C1C" stroke-width="5"/></svg>
       <h3>Capped</h3><p>keeps for years</p>
     </div>
   </div>
-  <p class="page">8</p>
 <aside>So, in one picture: nectar comes in at eighty percent water, the bees fan it down to eighteen, and a wax lid keeps it that way. Next time you taste honey, you're tasting nectar with the water taken out.
 
 Evidence: the three drawings from the process, now as the whole story · Source: template example</aside>

@@ -57,3 +57,17 @@ h1,h2{font-family:var(--font-display);font-weight:700;font-size:60px;line-height
 /* the big number over a photo */
 .num{font-family:var(--font-display);font-weight:700;font-size:240px;line-height:.9;letter-spacing:-6px;color:#FFFFFF}
 .num small{font-size:96px;letter-spacing:-2px}
+
+/* bold pictures: the drawing owns the slide. Bands run edge to edge and to the bottom; colour carries the change */
+.full{padding:72px 96px 0}
+.full h2{font-size:80px;max-width:1728px}
+.bands{position:absolute;left:0;top:248px;width:1920px;height:832px;display:flex}
+.band{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 24px 48px;text-align:center}
+.band svg{display:block;flex:none}
+.band h3{font-family:var(--font-display);font-weight:700;font-size:92px;line-height:1.05;margin-top:24px}
+.band p{font-size:38px;line-height:1.25;margin-top:16px;min-height:96px}
+.three .band h3{font-size:104px;margin-top:12px}
+.three .band p{font-size:48px;min-height:0}
+.label.big{font-size:36px;max-width:640px;padding:16px 24px;border-left-width:10px}
+.label.big b{font-size:48px}
+.lead.heavy{border-top-width:6px}
