@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.3 — templates in your brand
+
+- `template_copy` takes the user's brand (heading and body fonts; background, text, muted, rule, accent, data, surface and dark colours) and returns the template re-skinned: a .pptx gets its theme rewritten, a /slides project a brand :root block. Roles the brand leaves out keep the template's colours; the reply says what changed and what has to be set by hand. Field test L5 showed Haiku and Sonnet skipping deckspec's templates whenever a brand guide was given.
+
 ## 0.8.2
 
 - The search reply tells an agent that stops there to open the chosen Inspiration even under a user brand, and to draw, diagram or photograph anything the audience could see (field test L5 re-run).
