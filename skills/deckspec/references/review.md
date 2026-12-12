@@ -17,6 +17,7 @@ Review what the audience will see: render every slide first (the builder's own w
 - The biggest, brightest thing on the slide is not the thing the title is about.
 - Several colours competing where one accent was meant.
 - A caption far from its picture.
+- A slide that describes in words something the audience could see (kinds of a physical thing, a layout, a mechanism, a process, a place): draw it, diagram it or show a photo, and keep the words as labels.
 - A slide that is mostly empty because its words are few (a word budget, a single question): set the words larger, a short statement can be twice the body size, or let a picture, diagram or chart carry the slide.
 When in doubt, leave it: fixing small things back and forth makes slides worse.
 

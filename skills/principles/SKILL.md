@@ -63,6 +63,7 @@ Work through the passes in order, finishing each across the whole deck before th
 - **One way of drawing charts** across the deck, so the audience compares the data and not the styling.
 
 ### Images
+- **See it, don't read it.** When the words describe something with a shape (a road layout, a cell, a machine, a process, a place, a person), draw it, photograph it or diagram it, and let the words label the picture. Three kinds of bike lane are three small road cross-sections, each with its own line marking; photosynthesis is a leaf with light, water and air going in and sugar and oxygen coming out, built one arrow at a time. The audience then sees what you see instead of each imagining something different.
 - **Show something true.** A photograph of the real place, people or product beats any decorative stock image or abstract shape. No image beats a hollow one.
 - **Full-bleed when the image is the message; framed when it supports one.**
 - **Text sits on calm space.** Words over an image go where the image left room, or on a solid panel, never across a busy area.
