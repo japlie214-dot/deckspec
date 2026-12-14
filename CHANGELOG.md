@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.3 — longer words, moved slides
+
+- In every PowerPoint template, one-line text with room in its column wraps inside it when an agent makes it longer; it used to run over its neighbour or off the slide.
+- Plain page numbers are live, so they stay right when slides are deleted or moved.
+
 ## 0.9.2 — templates that behave when adapted
 
 - **Civic** pictures a decision about a rule (a charge, a ban, a permit), where nothing is built: the day as a band to scale, and what a bus and a car each pay.
