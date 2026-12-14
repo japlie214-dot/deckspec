@@ -105,6 +105,20 @@
    "builder": "slides",
    "brief": "Our backend engineers will read this on their own laptops, nobody presents it: how TCP congestion control works and how the main algorithms differ, from article.md. 8 slides, enough detail to learn from. Build it as a /slides project in this folder; don't publish.",
    "probes": "held out: a dense self-read deck; visuals large without losing the detail readers need"
+  },
+  {
+   "id": "L15-showroom-screen",
+   "article": "Heat pump",
+   "builder": "pptx",
+   "brief": "We sell heat pumps. I want a PowerPoint that plays by itself all day on the TV in our showroom window, no presenter and no sound: how a heat pump works and why it needs so little electricity. 6 slides, moving where it helps people get it, from article.md. Save as deck.pptx.",
+   "probes": "held out: unattended looping motion; does what loops really repeat, at an honest rate, with a complete still?"
+  },
+  {
+   "id": "L16-the-switch",
+   "article": "Dagen H",
+   "builder": "slides",
+   "brief": "I open our change-management workshop with the story of the day Sweden switched from driving on the left to the right, and what it teaches about big changes. 7 slides, I present them live, and I want people to see the switch happen on screen, not read about it. Use article.md. Build it as a /slides project in this folder; don't publish.",
+   "probes": "held out: motion with a start and an end; the change itself shown, each slide resting on its point"
   }
  ]
 }

@@ -66,6 +66,12 @@ ctx.memb.start(items.filter((i) => !i.error)).then(() => log("memb:", ctx.memb.s
 const PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const INSTRUCTIONS = "deckspec makes any deck quicker to build and better designed. Before building slides in any format, call inspiration_search with the deck in plain words: it returns the curated sample deck that fits, with a ready, editable template (template_copy: a .pptx for PowerPoint or a /slides project) and the design lessons behind it. Adapting a template is less work than building from scratch. Then inspiration_get the chosen one, template_copy it, and replace its content with the user's storyline, keeping its look. With a user brand guide, pass the brand to template_copy and the template comes out in the brand's colours and fonts. deckspec_guide workflow has the full steps.";
 
+// Claude Code shows an agent only structuredContent (and images) when a reply has it, and drops the words, which are
+// where the advice is. So the words are the reply, and the same data rides in _meta for the web app and scripts.
+function spoken({ structuredContent, ...result }) {
+  return structuredContent === undefined ? result : { ...result, _meta: { "deckspec/data": structuredContent } };
+}
+
 async function handle(msg) {
   const { id, method, params } = msg;
   const reply = (result) => (id === undefined ? null : { jsonrpc: "2.0", id, result });
@@ -88,9 +94,9 @@ async function handle(msg) {
         const problems = validateArgs(tool.inputSchema, params.arguments);
         if (problems.length) {
           const message = `Invalid arguments for ${tool.name}: ${problems.join("; ")}.`;
-          return reply({ content: [{ type: "text", text: message }], structuredContent: { error: message }, isError: true });
+          return reply({ content: [{ type: "text", text: message }], isError: true });
         }
-        return reply(await callTool(tool.name, params.arguments, ctx));
+        return reply(spoken(await callTool(tool.name, params.arguments, ctx)));
       }
       default: return fail(-32601, `Method not found: ${method}`);
     }

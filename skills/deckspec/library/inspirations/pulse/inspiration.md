@@ -24,7 +24,7 @@ Motion that repeats. A heart beats at its real rate, blood runs at its real rati
 - Keep: one loop per slide, true tempos, hidden seams, a still slide for the numbers to read, resting states that are complete pictures.
 - Change freely: the subject (a pump, a supply line, a checkout queue, a turbine, a tide), its own colours, the number of slides.
 - In the /slides project: the loops are in `deck.css` under LOOPS. Mark the element `data-loop`, set `--t` to its period, and for a flow set `--from` and `--to`; a negative `--at` starts it part-way along so the stream is already full when the slide opens.
-- In the PowerPoint template: each loop is a native animation that starts by itself and repeats until the slide ends. For an unattended screen, set every slide to advance after 15 to 30 seconds (Transitions, Advance Slide, After) and the show to "Browsed at a kiosk" (Slide Show, Set Up Slide Show).
+- In the PowerPoint template: each loop is a native animation that starts by itself and repeats until the slide ends. The motion belongs to the shape, not to what it shows: recolour the cells and they are refrigerant, parcels or data; replace the heart's picture and a pump or a bell beats; move a stream and it runs there. Keep the moving shapes and change what they are. For an unattended screen, set every slide to advance after 15 to 30 seconds (Transitions, Advance Slide, After) and the show to "Browsed at a kiosk" (Slide Show, Set Up Slide Show).
 - Watch: a loop behind a speaker competes with the speaker. Presenting live, keep a loop up only while you are talking about it.
 
 **The palette:** blush `#FFE3DC`, oxblood `#3B0A14`, arterial red `#D81E3A`, venous blue `#2C4FC9`, pale vessel `#F6BDB2`, small print `#7A3A42`. Carlito (Calibri).

@@ -38,6 +38,7 @@
     const ease = a.effect.getKeyframes()[0]?.easing || "linear";
     const states = times(timing).map((t) => { a.currentTime = t; return state(el); });
     el.classList.remove("ds-live");
+    void getComputedStyle(el).animationName; // let the browser drop these, so the next call starts fresh ones
     return { timing, name, ease, states };
   };
   for (const el of document.querySelectorAll("[data-build],[data-out],[data-move],[data-loop]")) {

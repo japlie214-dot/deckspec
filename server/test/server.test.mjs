@@ -1,13 +1,13 @@
 // End-to-end tests: start the real server over stdio, as Claude Code does, and over HTTP, as the web app does.
 // memb runs against a temporary data folder so a real memory store is never touched.
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { findMemb } from "../memb.mjs";
-import { coverage, isSmallVisual, readDeck, smallVisualLine, unzip } from "../deckread.mjs";
+import { allSmallLine, coverage, isAllSmall, isSmallVisual, readDeck, smallVisualLine, unzip } from "../deckread.mjs";
 
 const root = resolve(import.meta.dirname, "..", "..");
 const tmp = mkdtempSync(join(tmpdir(), "deckspec-test-"));
@@ -24,7 +24,7 @@ function rpc(method, params) {
   });
 }
 const call = async (name, args) => (await rpc("tools/call", { name, arguments: args })).result;
-const json = (result) => result.structuredContent;
+const json = (result) => result._meta["deckspec/data"];
 const said = (result) => result.content.filter((c) => c.type === "text").map((c) => c.text).join("\n");
 
 before(async () => {
@@ -234,7 +234,8 @@ test("search tells an agent that stops there to draw what can be seen; deck_chec
   assert.deepEqual(json(await call("deck_check", { deck: join(lib, "lightbox", "template", "project") })).words_only, []);
   const r = await call("deck_check", { deck: join(lib, "ledger", "template.pptx") });
   assert.deepEqual(json(r).words_only, [1, 2, 5, 6, 7]);
-  assert.match(r.content[0].text, /Words only on slide 1, 2, 5, 6, 7/);
+  assert.match(r.content[0].text, /Change this first\. Most of this deck .* no picture, drawing or chart on slide 1, 2, 5, 6, 7/);
+  assert.ok(r.content[0].text.indexOf("Change this first") < r.content[0].text.indexOf("speaker notes"), "what the audience sees comes before the tidying");
 });
 
 test("template_copy re-skins a template in the user's brand, pptx and /slides", async () => {
@@ -370,7 +371,7 @@ test("the web app and /mcp answer over HTTP, and refuse other hosts", async () =
   const res = await fetch(`http://127.0.0.1:${PORT}/mcp`, { method: "POST", headers: { "content-type": "application/json" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "inspiration_search", arguments: { q: "investor update read alone", images: false } } }) });
   const body = await res.json();
-  assert.equal(body.result.structuredContent.results[0].id, "ledger", "same answer as stdio");
+  assert.equal(body.result._meta["deckspec/data"].results[0].id, "ledger", "same answer as stdio");
   const evil = await fetch(`http://127.0.0.1:${PORT}/mcp`, { method: "POST", headers: { "content-type": "application/json", origin: "https://evil.example" }, body: "{}" });
   assert.equal(evil.status, 403);
 });
@@ -447,4 +448,45 @@ test("asking for motion finds the Inspiration that fits it", async () => {
   const best = async (q) => json(await call("inspiration_search", { q, images: false })).results[0].id;
   assert.equal(await best("looping animation for an unattended lobby screen"), "pulse");
   assert.equal(await best("announce a process change to all staff, animated before and after"), "curtain");
+});
+
+test("the agent gets the words of every reply: no structuredContent, the data rides in _meta", async () => {
+  for (const [name, args] of [["inspiration_search", { q: "board review", images: false }], ["inspiration_get", { id: "atlas", images: false }], ["deckspec_guide", { topic: "workflow" }], ["deck_check", { deck: join(root, "skills", "deckspec", "library", "inspirations", "ledger", "template.pptx") }]]) {
+    const r = await call(name, args);
+    assert.equal(r.structuredContent, undefined, `${name}: Claude Code would show this and drop the words`);
+    assert.ok(said(r).length > 200, `${name} says something`);
+    assert.ok(json(r), `${name} still carries its data`);
+  }
+});
+
+test("template_copy shows the slides it hands over; a slide where nothing is large is named", async () => {
+  const r = await call("template_copy", { id: "pulse", format: "pptx", to: "pulse-seen" });
+  assert.equal(r.content.filter((c) => c.type === "image").length, 1);
+  assert.match(said(r), /Keep yours this large/);
+  assert.match(said(r), /Motion belongs to the shape/);
+  assert.doesNotMatch(said(await call("template_copy", { id: "ledger", format: "pptx", to: "ledger-seen" })), /Motion belongs/);
+  assert.equal(isAllSmall({ pictures: 0, charts: 0, visual: 40, largest_text: 5.6 }), true, "boxes of sentences");
+  assert.equal(isAllSmall({ pictures: 0, charts: 0, visual: 0, largest_text: 21 }), false, "one huge word");
+  assert.equal(isAllSmall({ pictures: 1, charts: 0, visual: 8, largest_text: 5 }), false, "a small picture is the other check's business");
+  assert.match(allSmallLine([{ n: 2 }, { n: 5 }]), /Nothing large on slide 2, 5/);
+});
+
+test("an element can arrive on one click and leave on the next", () => {
+  const dir = join(tmp, "both"); mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "d.html"), `<!DOCTYPE html><style>body{margin:0}section{width:1920px;height:1080px;position:relative}[data-out]{opacity:0}
+@keyframes a-in{from{opacity:0}to{opacity:1}}@keyframes b-out{from{opacity:1}to{opacity:0;transform:translateX(400px)}}.x{animation:a-in .5s both,b-out .6s 2s forwards}</style>
+<section id="s1"><h2>Both</h2><div class="x" data-build="1" data-out="2" style="position:absolute;left:100px;top:300px;width:300px;height:300px;background:#c00"></div></section>`);
+  execFileSync(process.execPath, [join(root, "scripts", "build-templates.mjs"), "--html", join(dir, "d.html"), "--out", join(dir, "out")], { stdio: "pipe" });
+  const x = unzip(readFileSync(join(dir, "out", "template.pptx")))["ppt/slides/slide1.xml"].toString("utf8");
+  assert.deepEqual([...x.matchAll(/presetClass="(\w+)"[^>]*nodeType="(\w+)"/g)].map((m) => `${m[1]} ${m[2]}`), ["entr clickEffect", "exit clickEffect"]);
+});
+
+test("deck_render names the slide where nothing is large, and only that one", async () => {
+  const dir = join(tmp, "project", "quiet"); mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "deck.html"), `<!DOCTYPE html><style>body{margin:0}section{width:1920px;height:1080px;font-size:30px}h2{font-size:60px}</style>
+<section id="a"><h2>Boxes of sentences</h2><div style="background:#eee;width:800px">A sentence that asks to be read.</div></section>
+<section id="b"><h2>One number</h2><p style="font-size:240px">42</p></section>`);
+  const r = await call("deck_render", { deck: join(dir, "deck.html"), to: "quiet-render" });
+  assert.deepEqual(json(r).all_small, [1]);
+  assert.match(said(r), /Nothing large on slide 1:/);
 });

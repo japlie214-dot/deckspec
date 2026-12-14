@@ -5,7 +5,7 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync,
 import { tmpdir } from "node:os";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { imageSave, imageSearch } from "./images.mjs";
-import { isSmallVisual, smallVisualLine, readDeck, readSource, repeatedPictures, traceFigures } from "./deckread.mjs";
+import { allSmallLine, isAllSmall, isSmallVisual, smallVisualLine, readDeck, readSource, repeatedPictures, traceFigures } from "./deckread.mjs";
 import { renderDeck } from "./render.mjs";
 import { inProject } from "./paths.mjs";
 import { brandError, brandPptx, brandSlides, templateRoles } from "./brand.mjs";
@@ -312,11 +312,13 @@ export async function callTool(name, args, ctx) {
       if (!rel || rel.startsWith("..") || isAbsolute(rel)) return err(`"${args.to}" must be a folder inside the project folder ${base}, other than the project folder itself.`);
       const r = await renderDeck(deck, out, { width: args.width || 960 });
       const show = new Set(args.slides?.length ? args.slides : r.files.map((_, i) => i + 1).slice(0, 16));
-      const content = [text(`${r.files.length} slides rendered with ${r.via} into ${out}. Look at each one now: does it prove its title, does anything overflow, collide or go unread? (deckspec_guide review)`)];
+      const content = [text(`${r.files.length} slides rendered with ${r.via} into ${out} (s1.png, s2.png and so on). Look at each one now: does it prove its title, does anything overflow, collide or go unread? (deckspec_guide review)`)];
       const small = (r.visuals || []).filter(isSmallVisual);
       if (small.length) content.push(text(smallVisualLine(small)));
+      const allSmall = (r.visuals || []).filter(isAllSmall);
+      if (allSmall.length) content.push(text(allSmallLine(allSmall)));
       r.files.forEach((f, i) => { if (show.has(i + 1)) { content.push(text(`Slide ${i + 1}`)); content.push(png(f)); } });
-      return { content, structuredContent: { via: r.via, folder: out, files: r.files, small_visuals: small.map((s) => ({ n: s.n, visual: s.visual })) } };
+      return { content, structuredContent: { via: r.via, folder: out, files: r.files, small_visuals: small.map((s) => ({ n: s.n, visual: s.visual })), all_small: allSmall.map((s) => s.n) } };
     } catch (e) { return err(e.message); }
   }
 
@@ -328,13 +330,15 @@ export async function callTool(name, args, ctx) {
       const noNotes = slides.filter((s) => !s.notes.trim()).map((s) => s.n);
       const lines = [`${slides.length} slides in ${args.deck}.`, "", "Titles alone (read them in order: they should make the whole argument):"];
       for (const s of slides) lines.push(`${s.n}. ${s.title || "(no title)"} · ${s.words} words${s.titleIsPlaceholder ? "" : s.title ? " [first text: the slide has no heading]" : ""}${s.charts ? ` · ${s.charts} chart` : ""}${s.pictures ? ` · ${s.pictures} picture` : ""}`);
+      // first, because it decides what the audience gets; the rest is tidying
+      const wordsOnly = slides.filter((s) => !s.pictures && !s.charts).map((s) => s.n);
+      const most = wordsOnly.length * 2 > slides.length;
+      if (wordsOnly.length) lines.push("", `${most ? "Change this first. Most of this deck will be read, not seen: no" : "No"} picture, drawing or chart on slide ${wordsOnly.join(", ")}. For each, name its picture (a thing, an amount, a path, two sides of a choice, one case of a mechanism) and draw it across most of the slide, with the words cut to its labels: deckspec_guide evidence, "Find the picture". Boxes, rows and thin timelines holding sentences are still words. Leave a slide that is one big statement, a table, or a diagram you drew from shapes.`);
+      const small = slides.filter(isSmallVisual);
+      if (small.length) lines.push("", smallVisualLine(small));
       lines.push("", noNotes.length ? `No speaker notes on slide ${noNotes.join(", ")}.` : "Every slide has speaker notes.");
       const over = args.max_words ? slides.filter((s) => s.words > args.max_words).map((s) => ({ n: s.n, words: s.words })) : null;
       if (over) lines.push("", over.length ? `Over ${args.max_words} words on screen (move the detail into the speaker notes): ${over.map((o) => `slide ${o.n} (${o.words})`).join(", ")}.` : `Every slide is within ${args.max_words} words on screen.`);
-      const wordsOnly = slides.filter((s) => !s.pictures && !s.charts).map((s) => s.n);
-      if (wordsOnly.length) lines.push("", `Words only on slide ${wordsOnly.join(", ")} (no picture, drawing or chart found; shapes drawn in PowerPoint and tables are not counted). ${wordsOnly.length * 2 > slides.length ? "That is most of the deck: the audience will read it rather than see it. " : ""}For each, what is its picture: a thing, an amount, a path, two sides of a choice, one case of a mechanism? Draw it large, or keep the slide as one big statement (deckspec_guide evidence).`);
-      const small = slides.filter(isSmallVisual);
-      if (small.length) lines.push("", smallVisualLine(small));
       const repeats = repeatedPictures(slides);
       if (repeats.length) lines.push("", "Pictures used on more than one slide (each photo once reads better: use another photo, or a chart or words, on the repeat):", ...repeats.map((r) => `- ${r.name}: slides ${r.slides.join(", ")}`));
       if (trace) {
@@ -390,7 +394,7 @@ export async function callTool(name, args, ctx) {
 function pptxBlocks(item) {
   if (!item.slides?.length) return "";
   const lines = item.slides.map((x, i) => `${i + 1}. ${x.id}${x.kind && x.kind !== "other" ? ` (${x.kind})` : ""}${x.title ? `: "${x.title}"` : ""}`);
-  return `\n\nSlides in the copy (keep the ones your storyline needs, in your order; duplicate one to get another of its kind):\n${lines.join("\n")}\nEdit the copy in place: with python-pptx open it, change each shape's text (and a drawn shape's width or a chart's data), delete or reorder slides; or with ppt-mcp in PowerPoint. Drawings are native shapes and text, so they stay editable.`;
+  return `\n\nSlides in the copy (keep the ones your storyline needs, in your order; duplicate one to get another of its kind):\n${lines.join("\n")}\nEdit the copy in place: with python-pptx open it, change each shape's text (and a drawn shape's width or a chart's data), delete or reorder slides; or with ppt-mcp in PowerPoint. Drawings are native shapes and text, so they stay editable.${item.tags?.includes("animation") ? " Motion belongs to the shape, not to what it shows: an animated shape keeps its motion when you change its text, picture, colour, size or place, so turn the template's moving shapes into yours. New shapes have none; add it with ppt-mcp's ppt_add_animation." : ""}`;
 }
 
 function slideBlocks(project, item) {
@@ -432,7 +436,7 @@ function copyTemplate(a, ctx) {
     copyFileSync(src, target);
     written.push(target);
   }
-  const keep = "\nKeep and replace: the template's topic, words, numbers and photos are an example, so replace all of them with the user's. Its layouts, drawings, diagrams, charts and builds are what to keep: change their labels, sizes and data rather than rebuilding them. Rebuilding from scratch loses them.";
+  const keep = "\nKeep and replace: the template's topic, words, numbers and photos are an example, so replace all of them with the user's. Its layouts, drawings, diagrams, charts and builds are what to keep: change their labels, sizes and data rather than rebuilding them. Rebuilding from scratch loses them. A drawing of the template's own subject (its heart, its leaf, its invoice) becomes a drawing of yours, at the same size and place.";
   const how = a.format === "pptx"
     ? "Adapt it with the /pptx skill's template steps: thumbnail and read it, duplicate or delete slides first, then replace the text, chart data and notes. Keep the theme. Save the finished deck under a new name."
     : a.format === "slides"
@@ -447,7 +451,9 @@ function copyTemplate(a, ctx) {
   }
   const brandLine = branded ? `\nIn the user's brand: ${branded.join(", ") || "nothing matched"}. Put the logo where the brand's rules say. Brand fonts can be wider than the template's: render every slide and fix any text that now overflows. The Inspiration's layouts and lessons still apply: the brand sets the look, the template shows how to arrange and picture the material.` : "";
   const blocks = a.format === "slides" ? slideBlocks(written[0], item) : a.format === "pptx" ? pptxBlocks(item) : "";
-  return { content: [text(`Copied ${item.name}'s ${a.format} template to ${written[0]}\n${how}${a.format === "html" ? "" : keep}${brandLine}${blocks}`)], structuredContent: { copied: written, format: a.format, id: item.id, branded } };
+  // the copy arrives with a picture of itself: an agent that never saw the slides redraws them small
+  const seen = item.thumb && existsSync(item.thumb) ? [text("Four of its slides, as they look. Keep yours this large: pictures and key words fill the slide under the title."), png(item.thumb)] : [];
+  return { content: [text(`Copied ${item.name}'s ${a.format} template to ${written[0]}\n${how}${a.format === "html" ? "" : keep}${brandLine}${blocks}`), ...seen], structuredContent: { copied: written, format: a.format, id: item.id, branded } };
 }
 
 async function saveInspiration(a, ctx) {

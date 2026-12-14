@@ -24,8 +24,8 @@ async function mcp(name, args = {}) {
   calls.length = Math.min(calls.length, 12);
   if (response.error) throw new Error(response.error.message);
   const r = response.result;
-  if (r.isError) throw new Error(r.structuredContent?.error || r.content?.[0]?.text || "tool error");
-  return { data: r.structuredContent, result: r };
+  if (r.isError) throw new Error(r.content?.[0]?.text || "tool error");
+  return { data: r._meta?.["deckspec/data"], result: r };
 }
 let cloud = null; // every tag in the library with its count, from inspiration_search: suggestions, not a vocabulary
 

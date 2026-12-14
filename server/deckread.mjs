@@ -44,6 +44,9 @@ export function coverage(boxes, cols = 64, rows = 36) {
 }
 /** A visual that covers little of its slide, where no oversized words carry the slide instead. */
 export const isSmallVisual = (s) => (s.pictures > 0 || s.charts > 0 || s.drawings > 0) && s.visual !== null && s.visual !== undefined && s.visual < 30 && (s.largest_text || 0) < 6;
+/** A rendered slide with no picture, drawing or chart where no words are large either: boxes and lists at reading size. */
+export const isAllSmall = (s) => !(s.pictures > 0 || s.charts > 0 || s.drawings > 0) && (s.largest_text || 0) < 7;
+export const allSmallLine = (slides) => `Nothing large on slide ${slides.map((s) => s.n).join(", ")}: no picture, drawing or chart, and no words bigger than a title. Shown in a room, that reads as a page. Give each one its picture, drawn as large as the template draws its own, or one huge word or number with the rest cut to labels. A table or a deck made to be read alone can stay as it is.`;
 export const smallVisualLine = (slides) => `Small visual on ${slides.map((s) => `slide ${s.n} (${s.visual}% of the slide)`).join(", ")}. A picture that matters is drawn large: give it the slide (edge to edge, cropped, or most of the area under the title), thicken its lines, cut the words around it to labels. If it is only a logo or a deliberately quiet slide, leave it; if it adds nothing, drop it.`;
 
 // Pictures, charts, drawn shapes and filled blocks of a slide, and its largest type as a share of slide height.
