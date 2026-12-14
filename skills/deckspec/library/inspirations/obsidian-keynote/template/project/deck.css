@@ -1,6 +1,6 @@
 /* Obsidian Keynote: sparse, presented, one thing per slide.
    Signature: deep charcoal ground, warm off-white type, giant left-aligned numbers,
-   amber only on the one number or step that matters, half the slide left empty,
+   amber only on the one number or step that matters, each claim drawn as large as the slide allows,
    no footer except a small page number. */
 section *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -13,7 +13,6 @@ section *{box-sizing:border-box;margin:0;padding:0}
 section{padding:128px 128px 160px;display:flex;flex-direction:column;
   background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:32px;line-height:1.4}
 .title{font-family:var(--font-display);font-weight:700;font-size:56px;line-height:1.12;max-width:1560px;letter-spacing:-0.01em}
-.body{flex:1;display:flex;gap:96px;margin-top:64px;min-height:0}
 .footer{position:absolute;right:128px;bottom:64px;font-size:24px;color:var(--muted)}
 .source{position:absolute;left:128px;bottom:64px;font-size:24px;color:var(--muted)}
 svg text{font-family:Arial, Helvetica, sans-serif}
@@ -21,23 +20,11 @@ svg text{font-family:Arial, Helvetica, sans-serif}
 .cover{justify-content:flex-end}
 .cover .title{font-size:120px;line-height:1.02;max-width:1400px;letter-spacing:-0.02em}
 .cover .meta{margin-top:48px;font-size:28px;color:var(--muted)}
-/* hero */
-.hero .fig{font-family:var(--font-display);font-weight:700;font-size:240px;line-height:0.9;color:var(--accent);letter-spacing:-0.03em;margin-top:96px}
-.hero .line{margin-top:40px;font-size:40px;max-width:1100px;color:var(--ink)}
 /* quote */
 .quote{justify-content:center}
 .quote blockquote{font-family:var(--font-display);font-weight:700;font-size:72px;line-height:1.15;max-width:1450px;letter-spacing:-0.01em}
 .quote cite{display:block;margin-top:56px;font-style:normal;font-weight:400;font-family:var(--font-body);font-size:32px;color:var(--muted)}
-/* before / after */
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:96px;width:100%;align-self:center}
-.ba h3{font-family:var(--font-display);font-size:36px;font-weight:700;color:var(--muted);padding-bottom:24px;border-bottom:1px solid var(--rule)}
-.ba .after h3{color:var(--accent)}
-.ba ul{list-style:none}
-.ba li{font-size:32px;padding:24px 0;border-bottom:1px solid var(--rule)}
-.ba .before li{color:var(--muted)}
 /* closing */
 .close{background:var(--surface);justify-content:center}
 .close .title{font-size:104px;line-height:1.04;max-width:1400px;letter-spacing:-0.02em}
 
-/* charts: the drawing is an svg; its labels are text pinned over it */
-.chart p{position:absolute;margin:0;white-space:nowrap}

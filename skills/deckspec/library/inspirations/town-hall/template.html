@@ -27,30 +27,15 @@ section *{box-sizing:border-box;margin:0;padding:0}
 section{padding:128px 128px 160px;display:flex;flex-direction:column;
   background:var(--bg);color:var(--ink);font-family:var(--font);font-size:32px;line-height:1.4}
 .title{font-weight:700;font-size:64px;line-height:1.08;max-width:1560px;letter-spacing:-0.015em}
-.body{flex:1;display:flex;gap:80px;margin-top:72px;min-height:0}
 .foot{position:absolute;right:128px;bottom:64px;font-size:24px;color:var(--muted)}
 .section{background:var(--accent);color:#fff;justify-content:flex-end}
 .section .k{font-size:32px;font-weight:600;opacity:.85}
 .section .title{font-size:120px;line-height:1;margin-top:24px;max-width:1500px;letter-spacing:-0.03em}
 .section .foot{color:#FFD9D1}
-.hero .fig{font-size:280px;font-weight:700;line-height:.9;letter-spacing:-0.04em;color:var(--accent);margin-top:72px}
-.hero .line{margin-top:40px;font-size:40px;max-width:1200px}
-.people{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;width:100%;align-self:flex-start}
-.person{border-top:6px solid var(--data);padding-top:32px}
-.person.on{border-top-color:var(--accent)}
-.person .av{width:120px;height:120px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:var(--accent)}
-.person h3{font-size:34px;margin-top:24px}
-.person p{font-size:28px;color:var(--muted);margin-top:8px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:96px;width:100%}
-.two h3{font-size:36px;padding-bottom:20px;border-bottom:3px solid var(--ink)}
-.two li{list-style:none;padding:22px 0;border-bottom:1px solid var(--rule)}
-.two .bad h3{border-bottom-color:var(--muted);color:var(--muted)}
 .close{background:var(--ink);color:#fff;justify-content:center}
 .close .title{font-size:112px;letter-spacing:-0.03em}
 .close .meta{margin-top:40px;font-size:36px;color:#B9B9C0}
 
-/* charts: the drawing is an svg; its labels are text pinned over it */
-.chart p{position:absolute;margin:0;white-space:nowrap}
 
 </style>
 </head>
@@ -66,8 +51,12 @@ Evidence: the quarter in one line · Source: Pebblework all-hands, November 2027
 
 <section class="hero" id="hero-launch">
   <h2 class="title">Shared calendars are live for every customer</h2>
-  <div class="fig">38,400</div>
-  <p class="line">teams turned it on in the first two weeks, three times our launch goal</p>
+  <p style="position:absolute;margin:0;left:110px;top:250px;width:1700px;font-size:400px;line-height:400px;color:#D9472F;font-weight:700;text-align:left">38,400</p>
+  <p style="position:absolute;margin:0;left:128px;top:662px;width:1200px;font-size:52px;line-height:62px;color:#1B1B1F;font-weight:600;text-align:left">teams in two weeks</p>
+  <div style="position:absolute;left:0px;top:770px;width:1920px;height:160px;background:#D9472F"></div>
+  <div style="position:absolute;left:0px;top:770px;width:640px;height:160px;background:#A93421"></div>
+  <p style="position:absolute;margin:0;left:128px;top:820px;width:460px;font-size:52px;line-height:62px;color:#FFFFFF;font-weight:700;text-align:left">our goal</p>
+  <p style="position:absolute;margin:0;left:690px;top:820px;width:1100px;font-size:52px;line-height:62px;color:#FFFFFF;font-weight:700;text-align:left">three times our goal</p>
   <span class="foot">2</span>
 <aside>Shared calendars are live for every customer, and thirty-eight thousand four hundred teams turned them on in the first two weeks. That is three times our launch goal.
 
@@ -76,15 +65,27 @@ Evidence: 38,400 teams in two weeks against the launch goal · Source: product a
 
 <section id="people">
   <h2 class="title">Four people carried the launch over the line</h2>
-  <div class="body">
-    <div class="people">
-      <div class="person on"><div class="av">AM</div><h3>Amara M.</h3><p>Rebuilt sync in six weeks when the first design failed load tests</p></div>
-      <div class="person"><div class="av">JR</div><h3>Jonas R.</h3><p>Answered 1,100 support tickets in launch week, with a 2-hour median reply</p></div>
-      <div class="person"><div class="av">LT</div><h3>Lin T.</h3><p>Ran the beta with 40 customers and turned their notes into 12 fixes</p></div>
-      <div class="person"><div class="av">PO</div><h3>Priya O.</h3><p>Wrote the migration that moved 2.1M events with zero lost</p></div>
-    </div>
-  </div>
-  <span class="foot">3</span>
+  <div style="position:absolute;left:0px;top:280px;width:474px;height:800px;background:#D9472F"></div>
+  <p style="position:absolute;margin:0;left:40px;top:330px;width:420px;font-size:92px;line-height:110px;color:#FFFFFF;font-weight:700;text-align:left">Amara</p>
+  <p style="position:absolute;margin:0;left:40px;top:446px;width:400px;font-size:40px;line-height:48px;color:#FFFFFF;font-weight:600;text-align:left">Sync</p>
+  <p style="position:absolute;margin:0;left:40px;top:720px;width:430px;font-size:96px;line-height:115px;color:#FFFFFF;font-weight:700;text-align:left">6 weeks</p>
+  <p style="position:absolute;margin:0;left:40px;top:846px;width:390px;font-size:38px;line-height:46px;color:#FFFFFF;font-weight:400;text-align:left">to rebuild it after the first design failed</p>
+  <div style="position:absolute;left:482px;top:280px;width:474px;height:800px;background:#FFF0EC"></div>
+  <p style="position:absolute;margin:0;left:522px;top:330px;width:420px;font-size:92px;line-height:110px;color:#1B1B1F;font-weight:700;text-align:left">Jonas</p>
+  <p style="position:absolute;margin:0;left:522px;top:446px;width:400px;font-size:40px;line-height:48px;color:#1B1B1F;font-weight:600;text-align:left">Support</p>
+  <p style="position:absolute;margin:0;left:522px;top:720px;width:430px;font-size:96px;line-height:115px;color:#D9472F;font-weight:700;text-align:left">1,100</p>
+  <p style="position:absolute;margin:0;left:522px;top:846px;width:390px;font-size:38px;line-height:46px;color:#1B1B1F;font-weight:400;text-align:left">tickets answered in launch week</p>
+  <div style="position:absolute;left:964px;top:280px;width:474px;height:800px;background:#FFF0EC"></div>
+  <p style="position:absolute;margin:0;left:1004px;top:330px;width:420px;font-size:92px;line-height:110px;color:#1B1B1F;font-weight:700;text-align:left">Lin</p>
+  <p style="position:absolute;margin:0;left:1004px;top:446px;width:400px;font-size:40px;line-height:48px;color:#1B1B1F;font-weight:600;text-align:left">Beta</p>
+  <p style="position:absolute;margin:0;left:1004px;top:720px;width:430px;font-size:96px;line-height:115px;color:#D9472F;font-weight:700;text-align:left">12 fixes</p>
+  <p style="position:absolute;margin:0;left:1004px;top:846px;width:390px;font-size:38px;line-height:46px;color:#1B1B1F;font-weight:400;text-align:left">out of 40 customers’ notes</p>
+  <div style="position:absolute;left:1446px;top:280px;width:474px;height:800px;background:#FFF0EC"></div>
+  <p style="position:absolute;margin:0;left:1486px;top:330px;width:420px;font-size:92px;line-height:110px;color:#1B1B1F;font-weight:700;text-align:left">Priya</p>
+  <p style="position:absolute;margin:0;left:1486px;top:446px;width:400px;font-size:40px;line-height:48px;color:#1B1B1F;font-weight:600;text-align:left">Migration</p>
+  <p style="position:absolute;margin:0;left:1486px;top:720px;width:430px;font-size:96px;line-height:115px;color:#D9472F;font-weight:700;text-align:left">2.1M</p>
+  <p style="position:absolute;margin:0;left:1486px;top:846px;width:390px;font-size:38px;line-height:46px;color:#1B1B1F;font-weight:400;text-align:left">events moved, zero lost</p>
+  <span class="foot" style="color:#1B1B1F">3</span>
 <aside>Four people carried this over the line. Amara rebuilt sync in six weeks when the first design failed. Jonas answered eleven hundred tickets in launch week. Lin ran the beta with forty customers. Priya wrote the migration that moved two point one million events with nothing lost.
 
 Evidence: four named contributions · Source: launch team</aside>
@@ -92,13 +93,17 @@ Evidence: four named contributions · Source: launch team</aside>
 
 <section id="review">
   <h2 class="title">What went well, and what we’ll do differently</h2>
-  <div class="body">
-    <div class="two">
-      <div><h3>Went well</h3><ul><li>Beta customers shaped the final design</li><li>Zero data lost in migration</li><li>Support was staffed before launch day</li></ul></div>
-      <div class="bad"><h3>Do differently</h3><ul><li>We slipped three weeks by load-testing late</li><li>Mobile shipped two weeks after web</li><li>Release notes went out after the emails</li></ul></div>
-    </div>
-  </div>
-  <span class="foot">4</span>
+  <div style="position:absolute;left:0px;top:280px;width:956px;height:800px;background:#D9472F"></div>
+  <div style="position:absolute;left:964px;top:280px;width:956px;height:800px;background:#1B1B1F"></div>
+  <p style="position:absolute;margin:0;left:128px;top:340px;width:780px;font-size:80px;line-height:96px;color:#FFFFFF;font-weight:700;text-align:left">Went well</p>
+  <p style="position:absolute;margin:0;left:1030px;top:340px;width:800px;font-size:80px;line-height:96px;color:#FFFFFF;font-weight:700;text-align:left">Do differently</p>
+  <p style="position:absolute;margin:0;left:128px;top:500px;width:790px;font-size:46px;line-height:55px;color:#FFFFFF;font-weight:600;text-align:left">Beta customers shaped the design</p>
+  <p style="position:absolute;margin:0;left:128px;top:650px;width:790px;font-size:46px;line-height:55px;color:#FFFFFF;font-weight:600;text-align:left">Zero data lost</p>
+  <p style="position:absolute;margin:0;left:128px;top:800px;width:790px;font-size:46px;line-height:55px;color:#FFFFFF;font-weight:600;text-align:left">Support staffed before launch</p>
+  <p style="position:absolute;margin:0;left:1030px;top:500px;width:790px;font-size:46px;line-height:55px;color:#FFFFFF;font-weight:600;text-align:left">Load-test early: we slipped 3 weeks</p>
+  <p style="position:absolute;margin:0;left:1030px;top:650px;width:790px;font-size:46px;line-height:55px;color:#FFFFFF;font-weight:600;text-align:left">Ship mobile with web, not 2 weeks later</p>
+  <p style="position:absolute;margin:0;left:1030px;top:800px;width:790px;font-size:46px;line-height:55px;color:#FFFFFF;font-weight:600;text-align:left">Release notes before the emails</p>
+  <span class="foot" style="color:#FFFFFF">4</span>
 <aside>It was not all smooth. Beta customers shaped the design and we lost no data, but we slipped three weeks by load-testing late, mobile came two weeks after web, and release notes went out after the emails. We will fix all three.
 
 Evidence: three things that went well and three to change · Source: launch retrospective</aside>
@@ -115,18 +120,21 @@ Evidence: the theme for next quarter · Source: leadership team</aside>
 
 <section id="goals">
   <h2 class="title">Three goals for Q1, each with one owner</h2>
-  <div class="body">
-    <div class="chart" style="position:relative;flex:none;width:1664px;height:460px"><svg width="1664" height="460" viewBox="0 0 1664 460" aria-label="Q1 goals: app opens in under one second by January, offline calendar by February, Android widget by March" style="position:absolute;left:0;top:0">
-      <line x1="0" y1="80" x2="1664" y2="80" stroke="#C9C4C0" stroke-width="4"></line>
-      
-      <rect x="0" y="62" width="540" height="36" rx="18" fill="#D9472F"></rect>
-      <rect x="560" y="62" width="540" height="36" rx="18" fill="#C9C4C0"></rect>
-      <rect x="1120" y="62" width="540" height="36" rx="18" fill="#C9C4C0"></rect>
-      
-      
-      
-    </svg><p style="left:-1px;top:11px;width:119px;font-size:28px;line-height:35px;color:#5F5F66">January</p><p style="left:560px;top:11px;width:132px;font-size:28px;line-height:35px;color:#5F5F66">February</p><p style="left:1120px;top:11px;width:102px;font-size:28px;line-height:35px;color:#5F5F66">March</p><p style="left:-1px;top:143px;width:414px;font-size:36px;line-height:45px;color:#1B1B1F;font-weight:700">App opens in under 1 s</p><p style="left:560px;top:143px;width:405px;font-size:36px;line-height:45px;color:#1B1B1F;font-weight:700">Calendar works offline</p><p style="left:1119px;top:143px;width:396px;font-size:36px;line-height:45px;color:#1B1B1F;font-weight:700">Android home widget</p><p style="left:0px;top:201px;width:239px;font-size:28px;line-height:35px;color:#5F5F66">Owner: Amara M.</p><p style="left:560px;top:201px;width:184px;font-size:28px;line-height:35px;color:#5F5F66">Owner: Lin T.</p><p style="left:1120px;top:201px;width:197px;font-size:28px;line-height:35px;color:#5F5F66">Owner: Dev K.</p><p style="left:0px;top:271px;width:452px;font-size:28px;line-height:35px;color:#5F5F66">Today: 2.8 s on a mid-range phone</p><p style="left:560px;top:271px;width:405px;font-size:28px;line-height:35px;color:#5F5F66">Most-asked feature in the beta</p><p style="left:1119px;top:271px;width:376px;font-size:28px;line-height:35px;color:#5F5F66">41% of users are on Android</p></div>
-  </div>
+  <div style="position:absolute;left:0px;top:280px;width:635px;height:670px;background:#D9472F"></div>
+  <p style="position:absolute;margin:0;left:56px;top:326px;width:500px;font-size:40px;line-height:48px;color:#FFFFFF;font-weight:600;text-align:left">January</p>
+  <p style="position:absolute;margin:0;left:56px;top:400px;width:560px;font-size:230px;line-height:230px;color:#FFFFFF;font-weight:700;text-align:left">1 s</p>
+  <p style="position:absolute;margin:0;left:56px;top:650px;width:530px;font-size:46px;line-height:55px;color:#FFFFFF;font-weight:700;text-align:left">App opens in under 1 second</p>
+  <p style="position:absolute;margin:0;left:56px;top:850px;width:540px;font-size:34px;line-height:41px;color:#FFFFFF;font-weight:400;text-align:left">Amara owns it · today 2.8 s</p>
+  <div style="position:absolute;left:643px;top:280px;width:635px;height:670px;background:#FFF0EC"></div>
+  <p style="position:absolute;margin:0;left:699px;top:326px;width:500px;font-size:40px;line-height:48px;color:#1B1B1F;font-weight:600;text-align:left">February</p>
+  <p style="position:absolute;margin:0;left:699px;top:440px;width:560px;font-size:124px;line-height:150px;color:#D9472F;font-weight:700;text-align:left">Offline</p>
+  <p style="position:absolute;margin:0;left:699px;top:650px;width:530px;font-size:46px;line-height:55px;color:#1B1B1F;font-weight:700;text-align:left">Calendar works with no signal</p>
+  <p style="position:absolute;margin:0;left:699px;top:850px;width:540px;font-size:34px;line-height:41px;color:#1B1B1F;font-weight:400;text-align:left">Lin owns it · top beta request</p>
+  <div style="position:absolute;left:1286px;top:280px;width:635px;height:670px;background:#FFF0EC"></div>
+  <p style="position:absolute;margin:0;left:1342px;top:326px;width:500px;font-size:40px;line-height:48px;color:#1B1B1F;font-weight:600;text-align:left">March</p>
+  <p style="position:absolute;margin:0;left:1342px;top:440px;width:560px;font-size:124px;line-height:150px;color:#D9472F;font-weight:700;text-align:left">Android</p>
+  <p style="position:absolute;margin:0;left:1342px;top:650px;width:530px;font-size:46px;line-height:55px;color:#1B1B1F;font-weight:700;text-align:left">Home-screen widget</p>
+  <p style="position:absolute;margin:0;left:1342px;top:850px;width:540px;font-size:34px;line-height:41px;color:#1B1B1F;font-weight:400;text-align:left">Dev owns it · 41% of users</p>
   <span class="foot">6</span>
 <aside>Three goals for Q1, each with one owner. Amara gets the app opening in under a second by January; it takes two point eight today. Lin makes the calendar work offline by February. Dev ships the Android widget by March, because forty-one percent of our users are on Android.
 

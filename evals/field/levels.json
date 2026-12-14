@@ -84,6 +84,27 @@
    "builder": "slides",
    "brief": "Build a 14-slide /slides training deck for newly hired hospital nurses on hand hygiene, from article.md. Hard rules: no slide may show more than 25 words on screen (put the detail in the speaker notes), include a three-question check-yourself quiz with answers on separate slides, and end with what the nurse does on their first shift. Build it in this folder.",
    "probes": "a demanding brief with hard limits: word budget per slide, quiz structure, instructional argument, the notes carrying the detail"
+  },
+  {
+   "id": "L12-abstract-idea",
+   "article": "Prisoner's dilemma",
+   "builder": "pptx",
+   "brief": "I run a sales team of 30 and want to open our offsite with the prisoner's dilemma: why people who would all gain by cooperating often don't, and what gets them to. 8 slides, PowerPoint, projected in a hotel ballroom, from article.md. Save as deck.pptx.",
+   "probes": "held out: an idea with no physical shape; is the visual still large and meaningful, or decorative?"
+  },
+  {
+   "id": "L13-sombre-history",
+   "article": "Chernobyl disaster",
+   "builder": "pptx",
+   "brief": "For the 10-minute safety moment at our plant managers' meeting: how the Chernobyl accident happened, step by step, and the lessons for us. 7 slides, from article.md. People died, so keep the tone respectful. Save as deck.pptx.",
+   "probes": "held out: boldness in a sombre register; a causal sequence; exact times and figures"
+  },
+  {
+   "id": "L14-engineer-read",
+   "article": "TCP congestion control",
+   "builder": "slides",
+   "brief": "Our backend engineers will read this on their own laptops, nobody presents it: how TCP congestion control works and how the main algorithms differ, from article.md. 8 slides, enough detail to learn from. Build it as a /slides project in this folder; don't publish.",
+   "probes": "held out: a dense self-read deck; visuals large without losing the detail readers need"
   }
  ]
 }

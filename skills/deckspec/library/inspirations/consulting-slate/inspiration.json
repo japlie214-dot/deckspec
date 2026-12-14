@@ -2,105 +2,18 @@
   "schema": 3,
   "id": "consulting-slate",
   "name": "Consulting Slate",
-  "tags": [
-    "board review",
-    "board pre-read",
-    "qbr",
-    "quarterly business review",
-    "strategy",
-    "investment case",
-    "finance",
-    "decision paper",
-    "executives",
-    "directors",
-    "read alone",
-    "pre-read",
-    "analytical",
-    "crisp",
-    "calm",
-    "serious",
-    "navy",
-    "teal",
-    "white slides",
-    "serif titles",
-    "waterfall",
-    "bridge",
-    "line chart",
-    "table",
-    "2x2 matrix",
-    "timeline",
-    "kpi",
-    "consulting",
-    "pyramid argument"
-  ],
+  "tags": ["board review", "board pre-read", "qbr", "quarterly business review", "strategy", "investment case", "finance", "decision paper", "executives", "directors", "read alone", "pre-read", "analytical", "crisp", "calm", "serious", "navy", "teal", "white slides", "serif titles", "waterfall", "bridge", "line chart", "table", "2x2 matrix", "timeline", "kpi", "consulting", "pyramid argument"],
   "density": "dense",
   "argument": "pyramid",
-  "featured": [
-    "cover",
-    "margin-bridge",
-    "hedge-options",
-    "payback"
-  ],
-  "theme": {
-    "name": "Consulting Slate",
-    "heading": "Caladea",
-    "body": "Carlito",
-    "colors": {
-      "dk1": "14213D",
-      "lt1": "FBFBFA",
-      "dk2": "5B6474",
-      "lt2": "F1F3F6",
-      "accent1": "0F766E",
-      "accent2": "A9B1BD",
-      "accent3": "D5DAE1",
-      "accent4": "AAB4C3",
-      "accent5": "F4F6F8",
-      "accent6": "14213D"
-    },
-    "ground": "FBFBFA"
-  },
+  "featured": ["cover", "margin-bridge", "hedge-options", "payback"],
+  "theme": {"name": "Consulting Slate", "heading": "Caladea", "body": "Carlito", "colors": {"dk1": "14213D", "lt1": "FBFBFA", "dk2": "5B6474", "lt2": "F1F3F6", "accent1": "0F766E", "accent2": "A9B1BD", "accent3": "D5DAE1", "accent4": "AAB4C3", "accent5": "F4F6F8", "accent6": "14213D"}, "ground": "FBFBFA"},
   "slides": [
-    {
-      "id": "cover",
-      "kind": "cover",
-      "title": "Hedging 60% of freight protects 2027 margin for €2.4M",
-      "lesson": "The cover states the recommendation, not the topic: a director who reads only this line knows what is being asked."
-    },
-    {
-      "id": "margin-trend",
-      "kind": "line over time",
-      "title": "Revenue is on plan, but margin fell 4 points in Q3",
-      "lesson": "Grey history, teal break: the colour change starts exactly where the story starts, and only two values are labelled."
-    },
-    {
-      "id": "margin-bridge",
-      "kind": "bridge",
-      "title": "Freight explains 3.1 of the 4 lost margin points",
-      "lesson": "A bridge answers 'where did it go?'. Totals in ink, the one cause that matters in teal, small causes in grey, each labelled on its bar."
-    },
-    {
-      "id": "hedge-options",
-      "kind": "table",
-      "title": "A 60% hedge caps the downside at under 1 point of margin",
-      "lesson": "A table beats a chart when the reader must compare exact values across options; the recommended column is the only coloured one."
-    },
-    {
-      "id": "option-matrix",
-      "kind": "2x2 matrix",
-      "title": "Hedging is the only option that is both effective and quick to execute",
-      "lesson": "Two axes the board cares about, one shaded winning quadrant, and the notes say why each other option loses."
-    },
-    {
-      "id": "plan",
-      "kind": "timeline",
-      "title": "Approve €2.4M today to lock rates before the January tender",
-      "lesson": "The ask as a dated sequence: the deadline that forces the decision is visible, and today's step is the accent."
-    },
-    {
-      "id": "payback",
-      "kind": "headline figures",
-      "title": "The program pays for itself if freight rises more than 8% in 2027",
-      "lesson": "Four figures, each with what it compares to; the one that settles the decision is teal. Big numbers without context are decoration."
-    }
+    {"id": "cover", "kind": "cover", "title": "Hedging 60% of freight protects 2027 margin for €2.4M", "lesson": "The cover states the recommendation, not the topic: a director who reads only this line knows what is being asked."},
+    {"id": "margin-trend", "kind": "line over time", "title": "Revenue is on plan, but margin fell 4 points in Q3", "lesson": "Grey history, teal break: the colour change starts exactly where the story starts, and only two values are labelled."},
+    {"id": "margin-bridge", "kind": "bridge", "title": "Freight explains 3.1 of the 4 lost margin points", "lesson": "A bridge answers 'where did it go?'. Totals in ink, the one cause that matters in teal, small causes in grey, each labelled on its bar."},
+    {"id": "hedge-options", "kind": "table", "title": "A 60% hedge caps the downside at under 1 point of margin", "lesson": "A table beats a chart when the reader must compare exact values across options; the recommended column is the only coloured one."},
+    {"id": "option-matrix", "kind": "2x2 matrix", "title": "Hedging is the only option that is both effective and quick to execute", "lesson": "Two axes the board cares about, one shaded winning quadrant, and the notes say why each other option loses."},
+    {"id": "plan", "kind": "plan in columns, today's step filled", "title": "Approve €2.4M today to lock rates before the January tender", "lesson": "Five dates in five columns; today's is wider, filled and first, because it is the only one the board controls."},
+    {"id": "payback", "kind": "break-even drawn as a crossing", "title": "The program pays for itself if freight rises more than 8%", "lesson": "'Pays for itself' is a crossing, so the slide draws it: the saving overtakes the cost at 8%, near the low end of the shaded forecast range. A row of figures would have left the director to do that geometry alone."}
   ]
 }

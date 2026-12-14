@@ -12,6 +12,7 @@ A research readout that shows its working. Question, method, result with its unc
 ## Design lessons
 - **The arc of a paper, in seven slides.** Question and answer, method, result, robustness, limits, recommendation, next experiment. Scientists read in this order, and any audience trusts a result more when it can see how it was obtained.
 - **The answer on the cover.** "Showing the fee earlier did not reduce orders" with the question beneath it: a null result stated as plainly as a positive one.
+- **Show the two versions, not the word "treatment".** The method slide is the two screens the users saw, with the one changed line filled in blue. Anyone can then say exactly what was tested.
 - **Always draw the uncertainty.** Every estimate has its 95% interval, as an error bar or in brackets, and n is stated. An interval that includes zero is the result, not a footnote.
 - **Lettered figure panels.** "A · Orders per session" and "B · Fee complaints" side by side: two measures of one experiment compared at a glance, and referred to by letter in discussion.
 - **A forest plot for segments.** One row per segment, a dot and an interval, and a vertical line at zero: the reader sees at once that every interval crosses it.
@@ -20,7 +21,7 @@ A research readout that shows its working. Question, method, result with its unc
 - **One blue for the result.** The estimate the readout is about is blue; controls and context are grey.
 
 ## Adapting it
-- Keep: question and answer first, method as who / what changed / measured, intervals always, a limits slide, the next experiment.
+- Keep: question and answer first, the method as the two versions drawn side by side, intervals always, a limits slide, the next experiment.
 - Change freely: the figure types (whatever shows the estimate and its uncertainty), the accent.
 - Watch: never show a bare percentage difference without its interval; never hide a null result behind softer wording.
 

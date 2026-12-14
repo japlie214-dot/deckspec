@@ -24,28 +24,6 @@ svg text{font-family:'Carlito', Calibri, Arial, sans-serif}
 .cover{background:var(--accent);color:var(--on-accent);justify-content:flex-end}
 .cover .title{font-size:96px;line-height:1.06;max-width:1450px}
 .cover .meta{margin-top:40px;font-size:30px;color:#C9DCCF}
-/* bars */
-.bars{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px}
-.bar{display:grid;grid-template-columns:380px 1fr;align-items:center;gap:28px}
-.bar .track{display:flex;align-items:center;gap:20px}
-.bar .fill{height:48px;border-radius:24px;background:var(--data)}
-.bar .val{color:var(--muted);font-size:28px}
-.bar.ev .fill{background:var(--accent)}
-.bar.ev .lab,.bar.ev .val{color:var(--accent);font-weight:700}
-/* week cards */
-.week{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;width:100%;align-self:center}
-.week .card{min-height:300px;display:flex;flex-direction:column;gap:16px}
-.week .day{font-size:28px;color:var(--muted)}
-.week h3{font-size:36px;line-height:1.15}
-.week .card.ev{background:var(--accent);color:var(--on-accent)}
-.week .card.ev .day{color:#C9DCCF}
-/* kpis */
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;width:100%;align-self:center}
-.kpis .card{padding:48px 44px}
-.kpis .fig{font-size:104px;font-weight:700;line-height:1}
-.kpis .ev .fig{color:var(--accent)}
-.kpis .lab{margin-top:20px;font-size:30px}
-.kpis .delta{margin-top:8px;font-size:24px;color:var(--muted)}
 /* closing */
 .close{background:var(--surface);justify-content:center}
 .close .title{font-size:88px;line-height:1.08;max-width:1400px}

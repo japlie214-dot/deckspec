@@ -11,11 +11,11 @@ deckspec is a curated library of excellent sample decks, called Inspirations, be
 
 ## 1. Storyline
 
-Work inside the user's builder. Read all of the user's material and decide how the deck argues (`deckspec_guide arguments`: pyramid, narrative, instructional, showcase or briefing). **Digest** it for this audience: choose what they need, turn comparisons into charts, scale into analogies, sequences into timelines, and **anything the audience could see into a picture**: a layout, structure or mechanism into a drawing, a process into a diagram that builds a step at a time, a place, organism or person into a photo. Words that describe a shape make every listener draw it in their head, each differently; draw it once for all of them, and draw it large: the picture that proves the claim owns its slide. Then plan one slide per claim: an **action title** (the claim the slide proves) and the **evidence** the audience will see. `deckspec_guide` with `storyline`, `titles` or `evidence` helps. Figures come only from the material; write missing ones as `[placeholders]`.
+Work inside the user's builder. Read all of the user's material and decide how the deck argues (`deckspec_guide arguments`: pyramid, narrative, instructional, showcase or briefing). **Digest** it for this audience: choose what they need, turn comparisons into charts, scale into analogies, sequences into timelines, and **every claim into a picture**, abstract ones too: a thing into a photo or drawing, a mechanism into one case of it happening, a process into a diagram that builds, a choice into two amounts, a cause into a path that bends where the story does. Words that describe a shape make every listener draw it in their head, each differently; draw it once for all of them, and draw it large: the picture that proves the claim owns its slide. Then plan one slide per claim: an **action title** (the claim the slide proves) and its **picture**: one line saying what fills the slide (`deckspec_guide evidence`, "Find the picture"). `deckspec_guide` with `storyline`, `titles` or `evidence` helps. Figures come only from the material; write missing ones as `[placeholders]`.
 
 Show the user the action titles alone, in order, and ask once: does this argument land? If they asked you to go ahead without them, state your assumptions in one line.
 
-**Done when** the titles read alone make the whole argument and the user has approved them or waived review.
+**Done when** every title has its picture line, the titles read alone make the whole argument and the user has approved them or waived review.
 
 ## 2. Inspiration
 

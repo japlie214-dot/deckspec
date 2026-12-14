@@ -2,92 +2,18 @@
   "schema": 3,
   "id": "obsidian-keynote",
   "name": "Obsidian Keynote",
-  "tags": [
-    "keynote",
-    "product launch",
-    "fundraising pitch",
-    "general public",
-    "press",
-    "customers",
-    "investors",
-    "presented live",
-    "dramatic",
-    "confident",
-    "minimal",
-    "calm",
-    "dark slides",
-    "stage",
-    "hero number",
-    "launch",
-    "announcement",
-    "event",
-    "showcase argument"
-  ],
+  "tags": ["keynote", "product launch", "fundraising pitch", "general public", "press", "customers", "investors", "presented live", "dramatic", "confident", "minimal", "calm", "dark slides", "stage", "hero number", "launch", "announcement", "event", "showcase argument"],
   "density": "sparse",
   "argument": "showcase",
-  "featured": [
-    "cover",
-    "hero-third",
-    "offline-mode",
-    "hero-visits"
-  ],
-  "theme": {
-    "name": "Obsidian Keynote",
-    "heading": "Arial",
-    "body": "Carlito",
-    "colors": {
-      "dk1": "111317",
-      "lt1": "F2F0EB",
-      "dk2": "1C1F25",
-      "lt2": "8E939B",
-      "accent1": "F2A93B",
-      "accent2": "5A606A",
-      "accent3": "2E323A"
-    },
-    "ground": "111317"
-  },
+  "featured": ["cover", "hero-third", "offline-mode", "hero-visits"],
+  "theme": {"name": "Obsidian Keynote", "heading": "Arial", "body": "Carlito", "colors": {"dk1": "111317", "lt1": "F2F0EB", "dk2": "1C1F25", "lt2": "8E939B", "accent1": "F2A93B", "accent2": "5A606A", "accent3": "2E323A"}, "ground": "111317"},
   "slides": [
-    {
-      "id": "cover",
-      "kind": "cover",
-      "title": "Work doesn’t stop when the signal does",
-      "lesson": "A one-line promise on a dark ground, nothing else: the title slide sets the tone of the talk."
-    },
-    {
-      "id": "hero-third",
-      "kind": "hero number",
-      "title": "Field teams spend a third of their day without signal",
-      "lesson": "One giant number, left-aligned, with one line saying what it counts and the source small beneath."
-    },
-    {
-      "id": "field-quote",
-      "kind": "quote",
-      "title": "“I write notes on paper and type them in at night.”",
-      "lesson": "A single human sentence, large, after a number: the number says how much, the voice says what it feels like."
-    },
-    {
-      "id": "offline-mode",
-      "kind": "comparison",
-      "title": "Offline mode keeps every feature working with no connection",
-      "lesson": "Before and after in two columns: the pain in grey, the fix in light ink under an amber header."
-    },
-    {
-      "id": "sync",
-      "kind": "process",
-      "title": "Changes sync in seconds when the signal returns",
-      "lesson": "Three steps on one line, the last one, the outcome, in amber with its number."
-    },
-    {
-      "id": "hero-visits",
-      "kind": "hero number",
-      "title": "Pilot teams logged 41% more site visits",
-      "lesson": "The payoff as a second giant number, mirroring the problem slide, so the talk closes its own loop."
-    },
-    {
-      "id": "close",
-      "kind": "closing and ask",
-      "title": "Offline mode ships today, free on every plan",
-      "lesson": "The close is the announcement itself, as plain as the cover: what ships, when, and for whom."
-    }
+    {"id": "cover", "kind": "cover", "title": "Work doesn’t stop when the signal does", "lesson": "A one-line promise on a dark ground, nothing else: the title slide sets the tone of the talk."},
+    {"id": "hero-third", "kind": "hero number with its picture", "title": "Field teams spend a third of their day without signal", "lesson": "One giant number over the working day drawn as a bar the width of the hall, its first third lit: the number is remembered, the bar is understood."},
+    {"id": "field-quote", "kind": "quote", "title": "“I write notes on paper and type them in at night.”", "lesson": "A single human sentence, large, after a number: the number says how much, the voice says what it feels like."},
+    {"id": "offline-mode", "kind": "before and after as two objects", "title": "Lose the signal, keep every feature", "lesson": "Two phones cropped by the bottom edge, the same three rows crossed out and ticked: a comparison seen before it is read."},
+    {"id": "sync", "kind": "process on one line across the slide", "title": "Changes sync in seconds when the signal returns", "lesson": "The process is one line from edge to edge: broken while offline, solid amber once the signal returns, with the number that sells it above the moment it happens."},
+    {"id": "hero-visits", "kind": "hero number beside its bars", "title": "Pilot teams logged 41% more site visits", "lesson": "The payoff at the size of the problem: the number beside two zero-based bars that rise off the bottom edge, so 41% is a height and not a claim."},
+    {"id": "close", "kind": "closing and ask", "title": "Offline mode ships today, free on every plan", "lesson": "The close is the announcement itself, as plain as the cover: what ships, when, and for whom."}
   ]
 }

@@ -1,7 +1,7 @@
 // End-to-end tests: start the real server over stdio, as Claude Code does, and over HTTP, as the web app does.
 // memb runs against a temporary data folder so a real memory store is never touched.
 import { spawn } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
@@ -226,7 +226,7 @@ test("Lightbox's PowerPoint template builds its pictures one click per step, in 
 test("search tells an agent that stops there to draw what can be seen; deck_check names words-only slides", async () => {
   const t = (await call("inspiration_search", { q: "council briefing on bike lanes in our own brand", images: false })).content[0].text;
   assert.match(t, /template_copy with brand re-skins the template .* the Inspiration still teaches the layouts/);
-  assert.match(t, /anything the audience could see .* goes on its slide as a drawing, diagram or photo/);
+  assert.match(t, /write for each slide "Picture: what fills it".*Abstract claims have one too/);
   const lib = join(root, "skills", "deckspec", "library", "inspirations");
   const fixture = json(await call("deck_check", { deck: join(root, "server", "test", "fixtures", "repeat-photo.pptx") }));
   assert.deepEqual(fixture.words_only, [2], "the slide without the photo");
@@ -392,4 +392,21 @@ test("inspiration_save takes the deck itself, renders it, and keeps it as a temp
   assert.ok(g.slides[0].title.length > 10, "titles read from the deck");
   const c = json(await call("template_copy", { id: "team-warm", source: "project", format: "slides", to: "from-team" }));
   assert.ok(existsSync(join(c.copied[0], "deck.json")));
+});
+
+test("every native bar chart in the library leaves room past its longest bar for the value", () => {
+  const lib = join(root, "skills", "deckspec", "library", "inspirations");
+  let seen = 0;
+  for (const id of readdirSync(lib)) {
+    const z = unzip(readFileSync(join(lib, id, "template.pptx")));
+    for (const k of Object.keys(z).filter((k) => /^ppt\/charts\/chart\d+\.xml$/.test(k))) {
+      const x = z[k].toString("utf8");
+      if (!/<c:barChart>/.test(x) || !/dLblPos val="outEnd"/.test(x)) continue;
+      const values = [...x.matchAll(/<c:val>[\s\S]*?<\/c:val>/g)].flatMap((m) => [...m[0].matchAll(/<c:v>([^<]+)<\/c:v>/g)].map((v) => Number(v[1])));
+      const top = Number(/<c:max val="([^"]+)"/.exec(x)?.[1]);
+      assert.ok(top > Math.max(...values) * 1.04, `${id} ${k}: axis ends at ${top}, longest bar ${Math.max(...values)}`);
+      seen++;
+    }
+  }
+  assert.ok(seen >= 5, `${seen} bar charts checked`);
 });

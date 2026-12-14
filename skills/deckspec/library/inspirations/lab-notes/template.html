@@ -32,18 +32,11 @@ section{padding:128px 128px 160px;display:flex;flex-direction:column;
 .title{font-weight:700;font-size:56px;line-height:1.12;max-width:1560px}
 .body{flex:1;display:flex;gap:80px;margin-top:56px;min-height:0}
 .foot{position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted);font-family:var(--font-mono)}
-.mono{font-family:var(--font-mono)}
 svg text{font-family:'Carlito', Calibri, "Segoe UI", Arial, sans-serif}
-svg .m{font-family:'Cousine', 'Courier New', monospace}
 .cover{justify-content:center}
 .cover .q{font-family:var(--font-mono);font-size:28px;color:var(--muted)}
 .cover .title{font-size:84px;line-height:1.08;margin-top:24px;max-width:1500px}
 .cover .meta{margin-top:48px;font-size:28px;color:var(--muted)}
-.method{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;width:100%}
-.method div{border-top:2px solid var(--ink);padding-top:24px}
-.method h3{font-size:34px;margin-bottom:12px}
-.method p{color:var(--muted)}
-.method .big{font-family:var(--font-mono);font-size:56px;color:var(--ink);margin:8px 0}
 .panels{display:grid;grid-template-columns:1fr 1fr;gap:64px;width:100%}
 .panel .lab{font-family:var(--font-mono);font-weight:700;font-size:30px}
 .panel .cap{font-size:26px;color:var(--muted);margin-top:8px}
@@ -72,13 +65,17 @@ Evidence: the experiment's question and result · Source: EXP-212 readout</aside
 
 <section id="method">
   <h2 class="title">We ran a four-week A/B test on all new sessions in two cities</h2>
-  <div class="body">
-    <div class="method">
-      <div><h3>Who</h3><p class="big">n = 182,406</p><p>new sessions, randomised 50/50 by device</p></div>
-      <div><h3>What changed</h3><p class="big">1 line</p><p>the fee shown under the restaurant name instead of at checkout</p></div>
-      <div><h3>Measured</h3><p class="big">orders</p><p>per session, pre-registered; basket size and complaints secondary</p></div>
-    </div>
-  </div>
+  <svg style="position:absolute;left:128px;top:310px" width="1010" height="610" viewBox="0 0 1010 610" aria-label="Two phone screens: the control shows the delivery fee at checkout, the variant shows it under the restaurant name"><rect x="10" y="10" width="440" height="760" rx="50" fill="#FFFFFF" stroke="#A9B3C1" stroke-width="8"/><rect x="60" y="90" width="340" height="130" fill="#E7E9EC"/><rect x="60" y="250" width="250" height="30" fill="#1C2430"/><rect x="60" y="410" width="340" height="18" fill="#DCE2EA"/><rect x="60" y="450" width="340" height="18" fill="#DCE2EA"/><rect x="60" y="520" width="340" height="76" rx="12" fill="#A9B3C1"/><rect x="550" y="10" width="440" height="760" rx="50" fill="#FFFFFF" stroke="#2F6FB3" stroke-width="14"/><rect x="600" y="90" width="340" height="130" fill="#E7E9EC"/><rect x="600" y="250" width="250" height="30" fill="#1C2430"/><rect x="600" y="300" width="340" height="76" rx="12" fill="#2F6FB3"/><rect x="600" y="410" width="340" height="18" fill="#DCE2EA"/><rect x="600" y="450" width="340" height="18" fill="#DCE2EA"/><rect x="600" y="490" width="340" height="18" fill="#DCE2EA"/></svg>
+  <p style="position:absolute;margin:0;left:188px;top:848px;width:340px;font-size:34px;line-height:41px;color:#1C2430;font-weight:700;text-align:center;font-family:'Cousine', 'Courier New', monospace">€2.49 delivery</p>
+  <p style="position:absolute;margin:0;left:728px;top:628px;width:340px;font-size:34px;line-height:41px;color:#FFFFFF;font-weight:700;text-align:center;font-family:'Cousine', 'Courier New', monospace">€2.49 delivery</p>
+  <p style="position:absolute;margin:0;left:138px;top:258px;width:440px;font-size:36px;line-height:43px;color:#5D6877;font-weight:700;text-align:center;font-family:'Cousine', 'Courier New', monospace">A · at checkout</p>
+  <p style="position:absolute;margin:0;left:678px;top:258px;width:440px;font-size:36px;line-height:43px;color:#2F6FB3;font-weight:700;text-align:center;font-family:'Cousine', 'Courier New', monospace">B · on the menu</p>
+  <p style="position:absolute;margin:0;left:1240px;top:300px;width:600px;font-size:120px;line-height:120px;color:#1C2430;font-weight:700;text-align:left;font-family:'Cousine', 'Courier New', monospace">182,406</p>
+  <p style="position:absolute;margin:0;left:1244px;top:430px;width:560px;font-size:34px;line-height:41px;color:#5D6877;font-weight:400;text-align:left">new sessions, split 50/50 by device</p>
+  <p style="position:absolute;margin:0;left:1240px;top:530px;width:600px;font-size:88px;line-height:88px;color:#1C2430;font-weight:700;text-align:left;font-family:'Cousine', 'Courier New', monospace">4 weeks</p>
+  <p style="position:absolute;margin:0;left:1244px;top:630px;width:560px;font-size:34px;line-height:41px;color:#5D6877;font-weight:400;text-align:left">two cities</p>
+  <p style="position:absolute;margin:0;left:1240px;top:740px;width:600px;font-size:48px;line-height:58px;color:#1C2430;font-weight:700;text-align:left">Orders per session</p>
+  <p style="position:absolute;margin:0;left:1244px;top:806px;width:540px;font-size:34px;line-height:41px;color:#5D6877;font-weight:400;text-align:left">pre-registered; basket size and complaints secondary</p>
   <div class="foot"><span>Pre-registration: 2027-08-02 · analysis plan v1.1</span><span>2</span></div>
 <aside>We ran a four-week A/B test on all new sessions in two cities: a hundred and eighty-two thousand sessions, randomised fifty-fifty. The only change was one line showing the fee under the restaurant name. The primary measure, orders per session, was pre-registered.
 

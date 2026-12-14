@@ -2,91 +2,18 @@
   "schema": 3,
   "id": "gallery-mono",
   "name": "Gallery Mono",
-  "tags": [
-    "portfolio",
-    "agency credentials",
-    "case study",
-    "clients",
-    "juries",
-    "presented live",
-    "read alone",
-    "bold",
-    "minimal",
-    "dramatic",
-    "light and dark slides",
-    "design",
-    "creative",
-    "images",
-    "showcase",
-    "studio",
-    "showcase argument"
-  ],
+  "tags": ["portfolio", "agency credentials", "case study", "clients", "juries", "presented live", "read alone", "bold", "minimal", "dramatic", "light and dark slides", "design", "creative", "images", "showcase", "studio", "showcase argument"],
   "density": "sparse",
   "argument": "showcase",
-  "featured": [
-    "cover",
-    "selected-work",
-    "case-study",
-    "results"
-  ],
-  "theme": {
-    "name": "Gallery Mono",
-    "heading": "Archivo Black",
-    "body": "Arial",
-    "colors": {
-      "dk1": "0A0A0A",
-      "lt1": "FFFFFF",
-      "dk2": "6B6B6B",
-      "accent1": "E10600",
-      "accent3": "DDDDDD",
-      "accent4": "0A0A0A",
-      "lt2": "F2F2F2",
-      "accent2": "BDBDBD"
-    },
-    "ground": "FFFFFF"
-  },
+  "featured": ["cover", "selected-work", "case-study", "results"],
+  "theme": {"name": "Gallery Mono", "heading": "Archivo Black", "body": "Arial", "colors": {"dk1": "0A0A0A", "lt1": "FFFFFF", "dk2": "6B6B6B", "accent1": "E10600", "accent3": "DDDDDD", "accent4": "0A0A0A", "lt2": "F2F2F2", "accent2": "BDBDBD"}, "ground": "FFFFFF"},
   "slides": [
-    {
-      "id": "cover",
-      "kind": "cover",
-      "title": "Signspeopleactuallyread.",
-      "lesson": "Four heavy words stacked like a poster with a red full stop: the studio's promise as an image, used once."
-    },
-    {
-      "id": "selected-work",
-      "kind": "showcase",
-      "title": "Ward C4: Kessling Hospital wayfinding system, 2026",
-      "lesson": "Three projects as three equal frames with wall-label captions: the overview before the deep dive."
-    },
-    {
-      "id": "case-study",
-      "kind": "showcase",
-      "title": "Visitors stopped asking for directions",
-      "lesson": "One big image, one claim, one result: the asymmetric split sends the eye to the work first and the proof second."
-    },
-    {
-      "id": "how-we-work",
-      "kind": "process",
-      "title": "How we work: we watch before we draw",
-      "lesson": "A four-step method as a row of short statements under thin rules, the distinctive step marked in red."
-    },
-    {
-      "id": "client-quote",
-      "kind": "quote",
-      "title": "“The first agency that walked the building before showing us a logo.”",
-      "lesson": "A client's sentence, full slide, black ground, no marks: the strongest credential is someone else saying it."
-    },
-    {
-      "id": "results",
-      "kind": "headline figures",
-      "title": "Three projects, three numbers our clients still quote",
-      "lesson": "Three numbers, each tied to a project and what it measures; one in red to lead the eye."
-    },
-    {
-      "id": "close",
-      "kind": "closing and ask",
-      "title": "Let’s walk your building.",
-      "lesson": "The ask as an invitation in the display face, with only the contact details beneath."
-    }
+    {"id": "cover", "kind": "cover", "title": "Signspeopleactuallyread.", "lesson": "Four heavy words stacked like a poster with a red full stop: the studio's promise as an image, used once."},
+    {"id": "selected-work", "kind": "showcase", "title": "Ward C4: Kessling Hospital wayfinding system, 2026", "lesson": "Three projects as three equal frames with wall-label captions: the overview before the deep dive."},
+    {"id": "case-study", "kind": "showcase", "title": "Visitors stopped asking for directions", "lesson": "One big image, one claim, one result: the asymmetric split sends the eye to the work first and the proof second."},
+    {"id": "how-we-work", "kind": "process as four pictures", "title": "We watch before we draw", "lesson": "A studio that sells pictures shows its process in pictures: a path walked, a sheet taped up, three versions, the sign on its posts. The red dot travels through all four."},
+    {"id": "client-quote", "kind": "quote", "title": "“The first agency that walked the building before showing us a logo.”", "lesson": "A client's sentence, full slide, black ground, no marks: the strongest credential is someone else saying it."},
+    {"id": "results", "kind": "one number as a poster", "title": "The numbers our clients still quote", "lesson": "Three results, one of them a poster: the number is the artwork. The other two sit on a line under it like captions."},
+    {"id": "close", "kind": "closing and ask", "title": "Let’s walk your building.", "lesson": "The ask as an invitation in the display face, with only the contact details beneath."}
   ]
 }

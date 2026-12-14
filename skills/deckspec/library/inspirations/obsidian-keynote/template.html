@@ -16,7 +16,7 @@ body > section div{position:relative}
 <style>
 /* Obsidian Keynote: sparse, presented, one thing per slide.
    Signature: deep charcoal ground, warm off-white type, giant left-aligned numbers,
-   amber only on the one number or step that matters, half the slide left empty,
+   amber only on the one number or step that matters, each claim drawn as large as the slide allows,
    no footer except a small page number. */
 section *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -29,7 +29,6 @@ section *{box-sizing:border-box;margin:0;padding:0}
 section{padding:128px 128px 160px;display:flex;flex-direction:column;
   background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:32px;line-height:1.4}
 .title{font-family:var(--font-display);font-weight:700;font-size:56px;line-height:1.12;max-width:1560px;letter-spacing:-0.01em}
-.body{flex:1;display:flex;gap:96px;margin-top:64px;min-height:0}
 .footer{position:absolute;right:128px;bottom:64px;font-size:24px;color:var(--muted)}
 .source{position:absolute;left:128px;bottom:64px;font-size:24px;color:var(--muted)}
 svg text{font-family:Arial, Helvetica, sans-serif}
@@ -37,26 +36,14 @@ svg text{font-family:Arial, Helvetica, sans-serif}
 .cover{justify-content:flex-end}
 .cover .title{font-size:120px;line-height:1.02;max-width:1400px;letter-spacing:-0.02em}
 .cover .meta{margin-top:48px;font-size:28px;color:var(--muted)}
-/* hero */
-.hero .fig{font-family:var(--font-display);font-weight:700;font-size:240px;line-height:0.9;color:var(--accent);letter-spacing:-0.03em;margin-top:96px}
-.hero .line{margin-top:40px;font-size:40px;max-width:1100px;color:var(--ink)}
 /* quote */
 .quote{justify-content:center}
 .quote blockquote{font-family:var(--font-display);font-weight:700;font-size:72px;line-height:1.15;max-width:1450px;letter-spacing:-0.01em}
 .quote cite{display:block;margin-top:56px;font-style:normal;font-weight:400;font-family:var(--font-body);font-size:32px;color:var(--muted)}
-/* before / after */
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:96px;width:100%;align-self:center}
-.ba h3{font-family:var(--font-display);font-size:36px;font-weight:700;color:var(--muted);padding-bottom:24px;border-bottom:1px solid var(--rule)}
-.ba .after h3{color:var(--accent)}
-.ba ul{list-style:none}
-.ba li{font-size:32px;padding:24px 0;border-bottom:1px solid var(--rule)}
-.ba .before li{color:var(--muted)}
 /* closing */
 .close{background:var(--surface);justify-content:center}
 .close .title{font-size:104px;line-height:1.04;max-width:1400px;letter-spacing:-0.02em}
 
-/* charts: the drawing is an svg; its labels are text pinned over it */
-.chart p{position:absolute;margin:0;white-space:nowrap}
 
 </style>
 </head>
@@ -71,9 +58,11 @@ Evidence: the launch promise · Source: Fieldnote launch event, 2026</aside>
 
 <section class="hero" id="hero-third">
   <h2 class="title">Field teams spend a third of their day without signal</h2>
-  <div class="fig">32%</div>
-  <p class="line">of working hours, on average, with no usable connection</p>
-  <p class="source">Survey of 2,140 field technicians, 2026</p>
+  <svg style="position:absolute;left:0;top:700px" width="1920" height="230" viewBox="0 0 1920 230" aria-label="The working day as one bar across the slide: the first 32% has no signal"><rect x="0" y="0" width="614" height="230" fill="#F2A93B"/><rect x="626" y="0" width="1294" height="230" fill="#2E323A"/></svg>
+  <p style="position:absolute;margin:0;left:118px;top:250px;width:1400px;font-size:400px;line-height:400px;color:var(--accent);font-weight:700;text-align:left;font-family:var(--font-display)">32%</p>
+  <p style="position:absolute;margin:0;left:128px;top:780px;width:460px;font-size:60px;line-height:69px;color:#111317;font-weight:700;text-align:left;font-family:var(--font-display)">no signal</p>
+  <p style="position:absolute;margin:0;left:674px;top:780px;width:700px;font-size:60px;line-height:69px;color:var(--muted);font-weight:700;text-align:left;font-family:var(--font-display)">connected</p>
+  <p class="source">Share of working hours. Survey of 2,140 field technicians, 2026</p>
   <span class="footer">2</span>
 <aside>We surveyed more than two thousand field technicians. On average, they spend thirty-two percent of their working hours with no usable connection. A third of the day.
 
@@ -90,13 +79,16 @@ Evidence: technician interview · Source: line technician, regional utility</asi
 </section>
 
 <section id="offline-mode">
-  <h2 class="title">Offline mode keeps every feature working with no connection</h2>
-  <div class="body">
-    <div class="ba">
-      <div class="before"><h3>Without signal, today</h3><ul><li>Reports can’t be saved</li><li>Photos wait in the camera roll</li><li>Checklists won’t load</li></ul></div>
-      <div class="after"><h3>With offline mode</h3><ul><li>Reports save instantly</li><li>Photos attach to the job</li><li>Every checklist is on the device</li></ul></div>
-    </div>
-  </div>
+  <h2 class="title">Lose the signal, keep every feature</h2>
+  <svg style="position:absolute;left:0;top:258px" width="1920" height="822" viewBox="0 0 1920 822" aria-label="Two phones: without signal nothing works; with offline mode reports, photos and checklists all work"><rect x="180" y="10" width="700" height="1000" rx="70" fill="#1C1F25" stroke="#5A606A" stroke-width="8"/><rect x="1040" y="10" width="700" height="1000" rx="70" fill="#1C1F25" stroke="#F2A93B" stroke-width="14"/><rect x="1084" y="268" width="612" height="124" rx="24" fill="#F2A93B"/><path d="M250 300l56 56M306 300l-56 56" fill="none" stroke="#8E939B" stroke-width="12" stroke-linecap="round"/><path d="M1126 330l24 26 44 -54" fill="none" stroke="#111317" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><rect x="1084" y="428" width="612" height="124" rx="24" fill="#F2A93B"/><path d="M250 460l56 56M306 460l-56 56" fill="none" stroke="#8E939B" stroke-width="12" stroke-linecap="round"/><path d="M1126 490l24 26 44 -54" fill="none" stroke="#111317" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><rect x="1084" y="588" width="612" height="124" rx="24" fill="#F2A93B"/><path d="M250 620l56 56M306 620l-56 56" fill="none" stroke="#8E939B" stroke-width="12" stroke-linecap="round"/><path d="M1126 650l24 26 44 -54" fill="none" stroke="#111317" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <p style="position:absolute;margin:0;left:180px;top:338px;width:700px;font-size:52px;line-height:60px;color:var(--muted);font-weight:700;text-align:center;font-family:var(--font-display)">No signal, today</p>
+<p style="position:absolute;margin:0;left:1040px;top:338px;width:700px;font-size:52px;line-height:60px;color:var(--accent);font-weight:700;text-align:center;font-family:var(--font-display)">Offline mode</p>
+<p style="position:absolute;margin:0;left:350px;top:554px;width:480px;font-size:56px;line-height:64px;color:var(--muted);font-weight:700;text-align:left;font-family:var(--font-display)">Reports</p>
+<p style="position:absolute;margin:0;left:1230px;top:554px;width:440px;font-size:56px;line-height:64px;color:#111317;font-weight:700;text-align:left;font-family:var(--font-display)">Reports</p>
+<p style="position:absolute;margin:0;left:350px;top:714px;width:480px;font-size:56px;line-height:64px;color:var(--muted);font-weight:700;text-align:left;font-family:var(--font-display)">Photos</p>
+<p style="position:absolute;margin:0;left:1230px;top:714px;width:440px;font-size:56px;line-height:64px;color:#111317;font-weight:700;text-align:left;font-family:var(--font-display)">Photos</p>
+<p style="position:absolute;margin:0;left:350px;top:874px;width:480px;font-size:56px;line-height:64px;color:var(--muted);font-weight:700;text-align:left;font-family:var(--font-display)">Checklists</p>
+<p style="position:absolute;margin:0;left:1230px;top:874px;width:440px;font-size:56px;line-height:64px;color:#111317;font-weight:700;text-align:left;font-family:var(--font-display)">Checklists</p>
   <span class="footer">4</span>
 <aside>Offline mode keeps every feature working with no connection. Reports save instantly, photos attach to the job, and every checklist is already on the device.
 
@@ -105,17 +97,11 @@ Evidence: what fails without signal today against what works with offline mode �
 
 <section id="sync">
   <h2 class="title">Changes sync in seconds when the signal returns</h2>
-  <div class="body" style="align-items:center">
-    <div class="chart" style="position:relative;flex:none;width:1664px;height:360px"><svg width="1664" height="360" viewBox="0 0 1664 360" aria-label="Three steps: work offline, signal returns, everything synced in 4 seconds" style="position:absolute;left:0;top:0">
-      <g fill="none" stroke="#5A606A" stroke-width="2"><rect x="0" y="60" width="440" height="200"></rect><rect x="612" y="60" width="440" height="200"></rect></g>
-      <rect x="1224" y="60" width="440" height="200" fill="none" stroke="#F2A93B" stroke-width="3"></rect>
-      <g stroke="#8E939B" stroke-width="3"><line x1="460" y1="160" x2="580" y2="160"></line><line x1="1072" y1="160" x2="1192" y2="160"></line></g>
-      <g fill="#8E939B"><polygon points="580,148 600,160 580,172"></polygon><polygon points="1192,148 1212,160 1192,172"></polygon></g>
-      
-      
-      
-    </svg><p style="left:39px;top:111px;width:255px;font-size:40px;line-height:50px;color:#F2F0EB;font-weight:700;font-family:Arial, Helvetica, sans-serif">Work offline</p><p style="left:652px;top:111px;width:293px;font-size:40px;line-height:50px;color:#F2F0EB;font-weight:700;font-family:Arial, Helvetica, sans-serif">Signal returns</p><p style="left:1264px;top:111px;width:280px;font-size:40px;line-height:50px;color:#F2A93B;font-weight:700;font-family:Arial, Helvetica, sans-serif">Synced in 4 s</p><p style="left:40px;top:179px;width:307px;font-size:28px;line-height:35px;color:#8E939B;font-family:Arial, Helvetica, sans-serif">all edits kept on device</p><p style="left:652px;top:179px;width:304px;font-size:28px;line-height:35px;color:#8E939B;font-family:Arial, Helvetica, sans-serif">detected automatically</p><p style="left:1264px;top:179px;width:346px;font-size:28px;line-height:35px;color:#8E939B;font-family:Arial, Helvetica, sans-serif">conflicts resolved per field</p></div>
-  </div>
+  <svg style="position:absolute;left:0;top:560px" width="1920" height="400" viewBox="0 0 1920 400" aria-label="Five edits wait on a broken line while offline; when the signal returns the line turns solid and all five go through"><path d="M0 200H1180" fill="none" stroke="#5A606A" stroke-width="12" stroke-dasharray="30 24"/><path d="M1240 200H1920" fill="none" stroke="#F2A93B" stroke-width="24"/><path d="M1210 40V360" fill="none" stroke="#F2F0EB" stroke-width="8"/><circle cx="190" cy="200" r="34" fill="#111317" stroke="#8E939B" stroke-width="10"/><circle cx="400" cy="200" r="34" fill="#111317" stroke="#8E939B" stroke-width="10"/><circle cx="560" cy="200" r="34" fill="#111317" stroke="#8E939B" stroke-width="10"/><circle cx="800" cy="200" r="34" fill="#111317" stroke="#8E939B" stroke-width="10"/><circle cx="960" cy="200" r="34" fill="#111317" stroke="#8E939B" stroke-width="10"/><circle cx="1330" cy="200" r="34" fill="#F2A93B"/><circle cx="1410" cy="200" r="34" fill="#F2A93B"/><circle cx="1490" cy="200" r="34" fill="#F2A93B"/><circle cx="1570" cy="200" r="34" fill="#F2A93B"/><circle cx="1650" cy="200" r="34" fill="#F2A93B"/></svg>
+  <p style="position:absolute;margin:0;left:1230px;top:250px;width:660px;font-size:300px;line-height:300px;color:var(--accent);font-weight:700;text-align:left;font-family:var(--font-display)">4 s</p>
+  <p style="position:absolute;margin:0;left:128px;top:460px;width:1000px;font-size:56px;line-height:64px;color:var(--ink);font-weight:700;text-align:left;font-family:var(--font-display)">Five edits wait on the device</p>
+  <p style="position:absolute;margin:0;left:800px;top:900px;width:380px;font-size:44px;line-height:51px;color:var(--ink);font-weight:400;text-align:right">signal returns</p>
+  <p style="position:absolute;margin:0;left:1250px;top:900px;width:500px;font-size:44px;line-height:51px;color:var(--accent);font-weight:700;text-align:left">all five synced</p>
   <p class="source">Median sync time, pilot data, 1,200 devices</p>
   <span class="footer">5</span>
 <aside>And when the signal comes back, everything syncs, in four seconds at the median, with conflicts resolved field by field.
@@ -125,8 +111,11 @@ Evidence: median sync time of 4 seconds · Source: pilot data, 1,200 devices</as
 
 <section class="hero" id="hero-visits">
   <h2 class="title">Pilot teams logged 41% more site visits</h2>
-  <div class="fig">+41%</div>
-  <p class="line">site visits per technician per week, after eight weeks with offline mode</p>
+  <svg style="position:absolute;left:1100px;top:260px" width="660" height="820" viewBox="0 0 660 820" aria-label="Two bars from zero: site visits before, and 41% higher after eight weeks"><rect x="0" y="238" width="310" height="582" fill="#5A606A"/><rect x="350" y="0" width="310" height="820" fill="#F2A93B"/></svg>
+  <p style="position:absolute;margin:0;left:110px;top:330px;width:960px;font-size:340px;line-height:340px;color:var(--accent);font-weight:700;text-align:left;font-family:var(--font-display)">+41%</p>
+  <p style="position:absolute;margin:0;left:128px;top:710px;width:860px;font-size:48px;line-height:55px;color:var(--ink);font-weight:400;text-align:left">site visits per technician per week</p>
+  <p style="position:absolute;margin:0;left:1100px;top:530px;width:310px;font-size:48px;line-height:55px;color:#F2F0EB;font-weight:700;text-align:center;font-family:var(--font-display)">Before</p>
+  <p style="position:absolute;margin:0;left:1450px;top:292px;width:310px;font-size:48px;line-height:55px;color:#111317;font-weight:700;text-align:center;font-family:var(--font-display)">8 weeks in</p>
   <p class="source">Pilot with three utilities, 310 technicians, Jun–Aug 2026</p>
   <span class="footer">6</span>
 <aside>In our pilot with three utilities, technicians logged forty-one percent more site visits per week after eight weeks with offline mode.

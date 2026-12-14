@@ -2,91 +2,18 @@
   "schema": 3,
   "id": "town-hall",
   "name": "Town Hall",
-  "tags": [
-    "all-hands",
-    "kick-off",
-    "celebration",
-    "whole company",
-    "teams",
-    "presented live",
-    "upbeat",
-    "bold",
-    "candid",
-    "warm",
-    "light and dark slides",
-    "company update",
-    "wins",
-    "people",
-    "goals",
-    "retrospective",
-    "showcase argument"
-  ],
+  "tags": ["all-hands", "kick-off", "celebration", "whole company", "teams", "presented live", "upbeat", "bold", "candid", "warm", "light and dark slides", "company update", "wins", "people", "goals", "retrospective", "showcase argument"],
   "density": "sparse",
   "argument": "showcase",
-  "featured": [
-    "cover",
-    "hero-launch",
-    "people",
-    "review"
-  ],
-  "theme": {
-    "name": "Town Hall",
-    "colors": {
-      "dk1": "1B1B1F",
-      "lt1": "FFFFFF",
-      "dk2": "5F5F66",
-      "lt2": "FFF0EC",
-      "accent1": "D9472F",
-      "accent2": "C9C4C0",
-      "accent3": "E5E1DE",
-      "accent4": "1B1B1F"
-    },
-    "heading": "Open Sans",
-    "body": "Open Sans",
-    "ground": "FFFFFF"
-  },
+  "featured": ["cover", "hero-launch", "people", "review"],
+  "theme": {"name": "Town Hall", "colors": {"dk1": "1B1B1F", "lt1": "FFFFFF", "dk2": "5F5F66", "lt2": "FFF0EC", "accent1": "D9472F", "accent2": "C9C4C0", "accent3": "E5E1DE", "accent4": "1B1B1F"}, "heading": "Open Sans", "body": "Open Sans", "ground": "FFFFFF"},
   "slides": [
-    {
-      "id": "cover",
-      "kind": "cover",
-      "title": "We shipped the thing we said we would",
-      "lesson": "Full-bleed company colour and one plain sentence: the cover sets the mood of the room."
-    },
-    {
-      "id": "hero-launch",
-      "kind": "hero number",
-      "title": "Shared calendars are live for every customer",
-      "lesson": "One hero number with its benchmark: a win the whole room can repeat."
-    },
-    {
-      "id": "people",
-      "kind": "people",
-      "title": "Four people carried the launch over the line",
-      "lesson": "Four people, each with initials and one specific deed: credit by name, not by team."
-    },
-    {
-      "id": "review",
-      "kind": "comparison",
-      "title": "What went well, and what we’ll do differently",
-      "lesson": "Went well and do differently in two equal columns: honesty given the same weight as success."
-    },
-    {
-      "id": "section-next",
-      "kind": "section opener",
-      "title": "Make it fast on every phone",
-      "lesson": "A coral section slide with the next chapter's goal as its title: the room knows the topic has changed."
-    },
-    {
-      "id": "goals",
-      "kind": "timeline",
-      "title": "Three goals for Q1, each with one owner",
-      "lesson": "Three goals on a quarter timeline, each with one owner and the reason it matters."
-    },
-    {
-      "id": "close",
-      "kind": "closing and ask",
-      "title": "Thank you. Questions?",
-      "lesson": "A dark close that hands the room over: thanks, questions, and how to ask anonymously."
-    }
+    {"id": "cover", "kind": "cover", "title": "We shipped the thing we said we would", "lesson": "Full-bleed company colour and one plain sentence: the cover sets the mood of the room."},
+    {"id": "hero-launch", "kind": "hero number with its picture", "title": "Shared calendars are live for every customer", "lesson": "The one win, as big as the slide allows, over a bar that runs past the goal to the far edge: people feel 'three times' before they work it out."},
+    {"id": "people", "kind": "people in full-height panels", "title": "Four people carried the launch over the line", "lesson": "Names at headline size, each with the one number that person moved. Praise in small type under a round avatar looks like an org chart; praise at this size looks like the company means it."},
+    {"id": "review", "kind": "two equal halves", "title": "What went well, and what we’ll do differently", "lesson": "The good and the bad get exactly the same space and the same size of type. That equality is the honesty; a small 'lessons learned' list under a big win would undo it."},
+    {"id": "section-next", "kind": "section opener", "title": "Make it fast on every phone", "lesson": "A coral section slide with the next chapter's goal as its title: the room knows the topic has changed."},
+    {"id": "goals", "kind": "three goals in full-height panels", "title": "Three goals for Q1, each with one owner", "lesson": "One panel a month, each led by the word or number that says done. People leave remembering '1 s', 'offline' and 'Android', and who to ask."},
+    {"id": "close", "kind": "closing and ask", "title": "Thank you. Questions?", "lesson": "A dark close that hands the room over: thanks, questions, and how to ask anonymously."}
   ]
 }

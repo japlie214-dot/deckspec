@@ -411,6 +411,13 @@ def add_chart(slide, it, pal, body_font):
     else:
         quiet_axes(chart, pal, spec, show_values=False)
         chart.value_axis.minimum_scale = spec.get("y", {}).get("min", 0)  # bars start at zero, or they lie about size
+        # room past the longest bar for its value: PowerPoint pulls a label back over the bar when the axis ends there
+        top = max((v for s in spec["series"] for v in s["values"]), default=0)
+        if top > 0 and spec.get("valueLabels", True):
+            size = spec.get("labelSize", 28)
+            need = max(len(fmt(v, spec)) for s in spec["series"] for v in s["values"] if v > top * 0.8) * size * 0.65 + size * 0.5 if kind == "bar" else size * 1.6
+            room = need / (it["w"] * 0.75 if kind == "bar" else it["h"] * 0.85)
+            chart.value_axis.maximum_scale = max(spec.get("y", {}).get("max", 0), top / max(0.4, 1 - room))
         chart.category_axis.tick_labels.font.size = Pt(spec.get("axisSize", 28) / 2)
         chart.category_axis.tick_labels.font.color.rgb = rgb(ink)
         chart.plots[0].gap_width = spec.get("gap", 60)

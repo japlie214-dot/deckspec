@@ -12,10 +12,10 @@ An all-hands that feels like the whole company in one room. Big plain words, peo
 ## Design lessons
 - **Plain words, big.** Headlines in everyday language at large size ("We shipped the thing we said we would"): an all-hands audience ranges from engineers to new joiners, so the deck speaks like a person, not a strategy memo.
 - **Colour as the company's voice.** Full-bleed coral for the cover and section slides, white for content, charcoal for the close. The coral pages mark chapters of the meeting, so the room always knows where it is.
-- **One hero number per win.** 38,400 teams in two weeks, with what it compares to (three times the goal): a number with a benchmark is a celebration, a bare number is a statistic.
-- **Credit people by name and deed.** Four people, each with initials in a coral circle and one sentence on what they did. Specific credit ("answered 1,100 tickets with a 2-hour median reply") motivates more than a team list, and the circles keep it visual without photos.
-- **Two honest columns.** "Went well" and "Do differently" side by side, the same weight for both. Showing the slips is what makes the wins believable.
-- **Goals with owners on a timeline.** Each next-quarter goal has a month, one owner and the reason it matters: accountability made visible.
+- **One hero number per win, drawn with its benchmark.** 38,400 fills the slide, and under it a bar runs past the goal to the far edge. A number with a benchmark is a celebration; a bare number is a statistic.
+- **Credit people by name and deed, at headline size.** Four full-height panels, each with a name and the one number that person moved ("1,100 tickets answered in launch week"). Specific credit motivates more than a team list, and the size shows the company means it. No portrait is needed; with good photos, let them fill the panel.
+- **Two honest halves.** "Went well" and "Do differently" split the slide exactly in two, with the same type size on both sides. Showing the slips at full size is what makes the wins believable.
+- **Goals as three words people can repeat.** One panel a month, led by the word or figure that means done ("1 s", "Offline", "Android"), then the goal in a line and its one owner: accountability made visible.
 - **Open Sans (Segoe UI in PowerPoint).** Friendly, open and very legible from the back of a room.
 
 ## Adapting it

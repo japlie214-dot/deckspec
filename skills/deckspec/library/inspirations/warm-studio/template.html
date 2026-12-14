@@ -40,28 +40,6 @@ svg text{font-family:'Carlito', Calibri, Arial, sans-serif}
 .cover{background:var(--accent);color:var(--on-accent);justify-content:flex-end}
 .cover .title{font-size:96px;line-height:1.06;max-width:1450px}
 .cover .meta{margin-top:40px;font-size:30px;color:#C9DCCF}
-/* bars */
-.bars{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px}
-.bar{display:grid;grid-template-columns:380px 1fr;align-items:center;gap:28px}
-.bar .track{display:flex;align-items:center;gap:20px}
-.bar .fill{height:48px;border-radius:24px;background:var(--data)}
-.bar .val{color:var(--muted);font-size:28px}
-.bar.ev .fill{background:var(--accent)}
-.bar.ev .lab,.bar.ev .val{color:var(--accent);font-weight:700}
-/* week cards */
-.week{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;width:100%;align-self:center}
-.week .card{min-height:300px;display:flex;flex-direction:column;gap:16px}
-.week .day{font-size:28px;color:var(--muted)}
-.week h3{font-size:36px;line-height:1.15}
-.week .card.ev{background:var(--accent);color:var(--on-accent)}
-.week .card.ev .day{color:#C9DCCF}
-/* kpis */
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;width:100%;align-self:center}
-.kpis .card{padding:48px 44px}
-.kpis .fig{font-size:104px;font-weight:700;line-height:1}
-.kpis .ev .fig{color:var(--accent)}
-.kpis .lab{margin-top:20px;font-size:30px}
-.kpis .delta{margin-top:8px;font-size:24px;color:var(--muted)}
 /* closing */
 .close{background:var(--surface);justify-content:center}
 .close .title{font-size:88px;line-height:1.08;max-width:1400px}
@@ -83,14 +61,18 @@ Evidence: the session goal · Source: Customer Success onboarding workshop, Janu
 
 <section id="waiting">
   <h2 class="title">Most onboarding time is spent waiting for data access</h2>
-  <div class="body">
-    <div class="bars">
-      <div class="bar ev"><span class="lab">Waiting for data access</span><span class="track"><span class="fill" style="width:880px"></span><span class="val">2.4 wks</span></span></div>
-      <div class="bar"><span class="lab">Account setup</span><span class="track"><span class="fill" style="width:403px"></span><span class="val">1.1 wks</span></span></div>
-      <div class="bar"><span class="lab">Training</span><span class="track"><span class="fill" style="width:330px"></span><span class="val">0.9 wks</span></span></div>
-      <div class="bar"><span class="lab">Configuration</span><span class="track"><span class="fill" style="width:293px"></span><span class="val">0.8 wks</span></span></div>
-      <div class="bar"><span class="lab">Sign-off</span><span class="track"><span class="fill" style="width:220px"></span><span class="val">0.6 wks</span></span></div>
-    </div>
+  <div class="chart" style="position:absolute;left:128px;top:260px;width:1664px;height:700px" data-chart='{"type": "bar", "categories": ["Waiting for access", "Account setup", "Training", "Configuration", "Sign-off"], "series": [{"name": "Median weeks per stage", "values": [2.4, 1.1, 0.9, 0.8, 0.6], "color": "data"}], "highlight": [0], "gap": 38, "labelSize": 64, "axisSize": 42, "numberFormat": "0.0"}'>
+  <svg width="1664" height="700" viewBox="0 0 1664 700" style="position:absolute;left:0;top:0" aria-label="Median weeks per stage: waiting for data access 2.4, account setup 1.1, training 0.9, configuration 0.8, sign-off 0.6"><rect x="420" y="20" width="936" height="101" fill="#2F6B4F"/><rect x="420" y="160" width="429" height="101" fill="#B5AC9D"/><rect x="420" y="300" width="351" height="101" fill="#B5AC9D"/><rect x="420" y="440" width="312" height="101" fill="#B5AC9D"/><rect x="420" y="580" width="234" height="101" fill="#B5AC9D"/></svg>
+  <p style="position:absolute;margin:0;left:0px;top:45px;width:396px;font-size:42px;line-height:50px;color:#26302B;font-weight:700;text-align:right">Waiting for access</p>
+  <p style="position:absolute;margin:0;left:1376px;top:32px;width:400px;font-size:64px;line-height:77px;color:#2F6B4F;font-weight:700;text-align:left">2.4 wks</p>
+  <p style="position:absolute;margin:0;left:0px;top:185px;width:396px;font-size:42px;line-height:50px;color:#26302B;font-weight:400;text-align:right">Account setup</p>
+  <p style="position:absolute;margin:0;left:869px;top:172px;width:400px;font-size:64px;line-height:77px;color:#26302B;font-weight:700;text-align:left">1.1</p>
+  <p style="position:absolute;margin:0;left:0px;top:325px;width:396px;font-size:42px;line-height:50px;color:#26302B;font-weight:400;text-align:right">Training</p>
+  <p style="position:absolute;margin:0;left:791px;top:312px;width:400px;font-size:64px;line-height:77px;color:#26302B;font-weight:700;text-align:left">0.9</p>
+  <p style="position:absolute;margin:0;left:0px;top:465px;width:396px;font-size:42px;line-height:50px;color:#26302B;font-weight:400;text-align:right">Configuration</p>
+  <p style="position:absolute;margin:0;left:752px;top:452px;width:400px;font-size:64px;line-height:77px;color:#26302B;font-weight:700;text-align:left">0.8</p>
+  <p style="position:absolute;margin:0;left:0px;top:605px;width:396px;font-size:42px;line-height:50px;color:#26302B;font-weight:400;text-align:right">Sign-off</p>
+  <p style="position:absolute;margin:0;left:674px;top:592px;width:400px;font-size:64px;line-height:77px;color:#26302B;font-weight:700;text-align:left">0.6</p>
   </div>
   <div class="footer"><span>Median weeks per stage, 84 customers onboarded in 2026. Source: CS platform</span><span>2</span></div>
 <aside>Here is where onboarding time goes today. The biggest stage is waiting for data access, two point four weeks at the median, more than any other step.
@@ -122,14 +104,22 @@ Evidence: four ideas by effort and weeks saved · Source: team estimates from th
 
 <section id="first-week">
   <h2 class="title">A guided first week replaces four separate hand-offs</h2>
-  <div class="body">
-    <div class="week">
-      <div class="card"><span class="day">Day 1</span><h3>Kick-off with one named guide</h3><p>Goals and owners agreed</p></div>
-      <div class="card"><span class="day">Day 2</span><h3>Connect data</h3><p>Self-serve connectors</p></div>
-      <div class="card"><span class="day">Day 3–4</span><h3>Configure from a template</h3><p>Industry presets</p></div>
-      <div class="card ev"><span class="day">Day 5</span><h3>First live report</h3><p>Customer sees value in week one</p></div>
-    </div>
-  </div>
+  <div style="position:absolute;left:128px;top:600px;width:348px;height:360px;background:#E6DFD4;border-radius:20px"></div>
+  <p style="position:absolute;margin:0;left:160px;top:632px;width:300px;font-size:40px;line-height:48px;color:#26302B;font-weight:400;text-align:left">Day 1</p>
+  <p style="position:absolute;margin:0;left:160px;top:688px;width:300px;font-size:50px;line-height:52px;color:#26302B;font-weight:700;text-align:left">Meet your guide</p>
+  <p style="position:absolute;margin:0;left:160px;top:810px;width:300px;font-size:34px;line-height:41px;color:#26302B;font-weight:400;text-align:left">one name, goals agreed</p>
+  <div style="position:absolute;left:500px;top:480px;width:348px;height:480px;background:#E6DFD4;border-radius:20px"></div>
+  <p style="position:absolute;margin:0;left:532px;top:512px;width:300px;font-size:40px;line-height:48px;color:#26302B;font-weight:400;text-align:left">Day 2</p>
+  <p style="position:absolute;margin:0;left:532px;top:568px;width:300px;font-size:50px;line-height:52px;color:#26302B;font-weight:700;text-align:left">Connect data</p>
+  <p style="position:absolute;margin:0;left:532px;top:690px;width:300px;font-size:34px;line-height:41px;color:#26302B;font-weight:400;text-align:left">self-serve</p>
+  <div style="position:absolute;left:872px;top:360px;width:348px;height:600px;background:#E6DFD4;border-radius:20px"></div>
+  <p style="position:absolute;margin:0;left:904px;top:392px;width:300px;font-size:40px;line-height:48px;color:#26302B;font-weight:400;text-align:left">Days 3–4</p>
+  <p style="position:absolute;margin:0;left:904px;top:448px;width:300px;font-size:50px;line-height:52px;color:#26302B;font-weight:700;text-align:left">Configure</p>
+  <p style="position:absolute;margin:0;left:904px;top:570px;width:300px;font-size:34px;line-height:41px;color:#26302B;font-weight:400;text-align:left">from an industry template</p>
+  <div style="position:absolute;left:1244px;top:250px;width:548px;height:710px;background:#2F6B4F;border-radius:20px"></div>
+  <p style="position:absolute;margin:0;left:1276px;top:282px;width:500px;font-size:40px;line-height:48px;color:#F2EFEA;font-weight:400;text-align:left">Day 5</p>
+  <p style="position:absolute;margin:0;left:1276px;top:338px;width:500px;font-size:92px;line-height:97px;color:#F2EFEA;font-weight:700;text-align:left">First live report</p>
+  <p style="position:absolute;margin:0;left:1276px;top:560px;width:500px;font-size:34px;line-height:41px;color:#F2EFEA;font-weight:400;text-align:left">value in week one</p>
   <div class="footer"><span>Proposed flow; today customers meet sales, implementation, support and training separately</span><span>4</span></div>
 <aside>This is the first week we propose. Day one, a kick-off with one named guide. Day two, data connected. Days three and four, configured from a template. Day five, the first live report.
 
@@ -158,13 +148,16 @@ Evidence: the draft roadmap for the three changes · Source: draft roadmap for d
 
 <section id="success">
   <h2 class="title">Success means go-live in two weeks with fewer support tickets</h2>
-  <div class="body">
-    <div class="kpis">
-      <div class="card ev"><div class="fig">2 wks</div><div class="lab">Median time to go-live</div><div class="delta">from 6 weeks today</div></div>
-      <div class="card"><div class="fig">−30%</div><div class="lab">Onboarding tickets</div><div class="delta">per new customer</div></div>
-      <div class="card"><div class="fig">+15</div><div class="lab">Admin NPS</div><div class="delta">at day 30</div></div>
-    </div>
-  </div>
+  <div style="position:absolute;left:128px;top:270px;width:1010px;height:690px;background:#2F6B4F;border-radius:20px"></div>
+  <div style="position:absolute;left:1162px;top:270px;width:630px;height:333px;background:#E6DFD4;border-radius:20px"></div>
+  <div style="position:absolute;left:1162px;top:627px;width:630px;height:333px;background:#E6DFD4;border-radius:20px"></div>
+  <p style="position:absolute;margin:0;left:180px;top:310px;width:940px;font-size:220px;line-height:220px;color:#F2EFEA;font-weight:700;text-align:left">2 weeks</p>
+  <p style="position:absolute;margin:0;left:186px;top:550px;width:900px;font-size:56px;line-height:67px;color:#F2EFEA;font-weight:400;text-align:left">to go live, not six</p>
+  <svg style="position:absolute;left:186px;top:700px" width="900" height="134" viewBox="0 0 900 134" aria-label="Six squares for six weeks, the first two lit"><rect x="0" y="0" width="134" height="134" rx="20" fill="#F2EFEA"/><rect x="150" y="0" width="134" height="134" rx="20" fill="#F2EFEA"/><rect x="300" y="0" width="134" height="134" rx="20" fill="#4C8468"/><rect x="450" y="0" width="134" height="134" rx="20" fill="#4C8468"/><rect x="600" y="0" width="134" height="134" rx="20" fill="#4C8468"/><rect x="750" y="0" width="134" height="134" rx="20" fill="#4C8468"/></svg>
+  <p style="position:absolute;margin:0;left:1210px;top:300px;width:560px;font-size:150px;line-height:150px;color:#26302B;font-weight:700;text-align:left">−30%</p>
+  <p style="position:absolute;margin:0;left:1214px;top:480px;width:560px;font-size:40px;line-height:48px;color:#26302B;font-weight:400;text-align:left">tickets per new customer</p>
+  <p style="position:absolute;margin:0;left:1210px;top:657px;width:560px;font-size:150px;line-height:150px;color:#26302B;font-weight:700;text-align:left">+15</p>
+  <p style="position:absolute;margin:0;left:1214px;top:837px;width:560px;font-size:40px;line-height:48px;color:#26302B;font-weight:400;text-align:left">admin NPS at day 30</p>
   <div class="footer"><span>Targets for customers starting from July 2027</span><span>6</span></div>
 <aside>Success means a two-week median go-live, down from six; thirty percent fewer onboarding tickets per customer; and admin NPS up fifteen points at day thirty.
 

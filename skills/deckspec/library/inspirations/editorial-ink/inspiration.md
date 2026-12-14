@@ -15,7 +15,7 @@ A well-edited report on a page. It reads like considered writing, and its titles
 - **Paper is a decision, not a default.** The warm ground `#F8F5F0` and warm charcoal ink make the deck feel like a publication and set it apart from white corporate slides. It earns its place here because the brand is research; on a generic deck, cream would just look dated.
 - **One human voice.** A full-slide pull quote, in the serif, with no marks or ornament, gives the audience a person after three charts. Rhythm (data, data, voice, data) keeps a narrative deck from becoming a dashboard.
 - **Bars without an axis.** The ranked causes are drawn as plain bars with the value at the end: when the point is ranking, gridlines and axes add nothing.
-- **Terracotta on the evidence only.** The biggest cause, the most-affected sector, today on the timeline. The accent is the reading path through each figure.
+- **Terracotta on the evidence only.** The biggest cause, the most-affected sector, the newest step of the decade. The accent is the reading path through each figure.
 - **A dark page turn to close.** The closing slide flips to charcoal, like the back cover, which tells the room the argument is complete.
 
 ## Adapting it

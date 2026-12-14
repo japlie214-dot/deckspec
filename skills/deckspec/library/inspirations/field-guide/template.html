@@ -28,7 +28,6 @@ section *{box-sizing:border-box;margin:0;padding:0}
 section{padding:128px 128px 160px;display:flex;flex-direction:column;
   background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:28px;line-height:1.5}
 .title{font-family:var(--font-display);font-weight:700;font-size:56px;line-height:1.15;max-width:1560px}
-.body{flex:1;display:flex;gap:96px;margin-top:64px;min-height:0}
 .foot{position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted)}
 .cover{background:var(--surface);justify-content:center}
 .cover .unit{font-family:var(--font-display);font-size:32px;color:var(--accent)}
@@ -37,17 +36,8 @@ section{padding:128px 128px 160px;display:flex;flex-direction:column;
 .goals{list-style:none;width:100%;max-width:1300px}
 .goals li{padding:28px 0 28px 64px;border-bottom:1px solid var(--rule);position:relative;font-size:32px}
 .goals li::before{content:"";position:absolute;left:0;top:44px;width:24px;height:24px;border:3px solid var(--accent);border-radius:50%}
-.steps{list-style:none;width:100%;counter-reset:s;display:grid;gap:0}
-.steps li{display:grid;grid-template-columns:120px 1fr;padding:10px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-.steps li::before{counter-increment:s;content:counter(s);font-family:var(--font-display);font-size:48px;color:var(--data);line-height:1}
-.steps li.on::before{color:var(--accent)}
-.steps b{font-family:var(--font-display);font-size:32px;display:block;margin-bottom:4px}
-.steps span{color:var(--muted)}
-.worked{display:grid;grid-template-columns:1fr 1fr;gap:64px;width:100%;align-items:start}
-.card{background:var(--surface);border-radius:8px;padding:48px}
-.card h3{font-family:var(--font-display);font-size:36px;margin-bottom:24px}
-.card .line{padding:12px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between}
-.card .line.on{color:var(--accent);font-weight:700;border-bottom:0}
+.pin{position:absolute;border-radius:50%;background:#fff;border:7px solid var(--accent)}
+.pin.on{background:var(--accent)}
 .check{background:var(--surface);justify-content:center}
 .check .q{font-family:var(--font-display);font-size:60px;line-height:1.2;max-width:1500px}
 .opts{list-style:none;margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;max-width:1500px}
@@ -81,14 +71,14 @@ Evidence: the unit, its length and what to bring · Source: finance onboarding p
 </section>
 
 <section id="goal">
-  <h2 class="title">By the end you can approve a routine invoice without asking anyone</h2>
-  <div class="body">
-    <ul class="goals">
-      <li>Match an invoice to its purchase order and delivery note</li>
-      <li>Spot the three mistakes that cause most payment delays</li>
-      <li>Know when an invoice must go to your manager instead</li>
-    </ul>
-  </div>
+  <h2 class="title" style="max-width:1000px;font-size:68px">By the end you can approve a routine invoice without asking anyone</h2>
+  <ul class="goals" style="margin-top:64px;max-width:960px">
+    <li>Match it to its order and delivery note</li>
+    <li>Spot the three costly mistakes</li>
+    <li>Know when it goes to your manager</li>
+  </ul>
+  <svg style="position:absolute;left:1140px;top:110px" width="740" height="970" viewBox="0 0 740 970" aria-label="An invoice, stamped approved"><rect x="20" y="20" width="700" height="980" fill="#FFFFFF" stroke="#2D2A26" stroke-width="6"/><rect x="80" y="90" width="260" height="34" fill="#2D2A26"/><rect x="480" y="90" width="180" height="16" fill="#CFC4B2"/><rect x="480" y="124" width="120" height="16" fill="#CFC4B2"/><rect x="80" y="240" width="330" height="16" fill="#CFC4B2"/><rect x="560" y="240" width="100" height="16" fill="#CFC4B2"/><rect x="80" y="300" width="330" height="16" fill="#CFC4B2"/><rect x="560" y="300" width="100" height="16" fill="#CFC4B2"/><rect x="80" y="360" width="330" height="16" fill="#CFC4B2"/><rect x="560" y="360" width="100" height="16" fill="#CFC4B2"/><path d="M80 420H660" fill="none" stroke="#2D2A26" stroke-width="4"/><rect x="480" y="450" width="180" height="26" fill="#2D2A26"/><rect x="110" y="560" width="520" height="190" rx="20" fill="#A86413"/></svg>
+  <p style="position:absolute;margin:0;left:1250px;top:708px;width:520px;font-size:92px;line-height:106px;color:#FFFFFF;font-weight:700;text-align:center;font-family:var(--font-display)">Approved</p>
   <div class="foot"><span>Finance onboarding · Unit 3</span><span>2</span></div>
 <aside>By the end of this unit you can approve a routine invoice on your own: match it to its purchase order and delivery note, spot the three mistakes behind most payment delays, and know when to send it to your manager.
 
@@ -109,17 +99,45 @@ Evidence: three learning outcomes · Source: finance onboarding unit 3</aside>
 Evidence: the invoice's route from supplier to payment, with the learner's stop marked · Source: accounts payable procedure</aside>
 </section>
 
-<section id="five-checks" style="padding-top:112px">
+<section id="five-checks" style="padding-top:88px">
   <h2 class="title">Five checks, always in this order</h2>
-  <div class="body" style="margin-top:40px">
-    <ol class="steps">
-      <li><div><b>Find the PO number</b><span>No PO number, no approval: send it back.</span></div></li>
-      <li><div><b>Match quantities to the delivery note</b><span>Bill only for what arrived.</span></div></li>
-      <li class="on"><div><b>Check the unit price against the PO</b><span>This is where most errors hide.</span></div></li>
-      <li><div><b>Check VAT and totals</b><span>Recalculate; don’t trust the sum.</span></div></li>
-      <li><div><b>Approve, or route to your manager</b><span>Anything over €5,000 goes up.</span></div></li>
-    </ol>
-  </div>
+  <svg style="position:absolute;left:96px;top:220px" width="1010" height="770" viewBox="0 0 1010 770" aria-label="An invoice drawn large, its PO number, quantities, unit prices, totals and sign-off box marked one to five"><rect x="4" y="4" width="1000" height="900" fill="#FFFFFF" stroke="#2D2A26" stroke-width="6"/><rect x="60" y="60" width="300" height="40" fill="#2D2A26"/><rect x="60" y="250" width="330" height="16" fill="#CFC4B2"/><rect x="60" y="350" width="280" height="16" fill="#CFC4B2"/><path d="M60 420H944" fill="none" stroke="#2D2A26" stroke-width="4"/><rect x="560" y="206" width="180" height="200" fill="#FAF3E6" stroke="#A86413" stroke-width="6"/><rect x="60" y="610" width="430" height="140" fill="none" stroke="#CFC4B2" stroke-width="5" stroke-dasharray="16 12"/></svg>
+  <p style="position:absolute;margin:0;left:696px;top:256px;width:350px;font-size:34px;line-height:39px;color:#6F675C;font-weight:400;text-align:right">INV-20931</p>
+<p style="position:absolute;margin:0;left:696px;top:304px;width:350px;font-size:46px;line-height:53px;color:#2D2A26;font-weight:700;text-align:right">PO-4471</p>
+<p style="position:absolute;margin:0;left:486px;top:440px;width:150px;font-size:38px;line-height:44px;color:#2D2A26;font-weight:400;text-align:right">× 40</p>
+<p style="position:absolute;margin:0;left:656px;top:440px;width:170px;font-size:38px;line-height:44px;color:#2D2A26;font-weight:700;text-align:center">€86.00</p>
+<p style="position:absolute;margin:0;left:486px;top:540px;width:150px;font-size:38px;line-height:44px;color:#2D2A26;font-weight:400;text-align:right">× 120</p>
+<p style="position:absolute;margin:0;left:656px;top:540px;width:170px;font-size:38px;line-height:44px;color:#2D2A26;font-weight:700;text-align:center">€16.20</p>
+<p style="position:absolute;margin:0;left:856px;top:440px;width:184px;font-size:38px;line-height:44px;color:#2D2A26;font-weight:400;text-align:right">€3,440</p>
+<p style="position:absolute;margin:0;left:856px;top:540px;width:184px;font-size:38px;line-height:44px;color:#2D2A26;font-weight:400;text-align:right">€1,944</p>
+<p style="position:absolute;margin:0;left:656px;top:750px;width:384px;font-size:46px;line-height:53px;color:#2D2A26;font-weight:700;text-align:right">Net €5,384</p>
+<p style="position:absolute;margin:0;left:176px;top:846px;width:380px;font-size:32px;line-height:37px;color:#6F675C;font-weight:400;text-align:left">Approved by</p>
+<div class="pin" style="left:576px;top:286px;width:84px;height:84px"></div>
+<p style="position:absolute;margin:0;left:576px;top:299px;width:84px;font-size:49px;line-height:56px;color:#A86413;font-weight:700;text-align:center;font-family:var(--font-display)">1</p>
+<div class="pin" style="left:452px;top:356px;width:84px;height:84px"></div>
+<p style="position:absolute;margin:0;left:452px;top:369px;width:84px;font-size:49px;line-height:56px;color:#A86413;font-weight:700;text-align:center;font-family:var(--font-display)">2</p>
+<div class="pin on" style="left:682px;top:596px;width:128px;height:128px"></div>
+<p style="position:absolute;margin:0;left:682px;top:616px;width:128px;font-size:74px;line-height:85px;color:#FFFFFF;font-weight:700;text-align:center;font-family:var(--font-display)">3</p>
+<div class="pin" style="left:646px;top:736px;width:84px;height:84px"></div>
+<p style="position:absolute;margin:0;left:646px;top:749px;width:84px;font-size:49px;line-height:56px;color:#A86413;font-weight:700;text-align:center;font-family:var(--font-display)">4</p>
+<div class="pin" style="left:546px;top:790px;width:84px;height:84px"></div>
+<p style="position:absolute;margin:0;left:546px;top:803px;width:84px;font-size:49px;line-height:56px;color:#A86413;font-weight:700;text-align:center;font-family:var(--font-display)">5</p>
+<p style="position:absolute;margin:0;left:1180px;top:214px;width:80px;font-size:76px;line-height:87px;color:#A86413;font-weight:700;text-align:left;font-family:var(--font-display)">1</p>
+<p style="position:absolute;margin:0;left:1280px;top:212px;width:620px;font-size:46px;line-height:53px;color:#2D2A26;font-weight:700;text-align:left;font-family:var(--font-display)">PO number</p>
+<p style="position:absolute;margin:0;left:1280px;top:268px;width:620px;font-size:32px;line-height:37px;color:#6F675C;font-weight:400;text-align:left">none? send it back</p>
+<p style="position:absolute;margin:0;left:1180px;top:342px;width:80px;font-size:76px;line-height:87px;color:#A86413;font-weight:700;text-align:left;font-family:var(--font-display)">2</p>
+<p style="position:absolute;margin:0;left:1280px;top:340px;width:620px;font-size:46px;line-height:53px;color:#2D2A26;font-weight:700;text-align:left;font-family:var(--font-display)">Quantities</p>
+<p style="position:absolute;margin:0;left:1280px;top:396px;width:620px;font-size:32px;line-height:37px;color:#6F675C;font-weight:400;text-align:left">bill only what arrived</p>
+<div style="position:absolute;left:1150px;top:458px;width:770px;height:172px;background:#A86413"></div>
+<p style="position:absolute;margin:0;left:1180px;top:470px;width:80px;font-size:120px;line-height:138px;color:#FFFFFF;font-weight:700;text-align:left;font-family:var(--font-display)">3</p>
+<p style="position:absolute;margin:0;left:1280px;top:478px;width:620px;font-size:68px;line-height:78px;color:#FFFFFF;font-weight:700;text-align:left;font-family:var(--font-display)">Unit price</p>
+<p style="position:absolute;margin:0;left:1280px;top:562px;width:620px;font-size:32px;line-height:37px;color:#FFFFFF;font-weight:400;text-align:left">most errors hide here</p>
+<p style="position:absolute;margin:0;left:1180px;top:658px;width:80px;font-size:76px;line-height:87px;color:#A86413;font-weight:700;text-align:left;font-family:var(--font-display)">4</p>
+<p style="position:absolute;margin:0;left:1280px;top:656px;width:620px;font-size:46px;line-height:53px;color:#2D2A26;font-weight:700;text-align:left;font-family:var(--font-display)">VAT and totals</p>
+<p style="position:absolute;margin:0;left:1280px;top:712px;width:620px;font-size:32px;line-height:37px;color:#6F675C;font-weight:400;text-align:left">recalculate</p>
+<p style="position:absolute;margin:0;left:1180px;top:786px;width:80px;font-size:76px;line-height:87px;color:#A86413;font-weight:700;text-align:left;font-family:var(--font-display)">5</p>
+<p style="position:absolute;margin:0;left:1280px;top:784px;width:620px;font-size:46px;line-height:53px;color:#2D2A26;font-weight:700;text-align:left;font-family:var(--font-display)">Sign-off</p>
+<p style="position:absolute;margin:0;left:1280px;top:840px;width:620px;font-size:32px;line-height:37px;color:#6F675C;font-weight:400;text-align:left">over €5,000 goes up</p>
   <div class="foot"><span>Finance onboarding · Unit 3</span><span>4</span></div>
 <aside>There are five checks, always in this order. Pay most attention to step three: checking the unit price against the PO is where most errors hide.
 
@@ -127,19 +145,16 @@ Evidence: the five checks with the reason for each · Source: accounts payable p
 </section>
 
 <section id="worked-example">
-  <h2 class="title">Worked example: the unit price is where this invoice goes wrong</h2>
-  <div class="body">
-    <div class="worked">
-      <div class="card"><h3>Purchase order PO-4471</h3>
-        <div class="line"><span>Trail tents × 40</span><span>€86.00</span></div>
-        <div class="line"><span>Sleeping mats × 120</span><span>€14.50</span></div>
-        <div class="line"><span>Agreed total</span><span>€5,180.00</span></div></div>
-      <div class="card"><h3>Invoice INV-20931</h3>
-        <div class="line"><span>Trail tents × 40</span><span>€86.00</span></div>
-        <div class="line on"><span>Sleeping mats × 120</span><span>€16.20</span></div>
-        <div class="line"><span>Invoiced total</span><span>€5,384.00</span></div></div>
-    </div>
-  </div>
+  <h2 class="title">Check 3 catches it: the unit price went up</h2>
+  <div style="position:absolute;left:0;top:270px;width:956px;height:500px;background:var(--surface)"></div>
+  <div style="position:absolute;left:964px;top:270px;width:956px;height:500px;background:var(--accent)"></div>
+  <p style="position:absolute;margin:0;left:128px;top:316px;width:780px;font-size:44px;line-height:51px;color:var(--ink);font-weight:700;text-align:left;font-family:var(--font-display)">Purchase order PO-4471</p>
+  <p style="position:absolute;margin:0;left:118px;top:410px;width:830px;font-size:220px;line-height:220px;color:var(--ink);font-weight:700;text-align:left;font-family:var(--font-display)">€14.50</p>
+  <p style="position:absolute;margin:0;left:128px;top:670px;width:780px;font-size:38px;line-height:44px;color:var(--ink);font-weight:400;text-align:left">each · 120 sleeping mats</p>
+  <p style="position:absolute;margin:0;left:1030px;top:316px;width:780px;font-size:44px;line-height:51px;color:#FFFFFF;font-weight:700;text-align:left;font-family:var(--font-display)">Invoice INV-20931</p>
+  <p style="position:absolute;margin:0;left:1020px;top:410px;width:880px;font-size:220px;line-height:220px;color:#FFFFFF;font-weight:700;text-align:left;font-family:var(--font-display)">€16.20</p>
+  <p style="position:absolute;margin:0;left:1030px;top:670px;width:780px;font-size:38px;line-height:44px;color:#FFFFFF;font-weight:400;text-align:left">each · 120 sleeping mats</p>
+  <p style="position:absolute;margin:0;left:128px;top:820px;width:1664px;font-size:88px;line-height:101px;color:var(--accent);font-weight:700;text-align:left;font-family:var(--font-display)">€1.70 × 120 = €204 too much</p>
   <div class="foot"><span>Step 3 catches a €204 overcharge</span><span>5</span></div>
 <aside>Here is a real case. The PO and the invoice match on tents, but the sleeping mats are billed at sixteen euros twenty instead of fourteen fifty. Step three catches a two hundred and four euro overcharge.
 

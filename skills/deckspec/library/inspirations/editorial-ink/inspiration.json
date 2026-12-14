@@ -2,93 +2,18 @@
   "schema": 3,
   "id": "editorial-ink",
   "name": "Editorial Ink",
-  "tags": [
-    "research briefing",
-    "case study",
-    "research readout",
-    "market study",
-    "general public",
-    "executives",
-    "customers",
-    "presented live",
-    "read alone",
-    "editorial",
-    "warm",
-    "calm",
-    "light slides",
-    "magazine",
-    "serif",
-    "narrative",
-    "report",
-    "story",
-    "narrative argument"
-  ],
+  "tags": ["research briefing", "case study", "research readout", "market study", "general public", "executives", "customers", "presented live", "read alone", "editorial", "warm", "calm", "light slides", "magazine", "serif", "narrative", "report", "story", "narrative argument"],
   "density": "medium",
   "argument": "narrative",
-  "featured": [
-    "cover",
-    "lost-time",
-    "field-voice",
-    "sector-matrix"
-  ],
-  "theme": {
-    "name": "Editorial Ink",
-    "heading": "Caladea",
-    "body": "Carlito",
-    "colors": {
-      "dk1": "2B2926",
-      "lt1": "F8F5F0",
-      "dk2": "6E675E",
-      "lt2": "EFE9DF",
-      "accent1": "B5523B",
-      "accent2": "B9AFA2",
-      "accent3": "D8CFC2",
-      "accent4": "2B2926"
-    },
-    "ground": "F8F5F0"
-  },
+  "featured": ["cover", "lost-time", "field-voice", "sector-matrix"],
+  "theme": {"name": "Editorial Ink", "heading": "Caladea", "body": "Carlito", "colors": {"dk1": "2B2926", "lt1": "F8F5F0", "dk2": "6E675E", "lt2": "EFE9DF", "accent1": "B5523B", "accent2": "B9AFA2", "accent3": "D8CFC2", "accent4": "2B2926"}, "ground": "F8F5F0"},
   "slides": [
-    {
-      "id": "cover",
-      "kind": "cover",
-      "title": "Field teams lose a third of their working day to bad connectivity",
-      "lesson": "The cover is the finding as a magazine headline, with the publication line beneath it: research, not a sales pitch."
-    },
-    {
-      "id": "offline-growth",
-      "kind": "line over time",
-      "title": "Offline work has grown every year since 2021",
-      "lesson": "A plain chart and two sentences of interpretation, closed by a numbered caption that names the measure and the sample."
-    },
-    {
-      "id": "lost-time",
-      "kind": "ranked bars",
-      "title": "Re-entering data, not waiting, causes most of the lost time",
-      "lesson": "Ranking needs no axis: plain bars, the value at each end, the largest cause in terracotta."
-    },
-    {
-      "id": "field-voice",
-      "kind": "quote",
-      "title": "“I write my notes on paper at the site and type them all in again at night.”",
-      "lesson": "One quote, full slide, no ornament: a human voice between the charts changes the rhythm and makes the data real."
-    },
-    {
-      "id": "sector-matrix",
-      "kind": "2x2 matrix",
-      "title": "Utilities and telecom feel the gap most",
-      "lesson": "A scatter of sectors on two axes that matter, with the two worst named in terracotta and one counter-example explained."
-    },
-    {
-      "id": "decade-timeline",
-      "kind": "timeline",
-      "title": "Field tools moved from paper to offline-first in a decade",
-      "lesson": "A decade as five dated eras, each with its one-line limitation; the present era is the accent."
-    },
-    {
-      "id": "close",
-      "kind": "section opener",
-      "title": "Offline-first is now the baseline field teams expect",
-      "lesson": "The conclusion on a dark page: the last line of the argument, set like a back cover."
-    }
+    {"id": "cover", "kind": "cover", "title": "Field teams lose a third of their working day to bad connectivity", "lesson": "The cover is the finding as a magazine headline, with the publication line beneath it: research, not a sales pitch."},
+    {"id": "offline-growth", "kind": "line over time", "title": "Offline work has grown every year since 2021", "lesson": "A plain chart and two sentences of interpretation, closed by a numbered caption that names the measure and the sample."},
+    {"id": "lost-time", "kind": "ranked bars", "title": "Re-entering data, not waiting, causes most of the lost time", "lesson": "Ranking needs no axis: plain bars, the value at each end, the largest cause in terracotta."},
+    {"id": "field-voice", "kind": "quote", "title": "“I write my notes on paper at the site and type them all in again at night.”", "lesson": "One quote, full slide, no ornament: a human voice between the charts changes the rhythm and makes the data real."},
+    {"id": "sector-matrix", "kind": "2x2 matrix", "title": "Utilities and telecom feel the gap most", "lesson": "A scatter of sectors on two axes that matter, with the two worst named in terracotta and one counter-example explained."},
+    {"id": "decade-timeline", "kind": "timeline that climbs", "title": "Field tools moved from paper to offline-first in a decade", "lesson": "Five models, each standing on the last: the decade reads as a climb to the one in terracotta. A thin line with dots would give every year the same weight, and the story is that they are not the same."},
+    {"id": "close", "kind": "section opener", "title": "Offline-first is now the baseline field teams expect", "lesson": "The conclusion on a dark page: the last line of the argument, set like a back cover."}
   ]
 }

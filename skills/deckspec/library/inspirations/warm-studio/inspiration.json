@@ -2,92 +2,18 @@
   "schema": 3,
   "id": "warm-studio",
   "name": "Warm Studio",
-  "tags": [
-    "workshop",
-    "roadmap",
-    "planning",
-    "proposal",
-    "onboarding",
-    "teams",
-    "product teams",
-    "clients",
-    "presented live",
-    "read alone",
-    "warm",
-    "friendly",
-    "calm",
-    "light slides",
-    "collaboration",
-    "cards",
-    "decisions",
-    "offsite",
-    "briefing argument"
-  ],
+  "tags": ["workshop", "roadmap", "planning", "proposal", "onboarding", "teams", "product teams", "clients", "presented live", "read alone", "warm", "friendly", "calm", "light slides", "collaboration", "cards", "decisions", "offsite", "briefing argument"],
   "density": "medium",
   "argument": "briefing",
-  "featured": [
-    "cover",
-    "waiting",
-    "fix-matrix",
-    "first-week"
-  ],
-  "theme": {
-    "name": "Warm Studio",
-    "heading": "Carlito",
-    "body": "Carlito",
-    "colors": {
-      "dk1": "26302B",
-      "lt1": "F2EFEA",
-      "dk2": "646B66",
-      "lt2": "E6DFD4",
-      "accent1": "2F6B4F",
-      "accent2": "B5AC9D",
-      "accent3": "D3CBBE"
-    },
-    "ground": "F2EFEA"
-  },
+  "featured": ["cover", "waiting", "fix-matrix", "first-week"],
+  "theme": {"name": "Warm Studio", "heading": "Carlito", "body": "Carlito", "colors": {"dk1": "26302B", "lt1": "F2EFEA", "dk2": "646B66", "lt2": "E6DFD4", "accent1": "2F6B4F", "accent2": "B5AC9D", "accent3": "D3CBBE"}, "ground": "F2EFEA"},
   "slides": [
-    {
-      "id": "cover",
-      "kind": "cover",
-      "title": "Three changes get new customers live in two weeks instead of six",
-      "lesson": "The workshop's goal as the title on the forest green ground: everyone knows what the session is for."
-    },
-    {
-      "id": "waiting",
-      "kind": "ranked bars",
-      "title": "Most onboarding time is spent waiting for data access",
-      "lesson": "Stages ranked by time with rounded bars, the largest in green: agree on the problem first."
-    },
-    {
-      "id": "fix-matrix",
-      "kind": "2x2 matrix",
-      "title": "Self-serve data connectors are the quickest high-impact fix",
-      "lesson": "Ideas on an impact/effort matrix; the quick win sits top-left in green, and the notes say why."
-    },
-    {
-      "id": "first-week",
-      "kind": "process",
-      "title": "A guided first week replaces four separate hand-offs",
-      "lesson": "The proposed journey as five day-cards in a row: a process change people can picture."
-    },
-    {
-      "id": "roadmap",
-      "kind": "timeline",
-      "title": "We ship the three changes across Q1 and Q2",
-      "lesson": "A roadmap of rounded bars by month with one line on what ships, marked as a draft for discussion."
-    },
-    {
-      "id": "success",
-      "kind": "headline figures",
-      "title": "Success means go-live in two weeks with fewer support tickets",
-      "lesson": "Three targets, each with its baseline: what success means, in numbers we can check."
-    },
-    {
-      "id": "close",
-      "kind": "closing and ask",
-      "title": "Today we agree one owner for each change",
-      "lesson": "The close is the decision the session must make, not a thank-you."
-    }
+    {"id": "cover", "kind": "cover", "title": "Three changes get new customers live in two weeks instead of six", "lesson": "The workshop's goal as the title on the forest green ground: everyone knows what the session is for."},
+    {"id": "waiting", "kind": "ranked bars that fill the slide", "title": "Most onboarding time is spent waiting for data access", "lesson": "The stages as thick bars, longest first, with the one to fix in green: from the far end of a workshop table it is still obvious which wait to attack."},
+    {"id": "fix-matrix", "kind": "2x2 matrix", "title": "Self-serve data connectors are the quickest high-impact fix", "lesson": "Ideas on an impact/effort matrix; the quick win sits top-left in green, and the notes say why."},
+    {"id": "first-week", "kind": "steps that climb to the outcome", "title": "A guided first week replaces four separate hand-offs", "lesson": "The week climbs: each day stands higher than the last and the top step, the first live report, is the widest. The shape says 'progress' before anyone reads a card."},
+    {"id": "roadmap", "kind": "timeline", "title": "We ship the three changes across Q1 and Q2", "lesson": "A roadmap of rounded bars by month with one line on what ships, marked as a draft for discussion."},
+    {"id": "success", "kind": "one target dominates, two support", "title": "Success means go-live in two weeks with fewer support tickets", "lesson": "The goal the team will be judged on takes most of the slide, with six weeks drawn as six squares and two of them lit. The other two targets are there, and quieter."},
+    {"id": "close", "kind": "closing and ask", "title": "Today we agree one owner for each change", "lesson": "The close is the decision the session must make, not a thank-you."}
   ]
 }

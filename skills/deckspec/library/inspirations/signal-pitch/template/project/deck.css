@@ -21,16 +21,6 @@ svg text{font-family:"Segoe UI", Arial, sans-serif}
 .quote{background:var(--surface);justify-content:center}
 .quote blockquote{font-size:64px;font-weight:600;line-height:1.2;max-width:1450px;letter-spacing:-0.01em}
 .quote cite{display:block;margin-top:48px;font-style:normal;font-weight:400;font-size:30px;color:var(--muted)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;width:100%;align-self:center}
-.steps .n{font-size:28px;color:var(--muted)}
-.steps h3{font-size:40px;font-weight:600;margin:16px 0 16px}
-.steps p{color:var(--muted)}
-.steps .on h3{color:var(--accent)}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;width:100%;align-self:center}
-.kpis .fig{font-size:144px;font-weight:600;line-height:1;letter-spacing:-0.03em}
-.kpis .on .fig{color:var(--accent)}
-.kpis .lbl{margin-top:24px;font-size:32px}
-.kpis .d{margin-top:8px;font-size:26px;color:var(--muted)}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;width:100%}
 .plan{border:2px solid var(--rule);border-radius:12px;padding:48px}
 .plan.on{border:3px solid var(--accent)}

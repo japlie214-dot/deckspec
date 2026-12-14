@@ -14,9 +14,9 @@ A room where people make decisions together. Warm without being cute, rounded wi
 - **Stone and sand, not white.** A warm stone ground and a sand surface feel like paper on a workshop table; the forest green accent (also the cover ground) is calm and grown-up. Warmth is a choice for this occasion, not a default.
 - **Start with where time goes.** Stages ranked by median weeks, the biggest in green: the group agrees on the problem before anyone argues about fixes.
 - **An impact/effort matrix to choose.** Ideas plotted by effort and weeks saved; the top-left (high impact, low effort) is the quick win. The matrix turns opinions into a shared picture people can point at.
-- **A journey by day.** The proposed first week as five day-cards in a row: people can picture a customer's week, which makes a process change concrete.
+- **A week that climbs.** The proposed first week is a staircase: each day stands higher than the last, and the first live report is the tallest and widest step. The shape says progress before anyone reads a card.
 - **A roadmap as rounded bars by month.** Each change as a bar from start to finish with one line on what ships; 'draft for discussion' in the footer keeps it open.
-- **Targets as three numbers with their baseline.** "2 wks, from 6 today": a target without its starting point is a wish.
+- **One target leads, with its baseline drawn.** "2 weeks" takes most of the slide above six squares with two of them lit: a target without its starting point is a wish. The supporting targets sit beside it, quieter.
 - **Carlito (Calibri) throughout.** One humanist sans at several sizes keeps the deck plain-spoken; hierarchy comes from size and weight.
 
 ## Adapting it

@@ -2,91 +2,18 @@
   "schema": 3,
   "id": "signal-pitch",
   "name": "Signal Pitch",
-  "tags": [
-    "sales pitch",
-    "proposal",
-    "renewal",
-    "buyers",
-    "customers",
-    "executives",
-    "presented live",
-    "read alone",
-    "confident",
-    "bold",
-    "friendly",
-    "light and dark slides",
-    "pricing",
-    "ROI",
-    "customer",
-    "plans",
-    "pilot",
-    "narrative argument"
-  ],
+  "tags": ["sales pitch", "proposal", "renewal", "buyers", "customers", "executives", "presented live", "read alone", "confident", "bold", "friendly", "light and dark slides", "pricing", "ROI", "customer", "plans", "pilot", "narrative argument"],
   "density": "medium",
   "argument": "narrative",
-  "featured": [
-    "cover",
-    "wasted-miles",
-    "results",
-    "plans"
-  ],
-  "theme": {
-    "name": "Signal Pitch",
-    "colors": {
-      "dk1": "0E1B2C",
-      "lt1": "FFFFFF",
-      "dk2": "5C6B7E",
-      "lt2": "EEF2FB",
-      "accent1": "2350E6",
-      "accent2": "B8C2D3",
-      "accent3": "D7DEEA"
-    },
-    "heading": "Open Sans",
-    "body": "Open Sans",
-    "ground": "FFFFFF"
-  },
+  "featured": ["cover", "wasted-miles", "results", "plans"],
+  "theme": {"name": "Signal Pitch", "colors": {"dk1": "0E1B2C", "lt1": "FFFFFF", "dk2": "5C6B7E", "lt2": "EEF2FB", "accent1": "2350E6", "accent2": "B8C2D3", "accent3": "D7DEEA"}, "heading": "Open Sans", "body": "Open Sans", "ground": "FFFFFF"},
   "slides": [
-    {
-      "id": "cover",
-      "kind": "cover",
-      "title": "Norvik can drive 1 in 5 fewer delivery miles by summer",
-      "lesson": "The cover names the customer and promises their outcome; the seller appears only in the small line beneath."
-    },
-    {
-      "id": "wasted-miles",
-      "kind": "ranked bars",
-      "title": "Most of Norvik’s wasted miles come from static routes",
-      "lesson": "Their own waste, ranked largest first; the cause the product fixes is the cobalt bar."
-    },
-    {
-      "id": "customer-quote",
-      "kind": "quote",
-      "title": "“We stopped planning routes on Sunday night. The routes plan themselves every morning now.”",
-      "lesson": "A peer's quote with role and tenure: the strongest proof is a customer like them."
-    },
-    {
-      "id": "how-it-works",
-      "kind": "process",
-      "title": "Routes rebuild every morning from that day’s orders",
-      "lesson": "Three numbered steps, each with what changes for the customer, ending with the systems they already have."
-    },
-    {
-      "id": "results",
-      "kind": "headline figures",
-      "title": "Distributors like Norvik cut miles by a fifth in their first quarter",
-      "lesson": "Three outcomes as big numbers with what each measures and the sample: proof from customers like them."
-    },
-    {
-      "id": "plans",
-      "kind": "comparison",
-      "title": "The Depot plan covers both of Norvik’s depots for less than one week of wasted fuel",
-      "lesson": "Three options with one recommended for them, priced against the cost of doing nothing."
-    },
-    {
-      "id": "the-ask",
-      "kind": "closing and ask",
-      "title": "Start a six-week pilot on both depots in April",
-      "lesson": "One small, specific next step with the risk taken away."
-    }
+    {"id": "cover", "kind": "cover", "title": "Norvik can drive 1 in 5 fewer delivery miles by summer", "lesson": "The cover names the customer and promises their outcome; the seller appears only in the small line beneath."},
+    {"id": "wasted-miles", "kind": "ranked bars that fill the slide", "title": "Most of Norvik’s wasted miles come from static routes", "lesson": "Their problem in their own data, ranked, drawn as large as the slide allows: the top bar is longer than the other three together, and the buyer sees it from across the table."},
+    {"id": "customer-quote", "kind": "quote", "title": "“We stopped planning routes on Sunday night. The routes plan themselves every morning now.”", "lesson": "A peer's quote with role and tenure: the strongest proof is a customer like them."},
+    {"id": "how-it-works", "kind": "process as one drawing in three states", "title": "Routes rebuild every morning from that day’s orders", "lesson": "Dots, a line through the dots, a van on the line: the product explained by one picture that changes three times. The step that is the product is the filled one."},
+    {"id": "results", "kind": "one outcome dominates, two support", "title": "Distributors like Norvik cut miles by a fifth in their first quarter", "lesson": "Three results are never equal, so they are not drawn equal. The one the buyer will repeat takes most of the slide, with its before and after drawn to scale under it."},
+    {"id": "plans", "kind": "comparison", "title": "The Depot plan covers both of Norvik’s depots for less than one week of wasted fuel", "lesson": "Three options with one recommended for them, priced against the cost of doing nothing."},
+    {"id": "the-ask", "kind": "closing and ask", "title": "Start a six-week pilot on both depots in April", "lesson": "One small, specific next step with the risk taken away."}
   ]
 }

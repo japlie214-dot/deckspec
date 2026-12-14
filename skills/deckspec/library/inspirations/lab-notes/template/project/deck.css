@@ -15,18 +15,11 @@ section{padding:128px 128px 160px;display:flex;flex-direction:column;
 .title{font-weight:700;font-size:56px;line-height:1.12;max-width:1560px}
 .body{flex:1;display:flex;gap:80px;margin-top:56px;min-height:0}
 .foot{position:absolute;left:128px;right:128px;bottom:64px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted);font-family:var(--font-mono)}
-.mono{font-family:var(--font-mono)}
 svg text{font-family:'Carlito', Calibri, "Segoe UI", Arial, sans-serif}
-svg .m{font-family:'Cousine', 'Courier New', monospace}
 .cover{justify-content:center}
 .cover .q{font-family:var(--font-mono);font-size:28px;color:var(--muted)}
 .cover .title{font-size:84px;line-height:1.08;margin-top:24px;max-width:1500px}
 .cover .meta{margin-top:48px;font-size:28px;color:var(--muted)}
-.method{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;width:100%}
-.method div{border-top:2px solid var(--ink);padding-top:24px}
-.method h3{font-size:34px;margin-bottom:12px}
-.method p{color:var(--muted)}
-.method .big{font-family:var(--font-mono);font-size:56px;color:var(--ink);margin:8px 0}
 .panels{display:grid;grid-template-columns:1fr 1fr;gap:64px;width:100%}
 .panel .lab{font-family:var(--font-mono);font-weight:700;font-size:30px}
 .panel .cap{font-size:26px;color:var(--muted);margin-top:8px}

@@ -2,92 +2,18 @@
   "schema": 3,
   "id": "lab-notes",
   "name": "Lab Notes",
-  "tags": [
-    "research readout",
-    "experiment result",
-    "analytics readout",
-    "researchers",
-    "product teams",
-    "analysts",
-    "presented live",
-    "read alone",
-    "rigorous",
-    "candid",
-    "technical",
-    "calm",
-    "light slides",
-    "A/B test",
-    "confidence interval",
-    "method",
-    "science",
-    "uncertainty",
-    "pyramid argument"
-  ],
+  "tags": ["research readout", "experiment result", "analytics readout", "researchers", "product teams", "analysts", "presented live", "read alone", "rigorous", "candid", "technical", "calm", "light slides", "A/B test", "confidence interval", "method", "science", "uncertainty", "pyramid argument"],
   "density": "dense",
   "argument": "pyramid",
-  "featured": [
-    "cover",
-    "method",
-    "conversion",
-    "limits"
-  ],
-  "theme": {
-    "name": "Lab Notes",
-    "colors": {
-      "dk1": "1C2430",
-      "lt1": "FFFFFF",
-      "dk2": "5D6877",
-      "lt2": "F2F5F9",
-      "accent1": "2F6FB3",
-      "accent2": "A9B3C1",
-      "accent3": "DCE2EA"
-    },
-    "heading": "Carlito",
-    "body": "Carlito",
-    "ground": "FFFFFF"
-  },
+  "featured": ["cover", "method", "conversion", "limits"],
+  "theme": {"name": "Lab Notes", "colors": {"dk1": "1C2430", "lt1": "FFFFFF", "dk2": "5D6877", "lt2": "F2F5F9", "accent1": "2F6FB3", "accent2": "A9B3C1", "accent3": "DCE2EA"}, "heading": "Carlito", "body": "Carlito", "ground": "FFFFFF"},
   "slides": [
-    {
-      "id": "cover",
-      "kind": "cover",
-      "title": "Showing the delivery fee earlier did not reduce orders",
-      "lesson": "The answer is the title and the question sits beneath it, with the experiment's reference in monospace."
-    },
-    {
-      "id": "method",
-      "kind": "headline figures",
-      "title": "We ran a four-week A/B test on all new sessions in two cities",
-      "lesson": "Method in three columns, who, what changed, what was measured, each with its number, and the pre-registration date at the foot."
-    },
-    {
-      "id": "conversion",
-      "kind": "specialist chart",
-      "title": "Conversion was the same within half a point, and fee complaints fell by a third",
-      "lesson": "Two lettered panels compare two measures of one experiment, each with its interval written out beneath."
-    },
-    {
-      "id": "segments",
-      "kind": "specialist chart",
-      "title": "No segment showed a meaningful drop, including first-time customers",
-      "lesson": "A forest plot: one row per segment, every interval drawn against a zero line."
-    },
-    {
-      "id": "limits",
-      "kind": "list of points",
-      "title": "Three limits on how far this result travels",
-      "lesson": "Limits named plainly, each with why it matters: the slide that makes the result credible."
-    },
-    {
-      "id": "recommendation",
-      "kind": "closing and ask",
-      "title": "Recommendation: show the fee early everywhere with flat fees",
-      "lesson": "The recommendation as one sentence with its three reasons, scoped to where the evidence holds."
-    },
-    {
-      "id": "next-test",
-      "kind": "closing and ask",
-      "title": "Test the same change where fees depend on distance",
-      "lesson": "Every readout ends with the next question, its design and its start date."
-    }
+    {"id": "cover", "kind": "cover", "title": "Showing the delivery fee earlier did not reduce orders", "lesson": "The answer is the title and the question sits beneath it, with the experiment's reference in monospace."},
+    {"id": "method", "kind": "the two versions, side by side", "title": "We ran a four-week A/B test on all new sessions in two cities", "lesson": "The method is the two screens the users saw, drawn large with the one changed line filled. Every reader then knows exactly what was tested, which no paragraph about 'treatment' manages."},
+    {"id": "conversion", "kind": "specialist chart", "title": "Conversion was the same within half a point, and fee complaints fell by a third", "lesson": "Two lettered panels compare two measures of one experiment, each with its interval written out beneath."},
+    {"id": "segments", "kind": "specialist chart", "title": "No segment showed a meaningful drop, including first-time customers", "lesson": "A forest plot: one row per segment, every interval drawn against a zero line."},
+    {"id": "limits", "kind": "list of points", "title": "Three limits on how far this result travels", "lesson": "Limits named plainly, each with why it matters: the slide that makes the result credible."},
+    {"id": "recommendation", "kind": "closing and ask", "title": "Recommendation: show the fee early everywhere with flat fees", "lesson": "The recommendation as one sentence with its three reasons, scoped to where the evidence holds."},
+    {"id": "next-test", "kind": "closing and ask", "title": "Test the same change where fees depend on distance", "lesson": "Every readout ends with the next question, its design and its start date."}
   ]
 }

@@ -26,11 +26,6 @@ section{padding:96px;display:flex;flex-direction:column;
 .split .text{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:32px}
 .split h2{font-family:var(--font-display);font-size:64px;line-height:1.02;letter-spacing:-0.02em}
 .split p{margin-top:32px;font-size:30px}
-.process{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:48px}
-.process div{border-top:4px solid var(--ink);padding-top:20px}
-.process div.on{border-top-color:var(--accent)}
-.process b{font-size:30px;display:block;margin-bottom:8px}
-.process span{color:var(--muted);font-size:26px}
 .head{font-family:var(--font-display);font-size:72px;line-height:1;letter-spacing:-0.02em;max-width:1600px}
 .quote{background:var(--dark);color:#fff;justify-content:center}
 .quote blockquote{font-family:var(--font-display);font-size:88px;line-height:1.02;letter-spacing:-0.02em;max-width:1600px}

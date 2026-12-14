@@ -12,10 +12,10 @@ One thing per slide, said with confidence. Dark, calm and large. The accent appe
 ## Design lessons
 - **Dark ground for a dark room.** In a keynote hall the screen is the brightest thing; a near-black ground with warm off-white type is easy on the eyes, makes content glow, and hides the edges of the screen. Off-white (not pure white) on charcoal (not pure black) keeps contrast high without glare.
 - **One idea, one slide (Reynolds' presentation zen).** Each slide is a single sentence, number or picture; the speaker carries the rest in the notes. Twelve sparse slides hold a room better than five dense ones.
-- **The giant number.** A hero slide sets one figure at display size, left-aligned, with one plain line saying what it counts. Size is the hierarchy: nobody has to be told what to look at.
-- **Half the slide left empty.** Content sits in the left two-thirds; the rest is quiet. Empty space is not waste: it is what makes the one thing loud, and it gives the eye somewhere to rest between ideas.
+- **The giant number, with its picture.** A hero slide sets one figure at 400 px and then shows what it means: 32% is a bar the width of the hall with the first third lit; +41% stands beside two bars that rise off the bottom edge. The number is remembered, the picture is understood; a number alone asks the room to imagine the size of it.
+- **Empty space with a job.** Each slide holds one large thing and nothing else, so the dark around it works as a spotlight. Empty space round something big reads as confidence; round something small it reads as doubt. If a slide looks bare, enlarge the one thing, never add a second.
 - **Amber once per slide.** On the number, the 'after' column or the moment the sync completes. A warm accent on a cool dark ground is the strongest contrast available; used twice it stops meaning anything.
-- **Before and after side by side.** The product slide is a comparison of two columns: the pain in grey, the fix in the light ink with amber headers. People understand change by contrast.
+- **Before and after as two objects.** The comparison is two phones cropped by the bottom edge, the same three rows on each: crossed out in grey, ticked in amber. Nobody reads two columns of sentences in a keynote; everybody sees one dead phone and one working one. Any before and after has an object to draw: a desk, a shelf, a route, a calendar.
 - **No footer.** A keynote is not a document; only a small page number for the speaker. Sources go in the notes and are spoken.
 - **Arial for headlines, Carlito (Calibri) for text.** Plain, widely available grotesques that stay legible at the back of a hall; the drama comes from size and space, not the typeface.
 

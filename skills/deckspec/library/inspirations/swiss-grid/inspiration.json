@@ -2,90 +2,18 @@
   "schema": 3,
   "id": "swiss-grid",
   "name": "Swiss Grid",
-  "tags": [
-    "architecture review",
-    "technical spec",
-    "engineering decision",
-    "engineers",
-    "product teams",
-    "presented live",
-    "read alone",
-    "precise",
-    "technical",
-    "minimal",
-    "light slides",
-    "system design",
-    "diagram",
-    "monospace",
-    "topology",
-    "hairlines",
-    "pyramid argument"
-  ],
+  "tags": ["architecture review", "technical spec", "engineering decision", "engineers", "product teams", "presented live", "read alone", "precise", "technical", "minimal", "light slides", "system design", "diagram", "monospace", "topology", "hairlines", "pyramid argument"],
   "density": "dense",
   "argument": "pyramid",
-  "featured": [
-    "cover",
-    "today",
-    "event-bus",
-    "options"
-  ],
-  "theme": {
-    "name": "Swiss Grid",
-    "heading": "Arial",
-    "body": "Arial",
-    "colors": {
-      "dk1": "111418",
-      "lt1": "F4F5F6",
-      "dk2": "59606A",
-      "lt2": "E7E9EC",
-      "accent1": "D9480F",
-      "accent2": "9AA1AB",
-      "accent3": "C6CBD2"
-    },
-    "ground": "F4F5F6"
-  },
+  "featured": ["cover", "today", "event-bus", "options"],
+  "theme": {"name": "Swiss Grid", "heading": "Arial", "body": "Arial", "colors": {"dk1": "111418", "lt1": "F4F5F6", "dk2": "59606A", "lt2": "E7E9EC", "accent1": "D9480F", "accent2": "9AA1AB", "accent3": "C6CBD2"}, "ground": "F4F5F6"},
   "slides": [
-    {
-      "id": "cover",
-      "kind": "cover",
-      "title": "One event bus makes order changes safe to ship weekly",
-      "lesson": "A document reference, the proposal as one sentence, and the review metadata ruled beneath: a cover that files itself."
-    },
-    {
-      "id": "today",
-      "kind": "process",
-      "title": "Fourteen point-to-point links now connect six services",
-      "lesson": "The current system drawn as it is, with the three facts that make it painful beside it in monospace."
-    },
-    {
-      "id": "incidents",
-      "kind": "ranked bars",
-      "title": "Two-thirds of order incidents start at an integration seam",
-      "lesson": "Root causes ranked as bars; the dominant cause, the one the proposal removes, in vermilion."
-    },
-    {
-      "id": "event-bus",
-      "kind": "process",
-      "title": "An event bus cuts the links from 14 to 6",
-      "lesson": "The target system on the same layout as today's: the improvement is visible as fewer lines."
-    },
-    {
-      "id": "options",
-      "kind": "comparison",
-      "title": "The bus beats an API gateway on coupling and cost",
-      "lesson": "A decision matrix: options across, criteria down, the recommended column marked; every cell can be challenged."
-    },
-    {
-      "id": "phases",
-      "kind": "timeline",
-      "title": "Three phases move traffic without a big-bang cutover",
-      "lesson": "Three phases on a timeline, each with the gate that must pass before the next: risk made visible and managed."
-    },
-    {
-      "id": "the-ask",
-      "kind": "headline figures",
-      "title": "Phase one needs two engineers for one quarter",
-      "lesson": "The decision as four numbers: people, time, cost, downtime."
-    }
+    {"id": "cover", "kind": "cover", "title": "One event bus makes order changes safe to ship weekly", "lesson": "A document reference, the proposal as one sentence, and the review metadata ruled beneath: a cover that files itself."},
+    {"id": "today", "kind": "process", "title": "Fourteen point-to-point links now connect six services", "lesson": "The current system drawn as it is, with the three facts that make it painful beside it in monospace."},
+    {"id": "incidents", "kind": "ranked bars", "title": "Two-thirds of order incidents start at an integration seam", "lesson": "Root causes ranked as bars; the dominant cause, the one the proposal removes, in vermilion."},
+    {"id": "event-bus", "kind": "process", "title": "An event bus cuts the links from 14 to 6", "lesson": "The target system on the same layout as today's: the improvement is visible as fewer lines."},
+    {"id": "options", "kind": "comparison", "title": "The bus beats an API gateway on coupling and cost", "lesson": "A decision matrix: options across, criteria down, the recommended column marked; every cell can be challenged."},
+    {"id": "phases", "kind": "phases as three states of the architecture", "title": "Three phases move traffic without a big-bang cutover", "lesson": "An engineer trusts the diagram, so the plan is the diagram three times: the tangle with the bus shadowing it, both live, the bus alone. The gate under each says how we know it is safe to go on."},
+    {"id": "the-ask", "kind": "the ask drawn as a share of the year", "title": "Phase one needs two engineers for one quarter", "lesson": "The ask in the largest type of the deck, and under it the year with one quarter filled: the board sees how little is asked for. Cost and risk follow in smaller figures."}
   ]
 }

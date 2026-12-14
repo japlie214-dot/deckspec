@@ -37,16 +37,6 @@ svg text{font-family:"Segoe UI", Arial, sans-serif}
 .quote{background:var(--surface);justify-content:center}
 .quote blockquote{font-size:64px;font-weight:600;line-height:1.2;max-width:1450px;letter-spacing:-0.01em}
 .quote cite{display:block;margin-top:48px;font-style:normal;font-weight:400;font-size:30px;color:var(--muted)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;width:100%;align-self:center}
-.steps .n{font-size:28px;color:var(--muted)}
-.steps h3{font-size:40px;font-weight:600;margin:16px 0 16px}
-.steps p{color:var(--muted)}
-.steps .on h3{color:var(--accent)}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;width:100%;align-self:center}
-.kpis .fig{font-size:144px;font-weight:600;line-height:1;letter-spacing:-0.03em}
-.kpis .on .fig{color:var(--accent)}
-.kpis .lbl{margin-top:24px;font-size:32px}
-.kpis .d{margin-top:8px;font-size:26px;color:var(--muted)}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;width:100%}
 .plan{border:2px solid var(--rule);border-radius:12px;padding:48px}
 .plan.on{border:3px solid var(--accent)}
@@ -76,15 +66,16 @@ Evidence: the outcome for Norvik · Source: Brightroute analysis of Norvik's tel
 
 <section id="wasted-miles">
   <h2 class="title">Most of Norvik’s wasted miles come from static routes</h2>
-  <div class="body" style="align-items:center">
-    <div class="chart" data-chart='{"type":"bar","categories":["Static routes","Missed drop windows","Depot imbalance","Driver detours"],"series":[{"name":"Wasted miles per week","values":[4200,1500,900,400],"color":"data"}],"highlight":[0],"numberFormat":"#,##0","gap":60}' style="position:relative;flex:none;width:1664px;height:520px"><svg width="1664" height="520" viewBox="0 0 1664 520" aria-label="Wasted miles per week by cause: static routes 4,200, failed drop windows 1,500, depot imbalance 900, driver detours 400" style="position:absolute;left:0;top:0">
-      
-      <rect x="420" y="40" width="1000" height="64" fill="#2350E6"></rect>
-      <rect x="420" y="160" width="357" height="64" fill="#B8C2D3"></rect>
-      <rect x="420" y="280" width="214" height="64" fill="#B8C2D3"></rect>
-      <rect x="420" y="400" width="95" height="64" fill="#B8C2D3"></rect>
-      
-    </svg><p style="left:0px;top:47px;width:187px;font-size:30px;line-height:38px;color:#0E1B2C;font-family:'Segoe UI', Arial, sans-serif">Static routes</p><p style="left:0px;top:167px;width:312px;font-size:30px;line-height:38px;color:#0E1B2C;font-family:'Segoe UI', Arial, sans-serif">Missed drop windows</p><p style="left:0px;top:287px;width:249px;font-size:30px;line-height:38px;color:#0E1B2C;font-family:'Segoe UI', Arial, sans-serif">Depot imbalance</p><p style="left:0px;top:407px;width:213px;font-size:30px;line-height:38px;color:#0E1B2C;font-family:'Segoe UI', Arial, sans-serif">Driver detours</p><p style="left:1444px;top:51px;width:141px;font-size:30px;line-height:38px;color:#2350E6;font-weight:700;font-family:'Segoe UI', Arial, sans-serif">4,200 mi</p><p style="left:801px;top:171px;width:93px;font-size:30px;line-height:38px;color:#5C6B7E;font-weight:700;font-family:'Segoe UI', Arial, sans-serif">1,500</p><p style="left:658px;top:291px;width:74px;font-size:30px;line-height:38px;color:#5C6B7E;font-weight:700;font-family:'Segoe UI', Arial, sans-serif">900</p><p style="left:539px;top:411px;width:75px;font-size:30px;line-height:38px;color:#5C6B7E;font-weight:700;font-family:'Segoe UI', Arial, sans-serif">400</p></div>
+  <div class="chart" style="position:absolute;left:128px;top:280px;width:1664px;height:680px" data-chart='{"type": "bar", "categories": ["Static routes", "Missed drop windows", "Depot imbalance", "Driver detours"], "series": [{"name": "Wasted miles per week by cause", "values": [4200, 1500, 900, 400], "color": "data"}], "highlight": [0], "gap": 38, "labelSize": 72, "axisSize": 42, "numberFormat": "#,##0"}'>
+  <svg width="1664" height="680" viewBox="0 0 1664 680" style="position:absolute;left:0;top:0" aria-label="Wasted miles per week by cause: static routes 4,200, missed drop windows 1,500, depot imbalance 900, driver detours 400"><rect x="440" y="24" width="971" height="122" fill="#2350E6"/><rect x="440" y="194" width="347" height="122" fill="#B8C2D3"/><rect x="440" y="364" width="208" height="122" fill="#B8C2D3"/><rect x="440" y="534" width="92" height="122" fill="#B8C2D3"/></svg>
+  <p style="position:absolute;margin:0;left:0px;top:60px;width:416px;font-size:42px;line-height:50px;color:#0E1B2C;font-weight:700;text-align:right">Static routes</p>
+  <p style="position:absolute;margin:0;left:1431px;top:42px;width:400px;font-size:72px;line-height:86px;color:#2350E6;font-weight:700;text-align:left">4,200</p>
+  <p style="position:absolute;margin:0;left:0px;top:230px;width:416px;font-size:42px;line-height:50px;color:#0E1B2C;font-weight:400;text-align:right">Missed drop windows</p>
+  <p style="position:absolute;margin:0;left:807px;top:212px;width:400px;font-size:72px;line-height:86px;color:#0E1B2C;font-weight:700;text-align:left">1,500</p>
+  <p style="position:absolute;margin:0;left:0px;top:400px;width:416px;font-size:42px;line-height:50px;color:#0E1B2C;font-weight:400;text-align:right">Depot imbalance</p>
+  <p style="position:absolute;margin:0;left:668px;top:382px;width:400px;font-size:72px;line-height:86px;color:#0E1B2C;font-weight:700;text-align:left">900</p>
+  <p style="position:absolute;margin:0;left:0px;top:570px;width:416px;font-size:42px;line-height:50px;color:#0E1B2C;font-weight:400;text-align:right">Driver detours</p>
+  <p style="position:absolute;margin:0;left:552px;top:552px;width:400px;font-size:72px;line-height:86px;color:#0E1B2C;font-weight:700;text-align:left">400</p>
   </div>
   <div class="foot"><span>Wasted miles per week, Norvik telematics export, Jan–Feb 2027</span><span>2</span></div>
 <aside>Your telematics show about seven thousand wasted miles a week. Most of it, four thousand two hundred, comes from static routes planned once and reused while orders change.
@@ -102,13 +93,13 @@ Evidence: customer testimonial · Source: head of logistics, Ostra Dairy, custom
 
 <section id="how-it-works">
   <h2 class="title">Routes rebuild every morning from that day’s orders</h2>
-  <div class="body">
-    <div class="steps">
-      <div><p class="n">Step 1</p><h3>Orders land</h3><p>Brightroute reads the day’s orders and drop windows at 5 am.</p></div>
-      <div class="on"><p class="n">Step 2</p><h3>Routes rebuild</h3><p>Every route is re-planned around today’s stops, not last month’s.</p></div>
-      <div><p class="n">Step 3</p><h3>Drivers go</h3><p>Each driver gets the route on the cab tablet they already use.</p></div>
-    </div>
-  </div>
+  <svg style="position:absolute;left:0px;top:270px" width="1920" height="690" viewBox="0 0 1920 690" aria-label="Three panels: the day's stops as dots, one route drawn through them, a van on the route"><rect x="0" y="0" width="635" height="690" fill="#EEF2FB"/><rect x="643" y="0" width="635" height="690" fill="#2350E6"/><rect x="1286" y="0" width="634" height="690" fill="#EEF2FB"/><circle cx="70" cy="370" r="26" fill="#0E1B2C"/><circle cx="190" cy="150" r="26" fill="#0E1B2C"/><circle cx="330" cy="290" r="26" fill="#0E1B2C"/><circle cx="440" cy="110" r="26" fill="#0E1B2C"/><circle cx="530" cy="340" r="26" fill="#0E1B2C"/><path d="M713 370L833 150L973 290L1083 110L1173 340" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="713" cy="370" r="26" fill="#FFFFFF"/><circle cx="833" cy="150" r="26" fill="#FFFFFF"/><circle cx="973" cy="290" r="26" fill="#FFFFFF"/><circle cx="1083" cy="110" r="26" fill="#FFFFFF"/><circle cx="1173" cy="340" r="26" fill="#FFFFFF"/><path d="M1356 370L1476 150L1616 290L1726 110L1816 340" fill="none" stroke="#2350E6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1356" cy="370" r="26" fill="#B8C2D3"/><circle cx="1476" cy="150" r="26" fill="#B8C2D3"/><circle cx="1616" cy="290" r="26" fill="#B8C2D3"/><circle cx="1726" cy="110" r="26" fill="#B8C2D3"/><circle cx="1816" cy="340" r="26" fill="#B8C2D3"/><rect x="1690" y="250" width="120" height="76" rx="12" fill="#0E1B2C"/><rect x="1808" y="274" width="46" height="52" rx="8" fill="#0E1B2C"/><circle cx="1724" cy="330" r="20" fill="#0E1B2C"/><circle cx="1818" cy="330" r="20" fill="#0E1B2C"/></svg>
+  <p style="position:absolute;margin:0;left:56px;top:760px;width:570px;font-size:60px;line-height:72px;color:#0E1B2C;font-weight:700;text-align:left">5 am: orders in</p>
+  <p style="position:absolute;margin:0;left:56px;top:844px;width:570px;font-size:36px;line-height:43px;color:#0E1B2C;font-weight:400;text-align:left">today’s stops and drop windows</p>
+  <p style="position:absolute;margin:0;left:699px;top:760px;width:570px;font-size:60px;line-height:72px;color:#FFFFFF;font-weight:700;text-align:left">Routes rebuild</p>
+  <p style="position:absolute;margin:0;left:699px;top:844px;width:570px;font-size:36px;line-height:43px;color:#FFFFFF;font-weight:400;text-align:left">around today, not last month</p>
+  <p style="position:absolute;margin:0;left:1342px;top:760px;width:570px;font-size:60px;line-height:72px;color:#0E1B2C;font-weight:700;text-align:left">Drivers go</p>
+  <p style="position:absolute;margin:0;left:1342px;top:844px;width:570px;font-size:36px;line-height:43px;color:#0E1B2C;font-weight:400;text-align:left">on the tablet they already use</p>
   <div class="foot"><span>Works with Norvik’s current order system and tablets</span><span>4</span></div>
 <aside>Here is how it works. At five each morning we read the day's orders, rebuild every route around today's stops, and send each driver the route on the cab tablet they already use.
 
@@ -117,14 +108,20 @@ Evidence: three steps of the daily routing cycle · Source: Brightroute product<
 
 <section id="results">
   <h2 class="title">Distributors like Norvik cut miles by a fifth in their first quarter</h2>
-  <div class="body">
-    <div class="kpis">
-      <div class="on"><div class="fig">−21%</div><p class="lbl">delivery miles</p><p class="d">median, 9 distributors</p></div>
-      <div><div class="fig">−14%</div><p class="lbl">fuel spend</p><p class="d">same group, same quarter</p></div>
-      <div><div class="fig">+9</div><p class="lbl">stops per driver-day</p><p class="d">from 31 to 40</p></div>
-    </div>
-  </div>
-  <div class="foot"><span>Brightroute customers with 20–80 vehicles, first 90 days, 2025–2026</span><span>5</span></div>
+  <div style="position:absolute;left:0px;top:300px;width:1150px;height:780px;background:#2350E6"></div>
+  <div style="position:absolute;left:1158px;top:300px;width:762px;height:386px;background:#EEF2FB"></div>
+  <div style="position:absolute;left:1158px;top:694px;width:762px;height:386px;background:#EEF2FB"></div>
+  <p style="position:absolute;margin:0;left:110px;top:330px;width:1030px;font-size:400px;line-height:400px;color:#FFFFFF;font-weight:600;text-align:left">−21%</p>
+  <p style="position:absolute;margin:0;left:128px;top:730px;width:900px;font-size:60px;line-height:72px;color:#FFFFFF;font-weight:600;text-align:left">delivery miles</p>
+  <div style="position:absolute;left:128px;top:830px;width:900px;height:56px;background:#6F8DF2"></div>
+  <div style="position:absolute;left:128px;top:898px;width:711px;height:56px;background:#FFFFFF"></div>
+  <p style="position:absolute;margin:0;left:148px;top:838px;width:300px;font-size:32px;line-height:38px;color:#FFFFFF;font-weight:600;text-align:left">before</p>
+  <p style="position:absolute;margin:0;left:148px;top:906px;width:400px;font-size:32px;line-height:38px;color:#2350E6;font-weight:600;text-align:left">after 90 days</p>
+  <p style="position:absolute;margin:0;left:1210px;top:340px;width:660px;font-size:170px;line-height:170px;color:#0E1B2C;font-weight:600;text-align:left">−14%</p>
+  <p style="position:absolute;margin:0;left:1214px;top:540px;width:600px;font-size:44px;line-height:53px;color:#0E1B2C;font-weight:400;text-align:left">fuel spend</p>
+  <p style="position:absolute;margin:0;left:1210px;top:734px;width:660px;font-size:170px;line-height:170px;color:#0E1B2C;font-weight:600;text-align:left">+9</p>
+  <p style="position:absolute;margin:0;left:1214px;top:934px;width:660px;font-size:44px;line-height:53px;color:#0E1B2C;font-weight:400;text-align:left">stops per driver-day, 31 to 40</p>
+  <p style="position:absolute;margin:0;left:128px;top:1000px;width:1000px;font-size:24px;line-height:30px;color:#DCE4FF">Median, 9 customers with 20–80 vehicles, first 90 days, 2025–2026</p>
 <aside>Distributors like Norvik cut delivery miles by twenty-one percent in their first quarter, fuel spend by fourteen percent, and fit nine more stops into each driver-day.
 
 Evidence: median results for nine distributors · Source: Brightroute customers with 20 to 80 vehicles, first 90 days, 2025 to 2026</aside>
