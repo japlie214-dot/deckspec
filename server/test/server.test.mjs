@@ -559,17 +559,17 @@ test("text with a column to itself wraps inside it when an agent makes it longer
   const z = unzip(readFileSync(join(root, "skills", "deckspec", "library", "inspirations", "civic", "template.pptx")));
   const box = (n, words) => z[`ppt/slides/slide${n}.xml`].toString("utf8").match(/<p:sp>[\s\S]*?<\/p:sp>/g).find((sp) => sp.includes(words));
   const wide = (sp) => Number(/<a:ext cx="(\d+)"/.exec(sp)[1]) / 6350; // px on the 1920 canvas
-  const line = box(8, "loading bays move");
+  const line = box(9, "Shops lose passing trade");
   assert.match(line, /wrap="square"/);
-  assert.ok(wide(line) > 700, `the column's width, not the words': ${wide(line)}`);
-  const ask = box(10, "Approve the Mill Street");
-  assert.ok(Number(/<a:off x="(\d+)"/.exec(ask)[1]) / 6350 > 180, "words after a number start after it, not at the column's edge");
+  assert.ok(wide(line) > 560, `the column's width, not the words': ${wide(line)}`);
+  for (const words of ["Approve the Mill Street", "Require a six-month"]) assert.ok(Number(/<a:off x="(\d+)"/.exec(box(10, words))[1]) / 6350 > 180, `words after a number start after it, on one line or two: ${words}`);
   assert.match(box(5, "a bus, at any hour"), /wrap="none"/, "a label marked nowrap stays on one line");
 });
 
 test("page numbers in the PowerPoint templates are live, so they follow when slides are deleted or moved", () => {
   const z = unzip(readFileSync(join(root, "skills", "deckspec", "library", "inspirations", "civic", "template.pptx")));
   for (const n of [2, 3, 4, 5, 6, 7, 8, 9]) assert.match(z[`ppt/slides/slide${n}.xml`].toString("utf8"), new RegExp(`<a:fld [^>]*type="slidenum"[^>]*>[\\s\\S]*?<a:t>${n}</a:t></a:fld>`), `slide ${n}`);
+  assert.match(z["ppt/slides/slide2.xml"].toString("utf8"), /<a:lstStyle>\s*<a:lvl1pPr>\s*<a:defRPr sz="1100">/, "a number typed over the field keeps its size");
 });
 
 test("status says whether the bundled ppt-mcp works here, and why not", async () => {

@@ -2,7 +2,7 @@
 
 The public decision briefing that shows the thing being decided. Councillors, boards of governors and committees vote on streets, buildings, sites and services they have to picture, so Civic draws them: a to-scale cross-section today and proposed, a route map, a real built example. Then the evidence, who gains and who gives something up, the concerns, and the resolution. Built to wear the organisation's own brand.
 
-**Density:** medium, one drawing, chart or table per slide · **Suits:** council and committee decision papers, planning and transport proposals, public consultations, school or hospital estates decisions, any proposal about a physical thing · **Less suited to:** pure finance or strategy decisions with nothing to picture (use Consulting Slate or Ledger), launch keynotes
+**Density:** medium, one drawing, chart or table per slide · **Suits:** council and committee decision papers, planning and transport proposals, public consultations, school or hospital estates decisions, charges, bans and other rules, any proposal about a physical thing · **Less suited to:** pure finance or strategy decisions (use Consulting Slate or Ledger), launch keynotes
 
 ## What it believes
 - Show the thing being decided. A committee that can see the street, the site or the floor plan argues about the proposal; a committee given a paragraph argues about what the paragraph means.
@@ -16,10 +16,10 @@ The public decision briefing that shows the thing being decided. Councillors, bo
 - **Where is a map.** Even a schematic: the street as a line, stops or sites as dots, the change in the accent, and "not to scale" said on the slide when it is not.
 - **One before-and-after chart for the evidence.** Two bars from zero, the result in the accent, the side effect stated beside it in plain words. A committee trusts a number that comes with its cost.
 - **A real built example, labelled honestly.** A photo of the same thing elsewhere answers "what will it look like" better than any render. Say where it is; never pass it off as the proposal.
-- **Gains and gives up, side by side.** Two columns with numbers under each heading. The accent rule goes under Gains; Gives up gets the same weight in grey, never hidden lower or smaller.
+- **Gains and gives up, side by side.** The slide is cut into two equal halves, the gain in the accent and the loss in grey, each with one number as large as the other, who it happens to, and a drawing of them. The equal halves are the point: a loss set smaller or lower reads as hidden. Pick the one number each side will remember; a second goes small beneath it.
 - **Concerns as the questions councillors will be asked.** A two-column table, each answer with its figure. It is the slide they will remember when the phone rings.
 - **Close on the resolution.** Numbered decisions in the words the minutes will use, each pointing back to its evidence ("as drawn on page 3"). Nothing new at the end.
-- **A signage face for titles, a plain sans for text.** Barlow Semi Condensed (Bahnschrift in PowerPoint, a DIN-style road-sign face) gives titles the voice of public information and fits long claims on two lines; Arimo (Arial) keeps text and tables neutral. Titles 64 px (32 pt), text 30 px (15 pt), big numbers 120 px. Bahnschrift sets wider than Barlow: leave room under two-line titles.
+- **A signage face for titles, a plain sans for text.** Barlow Semi Condensed (Bahnschrift in PowerPoint, a DIN-style road-sign face) gives titles the voice of public information and fits long claims on two lines; Arimo (Arial) keeps text and tables neutral. Titles 64 px (32 pt), text 36 to 48 px (18 to 24 pt), big numbers 190 to 240 px (95 to 120 pt): a committee reads from the far side of a table. Bahnschrift sets wider than Barlow: leave room under two-line titles.
 - **White ground, slate ink, one red for what changes.** The bus-lane red marks only the change: the new lane, the trial result, the gain. When the organisation's brand arrives (template_copy with brand), its accent takes that job and the drawings keep working.
 
 ## Adapting it

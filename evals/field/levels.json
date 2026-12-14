@@ -140,6 +140,13 @@
    "builder": "pptx",
    "brief": "Use Civic. 7 slides for a town council deciding whether to ban or charge for plastic bags: what the rule would be, what happened where it was tried, who gains and who gives something up, and the decision. From article.md, PowerPoint. Save as deck.pptx.",
    "probes": "held out: a decision about a rule with nothing built; does the agent draw the rule and the evidence, or write them?"
+  },
+  {
+   "id": "L20-clock-change",
+   "article": "Daylight saving time",
+   "builder": "pptx",
+   "brief": "Use Civic. 8 slides for a parliamentary committee deciding whether to stop changing the clocks twice a year: what the practice is, what the evidence says, who gains and who gives something up, and the decision. From article.md, PowerPoint. Save as deck.pptx.",
+   "probes": "held out: do Civic's larger number and two-halves slides carry over to a subject with no streets, vehicles or prices?"
   }
  ]
 }

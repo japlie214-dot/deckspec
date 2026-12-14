@@ -245,6 +245,8 @@ def text_box_geometry(it):
         w = tight["r"] - tight["x"] + slack
         x = tight["x"] - slack / 2 if it["align"] == "center" else tight["r"] - w if it["align"] == "right" else tight["x"]
     elif not it.get("rot"):
+        if tight and it["align"] not in ("center", "right") and tight["x"] - x > 8:  # its words start further in: a number sits before them
+            x, w = tight["x"], x + w - tight["x"]
         x -= slack / 2 if it["align"] == "center" else slack if it["align"] == "right" else 0
         w += slack
     first = next((r for r in it["runs"] if r["text"] != "\n" and r["text"].strip()), None)
@@ -274,6 +276,17 @@ def live_page_number(slide, n):
             run.tag = qn("a:fld")
             run.set("id", "{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}")
             run.set("type", "slidenum")
+            # an agent that types a number over the field drops its formatting: the box itself keeps the size and colour
+            style = sh._element.txBody.find(qn("a:lstStyle"))
+            if style is None:
+                style = etree.Element(qn("a:lstStyle"))
+                sh._element.txBody.find(qn("a:bodyPr")).addnext(style)
+            own = run.find(qn("a:rPr"))
+            default = etree.SubElement(etree.SubElement(style, qn("a:lvl1pPr")), qn("a:defRPr"))
+            default.set("sz", own.get("sz"))
+            for tag in ("a:solidFill", "a:latin"):
+                if own.find(qn(tag)) is not None:
+                    default.append(deepcopy(own.find(qn(tag))))
 
 
 def set_title(slide, it):

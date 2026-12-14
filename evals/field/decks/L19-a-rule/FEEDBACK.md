@@ -1,40 +1,43 @@
-# Feedback on the tools used for this deck
+# FEEDBACK: building the bag-charge deck
+
+Frank notes from this task: a 7-slide council deck on a plastic bag ban vs charge, from `article.md`, saved as `deck.pptx`.
 
 ## What I used
-- **deckspec plugin, Civic inspiration** (`inspiration_get`, `template_copy` to pptx). The main help. The Civic template gave a finished decision-paper look, native shapes and a native chart, and its slide kinds (rule, route, before/after, gains and gives up, concerns, numbered decision) matched the user's four asks closely.
-- **deckspec_guide (workflow)**, **deck_check**. `deck_check` was useful: it listed titles alone, flagged slides over the word budget, and flagged figures not in the source. Its flagged "100"s were all real (a 100 µm axis, an index base of 100, "over a hundred times" in the article), so the check did its job. Its "no picture on slides 1, 2, 3, 5, 6, 7" message is fair, but the template's own layouts for gains, concerns and decisions are text-led, so I kept them.
-- **deckspec_guide's "review" topic** was not loaded. I should have read it before the visual pass.
-- **python-pptx** (1.0.2, installed) did the real editing: text, page numbers, deleting and reordering slides, chart data. Reliable once I knew the shape IDs.
-- **ppt-mcp (deckspec powerpoint server)**: `ppt_open_presentation` + `ppt_export_images` gave me PNGs to look at. I did not use its layout checker (`ppt_check_layout`), which the server's instructions ask for after each slide. That was a gap.
-- **Read** on the exported PNGs, for the visual review.
+
+- **deckspec: `inspiration_get` (civic), `template_copy` (pptx), `deck_check`, `deck_render`** (`deck_render` not used).
+- **PowerPoint MCP (`plugin:deckspec:powerpoint`, the `ppt_*` tools):** open, delete, find/replace, set text, set chart data, format axis, chart series, shape update/delete, speaker notes, icons, `ppt_check_layout`, slide previews, save-as.
+- **Read / Grep / PowerShell** for the article and folder.
+- **Not used:** the `pptx` skill, `deckspec:principles`, `deckspec_guide`. I followed the instructions the template copy returned instead. I did not read the guide, so I may have missed rules it sets out.
 
 ## What helped
-- Naming the inspiration directly ("use Civic") skipped the search step.
-- Template shape IDs printed with positions and text made the edit plan quick.
-- The renders caught real problems the word-level check could not see.
+
+- **The Civic template was the right call for a decision paper.** The fixed order (cover, ask, rule, evidence, gains/gives up, concerns, resolution) matched the brief almost exactly. Deleting three of its ten slides left a sound skeleton.
+- **`ppt_check_layout`** caught real overflow and overlap problems after each batch, with a concrete fix in each message. The fixes were usually a single `ppt_update_shape` call.
+- **`ppt_find_replace_text`** was the most reliable editing call. It matched on visible text and kept formatting, so I didn't need shape names.
+- **`ppt_set_chart_data`** replaced the chart's data without opening Excel. The axis max stayed fixed, so I reset it by hand.
+- **`deck_check` with `source=article.md`** traced every figure. That is a useful last check.
+- **Icons** (`ppt_search_icons` / `ppt_add_svg_icon`) gave slides a picture quickly, with alt text.
 
 ## What confused me or cost time
-- **`deck_render` refuses .pptx** ("renders /slides projects and HTML decks"), and the error sends you to ppt-mcp. The `deckspec_guide` text says "deck_render for /slides or HTML, ppt-mcp for a .pptx", so it's documented, but I tried it first because the plugin's own tool list looked like the default.
-- **Two MCP servers, one PowerPoint job.** The deckspec `ppt_*` tools and python-pptx both edit a .pptx. The ppt server only works when it can run PowerPoint and must hold a file, so I had to close it before rebuilding with python-pptx, then reopen it to render. Each rebuild cost a close-rebuild-open-export cycle.
-- **Template text boxes do not wrap.** Long replacement text ran off the right edge on two slides. Nothing in the template warned about this; I found it in the renders.
-- **Chart labels were typed text, not values.** Replacing chart data did not update the "22" and "15" labels, and the value axis was fixed near 30, so the bars were wrong until I changed both. The chart data itself was right, which made the mismatch easy to miss.
-- **Template slide count.** The Civic template has 10 slides; the user asked for 7. Removing slides by dropping relationships works, but the guide only says "delete the rest" and does not mention orphaned image parts.
-- **Civic's fictional content.** Every label, figure and photo is for "Hollin", so I replaced all of them. That means the "keep the look" advice is really "rebuild the content", which is most of the work.
 
-## Where the template fit poorly
-- The source is about a policy, not a street or a site. The Civic drawings (cross-section, timeline, route) suit a physical proposal. I used a schematic timeline for "where it was tried" and a thickness scale for the rule. Both work, but the rule slide's two photos (bus and car) had no equivalent, so I deleted them and used type instead.
-- No photo was appropriate for plastic bags, so I dropped the template's "real example" slide rather than search for and credit a photo.
+- **Malformed JSON, twice, in `ppt_run_steps`.** Both times I hand-wrote the JSON with Unicode characters and a long nested array. The second attempt also used a stray `__unparsedToolInput` key. Each failure cost a full retry. A smaller batch size, or a clear error on which step is malformed, would help.
+- **Parameter names differ between tools with similar jobs.** `ppt_set_text` takes `text` with `search_text`; `replace_text` is for find/replace. The error message named the valid arguments, which was helpful, but I still had to restart a batch after step 5 failed. `ppt_format_text` wants `shape_name_or_index`, not `shape_name`. This is inconsistent across the tool family.
+- **Shape names in `ppt_list_shapes` are truncated at about 45 characters**, so name-based calls fail on the full label. I hit this on several shapes, and find/replace was the workaround. The tool should either return full names or accept a unique prefix.
+- **`start_from` and resume semantics are confusing.** When I resumed with `start_from`, the steps before it were skipped, but my array was not the list I thought it was, and some edits never ran. It is easy to lose track of what has landed.
+- **The template is built around a bus lane.** Its "rule" slide draws a daily time band, and the bag rule has no hours. I rebuilt the band as a two-zone charge/ban bar. The guidance ("draw one real scheme, name it in the title") did not cover a rule with no time dimension.
+- **Its picture rule and the Civic pattern clash for a policy with no physical thing to draw.** The template's photos and cross-sections don't translate. I removed them, which left several slides text-led. `deck_check` then flagged slides 2, 6 and 7 for having no picture. Slides 6 (a table) and 7 (a resolution) are allowed to be text-only; slide 2 is three big numbers, which is a judgement call.
+- **False positive from `deck_check`.** It flagged "100" as absent from the source, because the article says "over a hundred times" and I had written "100+". I reworded to the article's phrasing. The check is literal about numerals, which is fair but could say so.
+- **Speaker notes are one call per slide.** With seven slides that is fine, but a batch notes call would be faster.
 
-## What I wish the tools did
-- A single render path for a .pptx from the deckspec side (or `deck_render` accepting .pptx), so the review step does not need a second server.
-- `deck_check` reporting text overflow, not just word counts. Wrapping problems were the most visible defects and it did not flag them.
-- A note in the template (or the guide) that text boxes are no-wrap, and that chart data labels can be typed text.
-- A way to reduce a template to N slides that also cleans up the image parts.
-- Clearer guidance for policy decks where the subject has no physical picture: which Civic slide kinds to keep and what to draw instead.
+## What I wished it did
 
-## Caveats on the deliverable
-- The **recommendation** (a 10p charge on all single-use carrier bags, ring-fenced, with a 12-month review) is my reading of the article, not something the article or the user stated. The article reports that charges and bans give similar reductions, charges add revenue and keep consumer choice, and full bans beat partial ones. The user should confirm it or change it.
-- The **town's own figures** are not in the source. The notes say so; the council should add local bag counts before the vote.
-- The **10p** rate is England's, from May 2021. The 50-micron line is the article's definition of lightweight bags.
-- **Slides 5 to 7 are text-led**, following Civic's gains, concerns and decision layouts. A reviewer checking for pictures will see that.
-- The rendered PNGs are in `work\render\`. I did not run `ppt_check_layout`, so the layout check is visual only.
+- **A policy or charge inspiration.** Civic fits a physical decision. A rule-first or charge-first template, with a slide for "what the rule is" and "where it was tried", would have saved most of the rebuilding.
+- **Batch-safe tool calls.** A single bad argument should fail only that step, with the rest untouched, and the failure should say what state the deck is now in.
+- **`ppt_find_replace_text` for text plus formatting.** It works well. A matching "set run formatting by find" would avoid the `ppt_format_text` path.
+- **Source-aware numerals.** `deck_check` could accept written-out numbers ("a hundred") as matches for numerals.
+
+## Caveats on the content
+
+- **All figures come from one Wikipedia article.** I did not check them against primary sources. They are reported results from other places, not local evidence. The notes say so.
+- **The recommendation is mine, not the article's.** I read the article as favouring a charge over a ban on balance, with its own caveats. The resolution on slide 7 (10p, no exemption for thicker bags, proceeds to waste programmes, 12-month review) is a draft for the user to confirm or change.
+- **Local costs and timing are not in the article.** I left them out rather than invent them.

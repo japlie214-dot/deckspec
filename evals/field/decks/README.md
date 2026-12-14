@@ -224,9 +224,21 @@ The decks fresh agents built in the field tests (Haiku 5.5 unless the verdict sa
 
 **Probes:** held out: a decision about a rule with nothing built; does the agent draw the rule and the evidence, or write them?
 
-**Verdict:** Pass. The rule drawn as bag thickness to scale; the places on the line are out of date order.
+**Verdict:** Pass (second run). Four places in one chart; gains and losses as two full halves.
 
 [deck.pptx](L19-a-rule/deck.pptx) · [agent feedback](L19-a-rule/FEEDBACK.md)
 
 <img src="L19-a-rule/slides/01.jpg" width="270" alt="L19 slide 1"> <img src="L19-a-rule/slides/02.jpg" width="270" alt="L19 slide 2"> <img src="L19-a-rule/slides/03.jpg" width="270" alt="L19 slide 3"> <img src="L19-a-rule/slides/04.jpg" width="270" alt="L19 slide 4"> <img src="L19-a-rule/slides/05.jpg" width="270" alt="L19 slide 5"> <img src="L19-a-rule/slides/06.jpg" width="270" alt="L19 slide 6"> <img src="L19-a-rule/slides/07.jpg" width="270" alt="L19 slide 7">
+
+## L20: Daylight saving time (/pptx)
+
+**Brief:** Use Civic. 8 slides for a parliamentary committee deciding whether to stop changing the clocks twice a year: what the practice is, what the evidence says, who gains and who gives something up, and the decision. From article.md, PowerPoint. Save as deck.pptx.
+
+**Probes:** held out: do Civic's larger number and two-halves slides carry over to a subject with no streets, vehicles or prices?
+
+**Verdict:** Pass with Sonnet 5.5. Daylight under each option drawn to scale. The Haiku run before it added a period the article does not give.
+
+[deck.pptx](L20-clock-change/deck.pptx) · [agent feedback](L20-clock-change/FEEDBACK.md)
+
+<img src="L20-clock-change/slides/01.jpg" width="270" alt="L20 slide 1"> <img src="L20-clock-change/slides/02.jpg" width="270" alt="L20 slide 2"> <img src="L20-clock-change/slides/03.jpg" width="270" alt="L20 slide 3"> <img src="L20-clock-change/slides/04.jpg" width="270" alt="L20 slide 4"> <img src="L20-clock-change/slides/05.jpg" width="270" alt="L20 slide 5"> <img src="L20-clock-change/slides/06.jpg" width="270" alt="L20 slide 6"> <img src="L20-clock-change/slides/07.jpg" width="270" alt="L20 slide 7"> <img src="L20-clock-change/slides/08.jpg" width="270" alt="L20 slide 8">
 
