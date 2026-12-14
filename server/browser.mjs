@@ -61,7 +61,7 @@ export async function launch() {
       await loaded;
       await page.eval("document.fonts.ready.then(() => true)");
       // stills show the finished slide: builds (CSS animations) and transitions jump to their end state
-      await page.eval("(() => { const st = document.createElement('style'); st.textContent = '*,*::before,*::after{animation:none!important;transition:none!important}'; document.head.appendChild(st); return true; })()");
+      await page.eval("(() => { const st = document.createElement('style'); st.id = 'ds-still'; st.textContent = ':not(.ds-live),:not(.ds-live)::before,:not(.ds-live)::after{animation:none!important;transition:none!important}'; document.head.appendChild(st); return true; })()");
     },
     async eval(expression) {
       const r = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });

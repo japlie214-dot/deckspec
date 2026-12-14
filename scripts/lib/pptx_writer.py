@@ -441,35 +441,151 @@ def add_chart(slide, it, pal, body_font):
 
 # ---------- theme ----------
 
-def add_builds(slide, steps, text_ids=()):
-    """Click n reveals every shape of build step n with a fade (PowerPoint entrance effect 'Fade')."""
-    if not steps:
+PML = "http://schemas.openxmlformats.org/presentationml/2006/main"
+W, H = 1920, 1080
+
+
+def add_motion(slide, moves, text_ids=()):
+    """Writes the slide's motion as native PowerPoint animation.
+
+    moves: (shape id, kind, spec) with kind "in", "out", "move" or "loop", as extract.js sampled them from the CSS.
+    Click n plays every effect of step n; step 0 plays by itself when the slide opens. Effects of a step keep the
+    stagger the CSS gives them. Loops repeat until the slide ends.
+    """
+    if not moves:
         return
-    ids = iter(range(3, 100000))
-    P = "http://schemas.openxmlformats.org/presentationml/2006/main"
+    ids = iter(range(3, 1000000))
+    GROUP = {"in": 0, "out": 1, "move": 2, "loop": 3}
+    ms = lambda v: str(max(1, int(round(v))))
 
-    def effect(spid, first):
-        a, b, c = next(ids), next(ids), next(ids)
-        kind = "clickEffect" if first else "withEffect"
-        return (f'<p:par><p:cTn id="{a}" presetID="10" presetClass="entr" presetSubtype="0" fill="hold" grpId="0" nodeType="{kind}">'
-                f'<p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>'
-                f'<p:set><p:cBhvr><p:cTn id="{b}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>'
+    def eased(spec):
+        ease = spec.get("ease", "linear")
+        if ease == "linear":
+            return ""
+        return ' accel="50000" decel="50000"' if ease == "ease-in-out" else ' accel="100000"' if ease == "ease-in" else ' decel="100000"'
+
+    def behave(spid, dur, attrs=(), extra="", hold=True, start=0):
+        names = "".join(f"<p:attrName>{a}</p:attrName>" for a in attrs)
+        return (f'<p:cBhvr{" additive=" + chr(34) + "base" + chr(34) if attrs and attrs[0] in ("ppt_x", "ppt_y") and len(attrs) == 1 else ""}><p:cTn id="{next(ids)}" dur="{ms(dur)}"{" fill=" + chr(34) + "hold" + chr(34) if hold else ""}{extra}{f'><p:stCondLst><p:cond delay="{int(round(start))}"/></p:stCondLst></p:cTn>' if start else "/>"}'
+                f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl>{f"<p:attrNameLst>{names}</p:attrNameLst>" if names else ""}</p:cBhvr>')
+
+    def visible(spid, value, delay=0):
+        return (f'<p:set><p:cBhvr><p:cTn id="{next(ids)}" dur="1" fill="hold"><p:stCondLst><p:cond delay="{delay}"/></p:stCondLst></p:cTn>'
                 f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl><p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr>'
-                f'<p:to><p:strVal val="visible"/></p:to></p:set>'
-                f'<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{c}" dur="500"/>'
-                f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cBhvr></p:animEffect>'
-                f'</p:childTnLst></p:cTn></p:par>')
+                f'<p:to><p:strVal val="{value}"/></p:to></p:set>')
 
-    clicks = []
+    def slide_prop(spid, spec, attr, away, leaving):
+        a, b = (f"#{attr}", away) if leaving else (away, f"#{attr}")
+        return (f'<p:anim calcmode="lin" valueType="num">{behave(spid, spec["dur"], [attr], eased(spec))}<p:tavLst>'
+                f'<p:tav tm="0"><p:val><p:strVal val="{a}"/></p:val></p:tav><p:tav tm="100000"><p:val><p:strVal val="{b}"/></p:val></p:tav></p:tavLst></p:anim>')
+
+    def enter_or_leave(spid, spec, leaving):
+        """(preset id, preset subtype, behaviours) for an entrance or an exit."""
+        st, way, dur = spec["state"], "out" if leaving else "in", spec["dur"]
+        fx, preset, sub = [], 10, 0
+        clip = st.get("clip")
+        if clip and max(clip) >= 99:
+            side = clip.index(max(clip))  # the side the clip closes from: top, right, bottom, left
+            # an entrance clipped from the right opens from the left; an exit clipped from the right starts to go at the right
+            name, sub = {0: ("down", 4), 1: ("left", 8), 2: ("up", 1), 3: ("right", 2)}[(side + 2) % 4 if leaving else side]
+            fx.append(f'<p:animEffect transition="{way}" filter="wipe({name})">{behave(spid, dur, hold=False)}</p:animEffect>')
+            preset = 22
+        elif st.get("o", 1) < 0.99 or (abs(st["dx"]) < 24 and abs(st["dy"]) < 24 and st["s"] > 0.98):
+            fx.append(f'<p:animEffect transition="{way}" filter="fade">{behave(spid, dur, hold=False)}</p:animEffect>')
+        for key, attr, size in (("dx", "ppt_x", W), ("dy", "ppt_y", H)):
+            if abs(st[key]) >= 24:  # a nudge of a few pixels reads as a fade
+                fx.append(slide_prop(spid, spec, attr, f"#{attr}{st[key] / size:+.4f}", leaving))
+                preset, sub = 42 if key == "dy" else 2, 0 if key == "dy" else 8 if st["dx"] < 0 else 2
+        if abs(st["s"] - 1) > 0.02:
+            for attr in ("ppt_w", "ppt_h"):
+                fx.append(slide_prop(spid, spec, attr, f"#{attr}*{max(0, st['s']):.3f}", leaving))
+            preset, sub = 23, 16 if not leaving else 32
+        body = "".join(fx)
+        return preset, sub, (body + visible(spid, "hidden", max(0, int(dur) - 1))) if leaving else (visible(spid, "visible") + body)
+
+    def path_of(points):
+        pts = [(x / W, y / H) for x, y in points]
+        kept = [pts[0]]
+        for i in range(1, len(pts) - 1):  # drop points on a straight run
+            (ax, ay), (bx, by), (cx, cy) = kept[-1], pts[i], pts[i + 1]
+            if abs((bx - ax) * (cy - ay) - (by - ay) * (cx - ax)) > 1e-7 or (bx - ax) * (cx - bx) + (by - ay) * (cy - by) < 0:
+                kept.append(pts[i])
+        kept.append(pts[-1])
+        return "M " + " L ".join(f"{x:.5f} {y:.5f}" for x, y in kept) + " E", "A" * len(kept)
+
+    def runs(points):
+        """A flow that restarts out of sight jumps back once a period: (start, share of the period, points) per unbroken run."""
+        n = len(points) - 1
+        gap = [max(abs(b[0] - a[0]), abs(b[1] - a[1])) for a, b in zip(points, points[1:])]
+        usual = sorted(gap)[n // 2]
+        cuts = [k for k in range(n) if gap[k] > 4 * usual + 1]
+        if not cuts:
+            return [(0, 1, points)]
+        k, lerp = cuts[0], lambda p, q, f: [p[0] + (p[0] - q[0]) * f, p[1] + (p[1] - q[1]) * f]
+        # the jump falls between two samples: carry both runs to its middle so together they fill the period
+        first = points[: k + 1] + ([lerp(points[k], points[k - 1], 0.5)] if k else [])
+        rest = ([lerp(points[k + 1], points[k + 2], 0.5)] if k + 2 <= n else []) + points[k + 1:]
+        cut = (k + 0.5) / n
+        out = [(0, cut, first)] if len(first) > 1 else []
+        if len(rest) > 1:
+            out.append((cut if out else 0, 1 - cut if out else 1, rest))
+        return out
+
+    def travel(spid, dur, points, extra="", start=0, hold=True):
+        path, types = path_of(points)
+        return (f'<p:animMotion origin="layout" path="{path}" pathEditMode="relative" rAng="0" ptsTypes="{types}">'
+                f'{behave(spid, dur, ["ppt_x", "ppt_y"], extra, hold, start)}</p:animMotion>')
+
+    def effect(spid, kind, spec, delay, first):
+        outer = next(ids)
+        node, repeat = "clickEffect" if first else "withEffect", ""
+        if kind in ("in", "out"):
+            preset, sub, body = enter_or_leave(spid, spec, kind == "out")
+            cls = "entr" if kind == "in" else "exit"
+        elif kind == "move":  # the shape sits where the journey starts and travels to where it ends
+            preset, sub, cls = 0, 0, "path"
+            body = travel(spid, spec["dur"], [(0, 0), (-spec["state"]["dx"], -spec["state"]["dy"])], eased(spec))
+        else:
+            repeat, dur, sub, half = ' repeatCount="indefinite"', spec["dur"], 0, spec["dur"] / 2
+            far = max(max(abs(x), abs(y)) for x, y in spec["path"])
+            big = max(spec["scale"], key=lambda v: abs(v - 1))
+            swing = eased(spec) + ' autoRev="1"' if spec.get("swing") else ""
+            if abs(spec["turn"]) >= 5:
+                preset, cls = 8, "emph"
+                body = f'<p:animRot by="{int(spec["turn"] * 60000)}">{behave(spid, dur, ["r"])}</p:animRot>'
+            elif far > 1:
+                preset, cls = 0, "path"
+                if swing:
+                    body = travel(spid, half, spec["path"][: len(spec["path"]) // 2 + 1], swing)
+                else:
+                    body = "".join(travel(spid, dur * share, pts, start=dur * at, hold=False) for at, share, pts in runs(spec["path"]))
+            else:  # a beat: out to its largest (or smallest) and back, then rest until the period is over
+                preset, cls = 6, "emph"
+                off = [k for k, v in enumerate(spec["scale"]) if abs(v - 1) > 0.004]
+                beat = dur * (min(len(spec["scale"]) - 1, off[-1] + 1) - max(0, off[0] - 1)) / (len(spec["scale"]) - 1) if off else dur
+                n = int(round(big * 100000))
+                body = (f'<p:animScale>{behave(spid, beat / 2, ["ppt_w", "ppt_h"], chr(32) + "autoRev=" + chr(34) + "1" + chr(34))}<p:by x="{n}" y="{n}"/></p:animScale>')
+                if beat < dur - 1:  # an empty step that holds the rest of the period
+                    body += visible(spid, "visible", int(round(dur)) - 1)
+        return (f'<p:par><p:cTn id="{outer}" presetID="{preset}" presetClass="{cls}" presetSubtype="{sub}"{repeat} fill="hold" grpId="{GROUP[kind]}" nodeType="{node}">'
+                f'<p:stCondLst><p:cond delay="{int(round(delay))}"/></p:stCondLst><p:childTnLst>{body}</p:childTnLst></p:cTn></p:par>')
+
+    steps = {}
+    for spid, kind, spec in moves:
+        steps.setdefault(int(spec["step"]), []).append((spid, kind, spec))
+    blocks = []
     for n in sorted(steps):
         outer, inner = next(ids), next(ids)
-        fx = "".join(effect(sp, k == 0) for k, sp in enumerate(steps[n]))
-        clicks.append(f'<p:par><p:cTn id="{outer}" fill="hold"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst><p:childTnLst>'
+        start = min(m[2]["at"] for m in steps[n]) if n else 0
+        fx = "".join(effect(spid, kind, spec, spec["at"] - start, n > 0 and k == 0)
+                     for k, (spid, kind, spec) in enumerate(sorted(steps[n], key=lambda m: m[2]["at"])))
+        auto = '' if n else '<p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond>'
+        blocks.append(f'<p:par><p:cTn id="{outer}" fill="hold"><p:stCondLst><p:cond delay="indefinite"/>{auto}</p:stCondLst><p:childTnLst>'
                       f'<p:par><p:cTn id="{inner}" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>{fx}'
                       f'</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>')
-    bld = "".join(f'<p:bldP spid="{sp}" grpId="0"/>' for n in sorted(steps) for sp in steps[n] if sp in text_ids)
-    xml = (f'<p:timing xmlns:p="{P}"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>'
-           f'<p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>{"".join(clicks)}</p:childTnLst></p:cTn>'
+    bld = "".join(f'<p:bldP spid="{sp}" grpId="{g}"/>' for sp, g in dict.fromkeys((spid, GROUP[kind]) for n in sorted(steps) for spid, kind, _ in steps[n]) if sp in text_ids)
+    xml = (f'<p:timing xmlns:p="{PML}"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>'
+           f'<p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>{"".join(blocks)}</p:childTnLst></p:cTn>'
            f'<p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst>'
            f'<p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>'
            f'</p:childTnLst></p:cTn></p:par></p:tnLst>{f"<p:bldLst>{bld}</p:bldLst>" if bld else ""}</p:timing>')
@@ -529,16 +645,20 @@ def write(layout_path, out, renders=None, slides_out=None):
         slide = prs.slides.add_slide(title_only if has_title else blank)
         slide.background.fill.solid()
         paint(slide.background.fill.fore_color, s["bg"])
-        steps, text_ids = {}, set()
+        moves, text_ids = [], set()
         for it in s["items"]:
             before = {sh.shape_id for sh in slide.shapes}
+            motion = it.get("motion") if it.get("role") != "title" else None
+            if motion and motion.get("move"):  # drawn where its journey starts
+                it["x"], it["y"] = it["x"] + motion["move"]["state"]["dx"], it["y"] + motion["move"]["state"]["dy"]
+                if it.get("text"):
+                    it["text"] = {**it["text"], "x": it["text"]["x"] + motion["move"]["state"]["dx"], "r": it["text"]["r"] + motion["move"]["state"]["dx"]}
             add_item(slide, it, pal, body_font)
-            b = it.get("build")
-            if b and it.get("role") != "title":
+            if motion:
                 new = [sh for sh in slide.shapes if sh.shape_id not in before]
-                steps.setdefault(int(b), []).extend(sh.shape_id for sh in new)
+                moves += [(sh.shape_id, kind, spec) for sh in new for kind, spec in motion.items()]
                 text_ids.update(sh.shape_id for sh in new if sh.has_text_frame and sh.text_frame.text.strip())
-        add_builds(slide, steps, text_ids)
+        add_motion(slide, moves, text_ids)
         if s.get("notes"):
             slide.notes_slide.notes_text_frame.text = s["notes"]
     if data.get("title"):

@@ -1,0 +1,43 @@
+/* Curtain: motion with a beginning and an end. Things enter, leave or travel once, for a reason, and the slide comes to rest
+   on its point. Sunflower ground, near-black ink, white for the patient's side; a darker sunflower marks the place something left.
+   Barlow Semi Condensed (Bahnschrift in PowerPoint) throughout. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FFC72C;--ink:#16120B;--gone:#E8A900;--paper:#FFFFFF;--muted:#5C4706;
+  --font-display:'Barlow Semi Condensed', Bahnschrift, "Arial Narrow", Arial, sans-serif;--font-body:'Barlow Semi Condensed', Bahnschrift, "Arial Narrow", Arial, sans-serif}
+section{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:40px;line-height:1.2}
+h1,h2{position:absolute;left:96px;top:84px;width:1728px;font-family:var(--font-display);font-weight:600;font-size:80px;line-height:1.05}
+h1{font-size:150px;line-height:1;width:900px;top:200px}
+.by{position:absolute;left:96px;bottom:84px;font-size:32px;color:var(--muted)}
+
+/* MOTION. One keyframe set per job. Name the job in the ending (-in, -out, -move) and put the element's click in data-build,
+   data-out or data-move (0 = by itself when the slide opens). --at staggers it. The PowerPoint template is written from these.
+   The resting styles are the END of the slide: that is what a still, a print or a reduced-motion viewer shows. */
+[data-out]{opacity:0}
+@keyframes rise-in{from{opacity:0;transform:translateY(160px)}}
+@keyframes fall-out{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(620px)}}
+@keyframes shrink-out{from{opacity:1;clip-path:inset(0 0 0 0)}to{opacity:1;clip-path:inset(0 100% 0 0)}}
+@keyframes fade-out{from{opacity:1}to{opacity:0}}
+@keyframes walk-move{from{transform:translate(var(--from))}to{transform:translate(0,0)}}
+.rise{animation:rise-in .5s ease-out var(--at,0s) both}
+.fall{animation:fall-out .6s ease-in var(--at,0s) both}
+.shrink{animation:shrink-out 1.6s ease-in-out var(--at,0s) both}
+.fade{animation:fade-out .3s linear var(--at,0s) both}
+.walk{animation:walk-move 1.4s ease-in-out var(--at,0s) both}
+@media (prefers-reduced-motion:reduce){section *{animation:none!important}}
+
+/* the grid of steps: the same twelve places on two slides, so the eye knows what left */
+.tile{position:absolute;width:474px;height:272px;padding:32px 36px;background:var(--ink);color:#FFFFFF}
+.tile b{position:absolute;left:36px;top:26px;font-weight:600;font-size:92px;line-height:1;color:var(--bg)}
+.tile p{position:absolute;left:36px;right:24px;bottom:30px;font-weight:600;font-size:54px;line-height:1.05}
+.slot{position:absolute;width:474px;height:272px;background:var(--gone)}
+.slot p{position:absolute;left:36px;right:30px;bottom:30px;font-size:44px;line-height:1.1;color:var(--ink)}
+.nurse{background:var(--paper);color:var(--ink)}
+.nurse b{color:var(--ink)}
+.bar{position:absolute;top:0;width:68px;height:1080px}
+
+/* three panels that own the slide */
+.panel{position:absolute;top:248px;width:636px;height:832px;background:var(--ink);color:#FFFFFF}
+.panel svg{position:absolute;left:138px;top:64px}
+.panel h3{position:absolute;left:48px;right:24px;top:480px;font-weight:600;font-size:104px;line-height:1}
+.panel p{position:absolute;left:48px;right:48px;top:612px;font-size:50px;line-height:1.15}
+.panel.white{background:var(--paper);color:var(--ink)}

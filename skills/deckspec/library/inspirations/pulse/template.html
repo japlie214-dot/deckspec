@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>pulse</title>
+<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+<style>
+html{background:#7A7F87}
+body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
+body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
+body > section *{box-sizing:border-box;margin:0}
+body > section aside{display:none}
+body > section div{position:relative}
+</style>
+<style>
+/* Pulse: motion that repeats. One loop per slide, and its tempo is the information: a heart beats at its real rate, blood runs
+   at its real ratio, a hand presses at the rate to copy. Blush ground, oxblood ink, arterial red and venous blue.
+   Carlito (Calibri in PowerPoint) throughout. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FFE3DC;--ink:#3B0A14;--accent:#D81E3A;--vein:#2C4FC9;--pale:#F6BDB2;--paper:#FFFFFF;--muted:#7A3A42;
+  --font-display:'Carlito', Calibri, sans-serif;--font-body:'Carlito', Calibri, sans-serif}
+section{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:40px;line-height:1.2}
+h1,h2{position:absolute;left:96px;top:76px;width:1728px;font-family:var(--font-display);font-weight:700;font-size:88px;line-height:1.05}
+h1{top:220px;width:860px;font-size:150px;line-height:.98}
+.by{position:absolute;left:96px;bottom:56px;font-size:30px;color:var(--muted)}
+.red{background:var(--accent);color:#FFFFFF}
+.red h1,.red h2,.red .by{color:#FFFFFF}
+
+/* LOOPS. Mark the moving element data-loop and give it an infinite keyframe animation; --t is its period, and the period is data.
+   A loop must end where it began: a beat returns to rest, a flow restarts out of sight, behind a panel or off the slide.
+   --from and --to are the two ends of a run, measured from where the element rests; a negative --at starts it part-way along.
+   The resting styles are a complete picture: that is what a still, a print or a reduced-motion viewer shows. */
+@keyframes beat-loop{0%{scale:1}14%{scale:1.09}40%{scale:1}100%{scale:1}}
+@keyframes flow-loop{from{transform:translateX(var(--from))}to{transform:translateX(var(--to))}}
+@keyframes press-loop{from{transform:translateY(0)}to{transform:translateY(var(--to))}}
+.beat{animation:beat-loop var(--t) linear infinite}
+.flow{animation:flow-loop var(--t) linear var(--at,0s) infinite}
+.press{animation:press-loop var(--t) ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){section *{animation:none!important}}
+
+.pipe{position:absolute;height:150px;background:var(--pale)}
+.cell{position:absolute;width:84px;height:84px;border-radius:50%;background:var(--accent)}
+.cell.blue{background:var(--vein)}
+.block{position:absolute;color:#FFFFFF}
+.huge{position:absolute;font-weight:700;line-height:1}
+
+</style>
+</head>
+<body>
+<section class="red" id="cover">
+  <div class="beat" data-loop style="position:absolute;left:900px;top:60px;width:1120px;height:1120px;--t:.86s"><svg width="1120" height="1120" viewBox="0 0 200 200" aria-label="A heart, beating at 70 beats a minute"><path d="M100 178C40 132 12 100 12 62C12 34 34 14 60 14C78 14 92 24 100 40C108 24 122 14 140 14C166 14 188 34 188 62C188 100 160 132 100 178Z" fill="#FFE3DC"/></svg></div>
+  <h1>Your heart will beat 100,000 times today</h1>
+  <p class="by">Waiting-room screen · Harrow Lane Clinic (fictional) · drawn at 70 beats a minute</p>
+<aside>The screen opens on one heart, beating at a resting seventy a minute. People in a waiting room will notice their own pulse before they read the line.
+
+Loop: one beat every 0.86 seconds, for as long as the slide is up.
+Evidence: 70 beats a minute is about 100,000 a day · Source: general medical knowledge</aside>
+</section>
+
+<section id="circuit">
+  <h2>Every drop goes round in about a minute</h2>
+  <div class="pipe" style="left:300px;top:390px;width:460px"></div>
+  <div class="pipe" style="left:300px;top:690px;width:560px"></div>
+  <div class="pipe" style="left:1160px;top:390px;width:460px"></div>
+  <div class="pipe" style="left:1060px;top:690px;width:560px"></div>
+  <div class="cell flow blue" data-loop style="left:673px;top:423px;--from:87px;--to:-433px;--t:4s;--at:-0.67s"></div>
+  <div class="cell flow blue" data-loop style="left:500px;top:423px;--from:260px;--to:-260px;--t:4s;--at:-2.00s"></div>
+  <div class="cell flow blue" data-loop style="left:327px;top:423px;--from:433px;--to:-87px;--t:4s;--at:-3.33s"></div>
+  <div class="cell flow" data-loop style="left:333px;top:723px;--from:-93px;--to:467px;--t:4s;--at:-0.67s"></div>
+  <div class="cell flow" data-loop style="left:520px;top:723px;--from:-280px;--to:280px;--t:4s;--at:-2.00s"></div>
+  <div class="cell flow" data-loop style="left:707px;top:723px;--from:-467px;--to:93px;--t:4s;--at:-3.33s"></div>
+  <div class="cell flow" data-loop style="left:1247px;top:423px;--from:-87px;--to:433px;--t:4s;--at:-0.67s"></div>
+  <div class="cell flow" data-loop style="left:1420px;top:423px;--from:-260px;--to:260px;--t:4s;--at:-2.00s"></div>
+  <div class="cell flow" data-loop style="left:1593px;top:423px;--from:-433px;--to:87px;--t:4s;--at:-3.33s"></div>
+  <div class="cell flow blue" data-loop style="left:1587px;top:723px;--from:93px;--to:-467px;--t:4s;--at:-0.67s"></div>
+  <div class="cell flow blue" data-loop style="left:1400px;top:723px;--from:280px;--to:-280px;--t:4s;--at:-2.00s"></div>
+  <div class="cell flow blue" data-loop style="left:1213px;top:723px;--from:467px;--to:-93px;--t:4s;--at:-3.33s"></div>
+  <div class="block" style="left:0;top:248px;width:360px;height:832px;background:var(--vein)"><p class="huge" style="left:60px;top:300px;width:290px;font-size:104px">Lungs</p><p style="position:absolute;left:60px;top:420px;width:270px;font-size:44px;line-height:52px">load up with oxygen</p></div>
+  <div class="block" style="left:1560px;top:248px;width:360px;height:832px;background:var(--ink)"><p class="huge" style="left:60px;top:300px;width:280px;font-size:104px">Body</p><p style="position:absolute;left:60px;top:420px;width:270px;font-size:44px;line-height:52px">spends the oxygen</p></div>
+  <div class="beat" data-loop style="position:absolute;left:600px;top:300px;width:720px;height:720px;--t:.86s"><svg width="720" height="720" viewBox="0 0 200 200" aria-label="The heart, between the lungs and the body"><path d="M100 178C40 132 12 100 12 62C12 34 34 14 60 14C78 14 92 24 100 40C108 24 122 14 140 14C166 14 188 34 188 62C188 100 160 132 100 178Z" fill="#D81E3A"/></svg></div>
+  <p style="position:absolute;left:400px;top:1000px;width:1120px;font-size:30px;line-height:40px;text-align:center;color:var(--muted)">Schematic; the cells run faster here than in you</p>
+<aside>Follow one dot. Blue blood comes back from the body, through the heart, to the lungs. It leaves red, goes through the heart again, and out to the body. At rest, the whole journey takes about a minute.
+
+Loop: the cells run at one steady pace and change colour out of sight, behind the panels, so the eye never catches the restart. The pace on screen is faster than life.
+Evidence: about 5 litres of blood, pumped at about 5 litres a minute · Source: general medical knowledge</aside>
+</section>
+
+<section id="tempo">
+  <h2>The bigger the animal, the slower the heart</h2>
+  <div class="block" style="left:0px;top:248px;width:796px;height:832px;background:#3B0A14"></div>
+  <div class="beat" data-loop style="position:absolute;left:158px;top:260px;width:480px;height:480px;--t:2.00s"><svg width="480" height="480" viewBox="0 0 200 200" aria-label="Elephant heart, beating at 30 a minute"><path d="M100 178C40 132 12 100 12 62C12 34 34 14 60 14C78 14 92 24 100 40C108 24 122 14 140 14C166 14 188 34 188 62C188 100 160 132 100 178Z" fill="#D81E3A"/></svg></div>
+  <p class="huge" style="left:0px;top:760px;width:796px;font-size:170px;text-align:center;color:#FFFFFF">30</p>
+  <p style="position:absolute;left:0px;top:940px;width:796px;font-size:60px;line-height:70px;text-align:center;color:#FFFFFF">Elephant</p>
+  <div class="block" style="left:804px;top:248px;width:616px;height:832px;background:#D81E3A"></div>
+  <div class="beat" data-loop style="position:absolute;left:947px;top:335px;width:330px;height:330px;--t:0.86s"><svg width="330" height="330" viewBox="0 0 200 200" aria-label="You heart, beating at 70 a minute"><path d="M100 178C40 132 12 100 12 62C12 34 34 14 60 14C78 14 92 24 100 40C108 24 122 14 140 14C166 14 188 34 188 62C188 100 160 132 100 178Z" fill="#FFE3DC"/></svg></div>
+  <p class="huge" style="left:804px;top:760px;width:616px;font-size:170px;text-align:center;color:#FFFFFF">70</p>
+  <p style="position:absolute;left:804px;top:940px;width:616px;font-size:60px;line-height:70px;text-align:center;color:#FFFFFF">You</p>
+  <div class="block" style="left:1428px;top:248px;width:492px;height:832px;background:#F6BDB2"></div>
+  <div class="beat" data-loop style="position:absolute;left:1579px;top:405px;width:190px;height:190px;--t:0.40s"><svg width="190" height="190" viewBox="0 0 200 200" aria-label="Cat heart, beating at 150 a minute"><path d="M100 178C40 132 12 100 12 62C12 34 34 14 60 14C78 14 92 24 100 40C108 24 122 14 140 14C166 14 188 34 188 62C188 100 160 132 100 178Z" fill="#D81E3A"/></svg></div>
+  <p class="huge" style="left:1428px;top:760px;width:492px;font-size:170px;text-align:center;color:#3B0A14">150</p>
+  <p style="position:absolute;left:1428px;top:940px;width:492px;font-size:60px;line-height:70px;text-align:center;color:#3B0A14">Cat</p>
+<aside>An elephant, you, a cat: thirty, seventy and a hundred and fifty beats a minute. These three are beating at their true rates, side by side. Nobody needs to read the numbers to see it.
+
+Loop: each heart's period is its real one: 2 seconds, 0.86 and 0.4. The comparison is made by the motion and confirmed by the number.
+Evidence: typical resting rates · Source: general medical knowledge</aside>
+</section>
+
+<section id="effort">
+  <h2>A hard run moves four times the blood</h2>
+  <div class="pipe" style="left:560px;top:323px;width:1360px;height:260px"></div>
+  <div class="cell flow" data-loop style="left:580px;top:383px;width:140px;height:140px;--from:-150px;--to:1350px;--t:8s;--at:-0.80s"></div>
+  <div class="cell flow" data-loop style="left:880px;top:383px;width:140px;height:140px;--from:-450px;--to:1050px;--t:8s;--at:-2.40s"></div>
+  <div class="cell flow" data-loop style="left:1180px;top:383px;width:140px;height:140px;--from:-750px;--to:750px;--t:8s;--at:-4.00s"></div>
+  <div class="cell flow" data-loop style="left:1480px;top:383px;width:140px;height:140px;--from:-1050px;--to:450px;--t:8s;--at:-5.60s"></div>
+  <div class="cell flow" data-loop style="left:1780px;top:383px;width:140px;height:140px;--from:-1350px;--to:150px;--t:8s;--at:-7.20s"></div>
+  <div class="block" style="left:0;top:248px;width:600px;height:410px;background:var(--ink)"><p class="huge" style="left:96px;top:50px;width:480px;font-size:220px">5 L</p><p style="position:absolute;left:96px;top:280px;width:490px;font-size:52px;line-height:60px">a minute, sitting here</p></div>
+  <div class="pipe" style="left:560px;top:745px;width:1360px;height:260px"></div>
+  <div class="cell flow" data-loop style="left:580px;top:805px;width:140px;height:140px;--from:-150px;--to:1350px;--t:2s;--at:-0.20s"></div>
+  <div class="cell flow" data-loop style="left:880px;top:805px;width:140px;height:140px;--from:-450px;--to:1050px;--t:2s;--at:-0.60s"></div>
+  <div class="cell flow" data-loop style="left:1180px;top:805px;width:140px;height:140px;--from:-750px;--to:750px;--t:2s;--at:-1.00s"></div>
+  <div class="cell flow" data-loop style="left:1480px;top:805px;width:140px;height:140px;--from:-1050px;--to:450px;--t:2s;--at:-1.40s"></div>
+  <div class="cell flow" data-loop style="left:1780px;top:805px;width:140px;height:140px;--from:-1350px;--to:150px;--t:2s;--at:-1.80s"></div>
+  <div class="block" style="left:0;top:670px;width:600px;height:410px;background:var(--accent)"><p class="huge" style="left:96px;top:50px;width:480px;font-size:220px">20 L</p><p style="position:absolute;left:96px;top:280px;width:490px;font-size:52px;line-height:60px">a minute, running hard</p></div>
+<aside>Sitting in this room, your heart moves about five litres a minute. Run hard and it moves about twenty. The lower stream is running four times as fast as the upper one, because that is the ratio.
+
+Loop: the two streams have the same spacing and a 4 to 1 speed. If the ratio on screen were not the true one, the slide would have to say so.
+Evidence: about 5 litres a minute at rest, about 20 in hard exercise for a healthy adult · Source: general medical knowledge</aside>
+</section>
+
+<section id="rest">
+  <h2>Your heart rests for most of every beat</h2>
+  <div style="position:absolute;left:0;top:248px;width:717px;height:640px;background:var(--accent)"></div>
+  <p class="huge" style="left:96px;top:340px;width:600px;font-size:280px;color:#FFFFFF">0.3 s</p>
+  <p style="position:absolute;left:96px;top:700px;width:600px;font-size:72px;line-height:84px;color:#FFFFFF">squeezing</p>
+  <div style="position:absolute;left:725px;top:248px;width:1195px;height:640px;background:var(--pale)"></div>
+  <p class="huge" style="left:821px;top:340px;width:1000px;font-size:280px">0.5 s</p>
+  <p style="position:absolute;left:821px;top:700px;width:1000px;font-size:72px;line-height:84px">relaxing, and filling up again</p>
+  <p class="by">One beat at 75 beats a minute, drawn to scale</p>
+<aside>One beat lasts eight tenths of a second. The heart squeezes for three of them and rests for five. That is how it lasts a lifetime.
+
+Loop: none. After three moving slides the room needs somewhere to rest its eyes, and this one has two numbers to read.
+Evidence: about 0.3 s of contraction and 0.5 s of relaxation at 75 beats a minute · Source: general medical knowledge</aside>
+</section>
+
+<section id="press">
+  <div style="position:absolute;left:960px;top:0;width:960px;height:1080px;background:var(--ink)"></div>
+  <div class="press" data-loop style="position:absolute;left:1130px;top:-90px;width:620px;height:800px;--t:.27s;--to:70px"><svg width="620" height="800" viewBox="0 0 310 400" aria-label="Two straight arms meeting in two stacked hands, pressing down"><path d="M0 0H74L190 262H112Z" fill="#FFE3DC"/><path d="M310 0H236L120 262H198Z" fill="#FFE3DC"/><path d="M90 250H220Q238 250 238 270V318Q238 336 220 336H90Q72 336 72 318V270Q72 250 90 250Z" fill="#FFE3DC"/><rect x="58" y="318" width="194" height="46" rx="22" fill="#F6BDB2" stroke="#3B0A14" stroke-width="7"/><path d="M98 286V316M128 286V316M158 286V316M188 286V316" stroke="#3B0A14" stroke-width="7" stroke-linecap="round"/><path d="M112 250Q155 272 198 250" fill="none" stroke="#3B0A14" stroke-width="7" stroke-linecap="round"/></svg></div>
+  <svg style="position:absolute;left:960px;top:640px" width="960" height="440" viewBox="0 0 960 440" aria-label="A chest lying flat"><path d="M0 190Q120 60 300 50H660Q840 60 960 190V440H0Z" fill="#D81E3A"/></svg>
+  <h2 style="width:800px;line-height:92px">If a heart stops, push to this beat</h2>
+  <p class="huge" style="left:80px;top:380px;width:860px;font-size:400px;color:var(--accent)">110</p>
+  <p style="position:absolute;left:96px;top:790px;width:800px;font-size:56px;line-height:68px">pushes a minute,<br>at least 5 cm deep.<br>Call for an ambulance first.</p>
+<aside>If someone collapses and is not breathing normally, call for an ambulance, then push hard in the middle of the chest, to this beat. Copy the hands. Do not stop until help arrives.
+
+Loop: one push every 0.55 seconds. This is the slide the whole screen exists for: the loop is the instruction, and a person who has watched it for twenty seconds has the rhythm.
+Evidence: 100 to 120 compressions a minute, at least 5 cm deep in adults · Source: adult basic life support guidance; check your local protocol</aside>
+</section>
+
+<section class="red" id="yours">
+  <h2>Find yours: count for 30 s, then double it</h2>
+  <div style="position:absolute;left:0;top:260px;width:1920px;height:460px;background:var(--ink)"></div>
+  <div class="flow" data-loop style="position:absolute;left:-640px;top:260px;width:1920px;height:460px;background:#FFE3DC;--from:-1280px;--to:640px;--t:30s"></div>
+  <p class="huge" style="left:96px;top:750px;width:300px;font-size:150px">0</p>
+  <p class="huge" style="left:810px;top:750px;width:300px;font-size:150px;text-align:center">15</p>
+  <p class="huge" style="left:1424px;top:750px;width:400px;font-size:150px;text-align:right">30 s</p>
+  <p style="position:absolute;left:96px;top:950px;width:1728px;font-size:48px;line-height:58px">Two fingers on the inside of your wrist, below the thumb. Start when the bar is empty.</p>
+<aside>Two fingers on the inside of the wrist, below the thumb. Start when the bar is empty, count until it is full, and double it. Between sixty and a hundred is usual for an adult at rest.
+
+Loop: the bar fills in exactly thirty seconds and starts again, so anyone who sits down can join at the next empty bar.
+Evidence: 30-second pulse count, doubled · Source: general medical knowledge</aside>
+</section>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>curtain</title>
+<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&display=swap">
+<style>
+html{background:#7A7F87}
+body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
+body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
+body > section *{box-sizing:border-box;margin:0}
+body > section aside{display:none}
+body > section div{position:relative}
+</style>
+<style>
+/* Curtain: motion with a beginning and an end. Things enter, leave or travel once, for a reason, and the slide comes to rest
+   on its point. Sunflower ground, near-black ink, white for the patient's side; a darker sunflower marks the place something left.
+   Barlow Semi Condensed (Bahnschrift in PowerPoint) throughout. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FFC72C;--ink:#16120B;--gone:#E8A900;--paper:#FFFFFF;--muted:#5C4706;
+  --font-display:'Barlow Semi Condensed', Bahnschrift, "Arial Narrow", Arial, sans-serif;--font-body:'Barlow Semi Condensed', Bahnschrift, "Arial Narrow", Arial, sans-serif}
+section{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:40px;line-height:1.2}
+h1,h2{position:absolute;left:96px;top:84px;width:1728px;font-family:var(--font-display);font-weight:600;font-size:80px;line-height:1.05}
+h1{font-size:150px;line-height:1;width:900px;top:200px}
+.by{position:absolute;left:96px;bottom:84px;font-size:32px;color:var(--muted)}
+
+/* MOTION. One keyframe set per job. Name the job in the ending (-in, -out, -move) and put the element's click in data-build,
+   data-out or data-move (0 = by itself when the slide opens). --at staggers it. The PowerPoint template is written from these.
+   The resting styles are the END of the slide: that is what a still, a print or a reduced-motion viewer shows. */
+[data-out]{opacity:0}
+@keyframes rise-in{from{opacity:0;transform:translateY(160px)}}
+@keyframes fall-out{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(620px)}}
+@keyframes shrink-out{from{opacity:1;clip-path:inset(0 0 0 0)}to{opacity:1;clip-path:inset(0 100% 0 0)}}
+@keyframes fade-out{from{opacity:1}to{opacity:0}}
+@keyframes walk-move{from{transform:translate(var(--from))}to{transform:translate(0,0)}}
+.rise{animation:rise-in .5s ease-out var(--at,0s) both}
+.fall{animation:fall-out .6s ease-in var(--at,0s) both}
+.shrink{animation:shrink-out 1.6s ease-in-out var(--at,0s) both}
+.fade{animation:fade-out .3s linear var(--at,0s) both}
+.walk{animation:walk-move 1.4s ease-in-out var(--at,0s) both}
+@media (prefers-reduced-motion:reduce){section *{animation:none!important}}
+
+/* the grid of steps: the same twelve places on two slides, so the eye knows what left */
+.tile{position:absolute;width:474px;height:272px;padding:32px 36px;background:var(--ink);color:#FFFFFF}
+.tile b{position:absolute;left:36px;top:26px;font-weight:600;font-size:92px;line-height:1;color:var(--bg)}
+.tile p{position:absolute;left:36px;right:24px;bottom:30px;font-weight:600;font-size:54px;line-height:1.05}
+.slot{position:absolute;width:474px;height:272px;background:var(--gone)}
+.slot p{position:absolute;left:36px;right:30px;bottom:30px;font-size:44px;line-height:1.1;color:var(--ink)}
+.nurse{background:var(--paper);color:var(--ink)}
+.nurse b{color:var(--ink)}
+.bar{position:absolute;top:0;width:68px;height:1080px}
+
+/* three panels that own the slide */
+.panel{position:absolute;top:248px;width:636px;height:832px;background:var(--ink);color:#FFFFFF}
+.panel svg{position:absolute;left:138px;top:64px}
+.panel h3{position:absolute;left:48px;right:24px;top:480px;font-weight:600;font-size:104px;line-height:1}
+.panel p{position:absolute;left:48px;right:48px;top:612px;font-size:50px;line-height:1.15}
+.panel.white{background:var(--paper);color:var(--ink)}
+
+</style>
+</head>
+<body>
+<section id="cover">
+  <div class="bar" style="left:1084px;background:var(--gone)"></div><div class="bar" style="left:1160px;background:var(--gone)"></div><div class="bar" style="left:1236px;background:var(--gone)"></div><div class="bar" style="left:1312px;background:var(--gone)"></div><div class="bar" style="left:1388px;background:var(--gone)"></div><div class="bar" style="left:1464px;background:var(--gone)"></div><div class="bar" style="left:1540px;background:var(--gone)"></div><div class="bar" style="left:1616px;background:var(--gone)"></div><div class="bar" style="left:1692px;background:var(--gone)"></div><div class="bar" style="left:1768px;background:var(--gone)"></div><div class="bar" style="left:1844px;background:var(--gone)"></div>
+  <div class="bar fall" data-out="0" style="left:1084px;background:var(--ink);--at:1.00s"></div>
+  <div class="bar fall" data-out="0" style="left:1160px;background:var(--ink);--at:1.12s"></div>
+  <div class="bar" style="left:1236px;background:var(--ink)"></div>
+  <div class="bar fall" data-out="0" style="left:1312px;background:var(--ink);--at:1.24s"></div>
+  <div class="bar fall" data-out="0" style="left:1388px;background:var(--ink);--at:1.36s"></div>
+  <div class="bar fall" data-out="0" style="left:1464px;background:var(--ink);--at:1.48s"></div>
+  <div class="bar" style="left:1540px;background:var(--ink)"></div>
+  <div class="bar fall" data-out="0" style="left:1616px;background:var(--ink);--at:1.60s"></div>
+  <div class="bar fall" data-out="0" style="left:1692px;background:var(--ink);--at:1.72s"></div>
+  <div class="bar fall" data-out="0" style="left:1768px;background:var(--ink);--at:1.84s"></div>
+  <div class="bar" style="left:1844px;background:var(--ink)"></div>
+  <h1>Check-in now takes three steps, not eleven</h1>
+  <p class="by">Marrow Street Clinic (fictional) · all-staff briefing · February</p>
+<aside>Today, checking in takes a patient eleven steps. From March it takes three. Watch the bars: that is the whole plan. The rest of this talk is which eight go, and what replaces them.
+
+Motion: eleven bars stand for a second, then eight fall by themselves. The three left standing are the message.</aside>
+</section>
+
+<section id="eleven">
+  <h2>A patient takes eleven steps to reach a nurse</h2>
+  <div class="tile rise" data-build="0" style="left:0px;top:248px;--at:0.40s"><b>1</b><p>Queue</p></div>
+  <div class="tile rise" data-build="0" style="left:482px;top:248px;--at:0.75s"><b>2</b><p>Take a number</p></div>
+  <div class="tile rise" data-build="0" style="left:964px;top:248px;--at:1.10s"><b>3</b><p>Say your name</p></div>
+  <div class="tile rise" data-build="0" style="left:1446px;top:248px;--at:1.45s"><b>4</b><p>Show your ID</p></div>
+  <div class="tile rise" data-build="0" style="left:0px;top:528px;--at:1.80s"><b>5</b><p>Fill in a form</p></div>
+  <div class="tile rise" data-build="0" style="left:482px;top:528px;--at:2.15s"><b>6</b><p>Sign consent</p></div>
+  <div class="tile rise" data-build="0" style="left:964px;top:528px;--at:2.50s"><b>7</b><p>Confirm details</p></div>
+  <div class="tile rise" data-build="0" style="left:1446px;top:528px;--at:2.85s"><b>8</b><p>Show insurance</p></div>
+  <div class="tile rise" data-build="0" style="left:0px;top:808px;--at:3.20s"><b>9</b><p>Pay a deposit</p></div>
+  <div class="tile rise" data-build="0" style="left:482px;top:808px;--at:3.55s"><b>10</b><p>Get a wristband</p></div>
+  <div class="tile rise" data-build="0" style="left:964px;top:808px;--at:3.90s"><b>11</b><p>Take a seat</p></div>
+  <div class="tile nurse rise" data-build="0" style="left:1446px;top:808px;--at:4.60s"><b>24 min</b><p>Meet a nurse</p></div>
+<aside>Let them arrive. Queue. Take a number. Say your name. Show your ID. Do not talk over it: the wait on this slide is the point. Twenty-four minutes later, a nurse.
+
+Motion: the steps arrive one after another by themselves, a third of a second apart. The audience feels the length before you name it.
+Evidence: the current process, observed at the front desk · Source: template example</aside>
+</section>
+
+<section id="eight-go">
+  <h2>Eight of the eleven only served our paperwork</h2>
+  <div class="slot" style="left:0px;top:248px"><p>a host meets you</p></div>
+  <div class="slot" style="left:482px;top:248px"><p>no queue to number</p></div>
+  <div class="tile" style="left:964px;top:248px"><b>3</b><p>Say your name</p></div>
+  <div class="slot" style="left:1446px;top:248px"><p>your photo is on file</p></div>
+  <div class="slot" style="left:0px;top:528px"><p>sent the day before</p></div>
+  <div class="slot" style="left:482px;top:528px"><p>signed on that form</p></div>
+  <div class="tile" style="left:964px;top:528px"><b>7</b><p>Confirm details</p></div>
+  <div class="slot" style="left:1446px;top:528px"><p>checked overnight</p></div>
+  <div class="slot" style="left:0px;top:808px"><p>billed after the visit</p></div>
+  <div class="slot" style="left:482px;top:808px"><p>for procedures only</p></div>
+  <div class="tile" style="left:964px;top:808px"><b>11</b><p>Take a seat</p></div>
+  <div class="tile nurse" style="left:1446px;top:808px"><b>6 min</b><p>Meet a nurse</p></div>
+  <div class="tile fall" data-out="1" style="left:0px;top:248px;--at:1.20s"><b>1</b><p>Queue</p></div>
+  <div class="tile fall" data-out="1" style="left:482px;top:248px;--at:1.35s"><b>2</b><p>Take a number</p></div>
+  <div class="tile fall" data-out="1" style="left:1446px;top:248px;--at:1.50s"><b>4</b><p>Show your ID</p></div>
+  <div class="tile fall" data-out="1" style="left:0px;top:528px;--at:1.65s"><b>5</b><p>Fill in a form</p></div>
+  <div class="tile fall" data-out="1" style="left:482px;top:528px;--at:1.80s"><b>6</b><p>Sign consent</p></div>
+  <div class="tile fall" data-out="1" style="left:1446px;top:528px;--at:1.95s"><b>8</b><p>Show insurance</p></div>
+  <div class="tile fall" data-out="1" style="left:0px;top:808px;--at:2.10s"><b>9</b><p>Pay a deposit</p></div>
+  <div class="tile fall" data-out="1" style="left:482px;top:808px;--at:2.25s"><b>10</b><p>Get a wristband</p></div>
+<aside>Same grid, same places. Now the steps that only served our paperwork. Click. They fall, and each one leaves behind the reason we no longer need it: the form goes out the day before, insurance is checked overnight. Three are left, because the patient needs them.
+
+Motion: one click, eight steps fall in order. Each uncovers what replaced it, so nothing is gone without an answer.
+Evidence: what replaces each step · Source: template example</aside>
+</section>
+
+<section id="three">
+  <h2>The three steps left all help the patient</h2>
+  <div class="panel rise" data-build="1" style="left:0;--at:.4s"><svg width="360" height="380" viewBox="0 0 180 190" aria-label="An open door"><path d="M30 180V20H110V180" fill="none" stroke="#FFC72C" stroke-width="12"/><path d="M110 20L158 42V190L110 180Z" fill="#FFC72C"/><circle cx="122" cy="108" r="6" fill="#16120B"/><path d="M8 180H110" stroke="#FFC72C" stroke-width="12"/></svg><h3>Arrive</h3><p>say your name to the host at the door</p></div>
+  <div class="panel white rise" data-build="2" style="left:642px;--at:1.4s"><svg width="360" height="380" viewBox="0 0 180 190" aria-label="A screen with one tick"><rect x="26" y="10" width="128" height="170" rx="14" fill="#16120B"/><path d="M56 98L82 124L126 70" fill="none" stroke="#FFC72C" stroke-width="18"/></svg><h3>Confirm</h3><p>your details, just once</p></div>
+  <div class="panel rise" data-build="3" style="left:1284px;--at:2.4s"><svg width="360" height="380" viewBox="0 0 180 190" aria-label="A chair"><path d="M44 14V180M44 110H136V180" fill="none" stroke="#FFC72C" stroke-width="16"/><rect x="44" y="84" width="104" height="30" fill="#FFC72C"/><rect x="36" y="14" width="26" height="76" fill="#FFC72C"/></svg><h3>Sit</h3><p>the nurse comes to you</p></div>
+<aside>What is left is simple. You arrive and say your name. You confirm your details, once. You sit, and the nurse comes to you.
+
+Motion: one panel a click, each as you say its verb.
+Evidence: the new process · Source: template example</aside>
+</section>
+
+<section id="minutes">
+  <h2>Door to nurse falls from 24 minutes to 6</h2>
+  <div style="position:absolute;left:0;top:248px;width:1920px;height:640px;background:var(--gone)"></div>
+  <p style="position:absolute;left:560px;top:330px;width:1300px;font-weight:600;font-size:380px;line-height:400px">−18</p>
+  <p style="position:absolute;left:1250px;top:530px;width:640px;font-size:72px;line-height:84px">minutes a visit,<br>given back</p>
+  <div style="position:absolute;left:0;top:248px;width:480px;height:640px;background:var(--ink)"></div>
+  <p style="position:absolute;left:96px;top:330px;width:380px;font-weight:600;font-size:380px;line-height:400px;color:#FFC72C">6</p>
+  <div class="shrink" data-out="1" style="position:absolute;left:0;top:248px;width:1920px;height:640px;background:var(--ink);--at:1.6s"></div>
+  <p class="fade" data-out="1" style="position:absolute;left:96px;top:330px;width:800px;font-weight:600;font-size:380px;line-height:400px;color:#FFFFFF;--at:1.4s">24</p>
+  <p class="by">Median minutes from door to nurse, 412 visits in the October trial; bar drawn to scale</p>
+<aside>Today it takes twenty-four minutes from the door to a nurse. Click. In the October trial it took six. The bar is drawn to scale, so what you just watched leave is eighteen minutes of every patient's morning.
+
+Motion: one click, and the bar shrinks from 24 to 6, slowly enough to follow. The space it leaves carries the saving.
+Evidence: median of 412 trial visits · Source: template example</aside>
+</section>
+
+<section id="staff">
+  <h2>Four of five desk staff move to the patients</h2>
+  <div style="position:absolute;left:0;top:248px;width:694px;height:832px;background:var(--ink)"></div>
+  <div style="position:absolute;left:694px;top:248px;width:1226px;height:832px;background:var(--gone)"></div>
+  <div style="position:absolute;left:60px;top:300px;width:190px;height:280px"><svg width="190" height="280" viewBox="0 0 95 140" aria-label="A member of staff"><circle cx="47.5" cy="30" r="24" fill="#FFFFFF" stroke="#16120B" stroke-width="7"/><path d="M8 136V98Q8 62 47.5 62Q87 62 87 98V136Z" fill="#FFFFFF" stroke="#16120B" stroke-width="7"/></svg></div>
+  <div class="walk" data-move="1" style="position:absolute;left:780px;top:330px;width:190px;height:280px;--from:-528px,-30px;--at:1.2s"><svg width="190" height="280" viewBox="0 0 95 140" aria-label="A member of staff"><circle cx="47.5" cy="30" r="24" fill="#FFFFFF" stroke="#16120B" stroke-width="7"/><path d="M8 136V98Q8 62 47.5 62Q87 62 87 98V136Z" fill="#FFFFFF" stroke="#16120B" stroke-width="7"/></svg></div>
+  <div class="walk" data-move="1" style="position:absolute;left:1090px;top:560px;width:190px;height:280px;--from:-646px,-260px;--at:1.4s"><svg width="190" height="280" viewBox="0 0 95 140" aria-label="A member of staff"><circle cx="47.5" cy="30" r="24" fill="#FFFFFF" stroke="#16120B" stroke-width="7"/><path d="M8 136V98Q8 62 47.5 62Q87 62 87 98V136Z" fill="#FFFFFF" stroke="#16120B" stroke-width="7"/></svg></div>
+  <div class="walk" data-move="1" style="position:absolute;left:1400px;top:330px;width:190px;height:280px;--from:-1340px,360px;--at:1.6s"><svg width="190" height="280" viewBox="0 0 95 140" aria-label="A member of staff"><circle cx="47.5" cy="30" r="24" fill="#FFFFFF" stroke="#16120B" stroke-width="7"/><path d="M8 136V98Q8 62 47.5 62Q87 62 87 98V136Z" fill="#FFFFFF" stroke="#16120B" stroke-width="7"/></svg></div>
+  <div class="walk" data-move="1" style="position:absolute;left:1690px;top:600px;width:190px;height:280px;--from:-1438px,90px;--at:1.8s"><svg width="190" height="280" viewBox="0 0 95 140" aria-label="A member of staff"><circle cx="47.5" cy="30" r="24" fill="#FFFFFF" stroke="#16120B" stroke-width="7"/><path d="M8 136V98Q8 62 47.5 62Q87 62 87 98V136Z" fill="#FFFFFF" stroke="#16120B" stroke-width="7"/></svg></div>
+  <p style="position:absolute;left:60px;top:990px;width:600px;font-weight:600;font-size:60px;line-height:68px;color:#FFFFFF">The desk</p>
+  <p style="position:absolute;left:760px;top:990px;width:900px;font-weight:600;font-size:60px;line-height:68px">The waiting hall</p>
+<aside>Nobody loses their job to this. Today all five of us stand behind the desk. Click. From March one stays, and four of you work in the hall, next to the people you came here to help.
+
+Motion: one click, four figures walk from the desk to the hall. The journey is the message, so they travel; they do not vanish and reappear.
+Evidence: the new rota · Source: template example</aside>
+</section>
+
+<section id="ask">
+  <h2>The new front door opens on</h2>
+  <p style="position:absolute;left:80px;top:200px;width:1800px;font-weight:600;font-size:500px;line-height:520px">3 March</p>
+  <div style="position:absolute;left:0;top:760px;width:1920px;height:320px;background:var(--ink)"></div>
+  <p style="position:absolute;left:96px;top:810px;width:1728px;font-weight:600;font-size:96px;line-height:104px;color:#FFC72C">Name one host per shift by 10 February</p>
+  <p style="position:absolute;left:96px;top:940px;width:1728px;font-size:44px;line-height:54px;color:#FFFFFF">Team leads send names to the front-desk manager</p>
+<aside>We open on the third of March. I need one thing from every team lead: the name of one host per shift, by the tenth of February. Thank you.
+
+Motion: none. Everything has moved that needed to; the ask holds still while people write it down.
+Evidence: the launch date and the deadline · Source: template example</aside>
+</section>
+</body>
+</html>

@@ -70,6 +70,11 @@ Work through the passes in order, finishing each across the whole deck before th
 - **Text sits on calm space.** Words over an image go where the image left room, or on a solid panel, never across a busy area.
 - **One kind of image per slide:** photo, diagram or illustration, not a collage by accident.
 
+### Motion
+- **Move only what moves in the story.** Motion is the strongest pull on the eye, so spend it where the claim has a verb: something is added, removed, shrinks, travels, repeats. A slide whose sentence has no such verb holds still.
+- **A change happens once; a process loops.** A before and after plays from start to end and comes to rest on the point. A cycle, flow or rhythm repeats, at a true tempo, with its restart out of sight.
+- **The resting slide is complete.** Print, a still and a viewer who turned motion off all see only that one picture.
+
 **Done when** every pass has been applied to every slide.
 
 ## 3. Review

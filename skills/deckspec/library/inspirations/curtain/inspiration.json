@@ -1,0 +1,95 @@
+{
+  "schema": 3,
+  "id": "curtain",
+  "name": "Curtain",
+  "tags": [
+    "change",
+    "transformation",
+    "before and after",
+    "process redesign",
+    "simplification",
+    "all staff",
+    "staff briefing",
+    "change management",
+    "healthcare",
+    "operations",
+    "presented live",
+    "animation",
+    "motion",
+    "builds",
+    "entrance and exit",
+    "start and end animation",
+    "transition",
+    "bold",
+    "yellow",
+    "poster",
+    "narrative argument"
+  ],
+  "density": "sparse",
+  "argument": "narrative",
+  "featured": [
+    "eleven",
+    "eight-go",
+    "minutes",
+    "staff"
+  ],
+  "theme": {
+    "name": "Curtain",
+    "heading": "Barlow Semi Condensed",
+    "body": "Barlow Semi Condensed",
+    "ground": "FFC72C",
+    "colors": {
+      "dk1": "16120B",
+      "lt1": "FFC72C",
+      "dk2": "5C4706",
+      "lt2": "FFFFFF",
+      "accent1": "16120B",
+      "accent2": "E8A900",
+      "accent3": "E8A900"
+    }
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "cover that loses eight bars",
+      "title": "Check-in now takes three steps, not eleven",
+      "lesson": "The cover performs the title: eleven bars stand, eight fall, three stay. The room knows the whole message in three seconds, and the darker stripes left behind keep the eleven in view."
+    },
+    {
+      "id": "eleven",
+      "kind": "steps that pile up by themselves",
+      "title": "A patient takes eleven steps to reach a nurse",
+      "lesson": "The stagger is the argument. Eleven tiles at a third of a second each make the audience wait, a little, the way the patient does; shown all at once they would be a tidy table of eleven things."
+    },
+    {
+      "id": "eight-go",
+      "kind": "what leaves uncovers its replacement",
+      "title": "Eight of the eleven only served our paperwork",
+      "lesson": "Same grid, same places, so the eye notices only what goes. One click removes eight together, because they leave for one reason, and each uncovers the thing that replaced it: the empty place answers the question it raises."
+    },
+    {
+      "id": "three",
+      "kind": "three full-height panels, one per click",
+      "title": "The three steps left all help the patient",
+      "lesson": "After the fall, three panels take the whole stage. Each arrives as its verb is spoken, so the audience is never reading ahead."
+    },
+    {
+      "id": "minutes",
+      "kind": "bar that shrinks to the new value",
+      "title": "Door to nurse falls from 24 minutes to 6",
+      "lesson": "A change over time is shown as a change over time: the bar for 24 closes to the bar for 6 on the same scale, slowly enough to follow, and the space it gives up holds the saving in type as large as the bar."
+    },
+    {
+      "id": "staff",
+      "kind": "people who travel across a plan",
+      "title": "Four of five desk staff move to the patients",
+      "lesson": "Reassurance needs continuity. The same four figures walk from the desk to the hall, so nobody disappears. A before slide and an after slide would have left the room wondering who was cut."
+    },
+    {
+      "id": "ask",
+      "kind": "the ask, holding still",
+      "title": "The new front door opens on 3 March",
+      "lesson": "Nothing moves. After six slides of motion the stillness itself says this is the part to write down."
+    }
+  ]
+}

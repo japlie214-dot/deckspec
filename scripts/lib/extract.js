@@ -15,6 +15,59 @@
   const family = (f) => f.split(",")[0].trim().replace(/^["']|["']$/g, "");
   const INLINE = new Set(["inline", "inline-block", "inline-flex"]);
 
+  // 0. Read the motion out of the CSS itself. An element marked data-build, data-out, data-move (click n; 0 = by itself
+  // when the slide opens) or data-loop has ordinary keyframe animations; each is sampled here and written as native
+  // PowerPoint animation. The keyframe name's ending says what it is: "…-in", "…-out", "…-move"; an infinite one is a loop.
+  const MOTION = new Map();
+  const state = (el) => {
+    const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+    const m = /matrix\(([^)]+)\)/.exec(cs.transform), [a, b] = m ? m[1].split(",").map(Number) : [1, 0];
+    const own = cs.scale && cs.scale !== "none" ? parseFloat(cs.scale) : 1;
+    const turn = cs.rotate && cs.rotate !== "none" ? parseFloat(cs.rotate) : 0;
+    const clip = /inset\(([^)]+)\)/.exec(cs.clipPath || "");
+    const q = clip ? clip[1].split(" round ")[0].trim().split(/\s+/).map(parseFloat) : null;
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, s: Math.hypot(a, b) * own, rot: Math.atan2(b, a) * 180 / Math.PI + turn, o: parseFloat(cs.opacity),
+      clip: q ? [q[0], q[1] ?? q[0], q[2] ?? q[0], q[3] ?? q[1] ?? q[0]] : null };
+  };
+  const sampled = (el, i, times) => { // the i-th animation of el alone, paused at each time
+    el.classList.add("ds-live");
+    const list = el.getAnimations();
+    list.forEach((a, k) => { if (k !== i) a.cancel(); });
+    const a = list[i]; a.pause();
+    const timing = a.effect.getComputedTiming(), name = a.animationName || "";
+    const ease = a.effect.getKeyframes()[0]?.easing || "linear";
+    const states = times(timing).map((t) => { a.currentTime = t; return state(el); });
+    el.classList.remove("ds-live");
+    return { timing, name, ease, states };
+  };
+  for (const el of document.querySelectorAll("[data-build],[data-out],[data-move],[data-loop]")) {
+    const step = (k) => { const v = parseInt(el.dataset[k]); return v >= 0 ? v : null; };
+    const rest = state(el), found = {};
+    el.classList.add("ds-live"); const count = el.getAnimations().length; el.classList.remove("ds-live");
+    for (let i = 0; i < count; i++) {
+      const N = 48;
+      const { timing, name, ease, states } = sampled(el, i, (t) => t.iterations === Infinity
+        ? Array.from({ length: N + 1 }, (_, k) => Math.max(t.delay, 0) + (k / N) * t.duration * (/alternate/.test(t.direction) ? 2 : 1))
+        : [t.delay, t.delay + t.duration * 0.9999]);
+      const rel = (s) => ({ dx: s.x - rest.x, dy: s.y - rest.y, s: s.s / (rest.s || 1), o: s.o, clip: s.clip });
+      const base = { at: Math.max(0, timing.delay), dur: timing.duration, ease };
+      if (timing.iterations === Infinity) {
+        let turn = 0;
+        for (let k = 1; k < states.length; k++) turn += ((states[k].rot - states[k - 1].rot + 540) % 360) - 180;
+        found.loop = { ...base, step: step("build") ?? 0, dur: timing.duration * (/alternate/.test(timing.direction) ? 2 : 1), swing: /alternate/.test(timing.direction),
+          turn: Math.round(turn), path: states.map((s) => [s.x - rest.x, s.y - rest.y]), scale: states.map((s) => s.s / (rest.s || 1)) };
+      } else if (/-out$/.test(name) && step("out") !== null) found.out = { ...base, step: step("out"), state: rel(states[1]) };
+      else if (/-move$/.test(name) && step("move") !== null) found.move = { ...base, step: step("move"), state: rel(states[0]) };
+      else if (step("build") !== null) found.in = { ...base, step: step("build"), state: rel(states[0]) };
+    }
+    if (step("build") !== null && !found.in) found.in = { step: step("build"), at: 0, dur: 500, ease: "linear", state: { dx: 0, dy: 0, s: 1, o: 0, clip: null } };
+    MOTION.set(el, found);
+  }
+  // an element that leaves rests invisible; it is exported as it looks before it goes
+  const shown = document.createElement("style");
+  shown.textContent = "[data-out]{opacity:1!important}";
+  document.head.appendChild(shown);
+
   // 1. Turn ::before / ::after into real spans so they can be measured and exported.
   let n = 0;
   const style = document.createElement("style");
@@ -48,7 +101,7 @@
 
   const slides = [...document.querySelectorAll("body > section")];
   let pic = 0;
-  return slides.map((slide) => {
+  const result = slides.map((slide) => {
     const S = slide.getBoundingClientRect();
     const aside = slide.querySelector(':scope > aside');
     const titleEl = slide.querySelector('h1, h2');
@@ -93,12 +146,13 @@
       }
     }
 
-    // data-build="n": everything drawn from this element appears on click n (an inner data-build wins)
+    // data-build="n": everything drawn from this element appears on click n (an inner data-build wins);
+    // the same for leaving (data-out), travelling (data-move) and looping (data-loop)
     function walk(el, op) {
       const start = out.items.length;
       try { walkEl(el, op); } finally {
-        const b = parseInt(el.dataset?.build);
-        if (b > 0) for (let i = start; i < out.items.length; i++) if (out.items[i].build == null) out.items[i].build = b;
+        const found = MOTION.get(el);
+        if (found) for (let i = start; i < out.items.length; i++) out.items[i].motion = { ...found, ...out.items[i].motion };
       }
     }
     function walkEl(el, op) {
@@ -201,4 +255,6 @@
     walk(slide, 1);
     return out;
   });
+  shown.remove();
+  return result;
 })()

@@ -1,0 +1,30 @@
+/* Pulse: motion that repeats. One loop per slide, and its tempo is the information: a heart beats at its real rate, blood runs
+   at its real ratio, a hand presses at the rate to copy. Blush ground, oxblood ink, arterial red and venous blue.
+   Carlito (Calibri in PowerPoint) throughout. */
+section *{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FFE3DC;--ink:#3B0A14;--accent:#D81E3A;--vein:#2C4FC9;--pale:#F6BDB2;--paper:#FFFFFF;--muted:#7A3A42;
+  --font-display:'Carlito', Calibri, sans-serif;--font-body:'Carlito', Calibri, sans-serif}
+section{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:40px;line-height:1.2}
+h1,h2{position:absolute;left:96px;top:76px;width:1728px;font-family:var(--font-display);font-weight:700;font-size:88px;line-height:1.05}
+h1{top:220px;width:860px;font-size:150px;line-height:.98}
+.by{position:absolute;left:96px;bottom:56px;font-size:30px;color:var(--muted)}
+.red{background:var(--accent);color:#FFFFFF}
+.red h1,.red h2,.red .by{color:#FFFFFF}
+
+/* LOOPS. Mark the moving element data-loop and give it an infinite keyframe animation; --t is its period, and the period is data.
+   A loop must end where it began: a beat returns to rest, a flow restarts out of sight, behind a panel or off the slide.
+   --from and --to are the two ends of a run, measured from where the element rests; a negative --at starts it part-way along.
+   The resting styles are a complete picture: that is what a still, a print or a reduced-motion viewer shows. */
+@keyframes beat-loop{0%{scale:1}14%{scale:1.09}40%{scale:1}100%{scale:1}}
+@keyframes flow-loop{from{transform:translateX(var(--from))}to{transform:translateX(var(--to))}}
+@keyframes press-loop{from{transform:translateY(0)}to{transform:translateY(var(--to))}}
+.beat{animation:beat-loop var(--t) linear infinite}
+.flow{animation:flow-loop var(--t) linear var(--at,0s) infinite}
+.press{animation:press-loop var(--t) ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){section *{animation:none!important}}
+
+.pipe{position:absolute;height:150px;background:var(--pale)}
+.cell{position:absolute;width:84px;height:84px;border-radius:50%;background:var(--accent)}
+.cell.blue{background:var(--vein)}
+.block{position:absolute;color:#FFFFFF}
+.huge{position:absolute;font-weight:700;line-height:1}

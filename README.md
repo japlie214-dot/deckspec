@@ -49,7 +49,7 @@ Say "save this deck as inspiration" about a deck your team owns, and Claude rend
 
 ## The library
 
-Seventeen original Inspirations. Each ships its teaching text (`inspiration.md`), slide images with a lesson per slide, a thumbnail, tags, an editable `template.pptx`, a `/slides` project and the same deck as `template.html`. All companies and figures in them are fictional; real photos are public domain or openly licensed and credited.
+Nineteen original Inspirations. Each ships its teaching text (`inspiration.md`), slide images with a lesson per slide, a thumbnail, tags, an editable `template.pptx`, a `/slides` project and the same deck as `template.html`. All companies and figures in them are fictional; real photos are public domain or openly licensed and credited.
 
 | | Inspiration | For |
 | :-- | :-- | :-- |
@@ -70,6 +70,8 @@ Seventeen original Inspirations. Each ships its teaching text (`inspiration.md`)
 | ![](skills/deckspec/library/inspirations/obsidian-keynote/thumb.png) | **Obsidian Keynote**: one thing per slide | Keynotes, launches |
 | ![](skills/deckspec/library/inspirations/gallery-mono/thumb.png) | **Gallery Mono**: the work speaks | Portfolios, agency credentials |
 | ![](skills/deckspec/library/inspirations/granary/thumb.png) | **Granary**: a logo that becomes the deck, used only where it matters | Investor presentations, public exposes, company overviews |
+| ![](skills/deckspec/library/inspirations/curtain/thumb.png) | **Curtain**: motion with a start and an end | Change stories, before and after |
+| ![](skills/deckspec/library/inspirations/pulse/thumb.png) | **Pulse**: loops whose tempo is the data | Lobby screens, booths, things that cycle |
 
 ## The web app
 

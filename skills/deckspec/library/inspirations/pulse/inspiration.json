@@ -1,0 +1,98 @@
+{
+  "schema": 3,
+  "id": "pulse",
+  "name": "Pulse",
+  "tags": [
+    "kiosk",
+    "lobby screen",
+    "waiting room",
+    "trade show booth",
+    "unattended display",
+    "exhibition",
+    "museum",
+    "general public",
+    "health",
+    "how it works",
+    "science explainer",
+    "animation",
+    "motion",
+    "looping animation",
+    "loop",
+    "continuous process",
+    "flow",
+    "cycle",
+    "rhythm",
+    "rate comparison",
+    "bold",
+    "red",
+    "instructional argument"
+  ],
+  "density": "sparse",
+  "argument": "instructional",
+  "featured": [
+    "circuit",
+    "tempo",
+    "effort",
+    "press"
+  ],
+  "theme": {
+    "name": "Pulse",
+    "heading": "Carlito",
+    "body": "Carlito",
+    "ground": "FFE3DC",
+    "colors": {
+      "dk1": "3B0A14",
+      "lt1": "FFE3DC",
+      "dk2": "7A3A42",
+      "lt2": "FFFFFF",
+      "accent1": "D81E3A",
+      "accent2": "F6BDB2",
+      "accent3": "F6BDB2",
+      "accent4": "2C4FC9"
+    }
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "cover with one beating picture",
+      "title": "Your heart will beat 100,000 times today",
+      "lesson": "One object, cropped by the frame, doing the one thing it does. At a true resting rate the loop is calm enough to leave on a wall all day, and people check their own pulse before they reach the by-line."
+    },
+    {
+      "id": "circuit",
+      "kind": "continuous flow round a circuit",
+      "title": "Every drop goes round in about a minute",
+      "lesson": "A circulation never finishes, so neither does the picture. Steady linear motion shows direction and route without one arrow, and the cells change colour behind the panels, where the loop also hides its restart."
+    },
+    {
+      "id": "tempo",
+      "kind": "three loops compared by tempo",
+      "title": "The bigger the animal, the slower the heart",
+      "lesson": "The rate is the data, so each heart beats at its real one. Side by side, the eye ranks three speeds at once; the numbers confirm what people have already seen. Size and colour carry the same order for a still or a print."
+    },
+    {
+      "id": "effort",
+      "kind": "two flows at their true ratio",
+      "title": "A hard run moves four times the blood",
+      "lesson": "Four times the flow is shown as four times the speed, with the same spacing so that speed is the only difference. A moving comparison must be drawn to scale like any chart."
+    },
+    {
+      "id": "rest",
+      "kind": "a still slide, to scale",
+      "title": "Your heart rests for most of every beat",
+      "lesson": "The slide people need to read does not move. Two blocks to scale and two numbers: motion on this one would compete with the reading, and the stillness gives the next loop its force."
+    },
+    {
+      "id": "press",
+      "kind": "a loop to copy",
+      "title": "If a heart stops, push to this beat",
+      "lesson": "The strongest use of a loop: it teaches a rhythm the viewer's own body can copy. The hands press at the rate the rescuer needs, half the slide high, and the text is three short facts."
+    },
+    {
+      "id": "yours",
+      "kind": "a loop as a timer",
+      "title": "Find yours: count for 30 s, then double it",
+      "lesson": "The last loop is a tool. A bar that fills in exactly thirty seconds lets anyone join at the next start, so the slide does something for the viewer instead of telling them something."
+    }
+  ]
+}

@@ -20,6 +20,7 @@ const library = join(root, "skills", "deckspec", "library", "inspirations");
 const EXTRACT = readFileSync(join(here, "lib", "extract.js"), "utf8");
 const PIC_ONLY = `html.ds-pic-only body > section, html.ds-pic-only body > section *{visibility:hidden!important}
 html.ds-pic-only body > section [data-ds-pic], html.ds-pic-only body > section [data-ds-pic] *{visibility:visible!important}
+html.ds-pic-only [data-out]{opacity:1!important}
 html.ds-pic-only, html.ds-pic-only body, html.ds-pic-only body > section{background:transparent!important}`;
 
 /** Writes template.html from a /slides project folder (project/deck.json, deck.css, slides/<id>.html). */

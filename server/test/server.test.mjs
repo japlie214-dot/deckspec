@@ -410,3 +410,41 @@ test("every native bar chart in the library leaves room past its longest bar for
   }
   assert.ok(seen >= 5, `${seen} bar charts checked`);
 });
+
+test("Curtain plays from a start to an end, and Pulse loops, as native PowerPoint animation", () => {
+  const lib = join(root, "skills", "deckspec", "library", "inspirations");
+  const deck = (id) => { const z = unzip(readFileSync(join(lib, id, "template.pptx"))); return (n) => z[`ppt/slides/slide${n}.xml`].toString("utf8"); };
+  const count = (s, re) => (s.match(re) || []).length;
+  for (const id of ["curtain", "pulse"]) for (let n = 1; n <= 7; n++) {
+    const x = deck(id)(n), shapes = new Set([...x.matchAll(/<p:cNvPr id="(\d+)"/g)].map((m) => m[1]));
+    assert.ok([...x.matchAll(/spTgt spid="(\d+)"/g)].every((m) => shapes.has(m[1])), `${id} ${n}: every animation targets a shape on the slide`);
+    const ids = [...x.matchAll(/<p:cTn id="(\d+)"/g)].map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length, `${id} ${n}: timing ids are unique`);
+  }
+  const c = deck("curtain"), p = deck("pulse");
+  // eleven steps and the nurse arrive by themselves; eight leave on one click, staggered; the bar closes from its right end
+  assert.equal(count(c(2), /presetClass="entr"/g), 36);
+  assert.equal(count(c(2), /nodeType="clickEffect"/g), 0);
+  assert.match(c(2), /evt="onBegin"/);
+  assert.equal(count(c(3), /presetClass="exit"/g), 24);
+  assert.equal(count(c(3), /nodeType="clickEffect"/g), 1);
+  assert.match(c(5), /transition="out" filter="wipe\(right\)"/);
+  assert.equal(count(c(6), /<p:animMotion/g), 4);
+  assert.doesNotMatch([1, 2, 3, 4, 5, 6].map(c).join(""), /repeatCount/, "nothing in Curtain loops");
+  // each heart's period is 60 / its rate; a flow is cut where it restarts so it never runs backwards in view
+  const periods = [...p(3).matchAll(/repeatCount="indefinite"[\s\S]*?<p:cTn id="\d+" dur="(\d+)"[^>]*autoRev[\s\S]*?delay="(\d+)"/g)].map((m) => Math.round(60000 / (Number(m[2]) + 1)));
+  assert.deepEqual(periods, [30, 70, 150]);
+  assert.equal(count(p(4), /repeatCount="indefinite"/g), 10);
+  assert.equal(count(p(4), /<p:animMotion/g), 20);
+  for (const m of p(4).matchAll(/path="([^"]+)"/g)) {
+    const xs = [...m[1].matchAll(/(-?[\d.]+) -?[\d.]+/g)].map((v) => Number(v[1]));
+    assert.ok(xs.every((v, i) => !i || v >= xs[i - 1]), "a cell only ever moves forwards");
+  }
+  assert.doesNotMatch(p(5), /<p:timing/, "the slide to read holds still");
+});
+
+test("asking for motion finds the Inspiration that fits it", async () => {
+  const best = async (q) => json(await call("inspiration_search", { q, images: false })).results[0].id;
+  assert.equal(await best("looping animation for an unattended lobby screen"), "pulse");
+  assert.equal(await best("announce a process change to all staff, animated before and after"), "curtain");
+});
