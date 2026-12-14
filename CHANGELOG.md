@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.7 — yours, not the template's
+
+- `deck_check` names pictures a finished deck still carries from a deckspec template ("slide 6: A parked car (Civic)"), in PowerPoint and `/slides`, and says when to keep, redraw or delete them.
+- **Civic**'s rule slide: labels wrap when they get longer.
+- Field tests: L18 passes with every template shape redrawn; L20 again.
+
 ## 0.9.6 — nothing on top of anything
 
 - PowerPoint templates: Field Guide's quiz answers sit under their letters, Expedition's captions under their headings, and Chartroom's recommendations have their numbers again. A test looks for overlapping texts in every template.

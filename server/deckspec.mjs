@@ -17,7 +17,7 @@ import { PptMcp } from "./pptmcp.mjs";
 import { callTool, toolDefinitions } from "./tools.mjs";
 import { validateArgs } from "./validate.mjs";
 
-const VERSION = "0.9.6";
+const VERSION = "0.9.7";
 const here = dirname(fileURLToPath(import.meta.url));
 const pluginRoot = resolve(here, "..");
 const skillRoot = join(pluginRoot, "skills", "deckspec");

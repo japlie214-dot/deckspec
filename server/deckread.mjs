@@ -138,7 +138,7 @@ function readPptx(file) {
 
 const stripHtml = (h) => decode(h.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|h\d|li|tr|td|th)>/gi, "\n").replace(/<[^>]+>/g, " ")).replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
 const sha = (data) => createHash("sha1").update(data).digest("hex");
-/** A drawing by its shapes alone: the same drawing in another colour, size or place is still the same drawing. */
+/** A drawing by its shapes alone: recoloured, or moved or scaled as a whole svg, it is still the same drawing. Shapes moved inside it make a new one. */
 const shapesOf = (svg) => [...svg.matchAll(/\s(?:d|points|cx|cy|r|rx|ry|x|y|x1|x2|y1|y2|width|height)="([^"]*)"/g)].slice(/^<svg[^>]*>/.exec(svg)[0].match(/\s(?:x|y|width|height)="/g)?.length || 0).map((m) => m[1].replace(/\s+/g, " ")).join("|");
 const svgArt = (body) => [...body.matchAll(/<svg\b[\s\S]*?<\/svg>/gi)].map(([svg]) => ({ alt: decode((/aria-label="([^"]*)"/.exec(svg) || [])[1] || ""), shapes: shapesOf(svg) })).filter((s) => s.shapes.length > 40).map((s) => ({ alt: s.alt, id: sha(s.shapes) }));
 function readSections(htmls) {
