@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.2 — templates that behave when adapted
+
+- **Civic** pictures a decision about a rule (a charge, a ban, a permit), where nothing is built: the day as a band to scale, and what a bus and a car each pay.
+- A slide added to any PowerPoint template starts with a title placed and styled like the deck's own; it used to come out centred.
+- Bar chart labels in the PowerPoint templates show the chart's own values, so they follow changed data. `template_copy` says which settings to check: the axis maximum, and one-line text boxes.
+- Agents are told to redraw the template's own subject for theirs, shapes behind the slides included.
+- `deck_check` counts bars drawn from rectangles as a chart. Editorial Ink's bars fill their slide.
+- Field tests L17 to L19, and a better L12, with their decks.
+
 ## 0.9.1 — nothing dry, nothing distracting
 
 - **Granary** has a background of its own: the mark's half-sun in faint, semi-transparent orange, large, cropped, clear of the charts and moving from slide to slide. Its sustainability timeline is bold, and its section title no longer wraps into the subtitle in PowerPoint.

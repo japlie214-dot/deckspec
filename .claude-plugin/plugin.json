@@ -1,7 +1,7 @@
 {
   "name": "deckspec",
   "displayName": "deckspec — curated deck inspiration",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "Curated deck Inspirations that teach design and ship editable templates (.pptx and /slides), plus free image search, deck checks and live PowerPoint through bundled ppt-mcp, for /slides, /pptx or any slide builder.",
   "author": {
     "name": "japlie214-dot",
