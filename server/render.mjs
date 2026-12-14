@@ -58,9 +58,9 @@ function renderPptx(file, outDir, width) {
 const MEASURE = `(() => [...document.querySelectorAll("body > section, section.slide")].filter((s, i, a) => !a.slice(0, i).some((p) => p.contains(s))).map((sec) => {
   const S = sec.getBoundingClientRect(), shown = [...sec.querySelectorAll("*")].filter((e) => !e.closest("aside"));
   const box = (e) => { const r = e.getBoundingClientRect(); return { x: (r.left - S.left) / S.width, y: (r.top - S.top) / S.height, w: r.width / S.width, h: r.height / S.height }; };
-  const art = shown.filter((e) => e.matches("img, svg, canvas, video, [data-chart]") && !e.parentElement.closest("svg")).map(box).filter((b) => b.w * b.h > 0.0005);
+  const art = shown.filter((e) => e.matches("img, svg, canvas, video, [data-chart]") && !e.parentElement.closest("svg, div[aria-hidden=true]")).map(box).filter((b) => b.w * b.h > 0.0005);
   const ground = getComputedStyle(sec).backgroundColor;
-  const painted = shown.filter((e) => !e.closest("svg")).filter((e) => { const c = getComputedStyle(e); return (c.backgroundColor !== "rgba(0, 0, 0, 0)" && c.backgroundColor !== ground) || c.backgroundImage !== "none"; }).map(box).filter((b) => b.w * b.h > 0.0005 && b.w * b.h < 0.98);
+  const painted = shown.filter((e) => !e.closest("svg")).filter((e) => { const c = getComputedStyle(e); const a = /rgba\\(.*, ([\\d.]+)\\)/.exec(c.backgroundColor); return (!(a && a[1] < 0.25) && c.backgroundColor !== ground) || c.backgroundImage !== "none"; }).map(box).filter((b) => b.w * b.h > 0.0005 && b.w * b.h < 0.98);
   const type = shown.filter((e) => [...e.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim())).map((e) => parseFloat(getComputedStyle(e).fontSize) || 0);
   return { art: art.length, boxes: [...art, ...painted], largest_text: Math.round(1000 * Math.max(0, ...type) / S.height) / 10 };
 }))()`;

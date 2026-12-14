@@ -6,7 +6,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
-import { findMemb } from "../memb.mjs";
+import { Engine } from "../engine.mjs";
+import { Memb, findMemb } from "../memb.mjs";
 import { allSmallLine, coverage, isAllSmall, isSmallVisual, readDeck, smallVisualLine, unzip } from "../deckread.mjs";
 
 const root = resolve(import.meta.dirname, "..", "..");
@@ -489,4 +490,48 @@ test("deck_render names the slide where nothing is large, and only that one", as
   const r = await call("deck_render", { deck: join(dir, "deck.html"), to: "quiet-render" });
   assert.deepEqual(json(r).all_small, [1]);
   assert.match(said(r), /Nothing large on slide 1:/);
+});
+
+test("a named Inspiration is opened by its name, and wins a search that names it", async () => {
+  assert.equal(json(await call("inspiration_get", { id: "Town Hall", images: false })).id, "town-hall");
+  const top = async (q) => json(await call("inspiration_search", { q, images: false })).results[0];
+  for (const [q, id] of [["Civic", "civic"], ["use Civic", "civic"], ["use Granary for the board's budget review", "granary"], ["a pitch in the style of Town Hall", "town-hall"], ["Ledger template please", "ledger"]]) {
+    const r = await top(q);
+    assert.equal(r.id, id, q); assert.equal(r.role, "best fit"); assert.ok(r.why.includes("you named it"), q);
+  }
+  // the same words used as words name nothing
+  for (const q of ["keep a finger on the pulse of the market", "draw the curtain on the old process", "general ledger controls for auditors"]) assert.ok(!(await top(q)).why.includes("you named it"), q);
+});
+
+test("Granary's faint background sun is native, stays faint, and is not counted as the slide's visual", () => {
+  const file = join(root, "skills", "deckspec", "library", "inspirations", "granary", "template.pptx");
+  const x = unzip(readFileSync(file))["ppt/slides/slide4.xml"].toString("utf8");
+  const alphas = [...x.matchAll(/<a:prstGeom prst="ellipse">[\s\S]*?<a:alpha val="(\d+)"/g)].map((m) => Number(m[1]));
+  assert.equal(alphas.length, 3);
+  assert.ok(alphas.every((a) => a >= 5000 && a <= 12000), alphas.join());
+  assert.equal(readDeck(file)[3].visual, 0, "five reasons is still a slide of words");
+});
+
+test("deleting an Inspiration's folder takes its description out of memb", async () => {
+  const gone = join(tmp, "lib-gone"), kept = join(tmp, "lib-kept"); mkdirSync(kept, { recursive: true });
+  const m = new Memb({ stateDir: join(tmp, "memb-state") });
+  const calls = [];
+  m.schemas = { retract: {} }; m.exe = "x"; m.call = async (name, args) => { calls.push([name, args.id]); return "{}"; };
+  // gone: deleted here. kept: another project's, not loaded now but still on disk
+  m.nodes = { "project:gone": { node: 7, hash: "a", folder: gone }, "project:kept": { node: 8, hash: "b", folder: kept } };
+  await m.sync([]);
+  assert.deepEqual(calls, [["retract", 7]]);
+  assert.deepEqual(Object.keys(m.nodes), ["project:kept"]);
+});
+
+test("a team's own names are safe: symbols in a name, capitals in an id", () => {
+  const item = (id, name) => ({ id, name, source: "project", summary: "", believes: [], shows: [], tags: ["board"], density: "medium", slides: [], palette: "" });
+  const e = new Engine([item("MyDeck", "C++ Board"), item("civic", "Civic"), item("q3", "Q3 (draft) [v2]")]);
+  assert.equal(e.search({ q: "board update for the council" }).results.length > 0, true, "a name with symbols does not break search");
+  assert.equal(e.search({ q: "use C++ Board" }).results[0].id, "MyDeck");
+  assert.equal(e.search({ q: "use Q3 (draft) [v2]" }).results[0].id, "q3");
+  assert.equal(e.get("MyDeck").id, "MyDeck");
+  assert.equal(e.get("mydeck").id, "MyDeck");
+  assert.equal(e.get("nothing"), undefined);
+  assert.equal(e.get("Civic", "built-in").id, "civic", "falls back to another library, as before");
 });

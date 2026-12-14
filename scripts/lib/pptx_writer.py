@@ -681,7 +681,7 @@ def add_item(slide, it, pal, body_font):
             slide.shapes.add_picture(it["file"], e(it["x"]), e(it["y"]), e(it["w"]), e(it["h"]))
     elif t == "picture" and it.get("file"):
         pic = add_photo(slide, it) if it.get("src") else slide.shapes.add_picture(it["file"], e(it["x"]), e(it["y"]), e(it["w"]), e(it["h"]))
-        pic.name = "Picture: " + (it.get("alt", "")[:60] or "drawing")
+        pic.name = "Background" if it.get("background") else "Picture: " + (it.get("alt", "")[:60] or "drawing")
         if it.get("alt"):
             pic._element.nvPicPr.cNvPr.set("descr", it["alt"])
 

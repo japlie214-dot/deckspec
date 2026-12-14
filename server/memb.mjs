@@ -131,20 +131,27 @@ export class Memb {
 
   async sync(inspirations) {
     let changed = false;
+    // an Inspiration whose folder was deleted takes its description out of the pocket with it
+    for (const [key, n] of Object.entries(this.nodes)) {
+      if (!n.folder || existsSync(n.folder) || inspirations.some((i) => `${i.source}:${i.id}` === key)) continue;
+      if (this.schemas.retract) await this.call("retract", { pocket: POCKET, id: n.node });
+      delete this.nodes[key];
+      changed = true;
+    }
     for (const i of inspirations) {
       const key = `${i.source}:${i.id}`;
       const desc = [i.summary, `Tags: ${i.tags.join(", ")}.`, `Density: ${i.density}.`,
         `Believes: ${i.believes.join(" ")}`, `Shows: ${i.shows.join(" ")}`, `Slides: ${i.slides.map((x) => x.title).join("; ")}`].join("\n").slice(0, 4000);
       const hash = createHash("sha1").update(i.name + desc).digest("hex");
       const known = this.nodes[key];
-      if (known?.hash === hash) continue;
+      if (known?.hash === hash) { if (known.folder !== i.folder) { known.folder = i.folder; changed = true; } continue; }
       const props = { inspiration: i.id, source: i.source };
       if (known?.node && this.schemas.update) {
         await this.call("update", { pocket: POCKET, id: known.node, title: i.name, desc, properties: props });
-        this.nodes[key] = { node: known.node, hash };
+        this.nodes[key] = { node: known.node, hash, folder: i.folder };
       } else {
         const out = JSON.parse(await this.call("remember", { pocket: POCKET, form: FORM_INSPIRATION, title: i.name, desc, properties: props }));
-        this.nodes[key] = { node: out.node.id, hash };
+        this.nodes[key] = { node: out.node.id, hash, folder: i.folder };
       }
       changed = true;
     }

@@ -175,7 +175,7 @@
       if (tag === "svg" || tag === "img" || tag === "canvas") {
         const id = `p${++pic}`;
         el.dataset.dsPic = id;
-        const item = { type: "picture", id, ...rel(r), alt: el.getAttribute("aria-label") || el.getAttribute("alt") || "" };
+        const item = { type: "picture", id, background: !!el.parentElement.closest("[aria-hidden=true]") || undefined, ...rel(r), alt: el.getAttribute("aria-label") || el.getAttribute("alt") || "" };
         // a photo from a local file goes into the PPTX as itself (cropped like object-fit), not as a screenshot
         if (tag === "img" && /^file:/.test(el.currentSrc) && el.naturalWidth && /\.(jpe?g|png)$/i.test(el.currentSrc)) {
           item.src = decodeURIComponent(new URL(el.currentSrc).pathname).replace(/^\/([A-Za-z]:)/, "$1");

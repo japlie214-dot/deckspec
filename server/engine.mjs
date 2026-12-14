@@ -6,6 +6,9 @@ import { DatabaseSync } from "node:sqlite";
 
 const norm = (s) => String(s ?? "").trim().toLowerCase();
 const STOP = new Set(["the", "and", "for", "with", "our", "your", "their", "deck", "decks", "slides", "slide", "presentation", "some", "that", "this", "about", "something", "like", "want", "need", "make", "from", "into", "will", "should", "who", "what", "are", "was", "its", "one", "very", "more", "less"]);
+const wordsOf = (s) => norm(s).replace(/[^\p{L}\p{N}+#]+/gu, " ").trim(); // plain words, so any name compares safely
+const BEFORE = ["use", "using", "like", "with", "pick", "choose", "style of", "based on", "from"]; // "use Civic"
+const AFTER = ["template", "inspiration", "style", "look", "deck"]; // "the Civic template"
 const W_MEANING = 0.65; // share of the score from memb when it is connected
 const DENSITIES = ["dense", "medium", "sparse"];
 
@@ -23,8 +26,23 @@ export class Engine {
   }
 
   key(i) { return `${i.source}:${i.id}`; }
-  get(id, source) {
-    return this.items.find((i) => i.id === id && (!source || i.source === source)) || this.items.find((i) => i.id === id);
+  get(name, source) { // the id, or the name as a person writes it: "Town Hall", "civic"
+    const plain = wordsOf(name);
+    for (const is of [(i) => i.id === name, (i) => wordsOf(i.id) === plain || wordsOf(i.name) === plain]) {
+      const hit = this.items.find((i) => is(i) && (!source || i.source === source)) || this.items.find(is);
+      if (hit) return hit;
+    }
+    return undefined;
+  }
+
+  /** The Inspiration a request names outright: "Civic", "use Civic for the council", "in the style of Town Hall". */
+  named(q, source) {
+    const asked = ` ${wordsOf(q)} `;
+    return this.items.find((i) => {
+      const name = wordsOf(i.name);
+      if (!name || (source && i.source !== source)) return false;
+      return asked === ` ${name} ` || BEFORE.some((w) => asked.includes(` ${w} ${name} `) || asked.includes(` ${w} the ${name} `)) || AFTER.some((w) => asked.includes(` ${name} ${w} `));
+    }) || null;
   }
 
   /** Every tag in the library with how many Inspirations carry it: suggestions for people, not a vocabulary. */
@@ -78,6 +96,11 @@ export class Engine {
     let relevant = !q ? scored : scored.filter((r) => r.keyword > 0 || r.meaning >= 0.35);
     relevant.sort((a, b) => b.score - a.score || a.item.name.localeCompare(b.item.name));
     if (q && relevant.length) { const floor = 0.15 * relevant[0].score; while (relevant.length > 1 && relevant.at(-1).score < floor) relevant.pop(); }
+    const asked = q && this.named(q, params.source);
+    if (asked) { // asked for by name: it is the best fit, whatever the words score
+      const hit = scored.find((r) => r.item === asked);
+      relevant = [{ ...hit, score: Math.max(hit.score, relevant[0]?.score || 0), why: ["you named it", ...hit.why] }, ...relevant.filter((r) => r.item !== asked)];
+    }
     const limit = Math.max(1, Math.min(24, params.limit || 5));
     const best = q ? relevant[0] || null : null;
 

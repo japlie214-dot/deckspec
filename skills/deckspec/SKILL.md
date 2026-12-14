@@ -19,7 +19,7 @@ Show the user the action titles alone, in order, and ask once: does this argumen
 
 ## 2. Inspiration
 
-Call `inspiration_search` with the deck described in plain words: what it is for, who sees it, how it is seen, how it should feel. Show the best fit and the contrast with their thumbnails and one line each on why. Take the best fit if the user has no preference.
+If the user names an Inspiration ("use Civic"), go straight to `inspiration_get` with that name. Otherwise call `inspiration_search` with the deck described in plain words: what it is for, who sees it, how it is seen, how it should feel. Show the best fit and the contrast with their thumbnails and one line each on why. Take the best fit if the user has no preference.
 
 Call `inspiration_get` on the chosen one: read its design lessons and look at its four featured slides.
 

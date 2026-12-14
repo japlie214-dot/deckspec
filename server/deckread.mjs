@@ -49,6 +49,7 @@ export const isAllSmall = (s) => !(s.pictures > 0 || s.charts > 0 || s.drawings 
 export const allSmallLine = (slides) => `Nothing large on slide ${slides.map((s) => s.n).join(", ")}: no picture, drawing or chart, and no words bigger than a title. Shown in a room, that reads as a page. Give each one its picture, drawn as large as the template draws its own, or one huge word or number with the rest cut to labels. A table or a deck made to be read alone can stay as it is.`;
 export const smallVisualLine = (slides) => `Small visual on ${slides.map((s) => `slide ${s.n} (${s.visual}% of the slide)`).join(", ")}. A picture that matters is drawn large: give it the slide (edge to edge, cropped, or most of the area under the title), thicken its lines, cut the words around it to labels. If it is only a logo or a deliberately quiet slide, leave it; if it adds nothing, drop it.`;
 
+const isBackground = (pic) => /<p:cNvPr [^>]*name="Background"/.test(pic); // art the template builder marked as behind the slide
 // Pictures, charts, drawn shapes and filled blocks of a slide, and its largest type as a share of slide height.
 function pptxVisual(xml, W, H) {
   const boxes = [];
@@ -56,11 +57,13 @@ function pptxVisual(xml, W, H) {
   // a group counts as one drawing, at the group's own box
   const flat = xml.replace(/<p:grpSp>[\s\S]*?<\/p:grpSp>/g, (g) => `<p:pic>${(g.match(/<p:grpSpPr[\s\S]*?<\/p:grpSpPr>/) || [""])[0]}</p:pic>`);
   for (const [, tag, body] of flat.matchAll(/<p:(pic|sp|graphicFrame)>([\s\S]*?)<\/p:\1>/g)) {
+    if (tag === "pic" && isBackground(body)) continue;
     const m = body.match(/<a:off x="(-?\d+)" y="(-?\d+)"\/>\s*<a:ext cx="(\d+)" cy="(\d+)"/);
     if (!m) continue;
     const b = { x: m[1] / W, y: m[2] / H, w: m[3] / W, h: m[4] / H };
     const drawn = tag === "sp" && (/<a:custGeom>/.test(body) || /<p:spPr[^>]*>(?:(?!<\/p:spPr>|<a:ln[ >])[\s\S])*<a:(solid|grad|blip)Fill/.test(body));
     if (tag === "sp" && (!drawn || b.w * b.h > 0.98)) continue; // plain text, or a painted background
+    if (tag === "sp" && Number((/<p:spPr[\s\S]*?<a:alpha val="(\d+)"/.exec(body) || [])[1] ?? 100000) < 25000) continue; // a faint tint is background, not the visual
     if (tag === "graphicFrame" && !/c:chart /.test(body)) continue;
     if (tag === "sp" && /<a:custGeom>/.test(body)) drawings++;
     boxes.push(b);
@@ -89,7 +92,7 @@ function readPptx(file) {
     const texts = shapes.flatMap(paras);
     const notes = notesXml ? [...notesXml.matchAll(/<p:sp>([\s\S]*?)<\/p:sp>/g)].map((m) => m[1]).filter((s) => /type="body"/.test(s)).flatMap(paras).join("\n") : "";
     const tables = [...xml.matchAll(/<a:tbl>([\s\S]*?)<\/a:tbl>/g)].flatMap((m) => paras(m[1]));
-    const pictures = (xml.match(/<p:pic>/g) || []).length + (/<p:bg>[\s\S]*?<a:blip [\s\S]*?<\/p:bg>/.test(xml) ? 1 : 0); // a photo set as the background counts
+    const pictures = (xml.match(/<p:pic>[\s\S]*?<\/p:pic>/g) || []).filter((x) => !isBackground(x)).length + (/<p:bg>[\s\S]*?<a:blip [\s\S]*?<\/p:bg>/.test(xml) ? 1 : 0); // a photo set as the background counts
     const charts = (xml.match(/c:chart /g) || []).length;
     // each picture by the content of its image, so the same photo embedded twice under two names still matches
     const relT = Object.fromEntries([...srels.matchAll(/Id="([^"]+)"[^>]*Target="([^"]+)"/g)].map((m) => [m[1], m[2]]));
@@ -110,7 +113,7 @@ function readSections(htmls) {
     const t = (body.match(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/i) || [])[1];
     // a slide whose lead text is a question or a statement may have no heading: use its first line of text
     const lead = t ? "" : stripHtml(body).split("\n").find((l) => l.trim().length > 3) || "";
-    return { n: i + 1, title: t ? stripHtml(t) : lead, titleIsPlaceholder: !!t, text: stripHtml(body), notes: stripHtml(aside), pictures: (body.match(/<img\b/gi) || []).length, media: [...body.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].map((m) => ({ name: m[1].split("/").pop(), id: m[1] })), charts: (body.match(/data-chart=|<svg\b/gi) || []).length };
+    return { n: i + 1, title: t ? stripHtml(t) : lead, titleIsPlaceholder: !!t, text: stripHtml(body), notes: stripHtml(aside), pictures: (body.match(/<img\b/gi) || []).length, media: [...body.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].map((m) => ({ name: m[1].split("/").pop(), id: m[1] })), charts: (body.replace(/<div\b[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/div>/gi, "").match(/data-chart=|<svg\b/gi) || []).length };
   });
 }
 

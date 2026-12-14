@@ -27,7 +27,7 @@ export function toolDefinitions(ctx = {}) {
       inputSchema: {
         type: "object", additionalProperties: false,
         properties: {
-          q: { type: "string", description: "The deck in plain words, e.g. 'investor update for the board, read before the meeting, calm and exact'." },
+          q: { type: "string", description: "The deck in plain words, e.g. 'investor update for the board, read before the meeting, calm and exact'. Not needed when the user already named an Inspiration: open that one with inspiration_get." },
           limit: { type: "integer", minimum: 1, maximum: 24, default: 5 },
           source: { type: "string", enum: ["built-in", "project"], description: "Search one library only." },
           images: { type: "boolean", default: true, description: "Thumbnails of the best fit and contrast." },
@@ -38,11 +38,11 @@ export function toolDefinitions(ctx = {}) {
     {
       name: "inspiration_get",
       title: "Study an Inspiration",
-      description: "Open one Inspiration before building: its full teaching text (what it believes, the design lessons behind its layout, type and colour, slide by slide), four featured slides as images, and the paths to its templates: an editable .pptx for /pptx and a /slides project (plus one HTML file).",
+      description: "Open one Inspiration before building. When the user names one ('use Civic'), start here with that name and skip the search. Returns its full teaching text (what it believes, the design lessons behind its layout, type and colour, slide by slide), four featured slides as images, and the paths to its templates: an editable .pptx for /pptx and a /slides project (plus one HTML file).",
       inputSchema: {
         type: "object", additionalProperties: false, required: ["id"],
         properties: {
-          id: { type: "string", description: "From inspiration_search." },
+          id: { type: "string", description: "The Inspiration's id or name, e.g. civic or Town Hall: from inspiration_search, or as the user named it." },
           source: { type: "string", enum: ["built-in", "project"] },
           slides: { type: "array", items: { type: "string" }, description: "Slide ids to show as images instead of the four featured ones, e.g. [\"margin-bridge\"], or [\"all\"]." },
           images: { type: "boolean", default: true },
@@ -117,7 +117,7 @@ export function toolDefinitions(ctx = {}) {
       inputSchema: {
         type: "object", additionalProperties: false, required: ["id", "format"],
         properties: {
-          id: { type: "string", description: "From inspiration_search." },
+          id: { type: "string", description: "The Inspiration's id or name, e.g. civic or Town Hall: from inspiration_search, or as the user named it." },
           source: { type: "string", enum: ["built-in", "project"] },
           format: { type: "string", enum: ["pptx", "slides", "html"] },
           to: { type: "string", description: `A folder relative to the project folder${proj}, e.g. "deck". Default: deck` },
