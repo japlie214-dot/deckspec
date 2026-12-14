@@ -109,7 +109,7 @@ export class Memb {
     this.exe = found.exe;
     this.status = "starting";
     this.client = new StdioClient(found.exe, ["mcp"]);
-    const init = await this.client.request("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "deckspec", version: "0.9.4" } });
+    const init = await this.client.request("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "deckspec", version: "0.9.5" } });
     this.client.notify("notifications/initialized", {});
     this.serverInfo = init.serverInfo;
     const { tools } = await this.client.request("tools/list", {});

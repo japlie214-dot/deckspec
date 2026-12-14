@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.5 — Civic fills its slides
+
+- **Civic**'s text-led slides (the ask, gains and gives up, concerns, decision) fill the page at a size a committee can read. Gains and losses are two equal halves, one large number each.
+- `deck_check` says it checks numbers, not claims, and what to match in the source: the period, the place, the group, the option.
+- PowerPoint templates: text over two lines keeps its place beside a number, and a page number typed over the live one keeps its size.
+- Field tests: L19 again, and L20 (ending the clock change).
+
 ## 0.9.4 — is PowerPoint ready?
 
 - The web app's Status page, and `deckspec_guide` topic `status`, say whether the bundled ppt-mcp works on this computer, or what is missing: uv, the package, PowerPoint, or a supported system. The check never downloads anything and never opens PowerPoint.
