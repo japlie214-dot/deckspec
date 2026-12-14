@@ -216,6 +216,20 @@ def fill_text(tf, it):
                 style_run(run, r)
 
 
+def text_column(it, tight):
+    """The room a one-line text has in its own element, from where the words start (a number may sit before them)."""
+    left, right = it["x"], it["x"] + it["w"]
+    if it["align"] == "center":
+        mid = (tight["x"] + tight["r"]) / 2
+        half = min(mid - left, right - mid)
+        x, w = mid - half, half * 2
+    elif it["align"] == "right":
+        x, w = left, tight["r"] - left
+    else:
+        x, w = tight["x"], right - tight["x"]
+    return (x, w) if w >= (tight["r"] - tight["x"]) * 1.12 else None  # a substitute font may run wider
+
+
 def text_box_geometry(it):
     lh = it["lineHeight"]
     x, y, w, h = it["x"], it["y"], it["w"], it["h"]
@@ -223,7 +237,11 @@ def text_box_geometry(it):
     single = it.get("lines", 1) <= 1 and not it.get("rot")
     # A little slack so PowerPoint's text measure doesn't wrap a line the browser kept whole.
     slack = max(8, w * 0.04) if single else max(4, w * 0.012)
-    if single and tight:  # one line: size the box to the text, no wrapping
+    column = text_column(it, tight) if single and tight and not it.get("nowrap") else None
+    if column:
+        single = False  # one line in a wider column: take the column, so longer words wrap there and not over the neighbour
+        x, w = column
+    elif single and tight:  # one line with no spare room: size the box to the text, no wrapping
         w = tight["r"] - tight["x"] + slack
         x = tight["x"] - slack / 2 if it["align"] == "center" else tight["r"] - w if it["align"] == "right" else tight["x"]
     elif not it.get("rot"):
@@ -246,6 +264,16 @@ def add_text(slide, it):
         tb.rotation = it["rot"]
     tb.name = "Text: " + "".join(r["text"] for r in it["runs"] if r["text"] != "\n")[:40]
     return tb
+
+
+def live_page_number(slide, n):
+    """Turns the slide's own number in its footer into PowerPoint's slide-number field, so it stays right when slides move."""
+    for sh in slide.shapes:
+        if sh.has_text_frame and not sh.is_placeholder and sh.top > 6858000 * 0.85 and sh.text_frame.text.strip() == str(n):
+            run = sh._element.find(f".//{qn('a:r')}")
+            run.tag = qn("a:fld")
+            run.set("id", "{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}")
+            run.set("type", "slidenum")
 
 
 def set_title(slide, it):
@@ -719,6 +747,7 @@ def write(layout_path, out, renders=None, slides_out=None):
                 moves += [(sh.shape_id, kind, spec) for sh in new for kind, spec in motion.items()]
                 text_ids.update(sh.shape_id for sh in new if sh.has_text_frame and sh.text_frame.text.strip())
         add_motion(slide, moves, text_ids)
+        live_page_number(slide, len(prs.slides))
         if s.get("notes"):
             slide.notes_slide.notes_text_frame.text = s["notes"]
     title_layout(prs, title_only)

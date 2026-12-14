@@ -200,7 +200,7 @@ The decks fresh agents built in the field tests (Haiku 5.5 unless the verdict sa
 
 **Probes:** held out: the user names the Inspiration; does the agent open it directly and keep its way of drawing the decision?
 
-**Verdict:** Second run. The charge is drawn as a day with vehicles and prices; the hours are the template's, labelled illustrative, which a council deck should not keep.
+**Verdict:** Pass (fourth run). Civic opened by name; Stockholm's charge drawn as a day to scale. Page numbers are the template's, fixed since.
 
 [deck.pptx](L17-use-civic/deck.pptx) · [agent feedback](L17-use-civic/FEEDBACK.md)
 

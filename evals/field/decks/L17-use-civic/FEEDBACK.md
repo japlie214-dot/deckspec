@@ -1,45 +1,44 @@
-# Feedback on the tools used for deck.pptx
+# Feedback on the tools for this deck
 
-Frank notes from building the 8-slide congestion charge deck with the Civic inspiration.
+Task: 8-slide decision deck for a city council transport committee on a congestion charge, built from `article.md`, using the Civic inspiration, saved as `deck.pptx`.
 
 ## What I used
 
-- **deckspec: `inspiration_get` (civic), `template_copy` (pptx), `deckspec_guide` (workflow), `deck_check`, `deck_render`.** The core path.
-- **deckspec-powerpoint MCP (`ppt_*`, via `ppt_run` / `ppt_run_steps`).** Edited the copied template: deleted and duplicated slides, set text, updated shapes, set chart data and axis, set notes, checked layout, exported PNGs, saved.
-- Not used: `image_search` / `image_save` (I had no suitable photo), `inspiration_search` (the user named Civic), WebSearch (the article was the only source), the browser and memb tools.
+- **deckspec `inspiration_get` (civic)**: the fastest useful step. The Civic teaching text matched a decision paper closely, and the "rule drawn by its edge" lesson fitted a congestion charge better than anything else in the template.
+- **deckspec `template_copy` (pptx)**: gave an editable 10-slide copy with native shapes. Keeping the template's look and dropping slides was far cheaper than building from scratch.
+- **deckspec `deck_check`**: useful as a last pass. It flagged my 21% as a figure not in the source (correct: it is my arithmetic, so I kept it and noted the calculation in the speaker notes). It also said slides 1, 2, 4, 6, 7 and 8 were text-led and should have a picture. I did not add pictures (see below).
+- **PowerPoint MCP (`ppt_*`)**: did all the editing, checking and saving. Most of the work was `ppt_find_replace_text`, `ppt_update_shape`, `ppt_set_chart_data`, `ppt_format_chart_axis` and `ppt_check_layout`.
+- **Read / Glob / PowerShell**: read the article, confirmed the output file.
+
+I did not use `deckspec_guide` (workflow, review, principles, tells) or the `pptx` skill. I relied on the Civic text and the template's own notes. That was a shortcut, and it probably cost some polish on the text-led slides.
 
 ## What helped
 
-- **Naming the inspiration skipped the search step.** `inspiration_get` with "civic" gave the design lessons and four featured slides straight away. The "Adapt" advice (keep the slides your storyline needs, delete the rest, replace every word and number) was the right way to work.
-- **The Civic layouts fit a charge.** The "rule drawn by its edge" slide (a time band with the charge windows in the accent, two people with what each pays) carried over to a congestion charge almost unchanged. Three numbers for the ask and the before/after chart also fit.
-- **`deck_check` with `source:`** traces figures back to the article. It flagged the numbers that were not in the source, which made it easy to see which ones needed a second look.
-- **`ppt_check_layout`** caught real problems: text boxes sized for the old text, titles that would wrap out of their boxes, and a sidebar that ran into the right margin.
-- **The PowerPoint tools accepted the template's shape names and indexes**, so text swaps that kept the formatting (`search_text`) worked well.
+- The Civic template's slide kinds mapped well onto a decision paper: cover, three-number ask, rule, timeline, before/after chart, gains and gives up, concerns table, numbered resolution. The "trial" bar chart became a before/after of Valletta's vehicle entries.
+- `ppt_run_steps` with find/replace batched 30+ text edits in one call, and each step reported `match_count`, so I could see when a phrase matched nothing.
+- Argument errors from the MCP were specific: they named the bad parameter and listed the valid ones. This saved a lot of guessing (`file_path` not `path`, `new_position` not `to_index`, `shape_name_or_index` not `shape_index`).
+- `layout_issues` returned after each write, with the exact `ppt_update_shape` call to fix it. Most issues were fixed in one follow-up call.
 
 ## What confused me or cost time
 
-- **`deck_check` reads the saved file on disk, not the open PowerPoint session.** I edited the deck in memory, ran `deck_check`, and got the old 10-slide bus-lane deck back. I only worked out why after saving. The tool should say which file it read, or the PowerPoint tools should save before checks run.
-- **The template is a bus-lane example, so I had to cut three of its ten slides** (the street cross-section, the route map and the real-photo slide). The photo slide had nothing to replace it with. I did not search for a congestion-charge photo, so the deck has no picture beyond the template's icons.
-- **`deck_check` pushes for a picture on every slide.** That fits Civic's drawn slides but not the table and number slides that Civic itself uses. I kept those slides on purpose and noted it here rather than adding decoration.
-- **Parameter names differ across the PowerPoint tools.** `ppt_activate_presentation` takes `presentation_name`, not `path`; `ppt_open_presentation` needs `file_path`; `ppt_update_shape` takes `shape_index`, while most other tools take `shape_name_or_index`. Each mismatch cost a failed call. Calling `ppt_describe` on a tool before using it saved time, but it should be the first step.
-- **Duplicating a shape puts the copy at the end of the shape list with a generated name.** To add a fourth row to the two-column "table" I had to duplicate four shapes and reposition each one by hand. The concerns layout is text boxes and rules, not a real table, so a table tool would have been far quicker.
-- **Chart data labels wrapped** (a 10,000 label broke onto two lines). I changed the values to thousands. The labels also show "7,9" with a decimal comma on this machine's locale. I found no tool to set data-label number formats, and that is a visible problem in an English-language deck.
-- **`ppt_check_layout` is noisy on intentional spacing.** It flags the scale ticks on the timeline (the spacing is to scale, so it is correct) and columns that align with rules. Each needs a judgement call and a note, and the output does not let you mark a finding as intended.
-- **The timeline's hour labels are fixed to the drawn positions.** The template's windows are 7:00–9:30 and 16:00–18:30. Oslo's real windows are 06:30–09:00 and 15:00–17:00, so I kept the drawing and footnoted that the windows are illustrative. A tool or template option for re-scaling the time axis would have helped.
+- **`start_from` in `ppt_run_steps` is easy to misuse.** It silently skips every step before it, so I lost a move, a slide-6 width fix and two speaker-note writes before I noticed. The answer says "skipped", but that is easy to miss in a long batch. A failed run should resume with a clear list of what is still pending.
+- **Shape names go stale.** Names come from the original text and are not updated when the text changes. So `Text: −7`, `Text: Buses only` (now "Peak") and `Text: 2loading bays…` kept their old names. The layout checker kept reporting "Buses only" after the text had changed, and I had to confirm with a preview. A rename-on-retext option, or a way to reference shapes by id, would help a lot.
+- **`ppt_format_chart_axis` failed by name and worked by index.** The chart's name was long, and the error (`Exception occurred`) did not say why. A clearer error would help.
+- **Chart data labels follow the locale.** With values 10 and 7.9 the label showed "7,9", which can be read as seventy-nine. I switched to an index (before = 100), which is unambiguous. The tool gives no way to set a label number format from the chart call.
+- **`deck_render` refuses `.pptx`** and points to the PowerPoint MCP. The preview tool worked, but I had to run the render separately. `deck_check` says "render the rendered slides" without saying which tool. One pointer in the error would be enough, and `deck_check` could render pptx too.
+- **The template's pictures are for the bus lane.** The cross-section and the Boston photo have no congestion-charge equivalent. I deleted both, so the deck has no photo. `deck_check` wants a picture on text-led slides; I chose not to fabricate or pull one from the web, so the concern stands.
+- **Concerns table is not a table.** It is text boxes, so `ppt_find_replace_text` worked on it. Table cells are not searched by that tool, which would have been a problem for a real table.
 
-## What I wished they did
+## What I wish they did
 
-- A `deck_check` or `ppt_*` option to read the **open** deck, or a save step built into the check.
-- A **real table** in the Civic concerns/evidence layout, so rows can be added and removed without copying shapes.
-- **Data-label number formats** in `ppt_set_chart_data` / `ppt_format_chart`.
-- A **one-line reason** on `ppt_check_layout` findings I mean to keep, so the same warning stops coming back.
-- A **consistent parameter naming scheme** across the PowerPoint tools (`shape_index` vs `shape_name_or_index` vs `shape_name`).
-- A way to **build the deck from a markdown or YAML outline** that keeps the template's layouts, so a cut-down template does not need slide-by-slide surgery.
+- A `deck_render` (or `deck_check --render`) that works on `.pptx` directly, so the visual check is one call and not two.
+- Find/replace that keeps shape names in step with their text, or accepts a shape id.
+- A short "fill from source" path: give the tool the article and a slide's kind, and get a draft of the slide's words with the figures traced to lines in the source. I did this by hand and it was slow.
+- Clear reporting of a partial batch: which steps landed and which were skipped, in the first line of the answer.
 
-## Content caveats (not tool problems)
+## Content caveats (not tool problems, but you should know)
 
-- The article has no local data. The **ask**, the **resolution wording** and the three decisions are my draft, built from the article's lessons (London had no do-nothing baseline; Stockholm and Milan show the ring-fencing and discount options). They need checking against the council's own procedure and figures before circulation.
-- London's 10% is TfL's own estimate, and the article says London never had a do-nothing baseline. The slide says "TfL's estimate", and the notes say so too.
-- "−21%" on the Valletta slide is my arithmetic from 10,000 to 7,900 vehicles. It is flagged by `deck_check` as a figure not in the source; it is correct, but it is derived.
-- Stockholm's "5–15% dirtier" is the 2019 study's estimate for 2006–2010, not a measured change.
-- The Oslo, Milan and Stockholm charge figures are the rates the article gives for the years it gives; they will be out of date by the committee date.
+- All figures are from the Wikipedia article only, retrieved 14 December 2026. They describe Stockholm, London, Valletta, Milan, New York and others, not your city. Replace them with local figures before the paper goes to committee.
+- The study cost is not in the source. The ask slide therefore asks for a feasibility study rather than a budget. Add the cost.
+- The concerns slide answers the questions the article answers. The article raises privacy and camera concerns but gives no answer; the speaker notes say so.
+- The 21% figure is my calculation from 10,000 and 7,900 vehicles.
