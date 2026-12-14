@@ -1,7 +1,7 @@
 // End-to-end tests: start the real server over stdio, as Claude Code does, and over HTTP, as the web app does.
 // memb runs against a temporary data folder so a real memory store is never touched.
 import { execFileSync, spawn } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
@@ -563,7 +563,9 @@ test("text with a column to itself wraps inside it when an agent makes it longer
   assert.match(line, /wrap="square"/);
   assert.ok(wide(line) > 560, `the column's width, not the words': ${wide(line)}`);
   for (const words of ["Approve the Mill Street", "Require a six-month"]) assert.ok(Number(/<a:off x="(\d+)"/.exec(box(10, words))[1]) / 6350 > 180, `words after a number start after it, on one line or two: ${words}`);
-  assert.match(box(5, "a bus, at any hour"), /wrap="none"/, "a label marked nowrap stays on one line");
+  assert.match(box(5, "a bus, at any hour"), /wrap="square"/, "so do the labels on the rule slide");
+  const lab = unzip(readFileSync(join(root, "skills", "deckspec", "library", "inspirations", "lab-notes", "template.pptx")))["ppt/slides/slide4.xml"].toString("utf8");
+  assert.match(lab.match(/<p:sp>[\s\S]*?<\/p:sp>/g).find((sp) => sp.includes("First-time customers<")), /wrap="none"/, "a chart label marked nowrap stays on one line");
 });
 
 test("page numbers in the PowerPoint templates are live, so they follow when slides are deleted or moved", () => {
@@ -618,4 +620,23 @@ test("no two texts start on the same spot in any PowerPoint template", () => {
   }
   assert.ok(seen > 600, `${seen} texts looked at`);
   assert.deepEqual(clashes, []);
+});
+
+test("deck_check names pictures left over from a template, in PowerPoint and /slides, recoloured or not", async () => {
+  const lib = (id, ...p) => join(root, "skills", "deckspec", "library", "inspirations", id, ...p);
+  const check = async (deck) => { const r = await call("deck_check", { deck }); return { text: r.content[0].text, left: json(r).template_pictures }; };
+  const copy = join(tmp, "left.pptx"); copyFileSync(lib("civic", "template.pptx"), copy);
+  const p = await check(copy);
+  assert.match(p.text, /Still the template's own pictures[\s\S]*- slide 8: .*A parked car.* \(Civic\)/);
+  const project = join(tmp, "left-slides"); cpSync(lib("granary", "template", "project"), join(project, "project"), { recursive: true });
+  const divider = join(project, "project", "slides", "section-who.html");
+  writeFileSync(divider, readFileSync(divider, "utf8").replaceAll("#E8622A", "#1B6E8C").replaceAll("#2A1F1A", "#0B2A3A"));
+  assert.ok((await check(project)).left.some((l) => l.n === 2 && l.template === "Granary"), "a recoloured drawing is still the template's");
+  // redrawn, it is yours
+  writeFileSync(divider, readFileSync(divider, "utf8").replace(/<svg[\s\S]*?<\/svg>/, '<svg width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M0 700C300 640 600 760 960 700S1600 640 1920 700V1080H0Z" fill="#1B6E8C"/></svg>'));
+  assert.ok(!(await check(project)).left.some((l) => l.n === 2));
+  // a deck with nothing of a template's says nothing
+  const own = await check(join(root, "server", "test", "fixtures", "drawn-bars.pptx"));
+  assert.deepEqual(own.left, []);
+  assert.ok(!/template's own pictures/.test(own.text));
 });

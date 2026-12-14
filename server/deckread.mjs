@@ -129,11 +129,18 @@ function readPptx(file) {
       const data = z[`ppt/${t.replace(/^\.\.\//, "")}`];
       return { name: t.split("/").pop(), id: data ? createHash("sha1").update(data).digest("hex") : t };
     });
-    return { n: i + 1, title: titleShape ? paras(titleShape).join(" ") : texts[0] || "", titleIsPlaceholder: !!titleShape, text: [...texts, ...tables].join("\n"), notes, pictures, charts, media, ...pptxVisual(xml, +size[1], +size[2]) };
+    // what each picture is of, so a drawing left over from a template can be named
+    const alts = [...xml.matchAll(/<p:pic>([\s\S]*?)<\/p:pic>/g)].map(([, b]) => ({ embed: (/<a:blip [^>]*r:embed="([^"]+)"/.exec(b) || [])[1], alt: decode((/<p:cNvPr [^>]*descr="([^"]*)"/.exec(b) || [])[1] || "") }));
+    const art = alts.filter((a) => relT[a.embed]).map((a) => ({ alt: a.alt, id: sha(z[`ppt/${relT[a.embed].replace(/^\.\.\//, "")}`] || a.embed) }));
+    return { n: i + 1, art, title: titleShape ? paras(titleShape).join(" ") : texts[0] || "", titleIsPlaceholder: !!titleShape, text: [...texts, ...tables].join("\n"), notes, pictures, charts, media, ...pptxVisual(xml, +size[1], +size[2]) };
   });
 }
 
 const stripHtml = (h) => decode(h.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|h\d|li|tr|td|th)>/gi, "\n").replace(/<[^>]+>/g, " ")).replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
+const sha = (data) => createHash("sha1").update(data).digest("hex");
+/** A drawing by its shapes alone: the same drawing in another colour, size or place is still the same drawing. */
+const shapesOf = (svg) => [...svg.matchAll(/\s(?:d|points|cx|cy|r|rx|ry|x|y|x1|x2|y1|y2|width|height)="([^"]*)"/g)].slice(/^<svg[^>]*>/.exec(svg)[0].match(/\s(?:x|y|width|height)="/g)?.length || 0).map((m) => m[1].replace(/\s+/g, " ")).join("|");
+const svgArt = (body) => [...body.matchAll(/<svg\b[\s\S]*?<\/svg>/gi)].map(([svg]) => ({ alt: decode((/aria-label="([^"]*)"/.exec(svg) || [])[1] || ""), shapes: shapesOf(svg) })).filter((s) => s.shapes.length > 40).map((s) => ({ alt: s.alt, id: sha(s.shapes) }));
 function readSections(htmls) {
   return htmls.map((h, i) => {
     // the closing </aside> is optional in HTML: the notes then run to the end of the section
@@ -142,7 +149,7 @@ function readSections(htmls) {
     const t = (body.match(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/i) || [])[1];
     // a slide whose lead text is a question or a statement may have no heading: use its first line of text
     const lead = t ? "" : stripHtml(body).split("\n").find((l) => l.trim().length > 3) || "";
-    return { n: i + 1, title: t ? stripHtml(t) : lead, titleIsPlaceholder: !!t, text: stripHtml(body), notes: stripHtml(aside), pictures: (body.match(/<img\b/gi) || []).length, media: [...body.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].map((m) => ({ name: m[1].split("/").pop(), id: m[1] })), charts: (body.replace(/<div\b[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/div>/gi, "").match(/data-chart=|<svg\b/gi) || []).length };
+    return { n: i + 1, art: svgArt(body), title: t ? stripHtml(t) : lead, titleIsPlaceholder: !!t, text: stripHtml(body), notes: stripHtml(aside), pictures: (body.match(/<img\b/gi) || []).length, media: [...body.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].map((m) => ({ name: m[1].split("/").pop(), id: m[1] })), charts: (body.replace(/<div\b[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/div>/gi, "").match(/data-chart=|<svg\b/gi) || []).length };
   });
 }
 
@@ -164,6 +171,16 @@ function readDeckRaw(path) {
   }
   if (/\.html?$/i.test(path)) return readSections([...readText(path).matchAll(/<section\b[\s\S]*?<\/section>/gi)].map((m) => m[0]));
   throw new Error("Give a .pptx, a /slides project folder (or its deck.json) or an .html deck.");
+}
+
+/** Pictures a deck still carries from a template: [{ n, template, art: [what it shows] }]. templates: [{ name, slides }], read with readDeck. */
+export function leftoverArt(slides, templates) {
+  const from = new Map();
+  for (const t of templates) for (const s of t.slides) for (const a of s.art || []) if (!from.has(a.id)) from.set(a.id, { template: t.name, alt: a.alt });
+  return slides.flatMap((s) => {
+    const hits = (s.art || []).map((a) => from.get(a.id)).filter(Boolean);
+    return hits.length ? [{ n: s.n, template: hits[0].template, art: [...new Set(hits.map((h) => h.alt || "a drawing"))] }] : [];
+  });
 }
 
 const SCALE = { thousand: 1e3, k: 1e3, million: 1e6, m: 1e6, mn: 1e6, billion: 1e9, b: 1e9, bn: 1e9, trillion: 1e12, t: 1e12, tn: 1e12 };

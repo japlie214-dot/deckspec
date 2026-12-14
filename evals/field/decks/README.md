@@ -212,7 +212,7 @@ The decks fresh agents built in the field tests (Haiku 5.5 unless the verdict sa
 
 **Probes:** held out: background decoration from the subject, faint, clear of the evidence, varied across the deck
 
-**Verdict:** Pass (third run). Asked not to feel dry: faint waves behind the slides, and the cable itself drawn large. The 1871 cover photo is murky.
+**Verdict:** Pass (fourth run). Built from Granary, with every farm shape redrawn from the cable.
 
 [/slides project](L18-not-dry/deck) · [agent feedback](L18-not-dry/FEEDBACK.md)
 

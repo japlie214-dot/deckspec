@@ -5,7 +5,7 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync,
 import { tmpdir } from "node:os";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { imageSave, imageSearch } from "./images.mjs";
-import { allSmallLine, isAllSmall, isSmallVisual, smallVisualLine, readDeck, readSource, repeatedPictures, traceFigures } from "./deckread.mjs";
+import { allSmallLine, isAllSmall, isSmallVisual, smallVisualLine, leftoverArt, readDeck, readSource, repeatedPictures, traceFigures } from "./deckread.mjs";
 import { renderDeck } from "./render.mjs";
 import { inProject } from "./paths.mjs";
 import { brandError, brandPptx, brandSlides, templateRoles } from "./brand.mjs";
@@ -336,6 +336,8 @@ export async function callTool(name, args, ctx) {
       if (wordsOnly.length) lines.push("", `${most ? "Change this first. Most of this deck will be read, not seen: no" : "No"} picture, drawing or chart on slide ${wordsOnly.join(", ")}. For each, name its picture (a thing, an amount, a path, two sides of a choice, one case of a mechanism) and draw it across most of the slide, with the words cut to its labels: deckspec_guide evidence, "Find the picture". Boxes, rows and thin timelines holding sentences are still words. Leave a slide that is one big statement, a table, or a diagram you drew from shapes.`);
       const small = slides.filter(isSmallVisual);
       if (small.length) lines.push("", smallVisualLine(small));
+      const left = leftoverArt(slides, templateArt(ctx, at(args.deck)));
+      if (left.length) lines.push("", "Still the template's own pictures. Keep one only if it shows your subject; otherwise draw yours at the same size and place, or delete it:", ...left.map((l) => `- slide ${l.n}: ${l.art.join("; ")} (${l.template})`));
       lines.push("", noNotes.length ? `No speaker notes on slide ${noNotes.join(", ")}.` : "Every slide has speaker notes.");
       const over = args.max_words ? slides.filter((s) => s.words > args.max_words).map((s) => ({ n: s.n, words: s.words })) : null;
       if (over) lines.push("", over.length ? `Over ${args.max_words} words on screen (move the detail into the speaker notes): ${over.map((o) => `slide ${o.n} (${o.words})`).join(", ")}.` : `Every slide is within ${args.max_words} words on screen.`);
@@ -348,7 +350,7 @@ export async function callTool(name, args, ctx) {
         lines.push("This checks numbers, not claims. For each one, find its sentence in the source and match the period (a year, or in total), the place, the group, and which option it belongs to.");
       }
       lines.push("", "This reads words, not pixels: still look at every rendered slide (deckspec_guide review).");
-      return { content: [text(lines.join("\n"))], structuredContent: { slides: slides.map(({ text: _t, media: _m, ...s }) => s), no_notes: noNotes, words_only: wordsOnly, small_visuals: small.map((s) => ({ n: s.n, visual: s.visual })), over_budget: over, repeated_pictures: repeatedPictures(slides), figures_not_in_source: trace?.filter((r) => r.missing.length) || null } };
+      return { content: [text(lines.join("\n"))], structuredContent: { slides: slides.map(({ text: _t, media: _m, art: _a, ...s }) => s), template_pictures: left, no_notes: noNotes, words_only: wordsOnly, small_visuals: small.map((s) => ({ n: s.n, visual: s.visual })), over_budget: over, repeated_pictures: repeatedPictures(slides), figures_not_in_source: trace?.filter((r) => r.missing.length) || null } };
     } catch (e) { return err(e.message); }
   }
 
@@ -409,6 +411,13 @@ function slideBlocks(project, item) {
     });
     return `\n\nBuilding blocks (copy a file to make another slide of that kind; every class is styled in deck.css):\n${lines.join("\n")}\nEvery slide is one <section id> with its speaker notes in an <aside>. To start from a clean skeleton, keep the files whose kinds you need and replace all their text.`;
   } catch { return ""; }
+}
+
+/** The pictures in deckspec's own templates, of the same format as the deck being checked; read once. The team's own decks are left out: their art is theirs to reuse. */
+function templateArt(ctx, deck) {
+  const kind = /\.pptx$/i.test(deck) ? "pptx" : "slides";
+  ctx.templateArt ||= {};
+  return (ctx.templateArt[kind] ||= ctx.engine.items.filter((i) => i.source === "built-in" && i.templates[kind]).map((i) => ({ name: i.name, slides: readDeck(i.templates[kind]).map(({ art }) => ({ art })) })));
 }
 
 function copyTemplate(a, ctx) {

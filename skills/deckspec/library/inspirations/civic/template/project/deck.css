@@ -60,10 +60,10 @@ h1,h2{font-family:var(--font-display);font-weight:700;font-size:64px;line-height
 .day{position:absolute;left:128px;top:340px;width:1664px;height:330px}
 .day .open{position:absolute;left:0;top:0;width:1600px;height:240px;background:var(--kerb)}
 .day .shut{position:absolute;top:0;height:240px;background:var(--accent)}
-.day .in{position:absolute;top:92px;text-align:center;font-size:42px;font-weight:700;line-height:56px;white-space:nowrap}
+.day .in{position:absolute;top:94px;text-align:center;font-size:38px;font-weight:700;line-height:1.2}
 .day .hour{position:absolute;top:258px;width:160px;margin-left:-80px;text-align:center;font-size:36px;line-height:44px;color:var(--muted)}
 .who-b{position:absolute;top:740px;font-family:var(--font-display);font-weight:700;font-size:120px;line-height:1;white-space:nowrap}
-.who-t{position:absolute;top:868px;font-size:36px;line-height:1.3;white-space:nowrap}
+.who-t{position:absolute;top:868px;width:430px;font-size:36px;line-height:1.3}
 
 /* photo split */
 .split{padding:0;flex-direction:row}
