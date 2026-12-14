@@ -1,35 +1,38 @@
-# Feedback on the tools used for deck.pptx
+# Feedback on the tools used for this deck
 
-Frank notes from building the 8-slide prisoner's dilemma deck from article.md.
+Frank notes from building the 8-slide prisoner's dilemma deck (`deck.pptx`) from `article.md`.
 
 ## What I used
 
-- **deckspec plugin** (`inspiration_search`, `inspiration_get`, `template_copy`, `deckspec_guide`, `deck_check`). Used for the design base and the checks.
-- **deckspec PowerPoint server** (`ppt_describe`, `ppt_open_presentation`, `ppt_get_slide_preview`, `ppt_export_images`, `ppt_close_presentation`). Used to look at the finished .pptx.
-- **python-pptx 1.0.2** (run with `python -I`). Used to build the slides on the Warm Studio template's theme.
-- **Not used:** browser-use, memb, kanban, the deck-rendering `deck_render` (it does not take .pptx), `ppt_check_layout`. I skipped `ppt_check_layout` and judged overflow from the renders, which I should have run.
+- **deckspec** (`inspiration_search`, `inspiration_get`, `template_copy`, `deck_check`, `deck_render` loaded but not used on the pptx, `deckspec_guide`): found and studied the Warm Studio template, then copied it to `deck/`.
+- **deckspec PowerPoint MCP** (`ppt_describe` and the `ppt_*` tools): loaded through ToolSearch, then not used. Those tools drive a running PowerPoint instance, and I preferred a file-based build.
+- **python-pptx 1.0.2** (already installed): built `deck.pptx` from the Warm Studio template file, so its theme, fonts and master carry over. Build script: `build_deck.py`.
+- **LibreOffice headless + PyMuPDF**: rendered the deck to PDF and PNG for a visual check.
+- **deck_check**: run before and after the fixes.
 
 ## What helped
 
-- **`inspiration_search` picked a sensible base first time.** Warm Studio's palette and rounded-card style suited a calm offsite. The "Adapting it" notes ("keep rounded corners on cards only, end with decisions") were directly usable.
-- **`template_copy` gave a real theme** (palette and Calibri), so I did not have to pick fonts or colours.
-- **`deck_check` caught a word-count problem** on the first pass. It also confirmed every figure in the deck traces to article.md.
-- **The PowerPoint preview is the most useful check.** It showed two overflows that the text-only check could not see.
+- `inspiration_search` with a plain-words description picked a sensible look (Warm Studio: calm, collaborative, offsite). Its design lessons (stone ground, one green accent, rounded cards, "every session ends with owners and dates") gave me a consistent visual language without me inventing one.
+- `deckspec_guide workflow` set a clear order: storyline, then search, study, build, check. The "action title plus picture" rule made each slide carry one claim.
+- `deck_check` caught the one real problem: slide 7 had too many words on screen. The titles-alone readout also helped confirm the storyline reads as an argument.
 
-## What confused me or cost time
+## What confused or cost me time
 
-- **The PowerPoint lock cost two failed rebuilds.** Opening deck.pptx in PowerPoint (for the preview) locks it, so `prs.save()` failed with `PermissionError` after the build ran. The preview then showed the old layout, and I initially assumed the rebuild had worked. Nothing warned me; the failure only showed in the Python traceback. The fix was to close the copy, rebuild, then reopen.
-- **`ppt_open_presentation` can open the same file twice.** I ended up with two `deck.pptx` entries, and `ppt_close_presentation` refuses name-only calls when duplicates exist. I had to close by index.
-- **`ppt_activate_presentation` only sees files already open in PowerPoint.** It does not find a file on disk, so the first step failed until I opened the file explicitly.
-- **`deck_render` says it does not take .pptx**, which is the format this request needed. I had to find the ppt-mcp tools myself.
-- **`deck_check` flags "words only" on every slide.** It counts text boxes, not drawn shapes, so the grid, bars, circles and cards were invisible to it. I read the warning as wrong for this deck and relied on the renders.
-- **Warm Studio's type scale is too small for a ballroom.** Its guide says 28 pt titles and 15 pt body. I used 40 pt titles and 20 to 28 pt body and noted the change in the build script. The template's own sample slides were not reused; I built on its Title Only layout.
-- **Tool-level friction:** the Write tool refused a new-looking path with "File has not been read yet". The file existed from an earlier session and I did not overwrite it; I used a new name instead. A PowerShell hook blocked a heredoc with a "QA secret folder" message that did not explain which path triggered it. `Remove-Item` on my own render folder was blocked as a protected path.
+- **The template's slides are not reusable as-is.** The "fix-matrix" slide in `warm-studio-template.pptx` is a flat picture, not editable shapes. So the template's layouts could only be reused as a theme, not as slides. The guidance says "keep its layouts, drawings and charts", but the matrix is not one. I drew my own shapes in the same palette and fonts instead. It would help to say which template slides are native and which are images.
+- **Template type sizes are for a workshop table, not a ballroom.** The guide lists body text at 15 pt. For projection to 30 people in a hotel ballroom I used 19–28 pt for body and labels. The guide should offer a "projected large" scale.
+- **`deck_check` is heuristic and pushes toward pictures.** It flagged every slide for having "no picture, drawing or chart", including slides where I had drawn a matrix, bars, steps, a grid and a timeline from shapes. It only counts images, so a shape-drawn diagram looks like missing content to it. Its word budget also counts footers and labels, so slide 7 (92 words including footer and source) was flagged even though it reads fine at distance. I left it, since the content is the point, but a note saying shape-drawn diagrams count would have saved time.
+- **`deck_render` does not take `.pptx`.** The tool description says it is for `/slides` or HTML, and for a `.pptx` it points to the PowerPoint MCP, which needs a live PowerPoint session. I fell back to LibreOffice plus PyMuPDF. Font substitution (Carlito for Calibri) is close but not identical, and LibreOffice draws soft shadows on the shapes.
+- **Mid-task "Tool loaded." message.** It arrived with no request attached. I treated it as a no-op and continued, but it was ambiguous.
 
-## What I wished the tools did
+## What I wished it did
 
-- **A `.pptx` mode for `deck_render`**, so a headless render works without PowerPoint. That would avoid the lock problem entirely.
-- **`ppt_activate_presentation` that accepts a file path**, and a `ppt_close` that takes a full path.
-- **`deck_check` that understands drawn shapes**, or at least reports text-free slides as "diagram" rather than "words only".
-- **A ballroom preset in deckspec**: a minimum projected type size and a maximum words-per-slide, so templates like Warm Studio are not offered at 15 pt body for a 30-person room.
-- **Clearer error messages** from the python-pptx save path when PowerPoint holds the file.
+- A `deck_render` that accepts `.pptx` directly, through LibreOffice when PowerPoint is not running. That would close the render-check loop without a manual PDF step.
+- A `deck_check` that counts shape-drawn diagrams as pictures, and that gives a word budget excluding footers and source lines.
+- Template metadata that marks which slides are native and editable, and a projection-size type scale alongside the desk-size one.
+- A way to check the article's figures in one step. I checked every number against `article.md` by hand (the payoffs 0/1/2/3, the 2-year total, the 1–5% forgiveness chance, the 1988 and 2013 classroom cases). `deck_check` with `source:` should do this, but I did not run that pass against the markdown, and it would have been useful to have confirmed it did.
+
+## Caveats on the deck itself
+
+- No photographs or icons were added. The deck is built from shapes and text, so it has no images to credit or license.
+- Speaker notes are on every slide.
+- The sales-team framing (slide 8's commitments, slide 4's question about other teams) is my suggestion, not something from the article. Adjust it to what your team actually needs.

@@ -24,7 +24,7 @@ The house style of an integrated food company that speaks with the calm confiden
 ## Adapting it
 - Keep: the logo used three times at most, one orange per slide, years as a run, the operation shown in order.
 - Change freely: the scene (any honest picture of the company's world), the counts, the accent (the client's brand colour).
-- The sun lives in `deck.css` under "the sun behind the slides" (`.sky`, `--haze`) and as plain circles in the PowerPoint. With another brand, swap the circle for one shape cut from that brand's mark.
+- The sun lives in `deck.css` under "the sun behind the slides" (`.sky`, `--haze`) and as plain circles in the PowerPoint. It belongs to a farm at first light, so a deck about anything else redraws it: one shape cut from the new brand's mark or subject (a cable's round cross-section, a wave, a wheel), at the same sizes, places and strength. Redraw the furrows on the divider and the timeline too.
 - Watch: a logo on every slide turns brand into wallpaper. The sun is not the logo: it is one part of it, at a size and strength nobody reads as a stamp. Never put the accent in the titles.
 
 **The palette:** sun orange `#E8622A`, soil-brown ink `#2A1F1A`, warm paper `#F7F2EA`, grain `#D9CFC2` for everything that steps back, field olive `#7C7A45`, slate `#2F4A6B` for technical diagrams. Barlow Semi Condensed (Bahnschrift) for titles and figures, Open Sans (Segoe UI) for text.

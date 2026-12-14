@@ -50,6 +50,33 @@ export const allSmallLine = (slides) => `Nothing large on slide ${slides.map((s)
 export const smallVisualLine = (slides) => `Small visual on ${slides.map((s) => `slide ${s.n} (${s.visual}% of the slide)`).join(", ")}. A picture that matters is drawn large: give it the slide (edge to edge, cropped, or most of the area under the title), thicken its lines, cut the words around it to labels. If it is only a logo or a deliberately quiet slide, leave it; if it adds nothing, drop it.`;
 
 const isBackground = (pic) => /<p:cNvPr [^>]*name="Background"/.test(pic); // art the template builder marked as behind the slide
+/** Bars or columns drawn from plain rectangles: same thickness, same baseline, different lengths, and no sentences on them.
+ *  Returns the box the whole chart takes, or null. */
+function drawnBars(xml, W, H) {
+  const shapes = [...xml.matchAll(/<p:sp>([\s\S]*?)<\/p:sp>/g)].map(([, body]) => {
+    const m = body.match(/<a:off x="(-?\d+)" y="(-?\d+)"\/>\s*<a:ext cx="(\d+)" cy="(\d+)"/);
+    const words = paras(body).join(" ").split(/\s+/).filter(Boolean).length;
+    return m && { x: m[1] / W, y: m[2] / H, w: m[3] / W, h: m[4] / H, words, filled: /prst="(rect|roundRect|round2SameRect)"/.test(body) && /<p:spPr[^>]*>(?:(?!<\/p:spPr>|<a:ln[ >])[\s\S])*<a:solidFill/.test(body) };
+  }).filter(Boolean);
+  const holds = (b, t) => t !== b && t.words > 6 && t.x + t.w / 2 > b.x && t.x + t.w / 2 < b.x + b.w && t.y + t.h / 2 > b.y && t.y + t.h / 2 < b.y + b.h;
+  const bars = shapes.filter((b) => b.filled && b.words <= 6 && !shapes.some((t) => holds(b, t)));
+  const near = (a, b, by) => Math.abs(a - b) < by;
+  const chart = bars.filter((a) => bars.some((b) => a !== b && (
+    (near(a.y + a.h, b.y + b.h, 0.005) && near(a.w, b.w, 0.005) && a.w > 0.02 && Math.max(a.h, b.h) > 0.15 && !near(a.h, b.h, 0.02) && !near(a.x, b.x, a.w * 0.9)) ||
+    (near(a.x, b.x, 0.005) && near(a.h, b.h, 0.005) && a.h > 0.02 && Math.max(a.w, b.w) > 0.2 && !near(a.w, b.w, 0.02) && !near(a.y, b.y, a.h * 0.9)))));
+  if (!chart.length) return null;
+  const span = (list) => {
+    const x = Math.min(...list.map((b) => b.x)), y = Math.min(...list.map((b) => b.y));
+    return { x, y, w: Math.max(...list.map((b) => b.x + b.w)) - x, h: Math.max(...list.map((b) => b.y + b.h)) - y };
+  };
+  // its labels belong to it, as they do in a native chart's frame: short texts level with a bar, or just above or below a column
+  const rows = near(chart[0].x, chart[1].x, 0.005);
+  const labels = shapes.filter((t) => t.words && t.words <= 6 && !t.filled && chart.some((b) => (rows
+    ? t.y + t.h / 2 > b.y && t.y + t.h / 2 < b.y + b.h
+    : t.x + t.w / 2 > b.x && t.x + t.w / 2 < b.x + b.w && t.y + t.h > b.y - 0.03 && t.y < b.y + b.h + 0.03)));
+  return span([...chart, ...labels]);
+}
+
 // Pictures, charts, drawn shapes and filled blocks of a slide, and its largest type as a share of slide height.
 function pptxVisual(xml, W, H) {
   const boxes = [];
@@ -69,6 +96,8 @@ function pptxVisual(xml, W, H) {
     boxes.push(b);
   }
   if (/<p:bg>[\s\S]*?<a:blip [\s\S]*?<\/p:bg>/.test(xml)) boxes.push({ x: 0, y: 0, w: 1, h: 1 });
+  const bars = drawnBars(xml, W, H);
+  if (bars) boxes.push(bars); // a chart is as large as its plot, however thin its bars
   const sizes = [...xml.matchAll(/<a:rPr[^>]*\bsz="(\d+)"/g)].map((m) => +m[1]);
   drawings += (xml.match(/<p:grpSp>/g) || []).length;
   return { drawings, visual: coverage(boxes), largest_text: sizes.length ? Math.round((1000 * Math.max(...sizes) * 127) / H) / 10 : 0 };
@@ -93,7 +122,7 @@ function readPptx(file) {
     const notes = notesXml ? [...notesXml.matchAll(/<p:sp>([\s\S]*?)<\/p:sp>/g)].map((m) => m[1]).filter((s) => /type="body"/.test(s)).flatMap(paras).join("\n") : "";
     const tables = [...xml.matchAll(/<a:tbl>([\s\S]*?)<\/a:tbl>/g)].flatMap((m) => paras(m[1]));
     const pictures = (xml.match(/<p:pic>[\s\S]*?<\/p:pic>/g) || []).filter((x) => !isBackground(x)).length + (/<p:bg>[\s\S]*?<a:blip [\s\S]*?<\/p:bg>/.test(xml) ? 1 : 0); // a photo set as the background counts
-    const charts = (xml.match(/c:chart /g) || []).length;
+    const charts = (xml.match(/c:chart /g) || []).length || (drawnBars(xml, +size[1], +size[2]) ? 1 : 0);
     // each picture by the content of its image, so the same photo embedded twice under two names still matches
     const relT = Object.fromEntries([...srels.matchAll(/Id="([^"]+)"[^>]*Target="([^"]+)"/g)].map((m) => [m[1], m[2]]));
     const media = [...xml.matchAll(/<a:blip [^>]*r:embed="([^"]+)"/g)].map((m) => relT[m[1]]).filter(Boolean).map((t) => {

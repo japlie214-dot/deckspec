@@ -406,6 +406,7 @@ test("every native bar chart in the library leaves room past its longest bar for
       if (!/<c:barChart>/.test(x) || !/dLblPos val="outEnd"/.test(x)) continue;
       const values = [...x.matchAll(/<c:val>[\s\S]*?<\/c:val>/g)].flatMap((m) => [...m[0].matchAll(/<c:v>([^<]+)<\/c:v>/g)].map((v) => Number(v[1])));
       const top = Number(/<c:max val="([^"]+)"/.exec(x)?.[1]);
+      assert.ok(!/<c:dLbl>[\s\S]*?<c:tx>/.test(x) && /<c:numFmt formatCode=/.test(x), `${id} ${k}: labels show the value, so they follow the data`);
       assert.ok(top > Math.max(...values) * 1.04, `${id} ${k}: axis ends at ${top}, longest bar ${Math.max(...values)}`);
       seen++;
     }
@@ -534,4 +535,21 @@ test("a team's own names are safe: symbols in a name, capitals in an id", () => 
   assert.equal(e.get("mydeck").id, "MyDeck");
   assert.equal(e.get("nothing"), undefined);
   assert.equal(e.get("Civic", "built-in").id, "civic", "falls back to another library, as before");
+});
+
+test("a slide added to a PowerPoint template starts with a title like its neighbours", () => {
+  const lib = join(root, "skills", "deckspec", "library", "inspirations");
+  for (const id of readdirSync(lib)) {
+    const z = unzip(readFileSync(join(lib, id, "template.pptx")));
+    const style = z["ppt/slideMasters/slideMaster1.xml"].toString("utf8").match(/<p:titleStyle>[\s\S]*?<\/a:lvl1pPr>/)[0];
+    const size = style.match(/<a:defRPr[^>]* sz="(\d+)"/)[1], algn = style.match(/algn="(\w+)"/)[1];
+    const own = Object.keys(z).filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n)).flatMap((n) => z[n].toString("utf8").match(/<p:sp>[\s\S]*?<\/p:sp>/g) || []).filter((sp) => sp.includes('type="title"'));
+    assert.ok(own.some((t) => t.includes(`sz="${size}"`) && (algn === "l" ? !/algn="(ctr|r)"/.test(t) : t.includes(`algn="${algn}"`))), `${id}: master title ${size} ${algn} is one the deck uses`);
+  }
+});
+
+test("bars drawn from plain rectangles count as a chart; panels of sentences do not", () => {
+  const [bars, panels] = readDeck(join(root, "server", "test", "fixtures", "drawn-bars.pptx"));
+  assert.equal(bars.charts, 1);
+  assert.equal(panels.charts, 0);
 });

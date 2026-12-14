@@ -140,7 +140,7 @@ The decks fresh agents built in the field tests (Haiku 5.5 unless the verdict sa
 
 **Probes:** held out: an idea with no physical shape; is the visual still large and meaningful, or decorative?
 
-**Verdict:** Passes on content, partly on pictures (third run). A payoff grid, two bars, rounds as tokens; modest in size for a ballroom.
+**Verdict:** Pass (fourth run). A payoff grid, years as bars, rounds as steps, chances as a hundred squares.
 
 [deck.pptx](L12-abstract-idea/deck.pptx) · [agent feedback](L12-abstract-idea/FEEDBACK.md)
 
@@ -193,4 +193,40 @@ The decks fresh agents built in the field tests (Haiku 5.5 unless the verdict sa
 [/slides project](L16-the-switch/deck) · [agent feedback](L16-the-switch/FEEDBACK.md)
 
 <img src="L16-the-switch/slides/01.jpg" width="270" alt="L16 slide 1"> <img src="L16-the-switch/slides/02.jpg" width="270" alt="L16 slide 2"> <img src="L16-the-switch/slides/03.jpg" width="270" alt="L16 slide 3"> <img src="L16-the-switch/slides/04.jpg" width="270" alt="L16 slide 4"> <img src="L16-the-switch/slides/05.jpg" width="270" alt="L16 slide 5"> <img src="L16-the-switch/slides/06.jpg" width="270" alt="L16 slide 6"> <img src="L16-the-switch/slides/07.jpg" width="270" alt="L16 slide 7">
+
+## L17: Congestion pricing (/pptx)
+
+**Brief:** Use Civic. 8 slides for our city council's transport committee on whether to bring in a congestion charge: what it is, what happened where it was tried, who gains and who loses, and the decision we need from them. From article.md, PowerPoint. Save as deck.pptx.
+
+**Probes:** held out: the user names the Inspiration; does the agent open it directly and keep its way of drawing the decision?
+
+**Verdict:** Second run. The charge is drawn as a day with vehicles and prices; the hours are the template's, labelled illustrative, which a council deck should not keep.
+
+[deck.pptx](L17-use-civic/deck.pptx) · [agent feedback](L17-use-civic/FEEDBACK.md)
+
+<img src="L17-use-civic/slides/01.jpg" width="270" alt="L17 slide 1"> <img src="L17-use-civic/slides/02.jpg" width="270" alt="L17 slide 2"> <img src="L17-use-civic/slides/03.jpg" width="270" alt="L17 slide 3"> <img src="L17-use-civic/slides/04.jpg" width="270" alt="L17 slide 4"> <img src="L17-use-civic/slides/05.jpg" width="270" alt="L17 slide 5"> <img src="L17-use-civic/slides/06.jpg" width="270" alt="L17 slide 6"> <img src="L17-use-civic/slides/07.jpg" width="270" alt="L17 slide 7"> <img src="L17-use-civic/slides/08.jpg" width="270" alt="L17 slide 8">
+
+## L18: Submarine communications cable (/slides)
+
+**Brief:** An 8-slide introduction to undersea internet cables for new investors in our cable-laying company, from article.md. Our last decks felt dry, all white and empty. Give this one some life in the background, but nothing that distracts from the content. Build it as a /slides project in this folder; don't publish.
+
+**Probes:** held out: background decoration from the subject, faint, clear of the evidence, varied across the deck
+
+**Verdict:** Pass (third run). Asked not to feel dry: faint waves behind the slides, and the cable itself drawn large. The 1871 cover photo is murky.
+
+[/slides project](L18-not-dry/deck) · [agent feedback](L18-not-dry/FEEDBACK.md)
+
+<img src="L18-not-dry/slides/01.jpg" width="270" alt="L18 slide 1"> <img src="L18-not-dry/slides/02.jpg" width="270" alt="L18 slide 2"> <img src="L18-not-dry/slides/03.jpg" width="270" alt="L18 slide 3"> <img src="L18-not-dry/slides/04.jpg" width="270" alt="L18 slide 4"> <img src="L18-not-dry/slides/05.jpg" width="270" alt="L18 slide 5"> <img src="L18-not-dry/slides/06.jpg" width="270" alt="L18 slide 6"> <img src="L18-not-dry/slides/07.jpg" width="270" alt="L18 slide 7"> <img src="L18-not-dry/slides/08.jpg" width="270" alt="L18 slide 8">
+
+## L19: Phase-out of lightweight plastic bags (/pptx)
+
+**Brief:** Use Civic. 7 slides for a town council deciding whether to ban or charge for plastic bags: what the rule would be, what happened where it was tried, who gains and who gives something up, and the decision. From article.md, PowerPoint. Save as deck.pptx.
+
+**Probes:** held out: a decision about a rule with nothing built; does the agent draw the rule and the evidence, or write them?
+
+**Verdict:** Pass. The rule drawn as bag thickness to scale; the places on the line are out of date order.
+
+[deck.pptx](L19-a-rule/deck.pptx) · [agent feedback](L19-a-rule/FEEDBACK.md)
+
+<img src="L19-a-rule/slides/01.jpg" width="270" alt="L19 slide 1"> <img src="L19-a-rule/slides/02.jpg" width="270" alt="L19 slide 2"> <img src="L19-a-rule/slides/03.jpg" width="270" alt="L19 slide 3"> <img src="L19-a-rule/slides/04.jpg" width="270" alt="L19 slide 4"> <img src="L19-a-rule/slides/05.jpg" width="270" alt="L19 slide 5"> <img src="L19-a-rule/slides/06.jpg" width="270" alt="L19 slide 6"> <img src="L19-a-rule/slides/07.jpg" width="270" alt="L19 slide 7">
 

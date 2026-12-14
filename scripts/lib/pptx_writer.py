@@ -13,6 +13,9 @@ Slides are 13.333 x 7.5 in (16:9). A 1920 px HTML slide maps 1 px to 6350 EMU an
 """
 import json
 import sys
+from collections import Counter
+from copy import deepcopy
+from pptx.enum.shapes import PP_PLACEHOLDER
 from pathlib import Path
 
 from lxml import etree
@@ -285,6 +288,26 @@ def fmt(v, spec):
     return spec.get("prefix", "") + s.replace("-", "−") + ("%" if "%" in nf else "") + spec.get("suffix", "")
 
 
+def value_label(point, spec, size, color, bold, position):
+    """A label that shows the bar's own value, so it follows when someone changes the chart's data."""
+    nf = spec.get("numberFormat", "")
+    quote = lambda t: f'"{t}"' if t else ""
+    before, after = quote(spec.get("prefix", "")), quote(("%" if "%" in nf else "") + spec.get("suffix", ""))
+    if "," in nf and "0.0" not in nf:  # the comma is written out: #,##0 turns into 41.280 on a PC set to another region, beside text that says 41,280
+        code = f'[>=1000000]{before}0","000","000{after};[>=1000]{before}0","000{after};{before}0{after}'
+    else:
+        code = before + ("#,##0.0" if "," in nf else "0.0" if "0.0" in nf else "General") + after
+    dl = point.data_label
+    dl.font.size, dl.font.bold = Pt(size), bold
+    dl.font.color.rgb = rgb(color)
+    dl.position = position
+    el = dl._dLbl
+    num = etree.Element(qn("c:numFmt"))
+    num.set("formatCode", code)
+    num.set("sourceLinked", "0")
+    el.find(qn("c:idx")).addnext(num)
+
+
 def quiet_axes(chart, pal, spec, show_values=True):
     cat, val = chart.category_axis, chart.value_axis
     cat.has_major_gridlines = False
@@ -432,7 +455,7 @@ def add_chart(slide, it, pal, body_font):
                 pt.format.fill.fore_color.rgb = rgb(accent if i in hi else col)
                 pt.format.line.fill.background()
                 if spec.get("valueLabels", True):
-                    label(pt, fmt(v, spec), spec.get("labelSize", 28) / 2, accent if i in hi else ink, i in hi, XL_LABEL_POSITION.OUTSIDE_END)
+                    value_label(pt, spec, spec.get("labelSize", 28) / 2, accent if i in hi else ink, i in hi, XL_LABEL_POSITION.OUTSIDE_END)
     gf.name = "Chart: " + (it.get("alt", "")[:60] or kind)
     if it.get("alt"):
         gf._element.nvGraphicFramePr.cNvPr.set("descr", it["alt"])
@@ -626,6 +649,43 @@ def apply_theme(prs, theme):
     part._blob = etree.tostring(root, xml_declaration=True, encoding="UTF-8", standalone=True)
 
 
+def title_layout(prs, layout):
+    """Gives the master and the Title Only layout the place and type of the deck's own usual title, so a slide added
+    to the copy starts with a title like its neighbours (the stock master centres it at 44 pt)."""
+    titles = []
+    for slide in prs.slides:
+        ph = slide.shapes.title
+        run = ph._element.find(f".//{qn('a:r')}") if ph is not None else None
+        rpr = run.find(qn("a:rPr")) if run is not None else None
+        if rpr is not None and rpr.get("sz"):
+            ppr = ph._element.find(f".//{qn('a:pPr')}")
+            titles.append((ph, rpr, (ppr.get("algn") if ppr is not None else None) or "l"))
+    if not titles:
+        return
+    key = lambda t: (t[1].get("sz"), t[2], round(t[0].left / 127000))
+    common = Counter(map(key, titles)).most_common(1)[0][0]
+    same = [t for t in titles if key(t) == common]
+    ph, rpr, algn = same[0]
+    lvl = prs.slide_master._element.find(f".//{qn('p:titleStyle')}/{qn('a:lvl1pPr')}")
+    lvl.set("algn", algn)
+    d = lvl.find(qn("a:defRPr"))
+    d.set("sz", rpr.get("sz"))
+    d.set("b", rpr.get("b") or "0")
+    for tag in ("a:solidFill", "a:latin"):
+        new, old = rpr.find(qn(tag)), d.find(qn(tag))
+        if new is not None and old is not None:
+            d.replace(old, deepcopy(new))
+    mine = ph._element.find(f".//{qn('a:bodyPr')}")
+    for holder in (prs.slide_master, layout):
+        t = next(p for p in holder.placeholders if p.placeholder_format.type == PP_PLACEHOLDER.TITLE)
+        t.left, t.top = ph.left, min(x[0].top for x in same)
+        t.width, t.height = max(x[0].width for x in same), max(x[0].height for x in same)
+        body = t._element.find(f".//{qn('a:bodyPr')}")
+        for k in ("lIns", "tIns", "rIns", "bIns", "anchor"):
+            if mine.get(k) is not None:
+                body.set(k, mine.get(k))
+
+
 def write(layout_path, out, renders=None, slides_out=None):
     data = json.loads(Path(layout_path).read_text(encoding="utf-8"))
     prs = Presentation()
@@ -661,6 +721,7 @@ def write(layout_path, out, renders=None, slides_out=None):
         add_motion(slide, moves, text_ids)
         if s.get("notes"):
             slide.notes_slide.notes_text_frame.text = s["notes"]
+    title_layout(prs, title_only)
     if data.get("title"):
         prs.core_properties.title = data["title"]
     prs.core_properties.author = "deckspec"

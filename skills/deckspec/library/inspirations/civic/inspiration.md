@@ -11,6 +11,7 @@ The public decision briefing that shows the thing being decided. Councillors, bo
 
 ## Design lessons
 - **Draw the change to scale, today above proposed.** A street is a cross-section: each lane a box as wide as it is in metres, labelled with its use and width; the proposed row sits under today's with the same total width, and builds on click so the room sees what moves. A building is a floor plan or an elevation; a service is a before-and-after flow. Words like "reallocate the kerbside" become one glance.
+- **A rule is drawn by its edge.** A charge, a ban or a permit builds nothing, but it has a line that people cross: a time of day, a ring round a centre, an age, a weight. Draw that line to scale with the side where the rule bites in the accent, then draw two people who meet it and set what each one pays as the largest words. Here it is the day as a band and a bus beside a car; for a zone it is a ring with one car outside and one inside. Every hour, line and price on it comes from the proposal or the source: when no rule is written yet, draw one real scheme, name it in the title, and move the blocks to its own hours.
 - **Draw with shapes, not a picture.** Lanes, routes and plans built from boxes and lines stay editable in PowerPoint and re-colour with the brand. The PPTX template's cross-section and map are native shapes for exactly this reason.
 - **Where is a map.** Even a schematic: the street as a line, stops or sites as dots, the change in the accent, and "not to scale" said on the slide when it is not.
 - **One before-and-after chart for the evidence.** Two bars from zero, the result in the accent, the side effect stated beside it in plain words. A committee trusts a number that comes with its cost.
@@ -23,7 +24,7 @@ The public decision briefing that shows the thing being decided. Councillors, bo
 
 ## Adapting it
 - Keep: the to-scale drawing of the change, a map, one before-and-after chart, gains and gives up together, concerns with answers, the numbered resolution.
-- Change freely: the brand (template_copy with brand), the drawing (a floor plan, an elevation, a site plan, a service flow), the number of concerns.
+- Change freely: the brand (template_copy with brand), the drawing (a floor plan, an elevation, a site plan, a service flow, or for a policy the rule slide), the number of concerns.
 - Builds: the proposed row and its notes appear on click in PowerPoint; in /slides, mark them `data-build="1"`, `"2"` (labels on a drawing go in `<div class="layer" data-build="n">`).
 - Watch: drawings must be true to scale when they say so; sum the widths. Never show only the gains. Label every photo from somewhere else as such.
 

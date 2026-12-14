@@ -394,7 +394,7 @@ export async function callTool(name, args, ctx) {
 function pptxBlocks(item) {
   if (!item.slides?.length) return "";
   const lines = item.slides.map((x, i) => `${i + 1}. ${x.id}${x.kind && x.kind !== "other" ? ` (${x.kind})` : ""}${x.title ? `: "${x.title}"` : ""}`);
-  return `\n\nSlides in the copy (keep the ones your storyline needs, in your order; duplicate one to get another of its kind):\n${lines.join("\n")}\nEdit the copy in place: with python-pptx open it, change each shape's text (and a drawn shape's width or a chart's data), delete or reorder slides; or with ppt-mcp in PowerPoint. Drawings are native shapes and text, so they stay editable.${item.tags?.includes("animation") ? " Motion belongs to the shape, not to what it shows: an animated shape keeps its motion when you change its text, picture, colour, size or place, so turn the template's moving shapes into yours. New shapes have none; add it with ppt-mcp's ppt_add_animation." : ""}`;
+  return `\n\nSlides in the copy (keep the ones your storyline needs, in your order; duplicate one to get another of its kind):\n${lines.join("\n")}\nEdit the copy in place: with python-pptx open it, change each shape's text (and a drawn shape's width or a chart's data), delete or reorder slides; or with ppt-mcp in PowerPoint. Drawings are native shapes and text, so they stay editable. Two things to set yourself: a bar chart's value axis has a fixed maximum, so after changing its data set it about a fifth above your largest value; and a one-line text box does not wrap, so for longer words widen it or turn wrapping on.${item.tags?.includes("animation") ? " Motion belongs to the shape, not to what it shows: an animated shape keeps its motion when you change its text, picture, colour, size or place, so turn the template's moving shapes into yours. New shapes have none; add it with ppt-mcp's ppt_add_animation." : ""}`;
 }
 
 function slideBlocks(project, item) {
@@ -436,7 +436,7 @@ function copyTemplate(a, ctx) {
     copyFileSync(src, target);
     written.push(target);
   }
-  const keep = "\nKeep and replace: the template's topic, words, numbers and photos are an example, so replace all of them with the user's. Its layouts, drawings, diagrams, charts and builds are what to keep: change their labels, sizes and data rather than rebuilding them. Rebuilding from scratch loses them. A drawing of the template's own subject (its heart, its leaf, its invoice) becomes a drawing of yours, at the same size and place.";
+  const keep = "\nKeep and replace: the template's topic, words, numbers and photos are an example, so replace all of them with the user's. Its layouts, drawings, diagrams, charts and builds are what to keep: change their labels, sizes and data rather than rebuilding them. Rebuilding from scratch loses them. A drawing of the template's own subject (its heart, its leaf, its ploughed field) becomes a drawing of yours, at the same size and place. That includes the shapes behind the slides and on the dividers: keep their size, place and faintness, and draw them from your subject.";
   const how = a.format === "pptx"
     ? "Adapt it with the /pptx skill's template steps: thumbnail and read it, duplicate or delete slides first, then replace the text, chart data and notes. Keep the theme. Save the finished deck under a new name."
     : a.format === "slides"

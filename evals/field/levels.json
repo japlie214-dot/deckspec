@@ -119,6 +119,27 @@
    "builder": "slides",
    "brief": "I open our change-management workshop with the story of the day Sweden switched from driving on the left to the right, and what it teaches about big changes. 7 slides, I present them live, and I want people to see the switch happen on screen, not read about it. Use article.md. Build it as a /slides project in this folder; don't publish.",
    "probes": "held out: motion with a start and an end; the change itself shown, each slide resting on its point"
+  },
+  {
+   "id": "L17-use-civic",
+   "article": "Congestion pricing",
+   "builder": "pptx",
+   "brief": "Use Civic. 8 slides for our city council's transport committee on whether to bring in a congestion charge: what it is, what happened where it was tried, who gains and who loses, and the decision we need from them. From article.md, PowerPoint. Save as deck.pptx.",
+   "probes": "held out: the user names the Inspiration; does the agent open it directly and keep its way of drawing the decision?"
+  },
+  {
+   "id": "L18-not-dry",
+   "article": "Submarine communications cable",
+   "builder": "slides",
+   "brief": "An 8-slide introduction to undersea internet cables for new investors in our cable-laying company, from article.md. Our last decks felt dry, all white and empty. Give this one some life in the background, but nothing that distracts from the content. Build it as a /slides project in this folder; don't publish.",
+   "probes": "held out: background decoration from the subject, faint, clear of the evidence, varied across the deck"
+  },
+  {
+   "id": "L19-a-rule",
+   "article": "Phase-out of lightweight plastic bags",
+   "builder": "pptx",
+   "brief": "Use Civic. 7 slides for a town council deciding whether to ban or charge for plastic bags: what the rule would be, what happened where it was tried, who gains and who gives something up, and the decision. From article.md, PowerPoint. Save as deck.pptx.",
+   "probes": "held out: a decision about a rule with nothing built; does the agent draw the rule and the evidence, or write them?"
   }
  ]
 }
