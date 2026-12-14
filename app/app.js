@@ -177,15 +177,20 @@ async function libraryView() {
   </form>`;
 }
 
+const PPT_NOTE = "Claude Code runs its own copy: /mcp there shows whether your session is connected.";
 async function statusView() {
   const { data } = await mcp("deckspec_guide", { topic: "status" });
   const row = (k, v) => `<tr><th scope="row">${esc(k)}</th><td>${v}</td></tr>`;
-  const m = data.memb;
+  const m = data.memb, p = data.ppt_mcp;
+  // the server asks ppt-mcp in the background: look again until it has answered
+  if (p.status === "checking") setTimeout(() => { if (location.hash === "#/status") route(); }, 1500);
+  const pill = (s, ok) => `<span class="pill${ok ? " ok" : ""}">${esc(s)}</span>`;
   return `<h1>Status</h1><p class="lede">What the deckspec server is running, as Claude sees it through <code>deckspec_guide</code> with topic <code>status</code>.</p>
   <table class="scores" style="margin-top:1.5rem;max-width:60rem"><tbody>
     ${row("deckspec", esc(data.deckspec))}${row("Engine", esc(data.engine))}${row("Inspirations", esc(data.inspirations))}
     ${row("Built-in library", `<code>${esc(data.libraries["built-in"])}</code>`)}${row("Project library", `<code>${esc(data.libraries.project)}</code>`)}
-    ${row("memb", `<span class="pill${m.status === "connected" ? " ok" : ""}">${esc(m.status)}</span> ${m.pocket ? `pocket <code>${esc(m.pocket)}</code>, ${esc(m.mapped)} Inspirations mapped` : esc(m.why || "")}`)}
+    ${row("memb", `${pill(m.status, m.status === "connected")} ${m.pocket ? `pocket <code>${esc(m.pocket)}</code>, ${esc(m.mapped)} Inspirations mapped` : esc(m.why || "")}`)}
+    ${row("ppt-mcp", `${pill(p.status, p.status === "ready")} ${p.status === "ready" ? `${p.server?.version ? `version ${esc(p.server.version)}. ` : ""}It starts, and PowerPoint is installed. ${PPT_NOTE}` : p.status === "checking" ? "asking it who it is" : esc(p.why || "")}`)}
     ${row("Web app", esc(data.web_app))}
     ${data.broken.length ? row("Broken Inspirations", esc(JSON.stringify(data.broken))) : ""}
   </tbody></table>`;

@@ -8,6 +8,7 @@ import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { Engine } from "../engine.mjs";
 import { Memb, findMemb } from "../memb.mjs";
+import { PptMcp } from "../pptmcp.mjs";
 import { allSmallLine, coverage, isAllSmall, isSmallVisual, readDeck, smallVisualLine, unzip } from "../deckread.mjs";
 
 const root = resolve(import.meta.dirname, "..", "..");
@@ -569,4 +570,23 @@ test("text with a column to itself wraps inside it when an agent makes it longer
 test("page numbers in the PowerPoint templates are live, so they follow when slides are deleted or moved", () => {
   const z = unzip(readFileSync(join(root, "skills", "deckspec", "library", "inspirations", "civic", "template.pptx")));
   for (const n of [2, 3, 4, 5, 6, 7, 8, 9]) assert.match(z[`ppt/slides/slide${n}.xml`].toString("utf8"), new RegExp(`<a:fld [^>]*type="slidenum"[^>]*>[\\s\\S]*?<a:t>${n}</a:t></a:fld>`), `slide ${n}`);
+});
+
+test("status says whether the bundled ppt-mcp works here, and why not", async () => {
+  assert.ok(json(await call("deckspec_guide", { topic: "status" })).ppt_mcp.status, "status carries it");
+  const stub = (code) => [process.execPath, "-e", code];
+  const answers = stub(`process.stdin.on("data", (d) => console.log(JSON.stringify({ jsonrpc: "2.0", id: JSON.parse(d).id, result: { serverInfo: { name: "ppt-mcp", version: "9.9" } } }))).on("end", () => process.exit())`);
+  const check = (command, office = true) => new PptMcp({ command, powerPoint: async () => office }).check();
+  assert.deepEqual(await check(answers), { status: "ready", server: { name: "ppt-mcp", version: "9.9" }, powerpoint: true });
+  assert.equal((await check(answers, false)).status, "no PowerPoint");
+  assert.equal((await check(answers, null)).status, "not supported");
+  assert.equal((await check(["deckspec-no-such-command"])).status, "needs uv");
+  assert.equal((await check(stub(`console.error("ppt-mcp was not found in the cache"); process.exit(1)`))).status, "not downloaded yet");
+  assert.equal((await check(stub(`process.exit(1)`))).status, "not answering");
+  const p = new PptMcp({ command: answers, powerPoint: async () => true });
+  assert.equal(p.get().status, "checking", "the first look does not wait");
+  await p.checking;
+  assert.equal(p.get().status, "ready");
+  // the real command comes from the plugin's own .mcp.json, and never downloads
+  assert.deepEqual(new PptMcp({ pluginRoot: root }).command, ["uvx", "--offline", "ppt-mcp"]);
 });

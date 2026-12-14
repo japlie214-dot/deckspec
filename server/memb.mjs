@@ -33,8 +33,10 @@ export function findMemb() {
   return { exe: null, why: "the memb plugin is not installed" };
 }
 
-class StdioClient {
-  constructor(exe, args) {
+export class StdioClient {
+  constructor(exe, args, name = "memb") {
+    this.name = name;
+    this.stderr = ""; // the last of it, to say why a server did not start
     this.proc = spawn(exe, args, { stdio: ["pipe", "pipe", "pipe"], windowsHide: true, env: process.env });
     this.pending = new Map();
     this.nextId = 1;
@@ -50,25 +52,33 @@ class StdioClient {
         if (!line) continue;
         let msg; try { msg = JSON.parse(line); } catch { continue; }
         const p = this.pending.get(msg.id);
-        if (p) { this.pending.delete(msg.id); clearTimeout(p.timer); msg.error ? p.reject(new Error(msg.error.message || "memb error")) : p.resolve(msg.result); }
+        if (p) { this.pending.delete(msg.id); clearTimeout(p.timer); msg.error ? p.reject(new Error(msg.error.message || `${name} error`)) : p.resolve(msg.result); }
       }
     });
-    this.proc.stderr.on("data", () => {});
-    const fail = (err) => { this.closed = true; for (const p of this.pending.values()) { clearTimeout(p.timer); p.reject(err); } this.pending.clear(); };
+    this.proc.stderr.on("data", (d) => { this.stderr = (this.stderr + d).slice(-4000); });
+    this.proc.stdin.on("error", () => {}); // a server that is gone is reported by exit or error
+    const fail = (err) => { this.closed = err; for (const p of this.pending.values()) { clearTimeout(p.timer); p.reject(err); } this.pending.clear(); };
     this.proc.on("error", fail);
-    this.proc.on("exit", () => fail(new Error("memb exited")));
+    this.proc.on("close", () => fail(this.closed || new Error(`${name} exited`)));
   }
   request(method, params, timeoutMs = 20000) {
-    if (this.closed) return Promise.reject(new Error("memb is not running"));
+    if (this.closed) return Promise.reject(this.closed);
     const id = this.nextId++;
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => { this.pending.delete(id); reject(new Error(`memb timed out on ${method}`)); }, timeoutMs);
+      const timer = setTimeout(() => { this.pending.delete(id); reject(new Error(`${this.name} timed out on ${method}`)); }, timeoutMs);
       this.pending.set(id, { resolve, reject, timer });
       this.proc.stdin.write(JSON.stringify({ jsonrpc: "2.0", id, method, params }) + "\n");
     });
   }
   notify(method, params) { if (!this.closed) this.proc.stdin.write(JSON.stringify({ jsonrpc: "2.0", method, params }) + "\n"); }
   close() { try { this.proc.kill(); } catch {} }
+  /** Closes its input so it can shut down in its own order (uvx runs the real server as a child); killed if it stays. */
+  end() {
+    try { this.proc.stdin.end(); } catch {}
+    const t = setTimeout(() => this.close(), 5000);
+    t.unref();
+    this.proc.on("close", () => clearTimeout(t));
+  }
 }
 
 export class Memb {

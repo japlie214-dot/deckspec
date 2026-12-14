@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import { Engine } from "./engine.mjs";
 import { loadLibrary } from "./library.mjs";
 import { Memb } from "./memb.mjs";
+import { PptMcp } from "./pptmcp.mjs";
 import { callTool, toolDefinitions } from "./tools.mjs";
 import { validateArgs } from "./validate.mjs";
 
@@ -40,6 +41,7 @@ const ctx = {
   get baseUrl() { return webUrl || `http://127.0.0.1:${port}`; },
   engine: null,
   memb: new Memb({ stateDir }),
+  pptMcp: new PptMcp({ pluginRoot }),
   reload() {
     const items = [...loadLibrary(builtInLibrary, "built-in"), ...loadLibrary(projectLibrary, "project")];
     this.engine = new Engine(items);
@@ -55,6 +57,7 @@ const ctx = {
       libraries: { "built-in": builtInLibrary, project: existsSync(projectLibrary) ? projectLibrary : `${projectLibrary} (none yet)` },
       broken: e.errors.map((x) => ({ id: x.id, source: x.source, error: x.error })),
       memb: { status: this.memb.status, why: this.memb.why || undefined, pocket: this.memb.status === "connected" ? "deckspec" : undefined, server: this.memb.serverInfo, mapped: Object.keys(this.memb.nodes || {}).length },
+      ppt_mcp: this.pptMcp.get(),
       web_app: webUrl || (noWeb ? "off" : "not running (port busy or failed)"),
     };
   },
