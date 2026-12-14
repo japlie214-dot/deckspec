@@ -1,0 +1,94 @@
+{
+  "schema": 3,
+  "id": "brickwork",
+  "name": "Brickwork",
+  "tags": [
+    "data report",
+    "risk briefing",
+    "distribution",
+    "histogram",
+    "frequency",
+    "how often",
+    "history",
+    "climate",
+    "flood",
+    "insurance",
+    "public safety",
+    "councillors",
+    "board",
+    "general public",
+    "residents",
+    "decision paper",
+    "presented live",
+    "read alone",
+    "dark slides",
+    "data storytelling",
+    "infographic",
+    "charts",
+    "one chart",
+    "serious",
+    "editorial",
+    "pyramid argument"
+  ],
+  "density": "medium",
+  "argument": "pyramid",
+  "featured": [
+    "cover",
+    "over-the-wall",
+    "last-twenty",
+    "steps"
+  ],
+  "theme": {
+    "name": "Brickwork",
+    "heading": "Georgia",
+    "body": "Barlow Semi Condensed",
+    "ground": "0E1A2F",
+    "colors": {
+      "dk1": "0E1A2F",
+      "lt1": "F4EFE4",
+      "dk2": "22344F",
+      "lt2": "B9C4D6",
+      "accent1": "FFC857",
+      "accent2": "E4483A",
+      "accent3": "4C9AA8"
+    }
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "cover that is already the chart",
+      "title": "Sixty winters at Orrin Bridge, one brick each",
+      "lesson": "The chart is the cover picture. Bars made of named bricks are read twice: the outline gives the pattern from the back of the room, and then everybody looks for a year they remember."
+    },
+    {
+      "id": "over-the-wall",
+      "kind": "same chart, one line added",
+      "title": "In nineteen of sixty years the river came over the wall",
+      "lesson": "Nothing moved between the cover and this slide except the light. A line marks the wall, the bricks past it burn, the rest go quiet: the audience already knows the chart, so all their attention goes to the new fact."
+    },
+    {
+      "id": "last-twenty",
+      "kind": "same chart, one group lit",
+      "title": "Eleven of the nineteen came in the last twenty years",
+      "lesson": "A trend is shown inside the distribution, without a second chart: recent bricks change colour where they lie. Two fractions in large type say what the eye has just counted."
+    },
+    {
+      "id": "higher",
+      "kind": "same chart, the line moves",
+      "title": "A wall one metre higher would have stopped sixteen",
+      "lesson": "The proposal is tested on the evidence the room already trusts. The line moves two columns, sixteen bricks go quiet, and what is left standing is the honest cost of the plan: three years it would not have held."
+    },
+    {
+      "id": "steps",
+      "kind": "what each step buys",
+      "title": "Past 4.5 metres the money buys almost nothing",
+      "lesson": "The bricks become the unit of value: each step of wall is a shorter stack. Cost sits under the stack it buys, so the trade is read straight down one column, and the colour marks where to stop."
+    },
+    {
+      "id": "ask",
+      "kind": "the ask, drawn to scale",
+      "title": "Raise the wall to 4.5 metres before winter 2029",
+      "lesson": "One drawing answers \"what will it look like?\" before anyone asks. The new metre carries the same yellow that marked the dry years, so the colour has already made the case."
+    }
+  ]
+}

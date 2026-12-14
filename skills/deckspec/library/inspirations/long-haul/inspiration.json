@@ -1,0 +1,101 @@
+{
+  "schema": 3,
+  "id": "long-haul",
+  "name": "Long Haul",
+  "tags": [
+    "timeline",
+    "history",
+    "long trend",
+    "one long trend",
+    "museum",
+    "the story of",
+    "change over time",
+    "area chart",
+    "company history",
+    "anniversary",
+    "milestones",
+    "eras",
+    "forecast",
+    "shipping",
+    "transport",
+    "tourism",
+    "board",
+    "shareholders",
+    "investors",
+    "staff",
+    "general public",
+    "presented live",
+    "animation",
+    "motion",
+    "builds",
+    "reveal",
+    "bold",
+    "red",
+    "dramatic",
+    "data storytelling",
+    "infographic",
+    "one chart",
+    "narrative argument"
+  ],
+  "density": "sparse",
+  "argument": "narrative",
+  "featured": [
+    "cover",
+    "eras",
+    "bridge",
+    "who"
+  ],
+  "theme": {
+    "name": "Long Haul",
+    "heading": "Barlow Semi Condensed",
+    "body": "Barlow Semi Condensed",
+    "ground": "B8321F",
+    "colors": {
+      "dk1": "2A0F0A",
+      "lt1": "F9EBD2",
+      "dk2": "B8321F",
+      "lt2": "E8A08A",
+      "accent1": "F9EBD2",
+      "accent2": "2A0F0A",
+      "accent3": "F2B84B"
+    }
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "cover that is the whole story",
+      "title": "Seventy years of crossings",
+      "lesson": "The entire history is on the cover as one shape, sea to sky. Rise, cliff, recovery: people see the plot and want the reasons. The title takes the sky over the early years, the one place the curve leaves free."
+    },
+    {
+      "id": "eras",
+      "kind": "one click, one era",
+      "title": "Four decades up, two years down, and back again",
+      "lesson": "The curve is drawn by the story. Each click sails one era in from the left and brings one sentence with it, so the line never runs ahead of the speaker. The three eras are three tones of one colour: parts of one history, not three series."
+    },
+    {
+      "id": "bridge",
+      "kind": "the cliff, close up",
+      "title": "The bridge took more than half of them in two years",
+      "lesson": "Two blocks at one scale, and the missing piece falls out between them. The loss is drawn as an empty place with its number in it, as large as what is left."
+    },
+    {
+      "id": "who",
+      "kind": "same curve, other people",
+      "title": "The people coming back are not the ones who left",
+      "lesson": "The total hides the point, so the bar is opened. Two bars on one scale, divided the same way: commuters shrink to a sliver while day trippers outgrow their old size. The colour that marked the recovery now names its cause."
+    },
+    {
+      "id": "full",
+      "kind": "the limit, drawn as a hull",
+      "title": "Our two boats have room for only 20,000 more",
+      "lesson": "Capacity is a container, so it is drawn as one. The line of the deck and the water in the hull are to scale; what is left is a thin strip, and the figure beside it is the only large type."
+    },
+    {
+      "id": "ask",
+      "kind": "the ask, beside a third boat",
+      "title": "Order the third boat by June",
+      "lesson": "Two boats in cream, the third in yellow, the colour of the people it is for. The picture is the sentence."
+    }
+  ]
+}

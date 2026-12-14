@@ -1,0 +1,95 @@
+{
+  "schema": 3,
+  "id": "allotment",
+  "name": "Allotment",
+  "tags": [
+    "part to whole",
+    "share of total",
+    "proportions",
+    "treemap",
+    "area chart to scale",
+    "land use",
+    "budget breakdown",
+    "portfolio review",
+    "agriculture",
+    "farm",
+    "food",
+    "nonprofit",
+    "community",
+    "members",
+    "annual meeting",
+    "general public",
+    "board",
+    "presented live",
+    "read alone",
+    "light slides",
+    "data storytelling",
+    "infographic",
+    "illustrated",
+    "warm",
+    "map",
+    "proposal",
+    "narrative argument"
+  ],
+  "density": "medium",
+  "argument": "narrative",
+  "featured": [
+    "cover",
+    "land-income",
+    "per-hectare",
+    "proposal"
+  ],
+  "theme": {
+    "name": "Allotment",
+    "heading": "Caladea",
+    "body": "Carlito",
+    "ground": "EEF2E0",
+    "colors": {
+      "dk1": "1C2B16",
+      "lt1": "EEF2E0",
+      "dk2": "2F5D3A",
+      "lt2": "DCE3CB",
+      "accent1": "9C3D22",
+      "accent2": "86B56B",
+      "accent3": "E6BE58"
+    }
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "cover drawn to scale",
+      "title": "Forty hectares, drawn to scale",
+      "lesson": "A pie chart of land use would need a legend and a leap. Here the share is a field: its size is the figure, its surface says what grows there, and its name is written on it."
+    },
+    {
+      "id": "land-income",
+      "kind": "the same square, divided twice",
+      "title": "Vegetables: 8% of the land, 40% of the income",
+      "lesson": "Two squares of equal size, one divided by land and one by money, with the same colours. The eye does the comparison by watching one colour swell; no axis, no legend, no subtraction."
+    },
+    {
+      "id": "per-hectare",
+      "kind": "one unit of each, side by side",
+      "title": "Per hectare, vegetables earn twelve times pasture",
+      "lesson": "One hectare of each crop, with its area redrawn as money. Squares share one baseline and shrink from left to right, so the ranking is also the picture. The figure under each square lets a careful reader check it."
+    },
+    {
+      "id": "inside",
+      "kind": "zoom into the part that matters",
+      "title": "A third of that field earns two thirds of its money",
+      "lesson": "The small red field from the cover now fills the slide. Zooming is how a whole-to-part story keeps its place: same colour, same rows, one level down, and the quiet crops lose their texture as well as their colour."
+    },
+    {
+      "id": "proposal",
+      "kind": "the plan, changed in one place",
+      "title": "Turn two hectares of barley into vegetables",
+      "lesson": "The proposal is the cover again with one field changed. Everything that stays is pale, so \"what would change?\" is answered before it is asked, and the new field is seen at its true, modest size."
+    },
+    {
+      "id": "ask",
+      "kind": "the ask, standing in the field",
+      "title": "Vote on 14 March to plant it this spring",
+      "lesson": "The view drops from the map to the ground. After five slides from above, standing between the rows makes the vote feel like a field and not a figure."
+    }
+  ]
+}

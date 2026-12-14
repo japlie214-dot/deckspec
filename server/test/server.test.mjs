@@ -9,6 +9,7 @@ import assert from "node:assert/strict";
 import { Engine } from "../engine.mjs";
 import { Memb, findMemb } from "../memb.mjs";
 import { PptMcp } from "../pptmcp.mjs";
+import { checkLayout, layoutLines, seenFaults, slideFacts } from "../layout.mjs";
 import { allSmallLine, coverage, isAllSmall, isSmallVisual, readDeck, smallVisualLine, unzip } from "../deckread.mjs";
 
 const root = resolve(import.meta.dirname, "..", "..");
@@ -31,7 +32,7 @@ const said = (result) => result.content.filter((c) => c.type === "text").map((c)
 
 before(async () => {
   proc = spawn(process.execPath, [join(root, "server", "deckspec.mjs"), "--port", String(PORT), "--project", join(tmp, "project")], {
-    env: { ...process.env, MEMB_DATA_DIR: join(tmp, "memb"), CLAUDE_PLUGIN_DATA: join(tmp, "data") }, stdio: ["pipe", "pipe", "pipe"],
+    env: { ...process.env, MEMB_DATA_DIR: join(tmp, "memb"), CLAUDE_PLUGIN_DATA: join(tmp, "data"), DECKSPEC_LAYOUT: "off" }, stdio: ["pipe", "pipe", "pipe"],
   });
   proc.stdout.setEncoding("utf8");
   proc.stdout.on("data", (c) => {
@@ -484,6 +485,18 @@ test("an element can arrive on one click and leave on the next", () => {
   assert.deepEqual([...x.matchAll(/presetClass="(\w+)"[^>]*nodeType="(\w+)"/g)].map((m) => `${m[1]} ${m[2]}`), ["entr clickEffect", "exit clickEffect"]);
 });
 
+test("words travel with the shape they sit on, whichever way it moves", () => {
+  const dir = join(tmp, "travel"); mkdirSync(dir, { recursive: true });
+  const lane = (id, top, from) => `<div class="m" data-move="1" style="position:absolute;left:0;top:${top}px;width:900px;height:120px;background:#c00;--f:0px,${from}px"><p style="position:absolute;left:60px;top:30px;width:400px;font-size:50px;line-height:57px;margin:0">${id}</p></div>`;
+  writeFileSync(join(dir, "d.html"), `<!DOCTYPE html><style>body{margin:0}section{width:1920px;height:1080px;position:relative}@keyframes a-move{from{transform:translate(var(--f))}to{transform:translate(0,0)}}.m{animation:a-move 1s both}</style>
+<section id="s1"><h2>Move</h2>${lane("Down", 800, -500)}${lane("Up", 300, 400)}<div aria-hidden="true"><div style="position:absolute;left:1500px;top:0;width:420px;height:1080px;background:#eee"></div></div></section>`);
+  execFileSync(process.execPath, [join(root, "scripts", "build-templates.mjs"), "--html", join(dir, "d.html"), "--out", join(dir, "out")], { stdio: "pipe" });
+  const x = unzip(readFileSync(join(dir, "out", "template.pptx")))["ppt/slides/slide1.xml"].toString("utf8");
+  const top = (w) => Math.round(+x.split("<p:sp>").find((s) => s.includes(`<a:t>${w}</a:t>`)).match(/<a:off x="-?\d+" y="(-?\d+)"/)[1] / 6350);
+  assert.ok(Math.abs(top("Down") - 330) < 25 && Math.abs(top("Up") - 730) < 25, `${top("Down")}, ${top("Up")}`);
+  assert.match(x, /name="Background"/, "a half-page panel marked decorative is named as background");
+});
+
 test("deck_render names the slide where nothing is large, and only that one", async () => {
   const dir = join(tmp, "project", "quiet"); mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "deck.html"), `<!DOCTYPE html><style>body{margin:0}section{width:1920px;height:1080px;font-size:30px}h2{font-size:60px}</style>
@@ -639,4 +652,84 @@ test("deck_check names pictures left over from a template, in PowerPoint and /sl
   const own = await check(join(root, "server", "test", "fixtures", "drawn-bars.pptx"));
   assert.deepEqual(own.left, []);
   assert.ok(!/template's own pictures/.test(own.text));
+});
+
+test("deck_check passes on the layout faults an audience would see, and leaves the deck alone", async () => {
+  const issues = [
+    { slide_index: 5, type: "overlap", message: "A runs into B.", fix: "Shorten A.", overlap_pt: { width: 27, height: 21.4 } },
+    { slide_index: 6, type: "overlap", message: "A runs past its panel.", past_edges: { right: 110.2 }, overlap_pt: { width: 416, height: 23.3 } },
+    { slide_index: 6, type: "low_contrast", message: "White on white.", contrast: 1 },
+    { slide_index: 2, type: "overlap", message: "Grazes.", overlap_pt: { width: 182, height: 2.7 } },
+    { slide_index: 3, type: "overflow", message: "Needs 0.9 pt more." }, { slide_index: 8, type: "misaligned", message: "Off by 2.2 pt." },
+  ];
+  assert.deepEqual(seenFaults(issues).map((f) => [f.n, f.type]), [[5, "overlap"], [6, "overlap"], [6, "low_contrast"]]);
+  assert.match(layoutLines({ faults: seenFaults(issues) }).join("\n"), /Fix before you finish[\s\S]*- slide 5: A runs into B\. Shorten A\./);
+  const big = { 2: { animated: false, sizes: { "Text: 38,400": 200, "Text: 9,400": 110 } }, 5: { animated: true, sizes: {} } };
+  const beside = [
+    { slide_index: 2, type: "overlap", shapes: ["Text: 38,400", "Text: teams"], message: "A huge number's empty line edge.", overlap_pt: { width: 238, height: 22.4 } },
+    { slide_index: 2, type: "overlap", shapes: ["Text: 9,400", "Panel"], message: "Its line box is a little wider than its panel.", past_edges: { right: 21.6 } },
+    { slide_index: 2, type: "low_contrast", shapes: ["Text: 9,400"], message: "White, measured against the slide beside the panel.", contrast: 1 },
+    { slide_index: 3, type: "off_slide", shapes: ["Dot"], message: "Decoration." }, { slide_index: 3, type: "low_contrast", shapes: ["Text: a"], message: "Near the minimum.", contrast: 4.1 },
+    { slide_index: 5, type: "overlap", shapes: ["Text: a", "Text: b"], message: "They take turns.", overlap_pt: { width: 90, height: 24 } },
+  ];
+  assert.deepEqual(seenFaults(beside, big), [], "design on purpose is not a fault");
+  const faintAndTouching = [{ slide_index: 1, type: "overlap", shapes: ["Text: a", "Text: b"], message: "Grazes.", overlap_pt: { width: 90, height: 2 } }, { slide_index: 1, type: "low_contrast", shapes: ["Text: a"], message: "Faint.", contrast: 1.4 }];
+  assert.deepEqual(seenFaults(faintAndTouching).map((f) => f.type), ["low_contrast"], "a graze does not excuse faint words");
+  assert.equal(seenFaults([{ slide_index: 1, type: "off_slide", shapes: ["Line 2 title"], message: "Off." }]).length, 1, "a text named after a shape is still a text");
+  assert.equal(seenFaults(beside, {}).length, 4, "the same overlaps between ordinary text are");
+  assert.match(layoutLines({ faults: [] })[0], /no text runs into other text/);
+  const r = await call("deck_check", { deck: join(root, "server", "test", "fixtures", "drawn-bars.pptx") });
+  assert.match(r.content[0].text, /Layout not measured \(switched off[\s\S]*ppt_check_layout/, "without PowerPoint it says what to do instead");
+  // a stand-in ppt-mcp: it must be given a copy under another name, and that copy must be the one closed
+  const log = join(tmp, "ppt-calls.txt"), deck = join(tmp, "mine.pptx"); copyFileSync(join(root, "server", "test", "fixtures", "drawn-bars.pptx"), deck);
+  const stub = `const fs=require("fs");let b="";process.stdin.on("data",(d)=>{b+=d;let i;while((i=b.indexOf("\\n"))>=0){const m=JSON.parse(b.slice(0,i));b=b.slice(i+1);if(m.id===undefined)continue;const a=m.params.arguments;if(a)fs.appendFileSync(${JSON.stringify(log)},a.tool+" "+(a.params.file_path||a.params.presentation_name||a.presentation)+"\\n");const out=a?.tool==="ppt_check_layout"?{issues:${JSON.stringify(issues)}}:{success:true};console.log(JSON.stringify({jsonrpc:"2.0",id:m.id,result:a?{content:[{type:"text",text:JSON.stringify(out)}]}:{serverInfo:{}}}))}}).on("end",()=>process.exit())`;
+  delete process.env.DECKSPEC_LAYOUT;
+  const got = await checkLayout(deck, { command: [process.execPath, "-e", stub], powerPoint: async () => true });
+  assert.equal(got.faults.length, 3, JSON.stringify(got));
+  assert.equal(got.closed, true);
+  const calls = readFileSync(log, "utf8").trim().split("\n");
+  assert.deepEqual(calls.map((c) => c.split(" ")[0]), ["ppt_open_presentation", "ppt_check_layout", "ppt_close_presentation"]);
+  const paths = calls.map((c) => c.slice(c.indexOf(" ") + 1));
+  assert.ok(paths.every((p) => p === paths[0] && !p.includes("mine.pptx")), paths.join());
+  assert.ok(existsSync(deck));
+  const lib = join(root, "skills", "deckspec", "library", "inspirations"), moving = (id) => Object.entries(slideFacts(join(lib, id, "template.pptx"))).filter(([, f]) => f.animated).map(([n]) => +n);
+  assert.deepEqual(moving("long-haul"), [], "shapes only arrive: the last picture is judged");
+  assert.deepEqual(moving("relay"), [3], "lanes trade places");
+  assert.match((await checkLayout(deck, { command: ["deckspec-no-such-command"], powerPoint: async () => true })).skipped, /ENOENT/);
+});
+
+test("a crowd, a wall of bricks or a grid counts as a drawing; a page of cards does not", () => {
+  const lib = join(root, "skills", "deckspec", "library", "inspirations"), drawn = (p) => readDeck(p).filter((s) => s.pictures || s.charts).map((s) => s.n);
+  assert.deepEqual(drawn(join(lib, "hundred", "template.pptx")), [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(drawn(join(lib, "hundred", "template", "project")), [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(drawn(join(lib, "brickwork", "template.pptx")), [1, 2, 3, 4, 5, 6]);
+  const file = join(tmp, "cards.html"), card = (n) => `<div style="position:absolute;left:${n * 200}px;top:300px;width:180px;height:160px;background:#eee"><p>A card that holds a sentence</p></div>`;
+  writeFileSync(file, `<section id="a"><h2>Cards</h2>${Array.from({ length: 14 }, (_, n) => card(n)).join("")}</section>`);
+  assert.deepEqual(drawn(file), []);
+});
+
+test("search finds an Inspiration by the shape of the evidence", async () => {
+  for (const [q, id] of [["trustees' review; main evidence: a flow, where the money goes", "confluence"], ["health talk; main evidence: people out of a hundred", "hundred"],
+    ["yearly review for managers; main evidence: a ranking that changed", "relay"], ["members' meeting; main evidence: parts of one whole, land and budget", "allotment"],
+    ["service review; main evidence: two groups compared", "counterpart"], ["safety report; main evidence: how often it floods, a distribution", "brickwork"], ["anniversary talk; main evidence: one long trend", "long-haul"]])
+    assert.equal(json(await call("inspiration_search", { q, images: false })).results[0].id, id, q);
+});
+
+test("ppt-mcp's own words: a captured ppt_check_layout answer is read as it comes", () => {
+  // fixtures/layout-check.json: ppt-mcp's untouched answer for layout-faults.pptx, with its answers to opening and closing it
+  const real = JSON.parse(readFileSync(join(root, "server", "test", "fixtures", "layout-check.json"), "utf8"));
+  assert.equal(real.open.success, true); assert.equal(real.close.success, true);
+  const facts = slideFacts(join(root, "server", "test", "fixtures", "layout-faults.pptx"));
+  assert.deepEqual(seenFaults(real.check.issues, facts).map((f) => `${f.n} ${f.type}`), ["1 overlap", "2 off_slide", "3 low_contrast"]);
+});
+
+// Opens PowerPoint, so only on request: DECKSPEC_LIVE_PPT=1 node --test "server/test/*.test.mjs"
+test("live: PowerPoint measures a copy and closes it", { skip: process.env.DECKSPEC_LIVE_PPT ? false : "set DECKSPEC_LIVE_PPT=1 to run it in PowerPoint" }, async () => {
+  const was = process.env.DECKSPEC_LAYOUT; delete process.env.DECKSPEC_LAYOUT;
+  try {
+    const r = await checkLayout(join(root, "server", "test", "fixtures", "layout-faults.pptx"), new PptMcp({ pluginRoot: root }));
+    assert.equal(r.skipped, undefined);
+    assert.equal(r.closed, true, "the copy is closed under the name it was opened with");
+    assert.deepEqual(r.faults.map((f) => `${f.n} ${f.type}`), ["1 overlap", "2 off_slide", "3 low_contrast"]);
+  } finally { if (was !== undefined) process.env.DECKSPEC_LAYOUT = was; }
 });

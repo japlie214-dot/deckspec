@@ -1,0 +1,8 @@
+section *{box-sizing:border-box;margin:0;padding:0}
+/* Counterpart: two groups, back to back, on one spine. The slide itself is split, so each side has a colour before it has a number.
+   Navy and cream halves, amber and teal bars. Georgia over Arimo. */
+:root{--navy:#14213D;--cream:#F7EEDD;--amber:#F5A93B;--teal:#12756C;--bg:#14213D;--font-display:Georgia, 'Times New Roman', serif;--font-body:Arimo, Arial, sans-serif}
+section{overflow:hidden;background:var(--bg);color:#FFFFFF;font-family:var(--font-body);font-size:36px;line-height:1.2}
+h1,h2{position:absolute;left:0;top:0;width:1920px;height:170px;padding:44px 64px 0;background:#FFFFFF;color:#14213D;font-family:var(--font-display);font-weight:700;font-size:64px;line-height:76px}
+h1{left:64px;top:96px;width:800px;height:auto;padding:0;background:none;color:#FFFFFF;font-size:100px;line-height:110px}
+.side{font-family:var(--font-display);font-weight:700}

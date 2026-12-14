@@ -1,0 +1,12 @@
+section *{box-sizing:border-box;margin:0;padding:0}
+/* Brickwork: a histogram whose bars are laid from named bricks, one per year. The same wall of bricks stands on four slides;
+   only the light on it changes. Midnight ground, cream words, bricks from river blue to flood red. Georgia over Barlow. */
+:root{--bg:#0E1A2F;--ink:#F4EFE4;--muted:#B9C4D6;--font-display:Georgia, 'Times New Roman', serif;--font-body:'Barlow Semi Condensed', Bahnschrift, 'Arial Narrow', Arial, sans-serif}
+section{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:36px;line-height:1.2}
+h1,h2{position:absolute;font-family:var(--font-display);font-weight:700;color:var(--ink)}
+/* the title takes the corner the data leaves empty: high, right of the peak */
+h1{left:1010px;top:84px;width:820px;font-size:92px;line-height:100px}
+h2{left:1010px;top:84px;width:820px;font-size:64px;line-height:74px}
+h2.wide{left:96px;width:1728px}
+.yr{position:absolute;left:0;top:5px;width:176px;text-align:center;font-weight:600;font-size:31px;line-height:38px}
+.big{font-family:var(--font-display);font-weight:700}

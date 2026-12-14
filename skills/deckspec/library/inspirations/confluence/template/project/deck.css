@@ -1,0 +1,7 @@
+section *{box-sizing:border-box;margin:0;padding:0}
+/* Confluence: how one lot of things divides and gathers. Ribbons as thick as their numbers run from where things come from
+   to where they end up. Warm paper, black ink, three inks for three sources. Trebuchet MS throughout. */
+:root{--bg:#F6EFE2;--ink:#22201C;--muted:#6A6255;--font-display:'Trebuchet MS', 'Segoe UI', sans-serif;--font-body:'Trebuchet MS', 'Segoe UI', sans-serif}
+section{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:36px;line-height:1.2}
+h1,h2{position:absolute;left:96px;top:72px;width:1728px;font-family:var(--font-display);font-weight:700;font-size:66px;line-height:76px}
+h1{top:96px;width:1000px;font-size:104px;line-height:112px}

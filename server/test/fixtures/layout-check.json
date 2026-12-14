@@ -1,0 +1,69 @@
+{
+ "server": {
+  "name": "powerpoint_mcp",
+  "version": ""
+ },
+ "open": {
+  "success": true,
+  "presentation_index": 1,
+  "name": "layout-faults-copy.pptx",
+  "full_name": "layout-faults-copy.pptx",
+  "slides_count": 4,
+  "read_only": true,
+  "activated": true
+ },
+ "check": {
+  "issues": [
+   {
+    "slide_index": 1,
+    "type": "overlap",
+    "severity": "error",
+    "shapes": [
+     "First label",
+     "Second label"
+    ],
+    "message": "The text of 'First label' runs into the text of 'Second label': they share an area 205.3 pt wide and 16.8 pt tall.",
+    "fix": "Move 'First label' up by 22.8 pt (ppt_update_shape dtop=-22.8), which leaves 6 pt between it and the text of 'Second label', or shorten the text of 'First label'.",
+    "overlap_pt": {
+     "width": 205.3,
+     "height": 16.8
+    }
+   },
+   {
+    "slide_index": 2,
+    "type": "off_slide",
+    "severity": "error",
+    "shapes": [
+     "Line 2 title"
+    ],
+    "message": "'Line 2 title' runs 151.9 pt past the right edge of the slide.",
+    "fix": "Move 'Line 2 title' left by at least 151.9 pt (ppt_update_shape left=648.1), or make it smaller.",
+    "edges": {
+     "right": 151.9
+    }
+   },
+   {
+    "slide_index": 3,
+    "type": "low_contrast",
+    "severity": "error",
+    "shapes": [
+     "Note"
+    ],
+    "message": "Text in 'Note' is #EEEEEE on #FFFFFF, a contrast of 1.2:1 where 3:1 is the minimum for its size.",
+    "fix": "Make the text #000000, the colour of the other text on the slide (contrast 21.0:1): ppt_format_text color='dark1'. Or change what is behind it.",
+    "text_color": "#EEEEEE",
+    "backdrop_color": "#FFFFFF",
+    "contrast": 1.16,
+    "minimum": 3
+   }
+  ],
+  "total": 3,
+  "slides_checked": 4
+ },
+ "close": {
+  "success": true,
+  "closed": "layout-faults-copy.pptx",
+  "powerpoint_quit": true,
+  "note": "PowerPoint was quit: this server started it and its last presentation is closed. ppt_create_presentation or ppt_open_presentation starts it again. Until then, tools that need PowerPoint answer that it is not running."
+ }
+}

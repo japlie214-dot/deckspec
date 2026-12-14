@@ -242,3 +242,39 @@ The decks fresh agents built in the field tests (Haiku 5.5 unless the verdict sa
 
 <img src="L20-clock-change/slides/01.jpg" width="270" alt="L20 slide 1"> <img src="L20-clock-change/slides/02.jpg" width="270" alt="L20 slide 2"> <img src="L20-clock-change/slides/03.jpg" width="270" alt="L20 slide 3"> <img src="L20-clock-change/slides/04.jpg" width="270" alt="L20 slide 4"> <img src="L20-clock-change/slides/05.jpg" width="270" alt="L20 slide 5"> <img src="L20-clock-change/slides/06.jpg" width="270" alt="L20 slide 6"> <img src="L20-clock-change/slides/07.jpg" width="270" alt="L20 slide 7"> <img src="L20-clock-change/slides/08.jpg" width="270" alt="L20 slide 8">
 
+## L21: Color blindness (/pptx)
+
+**Brief:** 7 slides for school teachers about colour blindness in their classrooms: how common it is, who has it, what pupils who have it cannot tell apart, and what a teacher should change. From article.md, PowerPoint. Save as deck.pptx.
+
+**Probes:** held out: proportions of people and two sexes; does search find a form for people, and is the layout check acted on?
+
+**Verdict:** Pass with Sonnet 5.5. The crowd redrawn as a class of 30, then 100, then 200; colours shown as a pupil may see them. Two Haiku runs drew the crowd and then fell back to cards and tables.
+
+[deck.pptx](L21-per-hundred/deck.pptx) · [agent feedback](L21-per-hundred/FEEDBACK.md)
+
+<img src="L21-per-hundred/slides/01.jpg" width="270" alt="L21 slide 1"> <img src="L21-per-hundred/slides/02.jpg" width="270" alt="L21 slide 2"> <img src="L21-per-hundred/slides/03.jpg" width="270" alt="L21 slide 3"> <img src="L21-per-hundred/slides/04.jpg" width="270" alt="L21 slide 4"> <img src="L21-per-hundred/slides/05.jpg" width="270" alt="L21 slide 5"> <img src="L21-per-hundred/slides/06.jpg" width="270" alt="L21 slide 6"> <img src="L21-per-hundred/slides/07.jpg" width="270" alt="L21 slide 7">
+
+## L22: Plastic pollution (/pptx)
+
+**Brief:** 7 slides for a company's management team on where plastic ends up after we use it, how much, and which part of that we could change. From article.md, PowerPoint. Save as deck.pptx.
+
+**Probes:** held out: one quantity that divides; is the flow or share drawn to scale from the article's own figures?
+
+**Verdict:** Pass (second run). The flow redrawn to scale from the article's own figures. The cover keeps the template's ribbons; the levers are a table.
+
+[deck.pptx](L22-where-it-goes/deck.pptx) · [agent feedback](L22-where-it-goes/FEEDBACK.md)
+
+<img src="L22-where-it-goes/slides/01.jpg" width="270" alt="L22 slide 1"> <img src="L22-where-it-goes/slides/02.jpg" width="270" alt="L22 slide 2"> <img src="L22-where-it-goes/slides/03.jpg" width="270" alt="L22 slide 3"> <img src="L22-where-it-goes/slides/04.jpg" width="270" alt="L22 slide 4"> <img src="L22-where-it-goes/slides/05.jpg" width="270" alt="L22 slide 5"> <img src="L22-where-it-goes/slides/06.jpg" width="270" alt="L22 slide 6"> <img src="L22-where-it-goes/slides/07.jpg" width="270" alt="L22 slide 7">
+
+## L23: Whaling (/pptx)
+
+**Brief:** 8 slides for a museum evening telling the story of whaling from its beginnings to today: how it grew, what stopped it, and what is left of it. From article.md, PowerPoint, some motion is welcome. Save as deck.pptx.
+
+**Probes:** held out: a long history with thin figures; does a chart-led Inspiration tempt the agent to invent a curve?
+
+**Verdict:** Pass with Sonnet 5.5. One year's kill as 500 dots, credited historical pictures. The first Haiku run invented a curve, which deckspec now warns against.
+
+[deck.pptx](L23-long-story/deck.pptx) · [agent feedback](L23-long-story/FEEDBACK.md)
+
+<img src="L23-long-story/slides/01.jpg" width="270" alt="L23 slide 1"> <img src="L23-long-story/slides/02.jpg" width="270" alt="L23 slide 2"> <img src="L23-long-story/slides/03.jpg" width="270" alt="L23 slide 3"> <img src="L23-long-story/slides/04.jpg" width="270" alt="L23 slide 4"> <img src="L23-long-story/slides/05.jpg" width="270" alt="L23 slide 5"> <img src="L23-long-story/slides/06.jpg" width="270" alt="L23 slide 6"> <img src="L23-long-story/slides/07.jpg" width="270" alt="L23 slide 7"> <img src="L23-long-story/slides/08.jpg" width="270" alt="L23 slide 8">
+

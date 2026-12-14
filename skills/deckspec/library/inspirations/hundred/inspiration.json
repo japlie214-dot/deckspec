@@ -1,0 +1,101 @@
+{
+  "schema": 3,
+  "id": "hundred",
+  "name": "Hundred",
+  "tags": [
+    "proportion",
+    "if the world were 100 people",
+    "pictogram",
+    "people",
+    "population",
+    "demographics",
+    "survey results",
+    "per hundred",
+    "percentages",
+    "public health",
+    "transport",
+    "community",
+    "residents",
+    "public consultation",
+    "campaign",
+    "nonprofit",
+    "general public",
+    "school",
+    "all staff",
+    "presented live",
+    "light slides",
+    "friendly",
+    "human",
+    "data storytelling",
+    "infographic",
+    "non-experts",
+    "narrative argument"
+  ],
+  "density": "sparse",
+  "argument": "narrative",
+  "featured": [
+    "cover",
+    "near",
+    "bridge",
+    "after"
+  ],
+  "theme": {
+    "name": "Hundred",
+    "heading": "Carlito",
+    "body": "Carlito",
+    "ground": "FFF8E9",
+    "colors": {
+      "dk1": "2B2320",
+      "lt1": "FFF8E9",
+      "dk2": "6E6158",
+      "lt2": "E9E0CC",
+      "accent1": "E2513B",
+      "accent2": "1E9E6A",
+      "accent3": "2A6FDB"
+    }
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "cover as a crowd",
+      "title": "If Millbrook were 100 people",
+      "lesson": "Percentages ask for imagination; a crowd does not. Everybody in the room is one of the hundred, and starts looking for themselves before the first word is said."
+    },
+    {
+      "id": "drive",
+      "kind": "one group lit",
+      "title": "Fifty-two of us drive to work",
+      "lesson": "The crowd does not move. Four colours go quiet and one stays, so \"fifty-two\" is seen as more than half a room. The figure sits above the people it counts."
+    },
+    {
+      "id": "near",
+      "kind": "a group inside the group",
+      "title": "Twenty-three of the drivers live under 3 km away",
+      "lesson": "A subset is shown as a subset: the drivers stay pale behind the ones who matter. The audience never has to work out \"what percent of what\", which is where most talks about percentages lose people."
+    },
+    {
+      "id": "bridge",
+      "kind": "the same people, closer",
+      "title": "Fourteen of those 23 are afraid of the bridge",
+      "lesson": "The camera steps in. Twenty-three people fill the slide at nearly twice the size, because the story is now about them and their reason. Same colour, same order, so nobody wonders who they are."
+    },
+    {
+      "id": "after",
+      "kind": "people who change colour",
+      "title": "If ten of the fourteen rode, the queue would go",
+      "lesson": "The result uses the cover's colours: ten people turn from driving red to cycling green in their places. A change in the crowd is easier to believe than a change in a percentage, and the modest \"ten of fourteen\" keeps it honest."
+    },
+    {
+      "id": "meanwhile",
+      "kind": "three things to do, each drawn",
+      "title": "Three things to do before the kerb comes",
+      "lesson": "Advice is where a deck like this usually turns into bullet points. Each action gets a third of the slide, one drawing that could stand alone, and two words; the how is spoken."
+    },
+    {
+      "id": "ask",
+      "kind": "the ask, with one person",
+      "title": "Put a kerb on Mill Bridge this summer",
+      "lesson": "From a hundred to one. A single large figure on the bridge, behind the kerb that is being asked for, turns the count back into a person."
+    }
+  ]
+}

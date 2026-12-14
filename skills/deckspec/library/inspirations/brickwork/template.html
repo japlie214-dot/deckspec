@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>brickwork</title>
+<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&display=swap">
+<style>
+html{background:#7A7F87}
+body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
+body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
+body > section *{box-sizing:border-box;margin:0}
+body > section aside{display:none}
+body > section div{position:relative}
+</style>
+<style>
+section *{box-sizing:border-box;margin:0;padding:0}
+/* Brickwork: a histogram whose bars are laid from named bricks, one per year. The same wall of bricks stands on four slides;
+   only the light on it changes. Midnight ground, cream words, bricks from river blue to flood red. Georgia over Barlow. */
+:root{--bg:#0E1A2F;--ink:#F4EFE4;--muted:#B9C4D6;--font-display:Georgia, 'Times New Roman', serif;--font-body:'Barlow Semi Condensed', Bahnschrift, 'Arial Narrow', Arial, sans-serif}
+section{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:36px;line-height:1.2}
+h1,h2{position:absolute;font-family:var(--font-display);font-weight:700;color:var(--ink)}
+/* the title takes the corner the data leaves empty: high, right of the peak */
+h1{left:1010px;top:84px;width:820px;font-size:92px;line-height:100px}
+h2{left:1010px;top:84px;width:820px;font-size:64px;line-height:74px}
+h2.wide{left:96px;width:1728px}
+.yr{position:absolute;left:0;top:5px;width:176px;text-align:center;font-weight:600;font-size:31px;line-height:38px}
+.big{font-family:var(--font-display);font-weight:700}
+
+</style>
+</head>
+<body>
+<section id="cover">
+  <h1>Sixty winters at Orrin Bridge, one brick each</h1>
+  <div style="position:absolute;left:96px;top:920px;width:176px;height:48px;background:#2F6690;"><p class="yr" style="color:#FFFFFF">1972</p></div>
+  <div style="position:absolute;left:96px;top:868px;width:176px;height:48px;background:#2F6690;"><p class="yr" style="color:#FFFFFF">1984</p></div>
+  <div style="position:absolute;left:96px;top:816px;width:176px;height:48px;background:#2F6690;"><p class="yr" style="color:#FFFFFF">1995</p></div>
+  <div style="position:absolute;left:278px;top:920px;width:176px;height:48px;background:#3A7CA5;"><p class="yr" style="color:#FFFFFF">1978</p></div>
+  <div style="position:absolute;left:278px;top:868px;width:176px;height:48px;background:#3A7CA5;"><p class="yr" style="color:#FFFFFF">1980</p></div>
+  <div style="position:absolute;left:278px;top:816px;width:176px;height:48px;background:#3A7CA5;"><p class="yr" style="color:#FFFFFF">1985</p></div>
+  <div style="position:absolute;left:278px;top:764px;width:176px;height:48px;background:#3A7CA5;"><p class="yr" style="color:#FFFFFF">1986</p></div>
+  <div style="position:absolute;left:278px;top:712px;width:176px;height:48px;background:#3A7CA5;"><p class="yr" style="color:#FFFFFF">1997</p></div>
+  <div style="position:absolute;left:278px;top:660px;width:176px;height:48px;background:#3A7CA5;"><p class="yr" style="color:#FFFFFF">2012</p></div>
+  <div style="position:absolute;left:278px;top:608px;width:176px;height:48px;background:#3A7CA5;"><p class="yr" style="color:#FFFFFF">2013</p></div>
+  <div style="position:absolute;left:278px;top:556px;width:176px;height:48px;background:#3A7CA5;"><p class="yr" style="color:#FFFFFF">2022</p></div>
+  <div style="position:absolute;left:278px;top:504px;width:176px;height:48px;background:#3A7CA5;"><p class="yr" style="color:#FFFFFF">2025</p></div>
+  <div style="position:absolute;left:460px;top:920px;width:176px;height:48px;background:#4C9AA8;"><p class="yr" style="color:#0E1A2F">1966</p></div>
+  <div style="position:absolute;left:460px;top:868px;width:176px;height:48px;background:#4C9AA8;"><p class="yr" style="color:#0E1A2F">1975</p></div>
+  <div style="position:absolute;left:460px;top:816px;width:176px;height:48px;background:#4C9AA8;"><p class="yr" style="color:#0E1A2F">1976</p></div>
+  <div style="position:absolute;left:460px;top:764px;width:176px;height:48px;background:#4C9AA8;"><p class="yr" style="color:#0E1A2F">1981</p></div>
+  <div style="position:absolute;left:460px;top:712px;width:176px;height:48px;background:#4C9AA8;"><p class="yr" style="color:#0E1A2F">1988</p></div>
+  <div style="position:absolute;left:460px;top:660px;width:176px;height:48px;background:#4C9AA8;"><p class="yr" style="color:#0E1A2F">1989</p></div>
+  <div style="position:absolute;left:460px;top:608px;width:176px;height:48px;background:#4C9AA8;"><p class="yr" style="color:#0E1A2F">1991</p></div>
+  <div style="position:absolute;left:460px;top:556px;width:176px;height:48px;background:#4C9AA8;"><p class="yr" style="color:#0E1A2F">1993</p></div>
+  <div style="position:absolute;left:460px;top:504px;width:176px;height:48px;background:#4C9AA8;"><p class="yr" style="color:#0E1A2F">1999</p></div>
+  <div style="position:absolute;left:460px;top:452px;width:176px;height:48px;background:#4C9AA8;"><p class="yr" style="color:#0E1A2F">2001</p></div>
+  <div style="position:absolute;left:460px;top:400px;width:176px;height:48px;background:#4C9AA8;"><p class="yr" style="color:#0E1A2F">2003</p></div>
+  <div style="position:absolute;left:460px;top:348px;width:176px;height:48px;background:#4C9AA8;"><p class="yr" style="color:#0E1A2F">2004</p></div>
+  <div style="position:absolute;left:460px;top:296px;width:176px;height:48px;background:#4C9AA8;"><p class="yr" style="color:#0E1A2F">2006</p></div>
+  <div style="position:absolute;left:460px;top:244px;width:176px;height:48px;background:#4C9AA8;"><p class="yr" style="color:#0E1A2F">2008</p></div>
+  <div style="position:absolute;left:460px;top:192px;width:176px;height:48px;background:#4C9AA8;"><p class="yr" style="color:#0E1A2F">2018</p></div>
+  <div style="position:absolute;left:642px;top:920px;width:176px;height:48px;background:#8FB174;"><p class="yr" style="color:#0E1A2F">1967</p></div>
+  <div style="position:absolute;left:642px;top:868px;width:176px;height:48px;background:#8FB174;"><p class="yr" style="color:#0E1A2F">1969</p></div>
+  <div style="position:absolute;left:642px;top:816px;width:176px;height:48px;background:#8FB174;"><p class="yr" style="color:#0E1A2F">1970</p></div>
+  <div style="position:absolute;left:642px;top:764px;width:176px;height:48px;background:#8FB174;"><p class="yr" style="color:#0E1A2F">1971</p></div>
+  <div style="position:absolute;left:642px;top:712px;width:176px;height:48px;background:#8FB174;"><p class="yr" style="color:#0E1A2F">1973</p></div>
+  <div style="position:absolute;left:642px;top:660px;width:176px;height:48px;background:#8FB174;"><p class="yr" style="color:#0E1A2F">1977</p></div>
+  <div style="position:absolute;left:642px;top:608px;width:176px;height:48px;background:#8FB174;"><p class="yr" style="color:#0E1A2F">1983</p></div>
+  <div style="position:absolute;left:642px;top:556px;width:176px;height:48px;background:#8FB174;"><p class="yr" style="color:#0E1A2F">1992</p></div>
+  <div style="position:absolute;left:642px;top:504px;width:176px;height:48px;background:#8FB174;"><p class="yr" style="color:#0E1A2F">1996</p></div>
+  <div style="position:absolute;left:642px;top:452px;width:176px;height:48px;background:#8FB174;"><p class="yr" style="color:#0E1A2F">1998</p></div>
+  <div style="position:absolute;left:642px;top:400px;width:176px;height:48px;background:#8FB174;"><p class="yr" style="color:#0E1A2F">2002</p></div>
+  <div style="position:absolute;left:642px;top:348px;width:176px;height:48px;background:#8FB174;"><p class="yr" style="color:#0E1A2F">2005</p></div>
+  <div style="position:absolute;left:642px;top:296px;width:176px;height:48px;background:#8FB174;"><p class="yr" style="color:#0E1A2F">2010</p></div>
+  <div style="position:absolute;left:642px;top:244px;width:176px;height:48px;background:#8FB174;"><p class="yr" style="color:#0E1A2F">2017</p></div>
+  <div style="position:absolute;left:824px;top:920px;width:176px;height:48px;background:#E9B44C;"><p class="yr" style="color:#0E1A2F">1968</p></div>
+  <div style="position:absolute;left:824px;top:868px;width:176px;height:48px;background:#E9B44C;"><p class="yr" style="color:#0E1A2F">1979</p></div>
+  <div style="position:absolute;left:824px;top:816px;width:176px;height:48px;background:#E9B44C;"><p class="yr" style="color:#0E1A2F">1982</p></div>
+  <div style="position:absolute;left:824px;top:764px;width:176px;height:48px;background:#E9B44C;"><p class="yr" style="color:#0E1A2F">1990</p></div>
+  <div style="position:absolute;left:824px;top:712px;width:176px;height:48px;background:#E9B44C;"><p class="yr" style="color:#0E1A2F">2000</p></div>
+  <div style="position:absolute;left:824px;top:660px;width:176px;height:48px;background:#E9B44C;"><p class="yr" style="color:#0E1A2F">2007</p></div>
+  <div style="position:absolute;left:824px;top:608px;width:176px;height:48px;background:#E9B44C;"><p class="yr" style="color:#0E1A2F">2011</p></div>
+  <div style="position:absolute;left:824px;top:556px;width:176px;height:48px;background:#E9B44C;"><p class="yr" style="color:#0E1A2F">2016</p></div>
+  <div style="position:absolute;left:824px;top:504px;width:176px;height:48px;background:#E9B44C;"><p class="yr" style="color:#0E1A2F">2020</p></div>
+  <div style="position:absolute;left:824px;top:452px;width:176px;height:48px;background:#E9B44C;"><p class="yr" style="color:#0E1A2F">2024</p></div>
+  <div style="position:absolute;left:1006px;top:920px;width:176px;height:48px;background:#F0803C;"><p class="yr" style="color:#0E1A2F">1974</p></div>
+  <div style="position:absolute;left:1006px;top:868px;width:176px;height:48px;background:#F0803C;"><p class="yr" style="color:#0E1A2F">1994</p></div>
+  <div style="position:absolute;left:1006px;top:816px;width:176px;height:48px;background:#F0803C;"><p class="yr" style="color:#0E1A2F">2009</p></div>
+  <div style="position:absolute;left:1006px;top:764px;width:176px;height:48px;background:#F0803C;"><p class="yr" style="color:#0E1A2F">2014</p></div>
+  <div style="position:absolute;left:1006px;top:712px;width:176px;height:48px;background:#F0803C;"><p class="yr" style="color:#0E1A2F">2019</p></div>
+  <div style="position:absolute;left:1006px;top:660px;width:176px;height:48px;background:#F0803C;"><p class="yr" style="color:#0E1A2F">2021</p></div>
+  <div style="position:absolute;left:1188px;top:920px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">1987</p></div>
+  <div style="position:absolute;left:1188px;top:868px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">2015</p></div>
+  <div style="position:absolute;left:1188px;top:816px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">2023</p></div>
+  <div style="position:absolute;left:96px;top:972px;width:1268px;height:3px;background:#F4EFE4;"></div>
+  <p style="position:absolute;left:215px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">2.0</p>
+  <p style="position:absolute;left:397px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">2.5</p>
+  <p style="position:absolute;left:579px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">3.0</p>
+  <p style="position:absolute;left:761px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">3.5</p>
+  <p style="position:absolute;left:943px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">4.0</p>
+  <p style="position:absolute;left:1125px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">4.5</p>
+  <p style="position:absolute;left:1210px;top:984px;width:160px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:right;">metres</p>
+  <p style="position:absolute;left:1390px;top:400px;width:434px;font-size:40px;line-height:46px;color:#F4EFE4;">Highest river level of each year, 1966 to 2025</p>
+  <p style="position:absolute;left:1390px;top:520px;width:434px;font-size:32px;line-height:36px;color:#B9C4D6;">Orrin Flood Board (fictional) · winter review</p>
+<aside>Each brick is one year, laid where that year's highest river level falls. Find the year you were born, or the year you moved here. Low water on the left, floods on the right.
+
+Evidence: highest level of each year at the Orrin Bridge gauge · Source: template example</aside>
+</section>
+
+<section id="over-the-wall">
+  <h2>In nineteen of sixty years the river came over the wall</h2>
+  <div style="position:absolute;left:96px;top:920px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1972</p></div>
+  <div style="position:absolute;left:96px;top:868px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1984</p></div>
+  <div style="position:absolute;left:96px;top:816px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1995</p></div>
+  <div style="position:absolute;left:278px;top:920px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1978</p></div>
+  <div style="position:absolute;left:278px;top:868px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1980</p></div>
+  <div style="position:absolute;left:278px;top:816px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1985</p></div>
+  <div style="position:absolute;left:278px;top:764px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1986</p></div>
+  <div style="position:absolute;left:278px;top:712px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1997</p></div>
+  <div style="position:absolute;left:278px;top:660px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2012</p></div>
+  <div style="position:absolute;left:278px;top:608px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2013</p></div>
+  <div style="position:absolute;left:278px;top:556px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2022</p></div>
+  <div style="position:absolute;left:278px;top:504px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2025</p></div>
+  <div style="position:absolute;left:460px;top:920px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1966</p></div>
+  <div style="position:absolute;left:460px;top:868px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1975</p></div>
+  <div style="position:absolute;left:460px;top:816px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1976</p></div>
+  <div style="position:absolute;left:460px;top:764px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1981</p></div>
+  <div style="position:absolute;left:460px;top:712px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1988</p></div>
+  <div style="position:absolute;left:460px;top:660px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1989</p></div>
+  <div style="position:absolute;left:460px;top:608px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1991</p></div>
+  <div style="position:absolute;left:460px;top:556px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1993</p></div>
+  <div style="position:absolute;left:460px;top:504px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1999</p></div>
+  <div style="position:absolute;left:460px;top:452px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2001</p></div>
+  <div style="position:absolute;left:460px;top:400px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2003</p></div>
+  <div style="position:absolute;left:460px;top:348px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2004</p></div>
+  <div style="position:absolute;left:460px;top:296px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2006</p></div>
+  <div style="position:absolute;left:460px;top:244px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2008</p></div>
+  <div style="position:absolute;left:460px;top:192px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2018</p></div>
+  <div style="position:absolute;left:642px;top:920px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1967</p></div>
+  <div style="position:absolute;left:642px;top:868px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1969</p></div>
+  <div style="position:absolute;left:642px;top:816px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1970</p></div>
+  <div style="position:absolute;left:642px;top:764px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1971</p></div>
+  <div style="position:absolute;left:642px;top:712px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1973</p></div>
+  <div style="position:absolute;left:642px;top:660px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1977</p></div>
+  <div style="position:absolute;left:642px;top:608px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1983</p></div>
+  <div style="position:absolute;left:642px;top:556px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1992</p></div>
+  <div style="position:absolute;left:642px;top:504px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1996</p></div>
+  <div style="position:absolute;left:642px;top:452px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1998</p></div>
+  <div style="position:absolute;left:642px;top:400px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2002</p></div>
+  <div style="position:absolute;left:642px;top:348px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2005</p></div>
+  <div style="position:absolute;left:642px;top:296px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2010</p></div>
+  <div style="position:absolute;left:642px;top:244px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2017</p></div>
+  <div style="position:absolute;left:824px;top:920px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">1968</p></div>
+  <div style="position:absolute;left:824px;top:868px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">1979</p></div>
+  <div style="position:absolute;left:824px;top:816px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">1982</p></div>
+  <div style="position:absolute;left:824px;top:764px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">1990</p></div>
+  <div style="position:absolute;left:824px;top:712px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">2000</p></div>
+  <div style="position:absolute;left:824px;top:660px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">2007</p></div>
+  <div style="position:absolute;left:824px;top:608px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">2011</p></div>
+  <div style="position:absolute;left:824px;top:556px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">2016</p></div>
+  <div style="position:absolute;left:824px;top:504px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">2020</p></div>
+  <div style="position:absolute;left:824px;top:452px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">2024</p></div>
+  <div style="position:absolute;left:1006px;top:920px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">1974</p></div>
+  <div style="position:absolute;left:1006px;top:868px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">1994</p></div>
+  <div style="position:absolute;left:1006px;top:816px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">2009</p></div>
+  <div style="position:absolute;left:1006px;top:764px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">2014</p></div>
+  <div style="position:absolute;left:1006px;top:712px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">2019</p></div>
+  <div style="position:absolute;left:1006px;top:660px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">2021</p></div>
+  <div style="position:absolute;left:1188px;top:920px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">1987</p></div>
+  <div style="position:absolute;left:1188px;top:868px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">2015</p></div>
+  <div style="position:absolute;left:1188px;top:816px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">2023</p></div>
+  <div style="position:absolute;left:96px;top:972px;width:1268px;height:3px;background:#F4EFE4;"></div>
+  <p style="position:absolute;left:215px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">2.0</p>
+  <p style="position:absolute;left:397px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">2.5</p>
+  <p style="position:absolute;left:579px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">3.0</p>
+  <p style="position:absolute;left:761px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">3.5</p>
+  <p style="position:absolute;left:943px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">4.0</p>
+  <p style="position:absolute;left:1125px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">4.5</p>
+  <p style="position:absolute;left:1210px;top:984px;width:160px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:right;">metres</p>
+  <div style="position:absolute;left:816px;top:392px;width:10px;height:583px;background:#F4EFE4;"></div>
+  <p style="position:absolute;left:842px;top:392px;width:520px;font-size:36px;line-height:41px;color:#F4EFE4;font-weight:700;">The wall today, 3.5 metres</p>
+<aside>The same sixty bricks. Here is our wall, three and a half metres. Everything to the right of it is a year the river came over: nineteen times in sixty years.
+
+Evidence: 19 of 60 annual peaks above 3.5 m · Source: template example</aside>
+</section>
+
+<section id="last-twenty">
+  <h2>Eleven of the nineteen came in the last twenty years</h2>
+  <div style="position:absolute;left:96px;top:920px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1972</p></div>
+  <div style="position:absolute;left:96px;top:868px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1984</p></div>
+  <div style="position:absolute;left:96px;top:816px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1995</p></div>
+  <div style="position:absolute;left:278px;top:920px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1978</p></div>
+  <div style="position:absolute;left:278px;top:868px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1980</p></div>
+  <div style="position:absolute;left:278px;top:816px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1985</p></div>
+  <div style="position:absolute;left:278px;top:764px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1986</p></div>
+  <div style="position:absolute;left:278px;top:712px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1997</p></div>
+  <div style="position:absolute;left:278px;top:660px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2012</p></div>
+  <div style="position:absolute;left:278px;top:608px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2013</p></div>
+  <div style="position:absolute;left:278px;top:556px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2022</p></div>
+  <div style="position:absolute;left:278px;top:504px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2025</p></div>
+  <div style="position:absolute;left:460px;top:920px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1966</p></div>
+  <div style="position:absolute;left:460px;top:868px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1975</p></div>
+  <div style="position:absolute;left:460px;top:816px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1976</p></div>
+  <div style="position:absolute;left:460px;top:764px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1981</p></div>
+  <div style="position:absolute;left:460px;top:712px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1988</p></div>
+  <div style="position:absolute;left:460px;top:660px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1989</p></div>
+  <div style="position:absolute;left:460px;top:608px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1991</p></div>
+  <div style="position:absolute;left:460px;top:556px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1993</p></div>
+  <div style="position:absolute;left:460px;top:504px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1999</p></div>
+  <div style="position:absolute;left:460px;top:452px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2001</p></div>
+  <div style="position:absolute;left:460px;top:400px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2003</p></div>
+  <div style="position:absolute;left:460px;top:348px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2004</p></div>
+  <div style="position:absolute;left:460px;top:296px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2006</p></div>
+  <div style="position:absolute;left:460px;top:244px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2008</p></div>
+  <div style="position:absolute;left:460px;top:192px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2018</p></div>
+  <div style="position:absolute;left:642px;top:920px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1967</p></div>
+  <div style="position:absolute;left:642px;top:868px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1969</p></div>
+  <div style="position:absolute;left:642px;top:816px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1970</p></div>
+  <div style="position:absolute;left:642px;top:764px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1971</p></div>
+  <div style="position:absolute;left:642px;top:712px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1973</p></div>
+  <div style="position:absolute;left:642px;top:660px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1977</p></div>
+  <div style="position:absolute;left:642px;top:608px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1983</p></div>
+  <div style="position:absolute;left:642px;top:556px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1992</p></div>
+  <div style="position:absolute;left:642px;top:504px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1996</p></div>
+  <div style="position:absolute;left:642px;top:452px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1998</p></div>
+  <div style="position:absolute;left:642px;top:400px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2002</p></div>
+  <div style="position:absolute;left:642px;top:348px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2005</p></div>
+  <div style="position:absolute;left:642px;top:296px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2010</p></div>
+  <div style="position:absolute;left:642px;top:244px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2017</p></div>
+  <div style="position:absolute;left:824px;top:920px;width:176px;height:48px;background:#A8483C;"><p class="yr" style="color:#FFFFFF">1968</p></div>
+  <div style="position:absolute;left:824px;top:868px;width:176px;height:48px;background:#A8483C;"><p class="yr" style="color:#FFFFFF">1979</p></div>
+  <div style="position:absolute;left:824px;top:816px;width:176px;height:48px;background:#A8483C;"><p class="yr" style="color:#FFFFFF">1982</p></div>
+  <div style="position:absolute;left:824px;top:764px;width:176px;height:48px;background:#A8483C;"><p class="yr" style="color:#FFFFFF">1990</p></div>
+  <div style="position:absolute;left:824px;top:712px;width:176px;height:48px;background:#A8483C;"><p class="yr" style="color:#FFFFFF">2000</p></div>
+  <div style="position:absolute;left:824px;top:660px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2007</p></div>
+  <div style="position:absolute;left:824px;top:608px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2011</p></div>
+  <div style="position:absolute;left:824px;top:556px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2016</p></div>
+  <div style="position:absolute;left:824px;top:504px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2020</p></div>
+  <div style="position:absolute;left:824px;top:452px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2024</p></div>
+  <div style="position:absolute;left:1006px;top:920px;width:176px;height:48px;background:#A8483C;"><p class="yr" style="color:#FFFFFF">1974</p></div>
+  <div style="position:absolute;left:1006px;top:868px;width:176px;height:48px;background:#A8483C;"><p class="yr" style="color:#FFFFFF">1994</p></div>
+  <div style="position:absolute;left:1006px;top:816px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2009</p></div>
+  <div style="position:absolute;left:1006px;top:764px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2014</p></div>
+  <div style="position:absolute;left:1006px;top:712px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2019</p></div>
+  <div style="position:absolute;left:1006px;top:660px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2021</p></div>
+  <div style="position:absolute;left:1188px;top:920px;width:176px;height:48px;background:#A8483C;"><p class="yr" style="color:#FFFFFF">1987</p></div>
+  <div style="position:absolute;left:1188px;top:868px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2015</p></div>
+  <div style="position:absolute;left:1188px;top:816px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2023</p></div>
+  <div style="position:absolute;left:96px;top:972px;width:1268px;height:3px;background:#F4EFE4;"></div>
+  <p style="position:absolute;left:215px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">2.0</p>
+  <p style="position:absolute;left:397px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">2.5</p>
+  <p style="position:absolute;left:579px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">3.0</p>
+  <p style="position:absolute;left:761px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">3.5</p>
+  <p style="position:absolute;left:943px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">4.0</p>
+  <p style="position:absolute;left:1125px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">4.5</p>
+  <p style="position:absolute;left:1210px;top:984px;width:160px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:right;">metres</p>
+  <p class="big" style="position:absolute;left:1470px;top:420px;width:400px;font-size:92px;line-height:105px;color:#FFC857;font-weight:700;">11 of 20</p>
+  <p style="position:absolute;left:1470px;top:528px;width:354px;font-size:36px;line-height:41px;">years since 2006 were floods</p>
+  <p class="big" style="position:absolute;left:1470px;top:660px;width:400px;font-size:92px;line-height:105px;color:#F08A7B;font-weight:700;">8 of 40</p>
+  <p style="position:absolute;left:1470px;top:768px;width:354px;font-size:36px;line-height:41px;">years before that</p>
+<aside>Yellow is the last twenty years. Eleven floods in twenty years, against eight in the forty before. It used to be one year in five. It is now more than one in two.
+
+Evidence: 11 of 20 years from 2006 to 2025, 8 of 40 years from 1966 to 2005 · Source: template example</aside>
+</section>
+
+<section id="higher">
+  <h2>A wall one metre higher would have stopped sixteen</h2>
+  <div style="position:absolute;left:96px;top:920px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1972</p></div>
+  <div style="position:absolute;left:96px;top:868px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1984</p></div>
+  <div style="position:absolute;left:96px;top:816px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1995</p></div>
+  <div style="position:absolute;left:278px;top:920px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1978</p></div>
+  <div style="position:absolute;left:278px;top:868px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1980</p></div>
+  <div style="position:absolute;left:278px;top:816px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1985</p></div>
+  <div style="position:absolute;left:278px;top:764px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1986</p></div>
+  <div style="position:absolute;left:278px;top:712px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1997</p></div>
+  <div style="position:absolute;left:278px;top:660px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2012</p></div>
+  <div style="position:absolute;left:278px;top:608px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2013</p></div>
+  <div style="position:absolute;left:278px;top:556px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2022</p></div>
+  <div style="position:absolute;left:278px;top:504px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2025</p></div>
+  <div style="position:absolute;left:460px;top:920px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1966</p></div>
+  <div style="position:absolute;left:460px;top:868px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1975</p></div>
+  <div style="position:absolute;left:460px;top:816px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1976</p></div>
+  <div style="position:absolute;left:460px;top:764px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1981</p></div>
+  <div style="position:absolute;left:460px;top:712px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1988</p></div>
+  <div style="position:absolute;left:460px;top:660px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1989</p></div>
+  <div style="position:absolute;left:460px;top:608px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1991</p></div>
+  <div style="position:absolute;left:460px;top:556px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1993</p></div>
+  <div style="position:absolute;left:460px;top:504px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1999</p></div>
+  <div style="position:absolute;left:460px;top:452px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2001</p></div>
+  <div style="position:absolute;left:460px;top:400px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2003</p></div>
+  <div style="position:absolute;left:460px;top:348px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2004</p></div>
+  <div style="position:absolute;left:460px;top:296px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2006</p></div>
+  <div style="position:absolute;left:460px;top:244px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2008</p></div>
+  <div style="position:absolute;left:460px;top:192px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2018</p></div>
+  <div style="position:absolute;left:642px;top:920px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1967</p></div>
+  <div style="position:absolute;left:642px;top:868px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1969</p></div>
+  <div style="position:absolute;left:642px;top:816px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1970</p></div>
+  <div style="position:absolute;left:642px;top:764px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1971</p></div>
+  <div style="position:absolute;left:642px;top:712px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1973</p></div>
+  <div style="position:absolute;left:642px;top:660px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1977</p></div>
+  <div style="position:absolute;left:642px;top:608px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1983</p></div>
+  <div style="position:absolute;left:642px;top:556px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1992</p></div>
+  <div style="position:absolute;left:642px;top:504px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1996</p></div>
+  <div style="position:absolute;left:642px;top:452px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">1998</p></div>
+  <div style="position:absolute;left:642px;top:400px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2002</p></div>
+  <div style="position:absolute;left:642px;top:348px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2005</p></div>
+  <div style="position:absolute;left:642px;top:296px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2010</p></div>
+  <div style="position:absolute;left:642px;top:244px;width:176px;height:48px;background:#22344F;"><p class="yr" style="color:#8FA3C0">2017</p></div>
+  <div style="position:absolute;left:824px;top:920px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">1968</p></div>
+  <div style="position:absolute;left:824px;top:868px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">1979</p></div>
+  <div style="position:absolute;left:824px;top:816px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">1982</p></div>
+  <div style="position:absolute;left:824px;top:764px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">1990</p></div>
+  <div style="position:absolute;left:824px;top:712px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2000</p></div>
+  <div style="position:absolute;left:824px;top:660px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2007</p></div>
+  <div style="position:absolute;left:824px;top:608px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2011</p></div>
+  <div style="position:absolute;left:824px;top:556px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2016</p></div>
+  <div style="position:absolute;left:824px;top:504px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2020</p></div>
+  <div style="position:absolute;left:824px;top:452px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2024</p></div>
+  <div style="position:absolute;left:1006px;top:920px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">1974</p></div>
+  <div style="position:absolute;left:1006px;top:868px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">1994</p></div>
+  <div style="position:absolute;left:1006px;top:816px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2009</p></div>
+  <div style="position:absolute;left:1006px;top:764px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2014</p></div>
+  <div style="position:absolute;left:1006px;top:712px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2019</p></div>
+  <div style="position:absolute;left:1006px;top:660px;width:176px;height:48px;background:#FFC857;"><p class="yr" style="color:#0E1A2F">2021</p></div>
+  <div style="position:absolute;left:1188px;top:920px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">1987</p></div>
+  <div style="position:absolute;left:1188px;top:868px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">2015</p></div>
+  <div style="position:absolute;left:1188px;top:816px;width:176px;height:48px;background:#E4483A;"><p class="yr" style="color:#FFFFFF">2023</p></div>
+  <div style="position:absolute;left:96px;top:972px;width:1268px;height:3px;background:#F4EFE4;"></div>
+  <p style="position:absolute;left:215px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">2.0</p>
+  <p style="position:absolute;left:397px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">2.5</p>
+  <p style="position:absolute;left:579px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">3.0</p>
+  <p style="position:absolute;left:761px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">3.5</p>
+  <p style="position:absolute;left:943px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">4.0</p>
+  <p style="position:absolute;left:1125px;top:984px;width:120px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:center;">4.5</p>
+  <p style="position:absolute;left:1210px;top:984px;width:160px;font-size:30px;line-height:34px;color:#B9C4D6;text-align:right;">metres</p>
+  <div style="position:absolute;left:1180px;top:470px;width:10px;height:505px;background:#F4EFE4;"></div>
+  <p style="position:absolute;left:1206px;top:470px;width:300px;font-size:36px;line-height:41px;color:#F4EFE4;font-weight:700;">4.5 metres</p>
+  <p class="big" style="position:absolute;left:1470px;top:620px;width:400px;font-size:150px;line-height:171px;color:#F08A7B;font-weight:700;">3</p>
+  <p style="position:absolute;left:1470px;top:786px;width:354px;font-size:36px;line-height:41px;">floods left in sixty years</p>
+<aside>Move the wall one metre up, to four and a half. The yellow years stay dry: sixteen of the nineteen. Three still come over, and I want to be plain about that.
+
+Evidence: 3 of 60 annual peaks above 4.5 m · Source: template example</aside>
+</section>
+
+<section id="steps">
+  <h2 class="wide">Past 4.5 metres the money buys almost nothing</h2>
+  <p style="position:absolute;left:96px;top:176px;width:1300px;font-size:36px;line-height:41px;color:#B9C4D6;">Flood years out of sixty, by height of wall</p>
+  <div style="position:absolute;left:96px;top:809px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:782px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:755px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:728px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:701px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:674px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:647px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:620px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:593px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:566px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:539px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:512px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:485px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:458px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:431px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:404px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:377px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:350px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:96px;top:323px;width:396px;height:23px;background:#E4483A;"></div>
+  <p class="big" style="position:absolute;left:96px;top:231px;width:396px;font-size:80px;line-height:91px;color:#F4EFE4;font-weight:700;">19</p>
+  <div style="position:absolute;left:96px;top:840px;width:396px;height:3px;background:#F4EFE4;"></div>
+  <p style="position:absolute;left:96px;top:860px;width:396px;font-size:48px;line-height:55px;color:#F4EFE4;font-weight:700;">3.5 m, today</p>
+  <p style="position:absolute;left:96px;top:922px;width:396px;font-size:40px;line-height:46px;color:#B9C4D6;">no cost</p>
+  <div style="position:absolute;left:540px;top:809px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:540px;top:782px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:540px;top:755px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:540px;top:728px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:540px;top:701px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:540px;top:674px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:540px;top:647px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:540px;top:620px;width:396px;height:23px;background:#E4483A;"></div>
+  <div style="position:absolute;left:540px;top:593px;width:396px;height:23px;background:#E4483A;"></div>
+  <p class="big" style="position:absolute;left:540px;top:501px;width:396px;font-size:80px;line-height:91px;color:#F4EFE4;font-weight:700;">9</p>
+  <div style="position:absolute;left:540px;top:840px;width:396px;height:3px;background:#F4EFE4;"></div>
+  <p style="position:absolute;left:540px;top:860px;width:396px;font-size:48px;line-height:55px;color:#F4EFE4;font-weight:700;">4.0 m</p>
+  <p style="position:absolute;left:540px;top:922px;width:396px;font-size:40px;line-height:46px;color:#B9C4D6;">£2.1M</p>
+  <div style="position:absolute;left:984px;top:809px;width:396px;height:23px;background:#FFC857;"></div>
+  <div style="position:absolute;left:984px;top:782px;width:396px;height:23px;background:#FFC857;"></div>
+  <div style="position:absolute;left:984px;top:755px;width:396px;height:23px;background:#FFC857;"></div>
+  <p class="big" style="position:absolute;left:984px;top:663px;width:396px;font-size:80px;line-height:91px;color:#FFC857;font-weight:700;">3</p>
+  <div style="position:absolute;left:984px;top:840px;width:396px;height:3px;background:#F4EFE4;"></div>
+  <p style="position:absolute;left:984px;top:860px;width:396px;font-size:48px;line-height:55px;color:#FFC857;font-weight:700;">4.5 m</p>
+  <p style="position:absolute;left:984px;top:922px;width:396px;font-size:40px;line-height:46px;color:#B9C4D6;">£3.4M</p>
+  <div style="position:absolute;left:1428px;top:809px;width:396px;height:23px;background:#E4483A;"></div>
+  <p class="big" style="position:absolute;left:1428px;top:717px;width:396px;font-size:80px;line-height:91px;color:#F4EFE4;font-weight:700;">1</p>
+  <div style="position:absolute;left:1428px;top:840px;width:396px;height:3px;background:#F4EFE4;"></div>
+  <p style="position:absolute;left:1428px;top:860px;width:396px;font-size:48px;line-height:55px;color:#F4EFE4;font-weight:700;">5.0 m</p>
+  <p style="position:absolute;left:1428px;top:922px;width:396px;font-size:40px;line-height:46px;color:#B9C4D6;">£7.8M</p>
+<aside>Read each column downwards: floods left, wall height, cost. Four and a half metres takes us from nineteen floods to three for three point four million. The next half metre more than doubles the price to save two.
+
+Evidence: annual peaks above each height; engineer's estimate of cost · Source: template example</aside>
+</section>
+
+<section id="ask">
+  <h2 class="wide" style="font-size:84px;line-height:96px;width:1500px">Raise the wall to 4.5 metres before winter 2029</h2>
+  <div style="position:absolute;left:0px;top:520px;width:1920px;height:560px;"><svg width="1920" height="560" viewBox="0 0 1920 560" aria-label="The river, the wall today with one new metre on top, and two houses behind it"><rect width="1920" height="560" fill="#14243F"/><rect y="250" width="860" height="310" fill="#2F6690"/><path d="M0 250q54-22 108 0t108 0t108 0t108 0t108 0t108 0t108 0t104 0v30H0z" fill="#4C9AA8"/>
+<rect x="860" y="190" width="120" height="370" fill="#8E9BB0"/><rect x="860" y="84" width="120" height="106" fill="#FFC857"/><rect x="980" y="430" width="940" height="130" fill="#3B4A38"/>
+<g fill="#F4EFE4"><path d="M1230 430V270l130-90 130 90v160z"/><path d="M1550 430V300l110-76 110 76v130z"/></g><g fill="#E9B44C"><rect x="1272" y="300" width="60" height="60"/><rect x="1388" y="300" width="60" height="60"/><rect x="1630" y="330" width="56" height="56"/></g><rect x="1330" y="372" width="56" height="58" fill="#0E1A2F"/></svg></div>
+  <p style="position:absolute;left:96px;top:330px;width:900px;font-size:48px;line-height:55px;color:#FFC857;font-weight:700;">£3.4M, from the 2027 flood fund</p>
+  <p style="position:absolute;left:1004px;top:606px;width:560px;font-size:40px;line-height:46px;color:#FFC857;font-weight:700;">one new metre</p>
+  <p style="position:absolute;left:1004px;top:716px;width:220px;font-size:40px;line-height:46px;color:#F4EFE4;">today</p>
+<aside>I am asking for three point four million, from the flood fund, to add one metre before the winter of 2029. Every brick you saw turn yellow is a winter when the houses behind this wall would have stayed dry.
+
+Evidence: engineer's estimate and the fund's balance · Source: template example</aside>
+</section>
+</body>
+</html>

@@ -30,7 +30,7 @@ export function unzip(buf) {
   return out;
 }
 
-const decode = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d)).replace(/&amp;/g, "&");
+export const decode = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d)).replace(/&amp;/g, "&");
 const paras = (xml) => [...xml.matchAll(/<a:p>([\s\S]*?)<\/a:p>/g)].map((m) => decode([...m[1].matchAll(/<a:t>([^<]*)<\/a:t>/g)].map((t) => t[1]).join(""))).filter((t) => t.trim());
 
 /** Share of the slide (0-100) that a set of boxes covers together, each { x, y, w, h } as fractions of the slide. */
@@ -77,6 +77,33 @@ function drawnBars(xml, W, H) {
   return span([...chart, ...labels]);
 }
 
+/** A figure built from many like marks: a crowd of a hundred, a wall of bricks, a grid of dots. Twelve or more filled shapes of
+ *  one size with at most a word on each. Returns the box they take together, or null. */
+const MARKS = 12;
+function drawnMarks(xml, W, H) {
+  const sizes = new Map();
+  for (const [, body] of xml.matchAll(/<p:sp>([\s\S]*?)<\/p:sp>/g)) {
+    const m = body.match(/<a:off x="(-?\d+)" y="(-?\d+)"\/>\s*<a:ext cx="(\d+)" cy="(\d+)"/);
+    if (!m || +m[3] < W * 0.01 || +m[4] < H * 0.015 || +m[3] * +m[4] > W * H * 0.04 || paras(body).join(" ").split(/\s+/).filter(Boolean).length > 1) continue;
+    if (!/<p:spPr[^>]*>(?:(?!<\/p:spPr>|<a:ln[ >])[\s\S])*<a:solidFill/.test(body)) continue;
+    const key = `${Math.round(m[3] / 2000)} ${Math.round(m[4] / 2000)}`;
+    sizes.set(key, [...(sizes.get(key) || []), { x: m[1] / W, y: m[2] / H, r: (+m[1] + +m[3]) / W, b: (+m[2] + +m[4]) / H }]);
+  }
+  const all = [...sizes.values()].filter((l) => l.length >= MARKS).flat();
+  if (!all.length) return null;
+  const x = Math.min(...all.map((s) => s.x)), y = Math.min(...all.map((s) => s.y));
+  return { x, y, w: Math.max(...all.map((s) => s.r)) - x, h: Math.max(...all.map((s) => s.b)) - y };
+}
+/** The same in a /slides or HTML deck: twelve or more empty or one-word boxes given one width and height. */
+const htmlMarks = (body) => {
+  const n = new Map();
+  for (const [, st, inner] of body.matchAll(/<div\b[^>]*style="([^"]*)"[^>]*>((?:(?!<\/?div)[\s\S])*)<\/div>/gi)) {
+    const w = /(?:^|;)\s*width:\s*([\d.]+)px/.exec(st)?.[1], h = /(?:^|;)\s*height:\s*([\d.]+)px/.exec(st)?.[1];
+    if (w && h && w * h < 1920 * 1080 * 0.04 && /background/.test(st) && stripHtml(inner).split(/\s+/).filter(Boolean).length <= 1) n.set(`${w} ${h}`, (n.get(`${w} ${h}`) || 0) + 1);
+  }
+  return [...n.values()].some((c) => c >= MARKS);
+};
+
 // Pictures, charts, drawn shapes and filled blocks of a slide, and its largest type as a share of slide height.
 function pptxVisual(xml, W, H) {
   const boxes = [];
@@ -96,7 +123,8 @@ function pptxVisual(xml, W, H) {
     boxes.push(b);
   }
   if (/<p:bg>[\s\S]*?<a:blip [\s\S]*?<\/p:bg>/.test(xml)) boxes.push({ x: 0, y: 0, w: 1, h: 1 });
-  const bars = drawnBars(xml, W, H);
+  const bars = drawnBars(xml, W, H), marks = drawnMarks(xml, W, H);
+  if (marks) boxes.push(marks);
   if (bars) boxes.push(bars); // a chart is as large as its plot, however thin its bars
   const sizes = [...xml.matchAll(/<a:rPr[^>]*\bsz="(\d+)"/g)].map((m) => +m[1]);
   drawings += (xml.match(/<p:grpSp>/g) || []).length;
@@ -122,7 +150,7 @@ function readPptx(file) {
     const notes = notesXml ? [...notesXml.matchAll(/<p:sp>([\s\S]*?)<\/p:sp>/g)].map((m) => m[1]).filter((s) => /type="body"/.test(s)).flatMap(paras).join("\n") : "";
     const tables = [...xml.matchAll(/<a:tbl>([\s\S]*?)<\/a:tbl>/g)].flatMap((m) => paras(m[1]));
     const pictures = (xml.match(/<p:pic>[\s\S]*?<\/p:pic>/g) || []).filter((x) => !isBackground(x)).length + (/<p:bg>[\s\S]*?<a:blip [\s\S]*?<\/p:bg>/.test(xml) ? 1 : 0); // a photo set as the background counts
-    const charts = (xml.match(/c:chart /g) || []).length || (drawnBars(xml, +size[1], +size[2]) ? 1 : 0);
+    const charts = (xml.match(/c:chart /g) || []).length || (drawnBars(xml, +size[1], +size[2]) || drawnMarks(xml, +size[1], +size[2]) ? 1 : 0);
     // each picture by the content of its image, so the same photo embedded twice under two names still matches
     const relT = Object.fromEntries([...srels.matchAll(/Id="([^"]+)"[^>]*Target="([^"]+)"/g)].map((m) => [m[1], m[2]]));
     const media = [...xml.matchAll(/<a:blip [^>]*r:embed="([^"]+)"/g)].map((m) => relT[m[1]]).filter(Boolean).map((t) => {
@@ -149,7 +177,7 @@ function readSections(htmls) {
     const t = (body.match(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/i) || [])[1];
     // a slide whose lead text is a question or a statement may have no heading: use its first line of text
     const lead = t ? "" : stripHtml(body).split("\n").find((l) => l.trim().length > 3) || "";
-    return { n: i + 1, art: svgArt(body), title: t ? stripHtml(t) : lead, titleIsPlaceholder: !!t, text: stripHtml(body), notes: stripHtml(aside), pictures: (body.match(/<img\b/gi) || []).length, media: [...body.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].map((m) => ({ name: m[1].split("/").pop(), id: m[1] })), charts: (body.replace(/<div\b[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/div>/gi, "").match(/data-chart=|<svg\b/gi) || []).length };
+    return { n: i + 1, art: svgArt(body), title: t ? stripHtml(t) : lead, titleIsPlaceholder: !!t, text: stripHtml(body), notes: stripHtml(aside), pictures: (body.match(/<img\b/gi) || []).length, media: [...body.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].map((m) => ({ name: m[1].split("/").pop(), id: m[1] })), charts: (body.replace(/<div\b[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/div>/gi, "").match(/data-chart=|<svg\b/gi) || []).length || (htmlMarks(body) ? 1 : 0) };
   });
 }
 

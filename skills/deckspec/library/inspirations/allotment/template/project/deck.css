@@ -1,0 +1,8 @@
+section *{box-sizing:border-box;margin:0;padding:0}
+/* Allotment: area is the argument. Every field is drawn to scale and looks like what it is, seen from above.
+   Pale meadow ground, dark leaf ink, crops in their own colours; tilled red is the one to watch. Caladea over Carlito. */
+:root{--bg:#EEF2E0;--ink:#1C2B16;--muted:#4A5A3C;--font-display:Caladea, Cambria, Georgia, serif;--font-body:Carlito, Calibri, sans-serif}
+section{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:36px;line-height:1.2}
+h1,h2{position:absolute;left:96px;top:72px;width:1728px;font-family:var(--font-display);font-weight:700;font-size:68px;line-height:76px}
+h1{left:72px;top:84px;width:470px;font-size:88px;line-height:94px}
+h2.side{left:72px;top:84px;width:470px;font-size:70px;line-height:78px}

@@ -49,7 +49,7 @@ Say "save this deck as inspiration" about a deck your team owns, and Claude rend
 
 ## The library
 
-Nineteen original Inspirations. Each ships its teaching text (`inspiration.md`), slide images with a lesson per slide, a thumbnail, tags, an editable `template.pptx`, a `/slides` project and the same deck as `template.html`. All companies and figures in them are fictional; real photos are public domain or openly licensed and credited.
+Twenty-six original Inspirations. Each ships its teaching text (`inspiration.md`), slide images with a lesson per slide, a thumbnail, tags, an editable `template.pptx`, a `/slides` project and the same deck as `template.html`. All companies and figures in them are fictional; real photos are public domain or openly licensed and credited.
 
 | | Inspiration | For |
 | :-- | :-- | :-- |
@@ -72,6 +72,13 @@ Nineteen original Inspirations. Each ships its teaching text (`inspiration.md`),
 | ![](skills/deckspec/library/inspirations/granary/thumb.png) | **Granary**: a logo that becomes the deck, used only where it matters | Investor presentations, public exposes, company overviews |
 | ![](skills/deckspec/library/inspirations/curtain/thumb.png) | **Curtain**: motion with a start and an end | Change stories, before and after |
 | ![](skills/deckspec/library/inspirations/pulse/thumb.png) | **Pulse**: loops whose tempo is the data | Lobby screens, booths, things that cycle |
+| ![](skills/deckspec/library/inspirations/brickwork/thumb.png) | **Brickwork**: a histogram laid from named bricks | Risk and frequency, histories, safety reviews |
+| ![](skills/deckspec/library/inspirations/allotment/thumb.png) | **Allotment**: shares drawn to scale as fields | Budgets, land, portfolios, who gets how much |
+| ![](skills/deckspec/library/inspirations/confluence/thumb.png) | **Confluence**: ribbons that split, join and leak | Where money, energy, orders or waste go |
+| ![](skills/deckspec/library/inspirations/relay/thumb.png) | **Relay**: a ranking that changes hands, in motion | Then-and-now rankings, market share, sales reviews |
+| ![](skills/deckspec/library/inspirations/hundred/thumb.png) | **Hundred**: the population as a hundred people | Surveys, public health, campaigns, public meetings |
+| ![](skills/deckspec/library/inspirations/counterpart/thumb.png) | **Counterpart**: two groups back to back on one spine | Segments, A against B, service reviews |
+| ![](skills/deckspec/library/inspirations/long-haul/thumb.png) | **Long Haul**: one long curve that fills the page, era by era | Company histories, long trends, anniversaries |
 
 ## The web app
 

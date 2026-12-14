@@ -5,11 +5,12 @@
 import { DatabaseSync } from "node:sqlite";
 
 const norm = (s) => String(s ?? "").trim().toLowerCase();
-const STOP = new Set(["the", "and", "for", "with", "our", "your", "their", "deck", "decks", "slides", "slide", "presentation", "some", "that", "this", "about", "something", "like", "want", "need", "make", "from", "into", "will", "should", "who", "what", "are", "was", "its", "one", "very", "more", "less"]);
+const STOP = new Set(["main", "evidence", "the", "and", "for", "with", "our", "your", "their", "deck", "decks", "slides", "slide", "presentation", "some", "that", "this", "about", "something", "like", "want", "need", "make", "from", "into", "will", "should", "who", "what", "are", "was", "its", "one", "very", "more", "less"]);
 const wordsOf = (s) => norm(s).replace(/[^\p{L}\p{N}+#]+/gu, " ").trim(); // plain words, so any name compares safely
 const BEFORE = ["use", "using", "like", "with", "pick", "choose", "style of", "based on", "from"]; // "use Civic"
 const AFTER = ["template", "inspiration", "style", "look", "deck"]; // "the Civic template"
 const W_MEANING = 0.65; // share of the score from memb when it is connected
+const PHRASE = 0.4; // what a whole-phrase tag adds to the keyword score
 const DENSITIES = ["dense", "medium", "sparse"];
 
 export class Engine {
@@ -77,6 +78,14 @@ export class Engine {
     const meaning = extra.meaning || new Map();
     const useMeaning = meaning.size > 0;
     const words = this.words(q);
+    // a tag of several words that stands in the description word for word ("ranking that changed", "part to whole") says more than its words apart
+    const said = ` ${wordsOf(q)} `;
+    for (const i of this.items) {
+      const whole = i.tags.filter((t) => wordsOf(t).includes(" ") && said.includes(` ${wordsOf(t)} `)).length;
+      if (whole) kw.set(this.key(i), (kw.get(this.key(i)) || 0) + PHRASE * Math.min(2, whole));
+    }
+    const top = Math.max(1, ...kw.values());
+    for (const [k, v] of kw) kw.set(k, v / top);
 
     const pool = this.items.filter((i) => !params.source || i.source === params.source);
     const scored = pool.map((i) => {

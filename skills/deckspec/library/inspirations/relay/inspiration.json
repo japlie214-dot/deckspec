@@ -1,0 +1,99 @@
+{
+  "schema": 3,
+  "id": "relay",
+  "name": "Relay",
+  "tags": [
+    "ranking",
+    "ranking that changed",
+    "who leads",
+    "ranking over time",
+    "leaderboard",
+    "bar chart race",
+    "top ten",
+    "league table",
+    "overtake",
+    "market share",
+    "competition",
+    "trends",
+    "change over time",
+    "library",
+    "culture",
+    "sport",
+    "sales review",
+    "teams",
+    "managers",
+    "general public",
+    "presented live",
+    "animation",
+    "motion",
+    "transition",
+    "bold",
+    "energetic",
+    "blue",
+    "data storytelling",
+    "infographic",
+    "charts",
+    "narrative argument"
+  ],
+  "density": "sparse",
+  "argument": "narrative",
+  "featured": [
+    "cover",
+    "now",
+    "climb",
+    "shelves"
+  ],
+  "theme": {
+    "name": "Relay",
+    "heading": "Archivo Black",
+    "body": "Barlow Semi Condensed",
+    "ground": "1B2FD6",
+    "colors": {
+      "dk1": "0B1240",
+      "lt1": "FFFFFF",
+      "dk2": "1B2FD6",
+      "lt2": "FFF1D0",
+      "accent1": "FF5A3C",
+      "accent2": "FFC83D",
+      "accent3": "7C8BF2"
+    }
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "cover as a finish line",
+      "title": "What our town reads has changed places",
+      "lesson": "Six lanes, one far ahead, no labels. The cover states the form of the story, a race, so that the first chart is understood the moment it appears."
+    },
+    {
+      "id": "then",
+      "kind": "the start line",
+      "title": "In 2005 history led and cooking came last",
+      "lesson": "Lanes run in one after another, slowest last, so the room has read each name by the time it stops. Bars touch the left edge of the slide: they come from somewhere, and their full width is available for the difference."
+    },
+    {
+      "id": "now",
+      "kind": "the lanes change places",
+      "title": "By 2025 cooking had passed everyone",
+      "lesson": "One click, and six lanes travel to their new places together while the year turns over. Movement carries the overtaking, which two separate rankings would leave the audience to work out. Then gains run out and losses turn pale blue, so the still that is left compares both years."
+    },
+    {
+      "id": "climb",
+      "kind": "the whole race in one still",
+      "title": "Cooking climbed for twenty years, not overnight",
+      "lesson": "After the motion, a still that can be studied. Ranks on three dates joined by lines: one heavy coral line, five quiet ones. It answers \"was it a blip?\", which an animation cannot, because the past is gone from the screen."
+    },
+    {
+      "id": "shelves",
+      "kind": "supply against demand",
+      "title": "Our shelves still follow the 2005 order",
+      "lesson": "The turn in the story: the audience now knows who leads, and sees who has the room. Two subjects, two measures, the long and the short swapped. Shelves are drawn as shelves, at one scale in metres."
+    },
+    {
+      "id": "ask",
+      "kind": "the ask in the winner's colour",
+      "title": "Give cooking 70 more metres by June",
+      "lesson": "The coral lane crosses the whole slide: the runner the audience has followed is now the request. One number to remember, and where it comes from."
+    }
+  ]
+}

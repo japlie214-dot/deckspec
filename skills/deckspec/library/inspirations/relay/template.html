@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>relay</title>
+<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&display=swap">
+<style>
+html{background:#7A7F87}
+body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
+body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
+body > section *{box-sizing:border-box;margin:0}
+body > section aside{display:none}
+body > section div{position:relative}
+</style>
+<style>
+section *{box-sizing:border-box;margin:0;padding:0}
+/* Relay: a ranking that changes hands. Bars are lanes that start at the left edge; places are taken, not listed.
+   Cobalt track, cream lanes, one coral runner, yellow for the year. Arial Black headings (Archivo Black), Barlow names. */
+:root{--bg:#1B2FD6;--ink:#FFFFFF;--muted:#DCE1FF;--font-display:'Archivo Black', 'Arial Black', Arial, sans-serif;--font-body:'Barlow Semi Condensed', Bahnschrift, 'Arial Narrow', Arial, sans-serif}
+section{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:40px;line-height:1.2}
+h1,h2{position:absolute;left:96px;top:72px;width:1728px;font-family:var(--font-display);font-weight:400;font-size:62px;line-height:74px}
+h1{top:72px;width:1500px;font-size:118px;line-height:124px}
+.year{position:absolute;left:1180px;top:806px;width:676px;text-align:right;font-family:var(--font-display);font-size:210px;line-height:220px;color:#FFC83D}
+
+/* MOTION. The resting styles are the END of the slide, which is what a still, a print or a reduced-motion viewer shows.
+   data-build="n" brings in, data-out="n" takes away, data-move="n" carries from --from to where it rests (0 = by itself). --at staggers. */
+[data-out]{opacity:0}
+@keyframes run-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes cut-in{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes pass-move{from{transform:translate(var(--from))}to{transform:translate(0,0)}}
+@keyframes fade-out{from{opacity:1}to{opacity:0}}
+@keyframes show-in{from{opacity:0}to{opacity:1}}
+.run{animation:run-in .7s ease-out var(--at,0s) both}
+.cut{animation:cut-in .7s ease-out var(--at,0s) both}
+.pass{animation:pass-move 1.6s ease-in-out var(--at,0s) both}
+.gone{animation:fade-out .3s linear var(--at,0s) both}
+.show{animation:show-in .3s linear var(--at,0s) both}
+@media (prefers-reduced-motion:reduce){section *{animation:none!important}}
+
+</style>
+</head>
+<body>
+<section id="cover">
+  <h1>What our town reads has changed places</h1>
+  <div style="position:absolute;left:0px;top:470px;width:1920px;height:92px;background:#FF5A3C;"></div><div style="position:absolute;left:0px;top:574px;width:1500px;height:92px;background:#FFF1D0;"></div><div style="position:absolute;left:0px;top:678px;width:1240px;height:92px;background:#FFF1D0;"></div><div style="position:absolute;left:0px;top:782px;width:900px;height:92px;background:#FFF1D0;"></div><div style="position:absolute;left:0px;top:886px;width:640px;height:92px;background:#FFF1D0;"></div><div style="position:absolute;left:0px;top:990px;width:330px;height:92px;background:#FFF1D0;"></div>
+  <p style="position:absolute;left:700px;top:998px;width:1124px;font-size:40px;line-height:46px;color:#DCE1FF;text-align:right;">Elmside Library (fictional) · staff day</p>
+<aside>Twenty years of loans, six subjects, one race. Somebody in this picture came from last place.
+
+Motion: none. The race starts on the next slide.</aside>
+</section>
+
+<section id="then">
+  <h2>In 2005 history led and cooking came last</h2>
+  <div class="run" data-build="0" style="position:absolute;left:0;top:236px;width:1500px;height:122px;--at:0.30s"><div style="position:absolute;left:0px;top:0px;width:1240px;height:122px;background:#FFF1D0;"></div><p style="position:absolute;left:72px;top:31px;width:420px;font-size:56px;line-height:64px;color:#0B1240;font-weight:700;">History</p><p style="position:absolute;left:1060px;top:25px;width:150px;font-size:64px;line-height:73px;color:#0B1240;font-weight:700;text-align:right;">62</p></div>
+  <div class="run" data-build="0" style="position:absolute;left:0;top:370px;width:1500px;height:122px;--at:0.55s"><div style="position:absolute;left:0px;top:0px;width:1160px;height:122px;background:#FFF1D0;"></div><p style="position:absolute;left:72px;top:31px;width:420px;font-size:56px;line-height:64px;color:#0B1240;font-weight:700;">Crime</p><p style="position:absolute;left:980px;top:25px;width:150px;font-size:64px;line-height:73px;color:#0B1240;font-weight:700;text-align:right;">58</p></div>
+  <div class="run" data-build="0" style="position:absolute;left:0;top:504px;width:1500px;height:122px;--at:0.80s"><div style="position:absolute;left:0px;top:0px;width:880px;height:122px;background:#FFF1D0;"></div><p style="position:absolute;left:72px;top:31px;width:420px;font-size:56px;line-height:64px;color:#0B1240;font-weight:700;">Travel</p><p style="position:absolute;left:700px;top:25px;width:150px;font-size:64px;line-height:73px;color:#0B1240;font-weight:700;text-align:right;">44</p></div>
+  <div class="run" data-build="0" style="position:absolute;left:0;top:638px;width:1500px;height:122px;--at:1.05s"><div style="position:absolute;left:0px;top:0px;width:740px;height:122px;background:#FFF1D0;"></div><p style="position:absolute;left:72px;top:31px;width:420px;font-size:56px;line-height:64px;color:#0B1240;font-weight:700;">Gardening</p><p style="position:absolute;left:560px;top:25px;width:150px;font-size:64px;line-height:73px;color:#0B1240;font-weight:700;text-align:right;">37</p></div>
+  <div class="run" data-build="0" style="position:absolute;left:0;top:772px;width:1500px;height:122px;--at:1.30s"><div style="position:absolute;left:0px;top:0px;width:600px;height:122px;background:#FFF1D0;"></div><p style="position:absolute;left:72px;top:31px;width:420px;font-size:56px;line-height:64px;color:#0B1240;font-weight:700;">Science</p><p style="position:absolute;left:420px;top:25px;width:150px;font-size:64px;line-height:73px;color:#0B1240;font-weight:700;text-align:right;">30</p></div>
+  <div class="run" data-build="0" style="position:absolute;left:0;top:906px;width:1500px;height:122px;--at:1.55s"><div style="position:absolute;left:0px;top:0px;width:480px;height:122px;background:#FF5A3C;"></div><p style="position:absolute;left:72px;top:31px;width:420px;font-size:56px;line-height:64px;color:#0B1240;font-weight:700;">Cooking</p><p style="position:absolute;left:300px;top:25px;width:150px;font-size:64px;line-height:73px;color:#0B1240;font-weight:700;text-align:right;">24</p></div>
+  <p class="year">2005</p>
+  <p style="position:absolute;left:1180px;top:704px;width:676px;font-size:36px;line-height:41px;color:#DCE1FF;text-align:right;">thousand loans a year</p>
+<aside>Two thousand and five. History out in front with sixty-two thousand loans, then crime, travel, gardening, science. And in last place, cooking.
+
+Motion: the lanes run in by themselves, a quarter of a second apart.
+Evidence: loans by subject in 2005, in thousands · Source: template example</aside>
+</section>
+
+<section id="now">
+  <h2>By 2025 cooking had passed everyone</h2>
+  <div class="pass" data-move="1" style="position:absolute;left:0;top:236px;width:480px;height:122px;--from:0px,670px;--at:1.3s"><div style="position:absolute;left:0px;top:0px;width:480px;height:122px;background:#FF5A3C;"></div><p style="position:absolute;left:72px;top:31px;width:400px;font-size:56px;line-height:64px;color:#0B1240;font-weight:700;">Cooking</p></div>
+  <div class="pass" data-move="1" style="position:absolute;left:0;top:370px;width:1160px;height:122px;--from:0px,0px;--at:1.3s"><div style="position:absolute;left:0px;top:0px;width:1160px;height:122px;background:#FFF1D0;"></div><p style="position:absolute;left:72px;top:31px;width:400px;font-size:56px;line-height:64px;color:#0B1240;font-weight:700;">Crime</p></div>
+  <div class="pass" data-move="1" style="position:absolute;left:0;top:504px;width:600px;height:122px;--from:0px,268px;--at:1.3s"><div style="position:absolute;left:0px;top:0px;width:600px;height:122px;background:#FFF1D0;"></div><p style="position:absolute;left:72px;top:31px;width:400px;font-size:56px;line-height:64px;color:#0B1240;font-weight:700;">Science</p></div>
+  <div class="pass" data-move="1" style="position:absolute;left:0;top:638px;width:740px;height:122px;--from:0px,0px;--at:1.3s"><div style="position:absolute;left:0px;top:0px;width:740px;height:122px;background:#FFF1D0;"></div><p style="position:absolute;left:72px;top:31px;width:400px;font-size:56px;line-height:64px;color:#0B1240;font-weight:700;">Gardening</p></div>
+  <div class="pass" data-move="1" style="position:absolute;left:0;top:772px;width:1240px;height:122px;--from:0px,-536px;--at:1.3s"><div style="position:absolute;left:0px;top:0px;width:1240px;height:122px;background:#FFF1D0;"></div><p style="position:absolute;left:72px;top:31px;width:400px;font-size:56px;line-height:64px;color:#0B1240;font-weight:700;">History</p></div>
+  <div class="pass" data-move="1" style="position:absolute;left:0;top:906px;width:880px;height:122px;--from:0px,-402px;--at:1.3s"><div style="position:absolute;left:0px;top:0px;width:880px;height:122px;background:#FFF1D0;"></div><p style="position:absolute;left:72px;top:31px;width:400px;font-size:56px;line-height:64px;color:#0B1240;font-weight:700;">Travel</p></div>
+  <div class="run" data-build="1" style="position:absolute;left:479px;top:236px;width:941px;height:122px;background:#FF5A3C;--at:3s;"></div>
+  <p class="gone" data-out="1" style="position:absolute;left:300px;top:931px;width:150px;font-size:64px;line-height:73px;color:#0B1240;font-weight:700;text-align:right;--at:1.2s;">24</p>
+  <p class="show" data-build="1" style="position:absolute;left:1240px;top:261px;width:150px;font-size:64px;line-height:73px;color:#0B1240;font-weight:700;text-align:right;--at:3.6s;">71</p>
+  <div class="run" data-build="1" style="position:absolute;left:1159px;top:370px;width:41px;height:122px;background:#FFF1D0;--at:3s;"></div>
+  <p class="gone" data-out="1" style="position:absolute;left:980px;top:395px;width:150px;font-size:64px;line-height:73px;color:#0B1240;font-weight:700;text-align:right;--at:1.2s;">58</p>
+  <p class="show" data-build="1" style="position:absolute;left:1020px;top:395px;width:150px;font-size:64px;line-height:73px;color:#0B1240;font-weight:700;text-align:right;--at:3.6s;">60</p>
+  <div class="run" data-build="1" style="position:absolute;left:599px;top:504px;width:441px;height:122px;background:#FFF1D0;--at:3s;"></div>
+  <p class="gone" data-out="1" style="position:absolute;left:420px;top:797px;width:150px;font-size:64px;line-height:73px;color:#0B1240;font-weight:700;text-align:right;--at:1.2s;">30</p>
+  <p class="show" data-build="1" style="position:absolute;left:860px;top:529px;width:150px;font-size:64px;line-height:73px;color:#0B1240;font-weight:700;text-align:right;--at:3.6s;">52</p>
+  <div class="cut" data-build="1" style="position:absolute;left:700px;top:638px;width:40px;height:122px;background:#4254EC;--at:3s;"></div>
+  <p class="gone" data-out="1" style="position:absolute;left:560px;top:663px;width:150px;font-size:64px;line-height:73px;color:#0B1240;font-weight:700;text-align:right;--at:1.2s;">37</p>
+  <p class="show" data-build="1" style="position:absolute;left:520px;top:663px;width:150px;font-size:64px;line-height:73px;color:#0B1240;font-weight:700;text-align:right;--at:3.6s;">35</p>
+  <div class="cut" data-build="1" style="position:absolute;left:660px;top:772px;width:580px;height:122px;background:#4254EC;--at:3s;"></div>
+  <p class="gone" data-out="1" style="position:absolute;left:1060px;top:261px;width:150px;font-size:64px;line-height:73px;color:#0B1240;font-weight:700;text-align:right;--at:1.2s;">62</p>
+  <p class="show" data-build="1" style="position:absolute;left:480px;top:797px;width:150px;font-size:64px;line-height:73px;color:#0B1240;font-weight:700;text-align:right;--at:3.6s;">33</p>
+  <div class="cut" data-build="1" style="position:absolute;left:240px;top:906px;width:640px;height:122px;background:#4254EC;--at:3s;"></div>
+  <p class="gone" data-out="1" style="position:absolute;left:700px;top:529px;width:150px;font-size:64px;line-height:73px;color:#0B1240;font-weight:700;text-align:right;--at:1.2s;">44</p>
+  <p class="show" data-build="1" style="position:absolute;left:264px;top:931px;width:150px;font-size:64px;line-height:73px;color:#FFFFFF;font-weight:700;--at:3.6s;">12</p>
+  <p data-out="1" style="--at:2s" class="year gone">2005</p>
+  <p data-build="1" style="--at:2.1s" class="year show">2025</p>
+  <p style="position:absolute;left:1180px;top:704px;width:676px;font-size:36px;line-height:41px;color:#DCE1FF;text-align:right;">thousand loans a year; pale blue: lost since 2005</p>
+<aside>Same lanes, twenty years on. Click. Cooking goes from last to first, seventy-one thousand. History drops to fifth. Travel all but stops, because people plan trips on their phones. The pale blue is what each lane has lost since 2005.
+
+Motion: one click, six lanes move to their new places together in 1.6 seconds, the year changes, then gains and losses show.
+Evidence: loans by subject in 2005 and 2025, in thousands · Source: template example</aside>
+</section>
+
+<section id="climb">
+  <h2>Cooking climbed for twenty years, not overnight</h2>
+  <div style="position:absolute;left:430px;top:220px;width:1060px;height:760px;"><svg width="1060" height="760" viewBox="0 0 1060 760" aria-label="Six lines crossing as subjects change rank over twenty years; cooking climbs from last to first"><path d="M0 556H90C265.0 556 265.0 432 440 432H620C795.0 432 795.0 308 970 308H1060" fill="none" stroke="#7C8BF2" stroke-width="16"/><path d="M0 432H90C265.0 432 265.0 556 440 556H620C795.0 556 795.0 432 970 432H1060" fill="none" stroke="#7C8BF2" stroke-width="16"/><path d="M0 308H90C265.0 308 265.0 680 440 680H620C795.0 680 795.0 680 970 680H1060" fill="none" stroke="#7C8BF2" stroke-width="16"/><path d="M0 184H90C265.0 184 265.0 60 440 60H620C795.0 60 795.0 184 970 184H1060" fill="none" stroke="#7C8BF2" stroke-width="16"/><path d="M0 60H90C265.0 60 265.0 308 440 308H620C795.0 308 795.0 556 970 556H1060" fill="none" stroke="#7C8BF2" stroke-width="16"/><path d="M0 680H90C265.0 680 265.0 184 440 184H620C795.0 184 795.0 60 970 60H1060" fill="none" stroke="#FF5A3C" stroke-width="34"/></svg></div>
+  <div style="position:absolute;left:392px;top:242px;width:76px;height:76px;background:#FFF1D0;border-radius:50%;"></div>
+  <p style="position:absolute;left:392px;top:252px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">1</p>
+  <p style="position:absolute;left:60px;top:246px;width:310px;font-size:52px;line-height:59px;color:#DCE1FF;text-align:right;">History</p>
+  <div style="position:absolute;left:392px;top:366px;width:76px;height:76px;background:#FFF1D0;border-radius:50%;"></div>
+  <p style="position:absolute;left:392px;top:376px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">2</p>
+  <p style="position:absolute;left:60px;top:370px;width:310px;font-size:52px;line-height:59px;color:#DCE1FF;text-align:right;">Crime</p>
+  <div style="position:absolute;left:392px;top:490px;width:76px;height:76px;background:#FFF1D0;border-radius:50%;"></div>
+  <p style="position:absolute;left:392px;top:500px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">3</p>
+  <p style="position:absolute;left:60px;top:494px;width:310px;font-size:52px;line-height:59px;color:#DCE1FF;text-align:right;">Travel</p>
+  <div style="position:absolute;left:392px;top:614px;width:76px;height:76px;background:#FFF1D0;border-radius:50%;"></div>
+  <p style="position:absolute;left:392px;top:624px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">4</p>
+  <p style="position:absolute;left:60px;top:618px;width:310px;font-size:52px;line-height:59px;color:#DCE1FF;text-align:right;">Gardening</p>
+  <div style="position:absolute;left:392px;top:738px;width:76px;height:76px;background:#FFF1D0;border-radius:50%;"></div>
+  <p style="position:absolute;left:392px;top:748px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">5</p>
+  <p style="position:absolute;left:60px;top:742px;width:310px;font-size:52px;line-height:59px;color:#DCE1FF;text-align:right;">Science</p>
+  <div style="position:absolute;left:392px;top:862px;width:76px;height:76px;background:#FF5A3C;border-radius:50%;"></div>
+  <p style="position:absolute;left:392px;top:872px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">6</p>
+  <p style="position:absolute;left:60px;top:866px;width:310px;font-size:52px;line-height:59px;color:#FFFFFF;font-weight:700;text-align:right;">Cooking</p>
+  <p style="position:absolute;left:280px;top:984px;width:300px;font-size:48px;line-height:55px;color:#FFC83D;font-weight:700;text-align:center;">2005</p>
+  <div style="position:absolute;left:922px;top:242px;width:76px;height:76px;background:#FFF1D0;border-radius:50%;"></div>
+  <p style="position:absolute;left:922px;top:252px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">1</p>
+  <div style="position:absolute;left:922px;top:366px;width:76px;height:76px;background:#FF5A3C;border-radius:50%;"></div>
+  <p style="position:absolute;left:922px;top:376px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">2</p>
+  <div style="position:absolute;left:922px;top:490px;width:76px;height:76px;background:#FFF1D0;border-radius:50%;"></div>
+  <p style="position:absolute;left:922px;top:500px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">3</p>
+  <div style="position:absolute;left:922px;top:614px;width:76px;height:76px;background:#FFF1D0;border-radius:50%;"></div>
+  <p style="position:absolute;left:922px;top:624px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">4</p>
+  <div style="position:absolute;left:922px;top:738px;width:76px;height:76px;background:#FFF1D0;border-radius:50%;"></div>
+  <p style="position:absolute;left:922px;top:748px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">5</p>
+  <div style="position:absolute;left:922px;top:862px;width:76px;height:76px;background:#FFF1D0;border-radius:50%;"></div>
+  <p style="position:absolute;left:922px;top:872px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">6</p>
+  <p style="position:absolute;left:810px;top:984px;width:300px;font-size:48px;line-height:55px;color:#FFC83D;font-weight:700;text-align:center;">2015</p>
+  <div style="position:absolute;left:1452px;top:242px;width:76px;height:76px;background:#FF5A3C;border-radius:50%;"></div>
+  <p style="position:absolute;left:1452px;top:252px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">1</p>
+  <p style="position:absolute;left:1550px;top:246px;width:360px;font-size:52px;line-height:59px;color:#FFFFFF;font-weight:700;">Cooking</p>
+  <div style="position:absolute;left:1452px;top:366px;width:76px;height:76px;background:#FFF1D0;border-radius:50%;"></div>
+  <p style="position:absolute;left:1452px;top:376px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">2</p>
+  <p style="position:absolute;left:1550px;top:370px;width:360px;font-size:52px;line-height:59px;color:#DCE1FF;">Crime</p>
+  <div style="position:absolute;left:1452px;top:490px;width:76px;height:76px;background:#FFF1D0;border-radius:50%;"></div>
+  <p style="position:absolute;left:1452px;top:500px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">3</p>
+  <p style="position:absolute;left:1550px;top:494px;width:360px;font-size:52px;line-height:59px;color:#DCE1FF;">Science</p>
+  <div style="position:absolute;left:1452px;top:614px;width:76px;height:76px;background:#FFF1D0;border-radius:50%;"></div>
+  <p style="position:absolute;left:1452px;top:624px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">4</p>
+  <p style="position:absolute;left:1550px;top:618px;width:360px;font-size:52px;line-height:59px;color:#DCE1FF;">Gardening</p>
+  <div style="position:absolute;left:1452px;top:738px;width:76px;height:76px;background:#FFF1D0;border-radius:50%;"></div>
+  <p style="position:absolute;left:1452px;top:748px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">5</p>
+  <p style="position:absolute;left:1550px;top:742px;width:360px;font-size:52px;line-height:59px;color:#DCE1FF;">History</p>
+  <div style="position:absolute;left:1452px;top:862px;width:76px;height:76px;background:#FFF1D0;border-radius:50%;"></div>
+  <p style="position:absolute;left:1452px;top:872px;width:76px;font-size:48px;line-height:55px;color:#0B1240;font-weight:700;text-align:center;">6</p>
+  <p style="position:absolute;left:1550px;top:866px;width:360px;font-size:52px;line-height:59px;color:#DCE1FF;">Travel</p>
+  <p style="position:absolute;left:1340px;top:984px;width:300px;font-size:48px;line-height:55px;color:#FFC83D;font-weight:700;text-align:center;">2025</p>
+<aside>Was it a fashion? No. By 2015 cooking was already second. This has been building for two decades, and science has been climbing behind it.
+
+Motion: none; this one is for reading.
+Evidence: rank by loans in 2005, 2015 and 2025 · Source: template example</aside>
+</section>
+
+<section id="shelves">
+  <h2>Our shelves still follow the 2005 order</h2>
+  <p style="position:absolute;left:96px;top:196px;width:800px;font-size:72px;line-height:82px;color:#FFF1D0;font-weight:700;">History</p>
+  <div style="position:absolute;left:0px;top:290px;width:1500px;height:230px;"><svg width="1500" height="230" viewBox="0 0 1500 230" aria-label="A shelf of books"><rect x="0" y="38" width="25" height="192" fill="#FFF1D0"/><rect x="0" y="64" width="25" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="29" y="50" width="41" height="180" fill="#C9D0FF"/><rect x="29" y="76" width="41" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="74" y="11" width="22" height="219" fill="#FFF1D0"/><rect x="74" y="37" width="22" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="100" y="51" width="18" height="179" fill="#F6E3B8"/><rect x="100" y="77" width="18" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="122" y="7" width="43" height="223" fill="#E9D9AE"/><rect x="122" y="33" width="43" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="169" y="68" width="34" height="162" fill="#F6E3B8"/><rect x="169" y="94" width="34" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="207" y="22" width="26" height="208" fill="#FFF1D0"/><rect x="207" y="48" width="26" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="237" y="27" width="26" height="203" fill="#FFF1D0"/><rect x="237" y="53" width="26" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="267" y="33" width="44" height="197" fill="#F6E3B8"/><rect x="267" y="59" width="44" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="315" y="21" width="24" height="209" fill="#F6E3B8"/><rect x="315" y="47" width="24" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="343" y="47" width="27" height="183" fill="#FFF1D0"/><rect x="343" y="73" width="27" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="374" y="43" width="45" height="187" fill="#C9D0FF"/><rect x="374" y="69" width="45" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="423" y="31" width="34" height="199" fill="#E9D9AE"/><rect x="423" y="57" width="34" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="461" y="60" width="25" height="170" fill="#F6E3B8"/><rect x="461" y="86" width="25" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="490" y="70" width="20" height="160" fill="#F6E3B8"/><rect x="490" y="96" width="20" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="514" y="37" width="18" height="193" fill="#F6E3B8"/><rect x="514" y="63" width="18" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="536" y="65" width="45" height="165" fill="#E9D9AE"/><rect x="536" y="91" width="45" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="585" y="54" width="31" height="176" fill="#F6E3B8"/><rect x="585" y="80" width="31" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="620" y="57" width="31" height="173" fill="#E9D9AE"/><rect x="620" y="83" width="31" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="655" y="39" width="25" height="191" fill="#F6E3B8"/><rect x="655" y="65" width="25" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="684" y="5" width="44" height="225" fill="#FFF1D0"/><rect x="684" y="31" width="44" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="732" y="59" width="19" height="171" fill="#F6E3B8"/><rect x="732" y="85" width="19" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="755" y="68" width="34" height="162" fill="#C9D0FF"/><rect x="755" y="94" width="34" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="793" y="43" width="40" height="187" fill="#E9D9AE"/><rect x="793" y="69" width="40" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="837" y="25" width="39" height="205" fill="#FFF1D0"/><rect x="837" y="51" width="39" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="880" y="25" width="31" height="205" fill="#C9D0FF"/><rect x="880" y="51" width="31" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="915" y="23" width="26" height="207" fill="#F6E3B8"/><rect x="915" y="49" width="26" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="945" y="41" width="31" height="189" fill="#E9D9AE"/><rect x="945" y="67" width="31" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="980" y="41" width="46" height="189" fill="#FFF1D0"/><rect x="980" y="67" width="46" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="1030" y="7" width="44" height="223" fill="#E9D9AE"/><rect x="1030" y="33" width="44" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="1078" y="30" width="26" height="200" fill="#FFF1D0"/><rect x="1078" y="56" width="26" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="1108" y="22" width="28" height="208" fill="#F6E3B8"/><rect x="1108" y="48" width="28" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="1140" y="3" width="32" height="227" fill="#FFF1D0"/><rect x="1140" y="29" width="32" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="1176" y="10" width="29" height="220" fill="#F6E3B8"/><rect x="1176" y="36" width="29" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="1209" y="41" width="41" height="189" fill="#FFF1D0"/><rect x="1209" y="67" width="41" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="1254" y="36" width="28" height="194" fill="#F6E3B8"/><rect x="1254" y="62" width="28" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="1286" y="19" width="48" height="211" fill="#C9D0FF"/><rect x="1286" y="45" width="48" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="1338" y="9" width="45" height="221" fill="#F6E3B8"/><rect x="1338" y="35" width="45" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="1387" y="24" width="37" height="206" fill="#C9D0FF"/><rect x="1387" y="50" width="37" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="1428" y="17" width="27" height="213" fill="#F6E3B8"/><rect x="1428" y="43" width="27" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="1459" y="20" width="30" height="210" fill="#F6E3B8"/><rect x="1459" y="46" width="30" height="7" fill="#0B1240" fill-opacity=".35"/></svg></div>
+  <div style="position:absolute;left:0px;top:520px;width:1500px;height:14px;background:#0B1240;"></div>
+  <p style="position:absolute;left:1530px;top:322px;width:380px;font-size:92px;line-height:105px;color:#FFF1D0;font-weight:700;">210 m</p>
+  <p style="position:absolute;left:1530px;top:430px;width:380px;font-size:46px;line-height:52px;color:#DCE1FF;">33,000 loans</p>
+  <p style="position:absolute;left:96px;top:604px;width:800px;font-size:72px;line-height:82px;color:#FFFFFF;font-weight:700;">Cooking</p>
+  <div style="position:absolute;left:0px;top:698px;width:500px;height:230px;"><svg width="500" height="230" viewBox="0 0 500 230" aria-label="A shelf of books"><rect x="0" y="47" width="32" height="183" fill="#FFC83D"/><rect x="0" y="73" width="32" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="36" y="23" width="22" height="207" fill="#FF5A3C"/><rect x="36" y="49" width="22" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="62" y="64" width="28" height="166" fill="#E8452A"/><rect x="62" y="90" width="28" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="94" y="10" width="46" height="220" fill="#FFC83D"/><rect x="94" y="36" width="46" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="144" y="5" width="35" height="225" fill="#E8452A"/><rect x="144" y="31" width="35" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="183" y="57" width="23" height="173" fill="#E8452A"/><rect x="183" y="83" width="23" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="210" y="21" width="23" height="209" fill="#FF7B5E"/><rect x="210" y="47" width="23" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="237" y="14" width="19" height="216" fill="#FF7B5E"/><rect x="237" y="40" width="19" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="260" y="8" width="34" height="222" fill="#E8452A"/><rect x="260" y="34" width="34" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="298" y="13" width="43" height="217" fill="#FFC83D"/><rect x="298" y="39" width="43" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="345" y="28" width="24" height="202" fill="#E8452A"/><rect x="345" y="54" width="24" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="373" y="11" width="46" height="219" fill="#FFC83D"/><rect x="373" y="37" width="46" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="423" y="26" width="47" height="204" fill="#E8452A"/><rect x="423" y="52" width="47" height="7" fill="#0B1240" fill-opacity=".35"/><rect x="474" y="43" width="22" height="187" fill="#FF5A3C"/><rect x="474" y="69" width="22" height="7" fill="#0B1240" fill-opacity=".35"/></svg></div>
+  <div style="position:absolute;left:0px;top:928px;width:500px;height:14px;background:#0B1240;"></div>
+  <p style="position:absolute;left:530px;top:730px;width:400px;font-size:92px;line-height:105px;color:#FFFFFF;font-weight:700;">70 m</p>
+  <p style="position:absolute;left:530px;top:838px;width:400px;font-size:46px;line-height:52px;color:#DCE1FF;">71,000 loans</p>
+<aside>Here is the problem. History has two hundred and ten metres of shelf and thirty-three thousand loans. Cooking has seventy metres and seventy-one thousand. The shelves are still set out for the readers of 2005.
+
+Motion: none.
+Evidence: shelf length from the floor plan, loans for 2025 · Source: template example</aside>
+</section>
+
+<section id="ask">
+  <h2 style="font-size:108px;line-height:122px;width:1600px">Give cooking 70 more metres by June</h2>
+  <div style="position:absolute;left:0px;top:470px;width:1920px;height:300px;background:#FF5A3C;"></div>
+  <p style="position:absolute;left:96px;top:496px;width:1700px;font-size:210px;line-height:230px;color:#0B1240;font-family:var(--font-display);">70 m + 70 m</p>
+  <p style="position:absolute;left:96px;top:830px;width:1728px;font-size:60px;line-height:68px;color:#FFFFFF;">Taken from history and travel, where the books stand still</p>
+<aside>I would like to double the cooking shelves, seventy metres more, taken from history and travel. We can move them in a weekend in June.
+
+Motion: none. The ask holds still.
+Evidence: floor plan and 2025 loans · Source: template example</aside>
+</section>
+</body>
+</html>

@@ -1,0 +1,17 @@
+section *{box-sizing:border-box;margin:0;padding:0}
+/* Long Haul: seventy years as one shape. The curve fills the page, the title lives in the sky above its low years,
+   and each era arrives with one sentence. Funnel red, sail cream, near-black ink. Barlow Semi Condensed. */
+:root{--bg:#B8321F;--ink:#F9EBD2;--dark:#2A0F0A;--font-display:'Barlow Semi Condensed', Bahnschrift, 'Arial Narrow', Arial, sans-serif;--font-body:'Barlow Semi Condensed', Bahnschrift, 'Arial Narrow', Arial, sans-serif}
+section{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:40px;line-height:1.2}
+h1,h2{position:absolute;left:72px;top:64px;width:1776px;font-family:var(--font-display);font-weight:700;font-size:72px;line-height:80px}
+h1{width:1000px;font-size:140px;line-height:142px}
+
+/* MOTION. The resting styles are the END of the slide, which is what a still, a print or a reduced-motion viewer shows.
+   data-build="n" brings an element in on click n (0 = by itself); --at sets when it plays in the browser. */
+@keyframes sail-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes note-in{from{opacity:0}to{opacity:1}}
+@keyframes drop-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.sail{animation:sail-in 1.8s ease-in-out var(--at,0s) both}
+.note{animation:note-in .4s ease-out var(--at,0s) both}
+.drop{animation:drop-in 1.2s ease-in var(--at,0s) both}
+@media (prefers-reduced-motion:reduce){section *{animation:none!important}}

@@ -160,7 +160,7 @@ def add_rect(slide, it):
     else:
         sh.line.fill.background()
     sh.shadow.inherit = False
-    sh.name = "Dot" if kind == MSO_SHAPE.OVAL else "Panel"
+    sh.name = "Background" if it.get("background") else "Dot" if kind == MSO_SHAPE.OVAL else "Panel"
     return sh
 
 
@@ -232,11 +232,14 @@ def text_column(it, tight):
 
 def text_box_geometry(it):
     lh = it["lineHeight"]
+    while it.get("text") and len(it["runs"]) > 1 and it["runs"][0]["text"] == "\n":  # a line break before the words: start at the words
+        it["runs"].pop(0)
+        it.update(valign="top", y=it["text"]["y"] - max(0, lh - it["runs"][0].get("size", lh) * 1.17) / 2, h=it["text"]["b"] - it["text"]["y"])
     x, y, w, h = it["x"], it["y"], it["w"], it["h"]
     tight = it.get("text")
     single = it.get("lines", 1) <= 1 and not it.get("rot")
     # A little slack so PowerPoint's text measure doesn't wrap a line the browser kept whole.
-    slack = max(8, w * 0.04) if single else max(4, w * 0.012)
+    slack = max(8, w * 0.3) if single else max(4, w * 0.012)
     column = text_column(it, tight) if single and tight and not it.get("nowrap") else None
     if column:
         single = False  # one line in a wider column: take the column, so longer words wrap there and not over the neighbour
@@ -757,7 +760,8 @@ def write(layout_path, out, renders=None, slides_out=None):
             if motion and motion.get("move"):  # drawn where its journey starts
                 it["x"], it["y"] = it["x"] + motion["move"]["state"]["dx"], it["y"] + motion["move"]["state"]["dy"]
                 if it.get("text"):
-                    it["text"] = {**it["text"], "x": it["text"]["x"] + motion["move"]["state"]["dx"], "r": it["text"]["r"] + motion["move"]["state"]["dx"]}
+                    it["text"] = {**it["text"], "x": it["text"]["x"] + motion["move"]["state"]["dx"], "r": it["text"]["r"] + motion["move"]["state"]["dx"],
+                                  "y": it["text"]["y"] + motion["move"]["state"]["dy"], "b": it["text"]["b"] + motion["move"]["state"]["dy"]}
             add_item(slide, it, pal, body_font)
             if motion:
                 new = [sh for sh in slide.shapes if sh.shape_id not in before]

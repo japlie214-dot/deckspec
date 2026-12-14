@@ -1,0 +1,96 @@
+{
+  "schema": 3,
+  "id": "counterpart",
+  "name": "Counterpart",
+  "tags": [
+    "comparison",
+    "two groups",
+    "versus",
+    "side by side",
+    "back to back",
+    "mirrored bars",
+    "population pyramid",
+    "segmentation",
+    "customer segments",
+    "before and after",
+    "A versus B",
+    "transport",
+    "public sector",
+    "operations",
+    "service design",
+    "planning",
+    "committee",
+    "managers",
+    "executives",
+    "presented live",
+    "read alone",
+    "light and dark slides",
+    "split screen",
+    "data storytelling",
+    "infographic",
+    "charts",
+    "calm",
+    "pyramid argument"
+  ],
+  "density": "medium",
+  "argument": "pyramid",
+  "featured": [
+    "cover",
+    "spine",
+    "eight",
+    "trams"
+  ],
+  "theme": {
+    "name": "Counterpart",
+    "heading": "Georgia",
+    "body": "Arimo",
+    "ground": "14213D",
+    "colors": {
+      "dk1": "14213D",
+      "lt1": "FFFFFF",
+      "dk2": "12756C",
+      "lt2": "F7EEDD",
+      "accent1": "F5A93B",
+      "accent2": "12756C",
+      "accent3": "4A5470"
+    }
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "cover split in two",
+      "title": "One timetable, two different towns",
+      "lesson": "The slide is cut in half before anything is said. Two grounds, two shapes of day: the argument that these are different is made by the cover, and colour now stands for a side."
+    },
+    {
+      "id": "spine",
+      "kind": "two profiles on one spine",
+      "title": "Weekdays peak twice; weekends only once",
+      "lesson": "Hours run down the middle and the two groups lean away from them. Back to back, each side keeps its own outline, and outlines are what people compare. Interleaved bars would show eighteen values and no shape."
+    },
+    {
+      "id": "eight",
+      "kind": "one row, enlarged",
+      "title": "At eight in the morning it is 940 against 120",
+      "lesson": "One row of the chart, taken out and blown up to the size of the slide. Both bars keep their common scale, so the gap is measured, and the figures are as large as the point is important."
+    },
+    {
+      "id": "clocks",
+      "kind": "two moments, drawn",
+      "title": "The weekend peak comes six hours later",
+      "lesson": "The thing that differs here is a time, so it is drawn as a time. Two clocks are read at a glance from the back row, which \"08:00 and 14:00\" in a sentence is not."
+    },
+    {
+      "id": "trams",
+      "kind": "the cost, made visible",
+      "title": "On Sunday at eight each tram carries ten people",
+      "lesson": "Averages per vehicle become heads in a vehicle. The same tram, the same hundred places, drawn twice: ninety empty places need no adjective."
+    },
+    {
+      "id": "ask",
+      "kind": "the ask, one side changed",
+      "title": "Give weekends their own timetable from 1 June",
+      "lesson": "Both halves are still there, and only one of them changes. \"Keep\" on the left is as much a part of the request as \"move\" on the right: it tells the weekday riders they lose nothing."
+    }
+  ]
+}

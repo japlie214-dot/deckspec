@@ -1,0 +1,7 @@
+section *{box-sizing:border-box;margin:0;padding:0}
+/* Hundred: the whole town as a hundred people. They stand in the same hundred places all through the deck;
+   each slide lights the ones it is about. Warm cream, five clear colours, Carlito bold. */
+:root{--bg:#FFF8E9;--ink:#2B2320;--muted:#6E6158;--font-display:Carlito, Calibri, sans-serif;--font-body:Carlito, Calibri, sans-serif}
+section{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:40px;line-height:1.2}
+h1,h2{position:absolute;left:64px;top:64px;width:1792px;font-family:var(--font-display);font-weight:700;font-size:84px;line-height:92px}
+h1{font-size:124px;line-height:130px}

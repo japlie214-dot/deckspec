@@ -1,0 +1,95 @@
+{
+  "schema": 3,
+  "id": "confluence",
+  "name": "Confluence",
+  "tags": [
+    "flow",
+    "sankey",
+    "where it goes",
+    "process analysis",
+    "conversion",
+    "funnel",
+    "customer journey",
+    "supply chain",
+    "logistics",
+    "money flow",
+    "budget",
+    "energy flow",
+    "recycling",
+    "nonprofit",
+    "operations review",
+    "trustees",
+    "managers",
+    "executives",
+    "presented live",
+    "read alone",
+    "light slides",
+    "data storytelling",
+    "infographic",
+    "warm",
+    "friendly",
+    "loss analysis",
+    "pyramid argument"
+  ],
+  "density": "medium",
+  "argument": "pyramid",
+  "featured": [
+    "cover",
+    "where",
+    "post",
+    "pilot"
+  ],
+  "theme": {
+    "name": "Confluence",
+    "heading": "Trebuchet MS",
+    "body": "Trebuchet MS",
+    "ground": "F6EFE2",
+    "colors": {
+      "dk1": "22201C",
+      "lt1": "F6EFE2",
+      "dk2": "6A6255",
+      "lt2": "DDD3C1",
+      "accent1": "D9472B",
+      "accent2": "1F7A8C",
+      "accent3": "E0A526"
+    }
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "cover of crossing ribbons",
+      "title": "Where a thousand old phones go",
+      "lesson": "The ribbons of the deck cross the cover without labels. They promise a story about movement, and they teach the three colours before any of them has to mean something."
+    },
+    {
+      "id": "where",
+      "kind": "the whole flow",
+      "title": "Six in ten go back into somebody's pocket",
+      "lesson": "One picture holds twelve numbers because thickness does the counting. The figure that proves the title is the largest type on the slide; the other ends step down in size with their share, so the reading order is the ranking."
+    },
+    {
+      "id": "post",
+      "kind": "one stream followed",
+      "title": "Every phone we lost came by post",
+      "lesson": "The same drawing with one source lit. Grey ribbons keep the proportions in view, so \"thirty of a hundred and eighty\" is seen as a thick slice of a thin stream. Redrawing the post alone would have hidden how small it is."
+    },
+    {
+      "id": "leak",
+      "kind": "one stream that thins",
+      "title": "Twenty-four of the thirty vanish before the depot",
+      "lesson": "A single ribbon from left to right, thinner after each leg. What drops out falls away in black, as thick as it is, at the place where it happens: the question \"where do we fix it?\" has an answer you can point to."
+    },
+    {
+      "id": "pilot",
+      "kind": "two ribbons, one difference",
+      "title": "Tracked envelopes lost one phone in ninety",
+      "lesson": "Two ribbons of the same width start together. One loses a sixth, the other a thread. Equal starts make the comparison fair at a glance, and the thread is drawn to scale so nobody has to be told that it is small."
+    },
+    {
+      "id": "ask",
+      "kind": "the ask over a calm stream",
+      "title": "Send only tracked envelopes from 1 April",
+      "lesson": "The three ribbons run level and close together: the trouble has gone out of the picture. One sum, in the largest type, is all the arithmetic the decision needs."
+    }
+  ]
+}

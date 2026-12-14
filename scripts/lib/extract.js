@@ -192,7 +192,7 @@
         }));
         const box = rel(r);
         const all = sides.every((s) => s.w && s.c && s.w === sides[0].w && s.c.hex === sides[0].c.hex);
-        if (bg || (all && radius)) out.items.push({ type: "rect", ...box, fill: bg, radius, outline: all && radius ? { w: sides[0].w, c: sides[0].c } : null });
+        if (bg || (all && radius)) out.items.push({ type: "rect", background: !!el.closest("[aria-hidden=true]") || undefined, ...box, fill: bg, radius, outline: all && radius ? { w: sides[0].w, c: sides[0].c } : null });
         // a linear-gradient background (a scrim under text on a photo) becomes a gradient-filled rectangle
         const gm = /linear-gradient\((.*)\)\s*$/.exec(cs.backgroundImage || "");
         if (gm) {

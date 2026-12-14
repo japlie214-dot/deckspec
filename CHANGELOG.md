@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.10.0 — the shape of the evidence
+
+- Seven new Inspirations, each built around a way of showing data the library lacked: **Brickwork** (a histogram laid from named years), **Allotment** (shares drawn to scale as fields), **Confluence** (ribbons that split, join and leak), **Relay** (a ranking that changes hands, in motion), **Hundred** (the population as a hundred people), **Counterpart** (two groups back to back on one spine) and **Long Haul** (one long curve, era by era, in motion). Twenty-six in all. Original and fictional, made after studying how data storytellers work.
+- `deck_check` measures a .pptx in PowerPoint, through the bundled ppt-mcp, and lists text that runs into other text, off its panel or off the slide, and words too faint to see, each with a fix. It works on a copy, leaves design choices alone, and says so when PowerPoint is not there.
+- `inspiration_search` asks for the shape of the main evidence (parts of a whole, a flow, a ranking, two groups, people out of a hundred, how often, a long trend), and a whole phrase that matches a tag counts for more.
+- `deck_check` counts a crowd, a wall of bricks or a grid of dots as a drawing.
+- `template_copy` says that anything drawn to scale takes its sizes from the source; an "illustrative" curve is read as data.
+- PowerPoint templates: words travel with a shape that moves up; Civic's photo slide no longer runs its title into its text; Granary's pale numbers are darker and its large one fits.
+- Field tests: L21 (colour blindness), L22 (where plastic goes) and L23 (the story of whaling).
+
 ## 0.9.7 — yours, not the template's
 
 - `deck_check` names pictures a finished deck still carries from a deckspec template ("slide 6: A parked car (Civic)"), in PowerPoint and `/slides`, and says when to keep, redraw or delete them.

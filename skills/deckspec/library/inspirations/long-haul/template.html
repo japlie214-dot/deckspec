@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>long-haul</title>
+<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&display=swap">
+<style>
+html{background:#7A7F87}
+body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
+body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
+body > section *{box-sizing:border-box;margin:0}
+body > section aside{display:none}
+body > section div{position:relative}
+</style>
+<style>
+section *{box-sizing:border-box;margin:0;padding:0}
+/* Long Haul: seventy years as one shape. The curve fills the page, the title lives in the sky above its low years,
+   and each era arrives with one sentence. Funnel red, sail cream, near-black ink. Barlow Semi Condensed. */
+:root{--bg:#B8321F;--ink:#F9EBD2;--dark:#2A0F0A;--font-display:'Barlow Semi Condensed', Bahnschrift, 'Arial Narrow', Arial, sans-serif;--font-body:'Barlow Semi Condensed', Bahnschrift, 'Arial Narrow', Arial, sans-serif}
+section{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:40px;line-height:1.2}
+h1,h2{position:absolute;left:72px;top:64px;width:1776px;font-family:var(--font-display);font-weight:700;font-size:72px;line-height:80px}
+h1{width:1000px;font-size:140px;line-height:142px}
+
+/* MOTION. The resting styles are the END of the slide, which is what a still, a print or a reduced-motion viewer shows.
+   data-build="n" brings an element in on click n (0 = by itself); --at sets when it plays in the browser. */
+@keyframes sail-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes note-in{from{opacity:0}to{opacity:1}}
+@keyframes drop-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.sail{animation:sail-in 1.8s ease-in-out var(--at,0s) both}
+.note{animation:note-in .4s ease-out var(--at,0s) both}
+.drop{animation:drop-in 1.2s ease-in var(--at,0s) both}
+@media (prefers-reduced-motion:reduce){section *{animation:none!important}}
+
+</style>
+</head>
+<body>
+<section id="cover">
+  <h1>Seventy years of crossings</h1>
+  <div style="position:absolute;left:0px;top:320px;width:1920px;height:760px;"><svg width="1920" height="760" viewBox="0 0 1920 760" aria-label="Passengers each year from 1955 to 2025: a long rise, a cliff in 1998, and a recovery"><path d="M0 760L0 616L137.1 544L274.3 448L411.4 340L548.6 244L685.7 160L822.9 112L960 88L1097.1 64L1179.4 52L1234.3 436L1371.4 508L1508.6 532L1645.7 484L1782.9 580L1920 352V760Z" fill="#F9EBD2"/></svg></div>
+  <p style="position:absolute;left:76px;top:372px;width:700px;font-size:40px;line-height:46px;">Passengers a year, Brannock Ferries (fictional)</p>
+  <p style="position:absolute;left:24px;top:1010px;width:120px;font-size:40px;line-height:46px;color:#2A0F0A;font-weight:700;">1955</p>
+  <p style="position:absolute;left:351.4px;top:1010px;width:120px;font-size:40px;line-height:46px;color:#2A0F0A;font-weight:700;text-align:center;">1970</p>
+  <p style="position:absolute;left:762.9px;top:1010px;width:120px;font-size:40px;line-height:46px;color:#2A0F0A;font-weight:700;text-align:center;">1985</p>
+  <p style="position:absolute;left:1119.4px;top:1010px;width:120px;font-size:40px;line-height:46px;color:#2A0F0A;font-weight:700;text-align:center;">1998</p>
+  <p style="position:absolute;left:1448.6px;top:1010px;width:120px;font-size:40px;line-height:46px;color:#2A0F0A;font-weight:700;text-align:center;">2010</p>
+  <p style="position:absolute;left:1788px;top:1010px;width:120px;font-size:40px;line-height:46px;color:#2A0F0A;font-weight:700;text-align:right;">2025</p>
+<aside>This is every passenger we have carried since 1955, drawn as one shape. You can see there is a story in it. Let me tell it in three parts.
+
+Motion: none.
+Evidence: yearly passenger counts · Source: template example</aside>
+</section>
+
+<section id="eras">
+  <h2>Four decades up, two years down, and back again</h2>
+  <div class="sail" data-build="1" style="position:absolute;left:0px;top:320px;width:1179.4px;height:760px;--at:.5s;"><svg width="1179.4" height="760" viewBox="0 0 1179.4 760" aria-label="The long rise, 1955 to 1998"><path d="M0 760L0 616L137.1 544L274.3 448L411.4 340L548.6 244L685.7 160L822.9 112L960 88L1097.1 64L1179.4 52V760Z" fill="#F9EBD2"/></svg></div>
+  <div class="sail" data-build="2" style="position:absolute;left:1179.4px;top:320px;width:603.4px;height:760px;--at:3.2s;"><svg width="603.4" height="760" viewBox="0 0 603.4 760" aria-label="The fall after the bridge, 1998 to 2020"><path d="M0 760L0 52L54.9 436L192 508L329.1 532L466.3 484L603.4 580V760Z" fill="#E8A08A"/></svg></div>
+  <div class="sail" data-build="3" style="position:absolute;left:1782.9px;top:320px;width:137.1px;height:760px;--at:5.9s;"><svg width="137.1" height="760" viewBox="0 0 137.1 760" aria-label="The recovery since 2020"><path d="M0 760L0 580L137.1 352V760Z" fill="#F2B84B"/></svg></div>
+  <div class="note" data-build="1" style="position:absolute;left:76px;top:236px;width:620px;height:150px;--at:2.2s"><p style="position:absolute;left:0px;top:0px;width:620px;font-size:64px;line-height:73px;color:#F9EBD2;font-weight:700;">590,000 at the peak</p><p style="position:absolute;left:0px;top:78px;width:620px;font-size:38px;line-height:43px;color:#F9EBD2;">the only way to the island</p></div>
+  <div class="note" data-build="2" style="position:absolute;left:1236px;top:430px;width:330px;height:150px;--at:4.9s"><p style="position:absolute;left:0px;top:0px;width:330px;font-size:64px;line-height:73px;color:#F9EBD2;font-weight:700;">The bridge</p><p style="position:absolute;left:0px;top:78px;width:330px;font-size:38px;line-height:43px;color:#F9EBD2;">opens in 1998</p></div>
+  <div class="note" data-build="3" style="position:absolute;left:1600px;top:500px;width:300px;height:150px;--at:7.5s"><p style="position:absolute;left:0px;top:0px;width:300px;font-size:64px;line-height:73px;color:#F9EBD2;font-weight:700;">340,000</p><p style="position:absolute;left:0px;top:78px;width:300px;font-size:38px;line-height:43px;color:#F9EBD2;">and rising</p></div>
+  <p style="position:absolute;left:24px;top:1010px;width:120px;font-size:40px;line-height:46px;color:#2A0F0A;font-weight:700;">1955</p>
+  <p style="position:absolute;left:351.4px;top:1010px;width:120px;font-size:40px;line-height:46px;color:#2A0F0A;font-weight:700;text-align:center;">1970</p>
+  <p style="position:absolute;left:762.9px;top:1010px;width:120px;font-size:40px;line-height:46px;color:#2A0F0A;font-weight:700;text-align:center;">1985</p>
+  <p style="position:absolute;left:1119.4px;top:1010px;width:120px;font-size:40px;line-height:46px;color:#2A0F0A;font-weight:700;text-align:center;">1998</p>
+  <p style="position:absolute;left:1448.6px;top:1010px;width:120px;font-size:40px;line-height:46px;color:#2A0F0A;font-weight:700;text-align:center;">2010</p>
+  <p style="position:absolute;left:1788px;top:1010px;width:120px;font-size:40px;line-height:46px;color:#2A0F0A;font-weight:700;text-align:right;">2025</p>
+<aside>Click. Forty-three years of growth, because there was no other way to reach the island. Click. In 1998 the bridge opened, and you can see what it did. Click. And since 2020, this.
+
+Motion: three clicks, one era each; the shape wipes in from the left and its sentence follows.
+Evidence: yearly passenger counts and the bridge's opening date · Source: template example</aside>
+</section>
+
+<section id="bridge">
+  <h2>The bridge took more than half of them in two years</h2>
+  <div style="position:absolute;left:72px;top:281px;width:700px;height:799px;background:#F9EBD2;"></div>
+  <div style="position:absolute;left:1148px;top:714.4px;width:700px;height:365.6px;background:#F9EBD2;"></div>
+  <p style="position:absolute;left:112px;top:320px;width:620px;font-size:150px;line-height:171px;color:#2A0F0A;font-weight:700;">590,000</p>
+  <p style="position:absolute;left:112px;top:478px;width:600px;font-size:52px;line-height:59px;color:#2A0F0A;">in 1998</p>
+  <p style="position:absolute;left:1188px;top:752px;width:640px;font-size:150px;line-height:171px;color:#2A0F0A;font-weight:700;">270,000</p>
+  <p style="position:absolute;left:1188px;top:910px;width:600px;font-size:52px;line-height:59px;color:#2A0F0A;">in 2000</p>
+  <div class="drop" data-build="1" style="position:absolute;left:1148px;top:281px;width:700px;height:425px;background:#8E2112;--at:.6s"><p style="position:absolute;left:40px;top:70px;width:640px;font-size:136px;line-height:155px;color:#FFFFFF;font-weight:700;">−320,000</p><p style="position:absolute;left:40px;top:236px;width:600px;font-size:52px;line-height:59px;color:#FFFFFF;">drove over instead</p></div>
+<aside>Five hundred and ninety thousand in the last year without a bridge. Click. Two years later, three hundred and twenty thousand of them were driving over it. That is fifty-four per cent.
+
+Motion: one click, and the lost part drops in above what is left.
+Evidence: passenger counts for 1998 and 2000 · Source: template example</aside>
+</section>
+
+<section id="who">
+  <h2>The people coming back are not the ones who left</h2>
+  <p style="position:absolute;left:72px;top:236px;width:900px;font-size:64px;line-height:73px;color:#F9EBD2;font-weight:700;">1995</p>
+  <div style="position:absolute;left:72px;top:320px;width:1323px;height:250px;background:#F9EBD2;"></div>
+  <div style="position:absolute;left:1395px;top:320px;width:453px;height:250px;background:#F2B84B;"></div>
+  <p style="position:absolute;left:112px;top:344px;width:800px;font-size:110px;line-height:125px;color:#2A0F0A;font-weight:700;">430,000</p>
+  <p style="position:absolute;left:112px;top:474px;width:800px;font-size:52px;line-height:59px;color:#2A0F0A;">commuters</p>
+  <p style="position:absolute;left:1425px;top:344px;width:420px;font-size:84px;line-height:96px;color:#2A0F0A;font-weight:700;">150,000</p>
+  <p style="position:absolute;left:1425px;top:474px;width:400px;font-size:52px;line-height:59px;color:#2A0F0A;">day trippers</p>
+  <p style="position:absolute;left:72px;top:640px;width:900px;font-size:64px;line-height:73px;color:#F9EBD2;font-weight:700;">2025</p>
+  <div style="position:absolute;left:72px;top:724px;width:277px;height:250px;background:#F9EBD2;"></div>
+  <div style="position:absolute;left:349px;top:724px;width:769px;height:250px;background:#F2B84B;"></div>
+  <p style="position:absolute;left:92px;top:766px;width:250px;font-size:64px;line-height:73px;color:#2A0F0A;font-weight:700;">90,000</p>
+  <p style="position:absolute;left:92px;top:846px;width:250px;font-size:42px;line-height:48px;color:#2A0F0A;">commuters</p>
+  <p style="position:absolute;left:389px;top:748px;width:700px;font-size:110px;line-height:125px;color:#2A0F0A;font-weight:700;">250,000</p>
+  <p style="position:absolute;left:389px;top:878px;width:700px;font-size:52px;line-height:59px;color:#2A0F0A;">day trippers</p>
+<aside>It would be easy to say our passengers came back. They did not. Four hundred and thirty thousand commuters became ninety thousand. What grew is this: day trippers, a hundred thousand more than in 1995. They are not in a hurry. They come for the crossing.
+
+Motion: none.
+Evidence: ticket types in 1995 and 2025 · Source: template example</aside>
+</section>
+
+<section id="full">
+  <h2>Our two boats have room for only 20,000 more</h2>
+  <div style="position:absolute;left:0px;top:880px;width:1920px;height:200px;"><svg width="1920" height="200" viewBox="0 0 1920 200" aria-label="The sea"><path d="M0 40q80-40 160 0t160 0t160 0t160 0t160 0t160 0t160 0t160 0t160 0t160 0t160 0t160 0V200H0Z" fill="#8E2112"/></svg></div>
+  <div style="position:absolute;left:72px;top:300px;width:1240px;height:690px;"><svg width="1240" height="690" viewBox="0 0 1240 690" aria-label="A ferry hull filled almost to the deck"><path d="M60 250H1180L1060 640H200Z" fill="#8E2112"/><path d="M76.5 303.6H1163.500L1060 640H200Z" fill="#F9EBD2"/><path d="M60 250H1180" stroke="#F2B84B" stroke-width="14"/><rect x="330" y="110" width="520" height="132" fill="#2A0F0A"/><rect x="520" y="20" width="110" height="90" fill="#2A0F0A"/><g fill="#F2B84B"><rect x="370" y="150" width="60" height="48"/><rect x="470" y="150" width="60" height="48"/><rect x="570" y="150" width="60" height="48"/><rect x="670" y="150" width="60" height="48"/><rect x="770" y="150" width="60" height="48"/></g></svg></div>
+  <p style="position:absolute;left:360px;top:690px;width:760px;font-size:92px;line-height:105px;color:#2A0F0A;font-weight:700;">340,000 carried</p>
+  <p style="position:absolute;left:1350px;top:440px;width:520px;font-size:230px;line-height:240px;color:#F9EBD2;font-weight:700;">94%</p>
+  <p style="position:absolute;left:1350px;top:690px;width:480px;font-size:48px;line-height:55px;">full: 340,000 of 360,000 places a year</p>
+<aside>Here is the trouble with good news. Our two boats can carry three hundred and sixty thousand people a year. Last year they carried three hundred and forty. On summer Saturdays we already leave people on the quay.
+
+Motion: none.
+Evidence: 340,000 of 360,000 places · Source: template example</aside>
+</section>
+
+<section id="ask">
+  <h2 style="font-size:130px;line-height:140px">Order the third boat by June</h2>
+  <p style="position:absolute;left:76px;top:246px;width:1760px;font-size:52px;line-height:59px;">In service for summer 2028, for the day trippers who bring us back</p>
+  <div style="position:absolute;left:40px;top:560px;width:560px;height:270px;"><svg width="560" height="270" viewBox="0 0 560 270" aria-label="The first ferry"><g transform="scale(0.65)"><path d="M20 210H840L770 380H110Z" fill="#F9EBD2"/><rect x="170" y="120" width="520" height="90" fill="#F9EBD2"/><rect x="270" y="50" width="300" height="70" fill="#F9EBD2"/><rect x="380" y="0" width="70" height="50" fill="#F9EBD2"/></g></svg></div>
+  <div style="position:absolute;left:680px;top:560px;width:560px;height:270px;"><svg width="560" height="270" viewBox="0 0 560 270" aria-label="The second ferry"><g transform="scale(0.65)"><path d="M20 210H840L770 380H110Z" fill="#F9EBD2"/><rect x="170" y="120" width="520" height="90" fill="#F9EBD2"/><rect x="270" y="50" width="300" height="70" fill="#F9EBD2"/><rect x="380" y="0" width="70" height="50" fill="#F9EBD2"/></g></svg></div>
+  <div style="position:absolute;left:1320px;top:560px;width:560px;height:270px;"><svg width="560" height="270" viewBox="0 0 560 270" aria-label="The third ferry"><g transform="scale(0.65)"><path d="M20 210H840L770 380H110Z" fill="#F2B84B"/><rect x="170" y="120" width="520" height="90" fill="#F2B84B"/><rect x="270" y="50" width="300" height="70" fill="#F2B84B"/><rect x="380" y="0" width="70" height="50" fill="#F2B84B"/></g></svg></div>
+  <div style="position:absolute;left:0px;top:780px;width:1920px;height:300px;"><svg width="1920" height="300" viewBox="0 0 1920 300" aria-label="The sea"><path d="M0 40q80-40 160 0t160 0t160 0t160 0t160 0t160 0t160 0t160 0t160 0t160 0t160 0t160 0V300H0Z" fill="#8E2112"/></svg></div>
+<aside>The yard has a slot if we sign by June, and she would sail in the summer of 2028. I would like your approval tonight.
+
+Motion: none. The ask holds still.
+Evidence: shipyard offer · Source: template example</aside>
+</section>
+</body>
+</html>

@@ -19,7 +19,7 @@ Show the user the action titles alone, in order, and ask once: does this argumen
 
 ## 2. Inspiration
 
-If the user names an Inspiration ("use Civic"), go straight to `inspiration_get` with that name. Otherwise call `inspiration_search` with the deck described in plain words: what it is for, who sees it, how it is seen, how it should feel. Show the best fit and the contrast with their thumbnails and one line each on why. Take the best fit if the user has no preference.
+If the user names an Inspiration ("use Civic"), go straight to `inspiration_get` with that name. Otherwise call `inspiration_search` with the deck described in plain words: what it is for, who sees it, how it is seen, how it should feel, and the shape of its main evidence (parts of one whole, a flow from here to there, a ranking that changed, two groups compared, people out of a hundred, how often, one long trend, a process, or none). Show the best fit and the contrast with their thumbnails and one line each on why. Take the best fit if the user has no preference.
 
 Call `inspiration_get` on the chosen one: read its design lessons and look at its four featured slides.
 
@@ -33,6 +33,6 @@ Start from the template when the builder takes one: `template_copy` with format 
 
 ## 4. Review
 
-Render every slide (`deck_render` for `/slides` or HTML; ppt-mcp's `ppt_export_images` for a .pptx) and look at each image (`deckspec_guide review`; the `principles` skill's squint, glance, grayscale, swap and tells). Then `deck_check` the deck with the source file: the titles alone must make the argument, every slide needs notes, and every flagged figure must be one you can defend. Fix, re-render, and report one line per changed slide.
+Render every slide (`deck_render` for `/slides` or HTML; ppt-mcp's `ppt_export_images` for a .pptx) and look at each image (`deckspec_guide review`; the `principles` skill's squint, glance, grayscale, swap and tells). Then `deck_check` the deck with the source file: the titles alone must make the argument, every slide needs notes, every flagged figure must be one you can defend, and a .pptx has no text on text, off its panel or too faint to see (`deck_check` measures it in PowerPoint). Fix, re-render, check again, and report one line per changed slide.
 
-**Done when** every slide has been checked and every fix re-rendered.
+**Done when** every slide has been checked, every fix re-rendered, and the last `deck_check` lists no layout fault you did not intend.

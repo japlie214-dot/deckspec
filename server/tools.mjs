@@ -5,6 +5,7 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync,
 import { tmpdir } from "node:os";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { imageSave, imageSearch } from "./images.mjs";
+import { checkLayout, layoutLines } from "./layout.mjs";
 import { allSmallLine, isAllSmall, isSmallVisual, smallVisualLine, leftoverArt, readDeck, readSource, repeatedPictures, traceFigures } from "./deckread.mjs";
 import { renderDeck } from "./render.mjs";
 import { inProject } from "./paths.mjs";
@@ -23,11 +24,11 @@ export function toolDefinitions(ctx = {}) {
     {
       name: "inspiration_search",
       title: "Find deck inspiration",
-      description: "Search deckspec's curated sample decks (Inspirations) before designing a deck. Describe the deck in plain words: what it is for, who sees it, how it is seen, how it should feel. Returns a best fit and a deliberate contrast with their thumbnails and why each matched, then other matches.",
+      description: "Search deckspec's curated sample decks (Inspirations) before designing a deck. Describe the deck in plain words: what it is for, who sees it, how it is seen, how it should feel, and the shape of its main evidence (parts of one whole, a flow from here to there, a ranking that changed, two groups compared, people out of a hundred, how often, one long trend, a process, or none). Returns a best fit and a deliberate contrast with their thumbnails and why each matched, then other matches.",
       inputSchema: {
         type: "object", additionalProperties: false,
         properties: {
-          q: { type: "string", description: "The deck in plain words, e.g. 'investor update for the board, read before the meeting, calm and exact'. Not needed when the user already named an Inspiration: open that one with inspiration_get." },
+          q: { type: "string", description: "The deck in plain words, e.g. 'investor update for the board, read before the meeting, calm and exact; main evidence: where the money goes, a flow from revenue to costs'. Not needed when the user already named an Inspiration: open that one with inspiration_get." },
           limit: { type: "integer", minimum: 1, maximum: 24, default: 5 },
           source: { type: "string", enum: ["built-in", "project"], description: "Search one library only." },
           images: { type: "boolean", default: true, description: "Thumbnails of the best fit and contrast." },
@@ -68,7 +69,7 @@ export function toolDefinitions(ctx = {}) {
     {
       name: "deck_check",
       title: "Check a finished deck",
-      description: "Read a finished deck back for a last check, without rendering: its titles alone (do they make the argument?), which slides lack speaker notes, and, given the source file, every figure on the slides that the source does not contain. Takes a .pptx, a /slides project folder or an .html deck. A flagged figure is not necessarily wrong (it may be your own arithmetic or rounding), but each one should be one you can defend.",
+      description: "Read a finished deck back for a last check: its titles alone (do they make the argument?), which slides lack speaker notes, and, given the source file, every figure on the slides that the source does not contain. For a .pptx it also has PowerPoint measure the layout (a copy, opened without a window) and lists text that runs into other text, off its panel or off the slide: run it again after fixing. Takes a .pptx, a /slides project folder or an .html deck. A flagged figure is not necessarily wrong (it may be your own arithmetic or rounding), but each one should be one you can defend.",
       inputSchema: {
         type: "object", additionalProperties: false, required: ["deck"],
         properties: {
@@ -183,10 +184,10 @@ For a short deck (up to about 8 slides) do steps 2 to 6 quickly; never skip 3 an
 
 1. Work in the user's slide builder (/slides, /pptx, or python-pptx) by its own rules.
 2. Storyline: decide how the deck argues (topic arguments: pyramid, narrative, instructional, showcase or briefing), then write one action title per slide (a claim the slide proves) and under it one line, "Picture: what fills this slide". Every claim has one, abstract ones too: topic evidence, "Find the picture", shows how. Boxes with sentences in them are still a list. Digest the source: pick what this audience needs, turn comparisons into charts, scale into analogies, sequences into paths, a thing into a photo or drawing, a mechanism into one case of it happening. Show the user the titles alone and ask once whether the argument lands. Topics storyline, titles and evidence help.
-3. Search: inspiration_search with the deck described in plain words. Show the best fit and the contrast with their thumbnails and why. Take the best fit if the user has no preference.
+3. Search: inspiration_search with the deck described in plain words, the shape of its main evidence included (parts of a whole, a flow, a ranking, two groups, people out of a hundred, how often, a long trend). Show the best fit and the contrast with their thumbnails and why. Take the best fit if the user has no preference.
 4. Study: inspiration_get the chosen one: its design lessons, type, four featured slides and templates.
 5. Build from its template: template_copy (pptx for PowerPoint builds, slides for /slides). Adapt its slides or use it as a skeleton, keep its theme, and make every word, figure and chart datum the user's. Charts: native charts in PowerPoint (ppt-mcp's ppt_add_chart, or python-pptx); in /slides, the builder's own chart. Either way drawn from zero, with the one value the title is about in the accent. Each slide's notes go in its speaker notes (topic speaker-notes). Where a real photo or logo helps the point, image_search and image_save; credit each one.
-6. Check: render every slide and look at it (topic review): deck_render for /slides or HTML, ppt-mcp's ppt_export_images for a .pptx. Then deck_check the deck against the source: titles alone, notes, and every figure traced. Fix and re-render.`;
+6. Check: render every slide and look at it (topic review): deck_render for /slides or HTML, ppt-mcp's ppt_export_images for a .pptx. Then deck_check the deck against the source: titles alone, notes, every figure traced and, for a .pptx, the layout measured in PowerPoint (text on text, off its panel, too faint to see). Fix, then run deck_check again until it lists no layout fault you did not intend.`;
 
 export const SPEAKER_NOTES = `# Speaker notes
 
@@ -252,7 +253,7 @@ export async function callTool(name, args, ctx) {
         if (th) extra += `\n  Look: ${office(th.heading)}${th.body && th.body !== th.heading ? ` + ${office(th.body)}` : ""}; accent #${th.colors?.accent1} on #${th.ground || th.colors?.lt1}.`;
         if (tpl.length) extra += ` Templates (${it.slides.length} slides; keep the kinds you need): ${tpl.join(", ")}.`;
       }
-      lines.push(`${head}: ${ref(r)}, ${r.density}${r.argument ? `, ${r.argument}` : ""}. ${r.summary}\n  Why: ${r.why.join("; ")}.${extra}`);
+      lines.push(`${head}: ${ref(r)}, ${r.density}${r.argument ? `, ${r.argument}` : ""}. ${r.role ? r.summary : r.summary.split(/(?<=\.)\s/)[0]}\n  Why: ${r.why.join("; ")}.${extra}`);
     }
     lines.push(`${result.total} of ${engine.items.length} matched by ${result.ranking}.${membNote ? ` ${membNote}.` : ""} Next: inspiration_get the chosen id for its design lessons, four slides and templates, also when the user has a brand: template_copy with brand re-skins the template in the brand's colours and fonts, and the Inspiration still teaches the layouts and visual moves. Before you build, write for each slide "Picture: what fills it": a thing, an amount, a path, two sides of a choice, one case of a mechanism. Abstract claims have one too (deckspec_guide evidence). Draw it large, with the words as labels; boxes of sentences are still a list.`);
     const content = [text(lines.join("\n"))];
@@ -349,8 +350,10 @@ export async function callTool(name, args, ctx) {
         for (const r of flagged) lines.push(`- slide ${r.n}: ${r.missing.join(", ")}`);
         lines.push("This checks numbers, not claims. For each one, find its sentence in the source and match the period (a year, or in total), the place, the group, and which option it belongs to.");
       }
+      const layout = /\.pptx$/i.test(args.deck) ? await checkLayout(at(args.deck), ctx.pptMcp) : null;
+      if (layout) lines.push("", ...layoutLines(layout));
       lines.push("", "This reads words, not pixels: still look at every rendered slide (deckspec_guide review).");
-      return { content: [text(lines.join("\n"))], structuredContent: { slides: slides.map(({ text: _t, media: _m, art: _a, ...s }) => s), template_pictures: left, no_notes: noNotes, words_only: wordsOnly, small_visuals: small.map((s) => ({ n: s.n, visual: s.visual })), over_budget: over, repeated_pictures: repeatedPictures(slides), figures_not_in_source: trace?.filter((r) => r.missing.length) || null } };
+      return { content: [text(lines.join("\n"))], structuredContent: { slides: slides.map(({ text: _t, media: _m, art: _a, ...s }) => s), template_pictures: left, layout, no_notes: noNotes, words_only: wordsOnly, small_visuals: small.map((s) => ({ n: s.n, visual: s.visual })), over_budget: over, repeated_pictures: repeatedPictures(slides), figures_not_in_source: trace?.filter((r) => r.missing.length) || null } };
     } catch (e) { return err(e.message); }
   }
 
@@ -446,7 +449,7 @@ function copyTemplate(a, ctx) {
     copyFileSync(src, target);
     written.push(target);
   }
-  const keep = "\nKeep and replace: the template's topic, words, numbers and photos are an example, so replace all of them with the user's. Its layouts, drawings, diagrams, charts and builds are what to keep: change their labels, sizes and data rather than rebuilding them. Rebuilding from scratch loses them. A drawing of the template's own subject (its heart, its leaf, its ploughed field) becomes a drawing of yours, at the same size and place. That includes the shapes behind the slides and on the dividers: keep their size, place and faintness, and draw them from your subject.";
+  const keep = "\nKeep and replace: the template's topic, words, numbers and photos are an example, so replace all of them with the user's. Its layouts, drawings, diagrams, charts and builds are what to keep: change their labels, sizes and data rather than rebuilding them. Rebuilding from scratch loses them. A drawing of the template's own subject (its heart, its leaf, its ploughed field) becomes a drawing of yours, at the same size and place. That includes the shapes behind the slides and on the dividers: keep their size, place and faintness, and draw them from your subject. Anything drawn to scale (a curve, bars, ribbons, areas, a crowd) takes its sizes from figures in the source; where the source has none, use words or a plain drawing, because an invented shape is read as data even when a caption says illustrative.";
   const how = a.format === "pptx"
     ? "Adapt it with the /pptx skill's template steps: thumbnail and read it, duplicate or delete slides first, then replace the text, chart data and notes. Keep the theme. Save the finished deck under a new name."
     : a.format === "slides"

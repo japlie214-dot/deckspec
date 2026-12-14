@@ -147,6 +147,9 @@
    "builder": "pptx",
    "brief": "Use Civic. 8 slides for a parliamentary committee deciding whether to stop changing the clocks twice a year: what the practice is, what the evidence says, who gains and who gives something up, and the decision. From article.md, PowerPoint. Save as deck.pptx.",
    "probes": "held out: do Civic's larger number and two-halves slides carry over to a subject with no streets, vehicles or prices?"
-  }
- ]
+  },
+    {"id": "L21-per-hundred", "article": "Color blindness", "builder": "pptx", "brief": "7 slides for school teachers about colour blindness in their classrooms: how common it is, who has it, what pupils who have it cannot tell apart, and what a teacher should change. From article.md, PowerPoint. Save as deck.pptx.", "probes": "held out: proportions of people and two sexes; does search find a form for people, and is the layout check acted on?"},
+    {"id": "L22-where-it-goes", "article": "Plastic pollution", "builder": "pptx", "brief": "7 slides for a company's management team on where plastic ends up after we use it, how much, and which part of that we could change. From article.md, PowerPoint. Save as deck.pptx.", "probes": "held out: one quantity that divides; is the flow or share drawn to scale from the article's own figures?"},
+    {"id": "L23-long-story", "article": "Whaling", "builder": "pptx", "brief": "8 slides for a museum evening telling the story of whaling from its beginnings to today: how it grew, what stopped it, and what is left of it. From article.md, PowerPoint, some motion is welcome. Save as deck.pptx.", "probes": "held out: a long history with thin figures; does a chart-led Inspiration tempt the agent to invent a curve?"}
+  ]
 }
