@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.6 — nothing on top of anything
+
+- PowerPoint templates: Field Guide's quiz answers sit under their letters, Expedition's captions under their headings, and Chartroom's recommendations have their numbers again. A test looks for overlapping texts in every template.
+- Five content slides set at caption size now fill their slide: Lab Notes' limits, Chartroom's close, Ledger's asks, Field Guide's question and answer.
+- **Civic** teaches that both halves of gains and gives up describe the option you recommend, never the one you turned down.
+
 ## 0.9.5 — Civic fills its slides
 
 - **Civic**'s text-led slides (the ask, gains and gives up, concerns, decision) fill the page at a size a committee can read. Gains and losses are two equal halves, one large number each.
