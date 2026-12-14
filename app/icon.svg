@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 96 96" role="img" aria-label="deckspec">
+<!-- deckspec: a lowercase d built as a picture frame. The hole in the letter is a 16:9 slide, the one piece picked from the wall. -->
+<rect width="96" height="96" rx="18" fill="#1C1C1A"/>
+<g transform="translate(16 15)">
+<path fill="#F6F6F4" fill-rule="evenodd" d="M48 4h8v56H8V26h40zM16 34v18h32V34z"/>
+<path fill="#E2481F" d="M16 34h32v18H16z"/>
+</g>
+</svg>

@@ -1,3 +1,5 @@
+<img src="app/icon.svg" width="88" alt="deckspec logo: a lowercase d built as a picture frame around one slide">
+
 # deckspec
 
 **Curated deck inspiration for Claude, with templates that teach.** deckspec is a library of excellent sample decks, called Inspirations, behind a search engine. Claude searches it before it builds your slides with whichever builder it uses (`/slides`, `/pptx` or plain python-pptx), starts from the chosen Inspiration's ready template, and learns from it why the design works.

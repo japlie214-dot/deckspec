@@ -1,7 +1,7 @@
 /* deckspec app: a quiet gallery wall. The interface stays ink-on-paper so the samples carry the color. */
 :root{
   --bg:#F6F6F4; --surface:#FFFFFF; --ink:#1C1C1A; --muted:#62625E; --rule:#E2E1DC; --soft:#EEEDE9;
-  --focus:#1F5FBF;
+  --focus:#1F5FBF; --mark:#E2481F; /* the slide in the logo, and nothing else */
   --serif:Georgia, "Times New Roman", serif;
   --sans:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --radius:8px;
@@ -21,7 +21,8 @@ a{color:inherit}
 /* header */
 .site-header{background:var(--surface);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:5}
 .header-inner{max-width:1240px;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
-.brand{font-family:var(--serif);font-size:1.5rem;text-decoration:none;letter-spacing:-.01em}
+.brand{font-family:var(--serif);font-size:1.5rem;text-decoration:none;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:.6rem}
+.brand svg{block-size:1.9rem;inline-size:auto;flex:none}
 .nav{list-style:none;display:flex;gap:.25rem;margin:0;padding:0;flex-wrap:wrap}
 .nav a{display:block;padding:.4rem .8rem;border-radius:999px;text-decoration:none;color:var(--muted)}
 .nav a:hover{color:var(--ink);background:var(--soft)}

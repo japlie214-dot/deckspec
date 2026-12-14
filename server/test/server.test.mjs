@@ -733,3 +733,9 @@ test("live: PowerPoint measures a copy and closes it", { skip: process.env.DECKS
     assert.deepEqual(r.faults.map((f) => `${f.n} ${f.type}`), ["1 overlap", "2 off_slide", "3 low_contrast"]);
   } finally { if (was !== undefined) process.env.DECKSPEC_LAYOUT = was; }
 });
+
+test("the logo files are where the web app and the plugin manifest say", () => {
+  const icon = JSON.parse(readFileSync(join(root, ".claude-plugin", "plugin.json"), "utf8")).icon;
+  const tab = /rel="icon"[^>]*href="([^"]+)"/.exec(readFileSync(join(root, "app", "index.html"), "utf8"))[1];
+  for (const p of [join(root, icon), join(root, "app", tab)]) assert.match(readFileSync(p, "utf8"), /^<svg [^>]*aria-label="deckspec"/);
+});

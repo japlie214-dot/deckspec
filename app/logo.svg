@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="deckspec">
+<!-- deckspec: a lowercase d built as a picture frame. The hole in the letter is a 16:9 slide, the one piece picked from the wall. -->
+<style>.f{fill:#1C1C1A}@media(prefers-color-scheme:dark){.f{fill:#F6F6F4}}</style>
+<path class="f" fill-rule="evenodd" d="M48 4h8v56H8V26h40zM16 34v18h32V34z"/>
+<path fill="#E2481F" d="M16 34h32v18H16z"/>
+</svg>

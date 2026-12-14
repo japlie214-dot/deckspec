@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1 — a mark of its own
+
+- A logo: a lowercase d built as a picture frame, with one slide hanging in it. It is in the web app's header and browser tab, at the top of the README, and in `plugin.json` as the plugin's icon.
+
 ## 0.10.0 — the shape of the evidence
 
 - Seven new Inspirations, each built around a way of showing data the library lacked: **Brickwork** (a histogram laid from named years), **Allotment** (shares drawn to scale as fields), **Confluence** (ribbons that split, join and leak), **Relay** (a ranking that changes hands, in motion), **Hundred** (the population as a hundred people), **Counterpart** (two groups back to back on one spine) and **Long Haul** (one long curve, era by era, in motion). Twenty-six in all. Original and fictional, made after studying how data storytellers work.
