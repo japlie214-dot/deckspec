@@ -590,3 +590,32 @@ test("status says whether the bundled ppt-mcp works here, and why not", async ()
   // the real command comes from the plugin's own .mcp.json, and never downloads
   assert.deepEqual(new PptMcp({ pluginRoot: root }).command, ["uvx", "--offline", "ppt-mcp"]);
 });
+
+test("words under a letter in the same box stay under it in PowerPoint", () => {
+  const z = unzip(readFileSync(join(root, "skills", "deckspec", "library", "inspirations", "field-guide", "template.pptx")));
+  for (const n of [6, 7]) {
+    const boxes = z[`ppt/slides/slide${n}.xml`].toString("utf8").match(/<p:sp>[\s\S]*?<\/p:sp>/g).map((sp) => ({ words: [...sp.matchAll(/<a:t>([^<]*)/g)].map((m) => m[1]).join(""), y: Number(/<a:off x="\d+" y="(\d+)"/.exec(sp)?.[1]) / 6350, h: Number(/<a:ext cx="\d+" cy="(\d+)"/.exec(sp)?.[1]) / 6350 }));
+    const a = boxes.find((b) => b.words === "A"), answer = boxes.find((b) => b.words.startsWith("Approve it"));
+    assert.ok(answer.y >= a.y + a.h * 0.8, `slide ${n}: the answer starts at ${answer.y}, the letter ends at ${a.y + a.h}`);
+  }
+});
+
+test("no two texts start on the same spot in any PowerPoint template", () => {
+  const lib = join(root, "skills", "deckspec", "library", "inspirations"), clashes = [];
+  let seen = 0;
+  for (const id of readdirSync(lib)) {
+    const z = unzip(readFileSync(join(lib, id, "template.pptx")));
+    for (const name of Object.keys(z).filter((k) => /^ppt\/slides\/slide\d+\.xml$/.test(k))) {
+      const xml = z[name].toString("utf8");
+      if (/<p:timing/.test(xml)) continue; // texts that take turns may share a place
+      const boxes = (xml.match(/<p:sp>[\s\S]*?<\/p:sp>/g) || []).map((sp) => {
+        const at = /<a:off x="(-?\d+)" y="(-?\d+)"/.exec(sp);
+        return { words: [...sp.matchAll(/<a:t>([^<]*)/g)].map((m) => m[1]).join("").trim(), right: /algn="r"/.test(sp), x: at && at[1] / 6350, y: at && at[2] / 6350 };
+      }).filter((b) => b.words && b.x !== null && !b.right); // a right-aligned text starts at its other end
+      seen += boxes.length;
+      boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => { if (Math.abs(a.x - b.x) < 30 && Math.abs(a.y - b.y) < 24) clashes.push(`${id} ${name.match(/\d+/)[0]}: "${a.words.slice(0, 30)}" and "${b.words.slice(0, 30)}"`); }));
+    }
+  }
+  assert.ok(seen > 600, `${seen} texts looked at`);
+  assert.deepEqual(clashes, []);
+});

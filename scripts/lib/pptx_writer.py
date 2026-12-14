@@ -251,6 +251,10 @@ def text_box_geometry(it):
         w += slack
     first = next((r for r in it["runs"] if r["text"] != "\n" and r["text"].strip()), None)
     if first and it.get("valign", "top") == "top":
+        if tight and not it.get("rot"):
+            top = tight["y"] - max(0, lh - first["size"] * 1.17) / 2
+            if top - y > lh * 0.8:  # its words start lower down: a letter or an icon sits above them in the same box
+                y, h = top, y + h - top
         y -= baseline_shift(face(first["font"], first["weight"])[0], first["size"], lh)
     return x, y, w, max(h, lh), single
 

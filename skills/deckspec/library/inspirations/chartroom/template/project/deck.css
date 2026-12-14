@@ -28,9 +28,10 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 td{text-align:right;padding:18px 0 18px 24px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
 tr.on td{color:var(--accent);font-weight:700}
 .close{justify-content:center}
-.close .title{font-size:72px;max-width:1450px}
-.close ol{margin-top:56px;padding-left:44px;font-size:34px;max-width:1400px}
-.close li{margin-bottom:20px}
+.close .title{font-size:84px;max-width:1560px}
+.close ol{list-style:none;margin-top:72px;font-size:50px;line-height:1.25}
+.close li{display:flex;align-items:center;gap:48px;padding:32px 0;border-top:2px solid var(--rule)}
+.close li b{font-size:92px;line-height:1;min-width:60px;color:var(--accent)}
 
 /* charts: the drawing is an svg; its labels are text pinned over it */
 .chart p{position:absolute;margin:0;white-space:nowrap}
