@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.1 — nothing dry, nothing distracting
+
+- **Granary** has a background of its own: the mark's half-sun in faint, semi-transparent orange, large, cropped, clear of the charts and moving from slide to slide. Its sustainability timeline is bold, and its section title no longer wraps into the subtitle in PowerPoint.
+- The principles gain a recipe for background decoration (one shape from the subject, large and cropped, in the emptiest quarter, barely there, moving through the deck), and say that no formula backs it. Checks do not count faint tints as a slide's visual.
+- "use Civic" works: agents open a named Inspiration directly with `inspiration_get`, by id or name, and a search that names one returns it first.
+- Deleting an Inspiration's folder takes its description out of memb as well.
+
 ## 0.9.0 — motion, and the words get through
 
 - **The advice now reaches the agent.** Claude Code shows an agent only the structured data and images of a reply that carries both, so deckspec's words (search advice, teaching notes, what to keep and replace, what the checks found) were dropped in every field test so far. Replies are now words and images; the data rides in `_meta` for the web app.
