@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.0 — motion, and the words get through
+
+- **The advice now reaches the agent.** Claude Code shows an agent only the structured data and images of a reply that carries both, so deckspec's words (search advice, teaching notes, what to keep and replace, what the checks found) were dropped in every field test so far. Replies are now words and images; the data rides in `_meta` for the web app.
+- New Inspiration **Curtain**, motion with a start and an end: steps pile up, eight fall and uncover what replaced them, a bar shrinks to its new value, people walk across a floor plan, and the ask holds still.
+- New Inspiration **Pulse**, motion that loops, for unattended screens and things that never stop: hearts at their true rates, flows at their true ratio, hands pressing at the rate to copy, a 30-second bar that is a timer.
+- The template builder writes a slide's own CSS motion as native PowerPoint animation: entrances, exits, journeys and endless loops, with their stagger and tempo.
+- "Find the picture" (`deckspec_guide evidence`): every title gets a line saying what fills its slide, abstract claims too. Fourteen Inspirations had their timid slides redrawn so the picture or the number owns the slide.
+- `template_copy` shows four slides of what it copied. `deck_render` names slides where nothing is large. `deck_check` puts slides without a picture first.
+- Bar charts in PowerPoint keep room past the longest bar for its value.
+
 ## 0.8.4 — Civic
 
 - New built-in Inspiration **Civic**, the public decision briefing: the change drawn to scale as a street cross-section (today above, proposed below, built on click, native PowerPoint shapes), a schematic route map, one before-and-after chart, a real built example photo, gains and gives up side by side, concerns with answers, and the resolution. Built to wear the organisation's brand through `template_copy` with `brand`. Field test L5 (a council briefing) found no Inspiration that showed the physical thing being decided.

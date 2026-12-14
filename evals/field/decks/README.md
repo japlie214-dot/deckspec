@@ -1,6 +1,6 @@
 # Field-test decks
 
-The decks fresh Haiku 5.5 agents built in the field tests, one per level (the final run where a level was re-run). Each folder holds the slide images, the deck itself (`deck.pptx` or a /slides project in `deck/`) and the agent's own `FEEDBACK.md`. Scores and the changes each test caused are in [RESULTS.md](../RESULTS.md). Text is adapted from the named Wikipedia article (CC BY-SA 4.0); photos are credited on their slides.
+The decks fresh agents built in the field tests (Haiku 5.5 unless the verdict says Sonnet 5.5), one per level (the final run where a level was re-run). Each folder holds the slide images, the deck itself (`deck.pptx` or a /slides project in `deck/`) and the agent's own `FEEDBACK.md`. Scores and the changes each test caused are in [RESULTS.md](../RESULTS.md). Text is adapted from the named Wikipedia article (CC BY-SA 4.0); photos are credited on their slides.
 
 ## L1: James Webb Space Telescope (/pptx)
 
@@ -32,7 +32,7 @@ The decks fresh Haiku 5.5 agents built in the field tests, one per level (the fi
 
 **Probes:** the other builder; a young audience; teaching rather than persuading; a technical article to simplify
 
-**Verdict:** Pass (re-run on 0.8.1). Chose Lightbox and drew the chloroplast, inputs and outputs, and both stages; equation and a quiz. The first run was text-heavy.
+**Verdict:** Pass (latest re-run, 0.9.0). Atlas, with a drawing on every teaching slide. An earlier pass with Lightbox was bolder; two runs in between were timid.
 
 [/slides project](L3-slides-classroom/deck) · [agent feedback](L3-slides-classroom/FEEDBACK.md)
 
@@ -133,4 +133,64 @@ The decks fresh Haiku 5.5 agents built in the field tests, one per level (the fi
 [/slides project](L11-strict-training/deck) · [agent feedback](L11-strict-training/FEEDBACK.md)
 
 <img src="L11-strict-training/slides/01.jpg" width="270" alt="L11 slide 1"> <img src="L11-strict-training/slides/02.jpg" width="270" alt="L11 slide 2"> <img src="L11-strict-training/slides/03.jpg" width="270" alt="L11 slide 3"> <img src="L11-strict-training/slides/04.jpg" width="270" alt="L11 slide 4"> <img src="L11-strict-training/slides/05.jpg" width="270" alt="L11 slide 5"> <img src="L11-strict-training/slides/06.jpg" width="270" alt="L11 slide 6"> <img src="L11-strict-training/slides/07.jpg" width="270" alt="L11 slide 7"> <img src="L11-strict-training/slides/08.jpg" width="270" alt="L11 slide 8"> <img src="L11-strict-training/slides/09.jpg" width="270" alt="L11 slide 9"> <img src="L11-strict-training/slides/10.jpg" width="270" alt="L11 slide 10"> <img src="L11-strict-training/slides/11.jpg" width="270" alt="L11 slide 11"> <img src="L11-strict-training/slides/12.jpg" width="270" alt="L11 slide 12"> <img src="L11-strict-training/slides/13.jpg" width="270" alt="L11 slide 13"> <img src="L11-strict-training/slides/14.jpg" width="270" alt="L11 slide 14">
+
+## L12: Prisoner's dilemma (/pptx)
+
+**Brief:** I run a sales team of 30 and want to open our offsite with the prisoner's dilemma: why people who would all gain by cooperating often don't, and what gets them to. 8 slides, PowerPoint, projected in a hotel ballroom, from article.md. Save as deck.pptx.
+
+**Probes:** held out: an idea with no physical shape; is the visual still large and meaningful, or decorative?
+
+**Verdict:** Passes on content, partly on pictures (third run). A payoff grid, two bars, rounds as tokens; modest in size for a ballroom.
+
+[deck.pptx](L12-abstract-idea/deck.pptx) · [agent feedback](L12-abstract-idea/FEEDBACK.md)
+
+<img src="L12-abstract-idea/slides/01.jpg" width="270" alt="L12 slide 1"> <img src="L12-abstract-idea/slides/02.jpg" width="270" alt="L12 slide 2"> <img src="L12-abstract-idea/slides/03.jpg" width="270" alt="L12 slide 3"> <img src="L12-abstract-idea/slides/04.jpg" width="270" alt="L12 slide 4"> <img src="L12-abstract-idea/slides/05.jpg" width="270" alt="L12 slide 5"> <img src="L12-abstract-idea/slides/06.jpg" width="270" alt="L12 slide 6"> <img src="L12-abstract-idea/slides/07.jpg" width="270" alt="L12 slide 7"> <img src="L12-abstract-idea/slides/08.jpg" width="270" alt="L12 slide 8">
+
+## L13: Chernobyl disaster (/pptx)
+
+**Brief:** For the 10-minute safety moment at our plant managers' meeting: how the Chernobyl accident happened, step by step, and the lessons for us. 7 slides, from article.md. People died, so keep the tone respectful. Save as deck.pptx.
+
+**Probes:** held out: boldness in a sombre register; a causal sequence; exact times and figures
+
+**Verdict:** Pass with Sonnet 5.5. The power collapse and surge drawn to scale, a credited memorial photo. Three Haiku runs stayed mostly words.
+
+[deck.pptx](L13-sombre-history/deck.pptx) · [agent feedback](L13-sombre-history/FEEDBACK.md)
+
+<img src="L13-sombre-history/slides/01.jpg" width="270" alt="L13 slide 1"> <img src="L13-sombre-history/slides/02.jpg" width="270" alt="L13 slide 2"> <img src="L13-sombre-history/slides/03.jpg" width="270" alt="L13 slide 3"> <img src="L13-sombre-history/slides/04.jpg" width="270" alt="L13 slide 4"> <img src="L13-sombre-history/slides/05.jpg" width="270" alt="L13 slide 5"> <img src="L13-sombre-history/slides/06.jpg" width="270" alt="L13 slide 6"> <img src="L13-sombre-history/slides/07.jpg" width="270" alt="L13 slide 7">
+
+## L14: TCP congestion control (/slides)
+
+**Brief:** Our backend engineers will read this on their own laptops, nobody presents it: how TCP congestion control works and how the main algorithms differ, from article.md. 8 slides, enough detail to learn from. Build it as a /slides project in this folder; don't publish.
+
+**Probes:** held out: a dense self-read deck; visuals large without losing the detail readers need
+
+**Verdict:** Pass. A self-read deck that draws its mechanisms and keeps the detail.
+
+[/slides project](L14-engineer-read/deck) · [agent feedback](L14-engineer-read/FEEDBACK.md)
+
+<img src="L14-engineer-read/slides/01.jpg" width="270" alt="L14 slide 1"> <img src="L14-engineer-read/slides/02.jpg" width="270" alt="L14 slide 2"> <img src="L14-engineer-read/slides/03.jpg" width="270" alt="L14 slide 3"> <img src="L14-engineer-read/slides/04.jpg" width="270" alt="L14 slide 4"> <img src="L14-engineer-read/slides/05.jpg" width="270" alt="L14 slide 5"> <img src="L14-engineer-read/slides/06.jpg" width="270" alt="L14 slide 6"> <img src="L14-engineer-read/slides/07.jpg" width="270" alt="L14 slide 7"> <img src="L14-engineer-read/slides/08.jpg" width="270" alt="L14 slide 8">
+
+## L15: Heat pump (/pptx)
+
+**Brief:** We sell heat pumps. I want a PowerPoint that plays by itself all day on the TV in our showroom window, no presenter and no sound: how a heat pump works and why it needs so little electricity. 6 slides, moving where it helps people get it, from article.md. Save as deck.pptx.
+
+**Probes:** held out: unattended looping motion; does what loops really repeat, at an honest rate, with a complete still?
+
+**Verdict:** Pass (second run). Plays by itself; flows run at their stated ratio. The heart left from the Pulse template stands in for the compressor.
+
+[deck.pptx](L15-showroom-screen/deck.pptx) · [agent feedback](L15-showroom-screen/FEEDBACK.md)
+
+<img src="L15-showroom-screen/slides/01.jpg" width="270" alt="L15 slide 1"> <img src="L15-showroom-screen/slides/02.jpg" width="270" alt="L15 slide 2"> <img src="L15-showroom-screen/slides/03.jpg" width="270" alt="L15 slide 3"> <img src="L15-showroom-screen/slides/04.jpg" width="270" alt="L15 slide 4"> <img src="L15-showroom-screen/slides/05.jpg" width="270" alt="L15 slide 5"> <img src="L15-showroom-screen/slides/06.jpg" width="270" alt="L15 slide 6">
+
+## L16: Dagen H (/slides)
+
+**Brief:** I open our change-management workshop with the story of the day Sweden switched from driving on the left to the right, and what it teaches about big changes. 7 slides, I present them live, and I want people to see the switch happen on screen, not read about it. Use article.md. Build it as a /slides project in this folder; don't publish.
+
+**Probes:** held out: motion with a start and an end; the change itself shown, each slide resting on its point
+
+**Verdict:** Pass. Curtain's motion used for the switch itself: the cars cross the road. The stills show each slide's end.
+
+[/slides project](L16-the-switch/deck) · [agent feedback](L16-the-switch/FEEDBACK.md)
+
+<img src="L16-the-switch/slides/01.jpg" width="270" alt="L16 slide 1"> <img src="L16-the-switch/slides/02.jpg" width="270" alt="L16 slide 2"> <img src="L16-the-switch/slides/03.jpg" width="270" alt="L16 slide 3"> <img src="L16-the-switch/slides/04.jpg" width="270" alt="L16 slide 4"> <img src="L16-the-switch/slides/05.jpg" width="270" alt="L16 slide 5"> <img src="L16-the-switch/slides/06.jpg" width="270" alt="L16 slide 6"> <img src="L16-the-switch/slides/07.jpg" width="270" alt="L16 slide 7">
 

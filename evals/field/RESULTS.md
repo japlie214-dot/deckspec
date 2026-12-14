@@ -22,8 +22,14 @@ See every deck the agents built, slide by slide: [decks](decks/README.md).
 | L3 re-run (photosynthesis) | 0.8.1 | 3 | 3 | 2.5 | 3 | pass: chose Lightbox; chloroplast, inputs/outputs and both stages drawn; equation and quiz | user review: draw what can be seen; Lightbox (pictures that build) |
 | L5 re-runs (council bike lanes) | 0.8.0–0.8.5 | 3 | 2–2.5 | 2 | 2–3 | Haiku x4 fail on digestion: lane types in text or not at all, though the rule reached it; Sonnet on 0.8.2 skipped deckspec, on 0.8.5 pass: Civic, painted vs protected lanes drawn as cross-sections | see-it rule in search; deck_check words-only; brand re-skin in template_copy; Civic; keep-and-replace guidance |
 | L10 dense data for phones, /slides | 0.7.3 | 3 | 3 | 2.5 | 3 | pass: portrait 1080x1920 deck, seven chart_draw charts from zero, own arithmetic labelled as such | none needed |
+| L12 abstract idea (prisoner's dilemma), pptx, three runs | T010 tree to 0.9.0 | 3 | 2 | 2 | 3 | Haiku passes on content, not on pictures: run 1 was words with no shapes, run 2 bold panels of words, run 3 a payoff grid, two bars and rounds drawn as tokens, at modest size | "Find the picture"; template slides redrawn |
+| L13 sombre history (Chernobyl), pptx, Haiku x3 then Sonnet | T010 tree to 0.9.0 | 3 | 2 (Sonnet 3) | 2 (Sonnet 3) | 3 | Haiku stays mostly words, bolder each run; Sonnet passes: the power collapse and the surge as bars to scale, a credited memorial photo | `deck_check` puts slides without a picture first |
+| L14 engineers read alone (TCP congestion control), /slides | T010 tree | 3 | 3 | 2.5 | 3 | pass: window, sawtooth and lost segment drawn, detail kept | none needed |
+| L3 re-runs (photosynthesis), three runs | T011 tree to 0.9.0 | 3 | 2, 2, 2.5 | 1.5, 1.5, 2.5 | 3 | two timid runs, then pass: a drawing on every teaching slide once the agent could read deckspec's advice; still lighter than the Lightbox run | replies as words (T013) |
+| L15 showroom screen (heat pump), pptx, two runs | T012 tree to 0.9.0 | 3 | 2, 2.5 | 1.5, 2.5 | 3 | run 1 one small loop; run 2 pass: flows at their stated ratio and a beating centre, checked in a PowerPoint recording; it left the template's heart standing in for the compressor | motion belongs to the shape; a drawing of the template's subject becomes one of yours |
+| L16 the switch (Dagen H), /slides | T012 tree | 3 | 3 | 2.5 | 3 | pass: eight cars cross the road from left to right, wrapped signals fall away; the closing slide is a text card | Curtain says /slides moves play by themselves |
 
-Scores 0 to 3 per `RUBRIC.md`. Run folders (transcripts, decks, FEEDBACK.md) are kept outside the repository.
+Scores 0 to 3 per `RUBRIC.md`. In L12 to L16 and the L3 re-runs the decks were judged by eye and their figures by `deck_check` against the article, not traced by hand one by one. Every run before 0.9.0 was made while Claude Code dropped deckspec's words from its replies (see the 0.9.0 changelog), so those scores show what the templates and data did without the advice. Run folders (transcripts, decks, FEEDBACK.md) are kept outside the repository.
 
 ## Template fidelity (0.7.3, after the rebuild)
 
