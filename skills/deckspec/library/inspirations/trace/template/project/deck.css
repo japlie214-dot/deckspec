@@ -1,0 +1,7 @@
+section *{box-sizing:border-box;margin:0;padding:0}
+/* Trace: what an AI agent did, step by step, for people who must trust it. Its run as a log with sources and timings,
+   the one decision a person made, and what went wrong as a diff. Caladea headings and a 6 px radius: an editorial record, not a software template. */
+:root{--bg:#F7F5F0;--ink:#1D1B18;--muted:#6B665E;--font-display:Caladea, Cambria, Georgia, serif;--font-body:'Open Sans', 'Segoe UI', Arial, sans-serif}
+section{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:38px;line-height:1.3}
+h1,h2{position:absolute;left:96px;top:72px;width:1728px;font-family:var(--font-display);font-weight:700;font-size:66px;line-height:76px}
+h1{top:120px;width:1560px;font-size:108px;line-height:116px}

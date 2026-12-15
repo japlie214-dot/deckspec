@@ -1,0 +1,18 @@
+section *{box-sizing:border-box;margin:0;padding:0}
+/* Tickover: a results deck where each headline figure rolls from last year's value to this year's.
+   Only the digits that changed move, so a small change looks small. Paper, ink, one green for the difference. */
+:root{--bg:#F4F1EA;--ink:#16140F;--muted:#7A746A;--font-display:'Archivo Black', 'Arial Black', Arial, sans-serif;--font-body:'Open Sans', 'Segoe UI', Arial, sans-serif}
+section{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:40px;line-height:1.25}
+h1,h2{position:absolute;left:96px;top:80px;width:1728px;font-family:var(--font-body);font-weight:700;font-size:60px;line-height:72px}
+h1{font-family:var(--font-display);font-weight:400;font-size:104px;line-height:116px;width:1600px}
+
+/* MOTION. Resting styles are the END state: this year's figure. One click a slide: the changed digits roll up and over,
+   then the difference appears. [data-out] rests hidden; it is last year's digit, seen only before the click. */
+[data-out]{opacity:0}
+@keyframes roll-out{from{transform:translateY(0);opacity:1}to{transform:translateY(-140px);opacity:0}}
+@keyframes roll-in{from{transform:translateY(140px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes show-in{from{opacity:0}to{opacity:1}}
+.roll-out{animation:roll-out .45s cubic-bezier(.5,0,.75,0) var(--at,0s) both}
+.roll-in{animation:roll-in .55s cubic-bezier(.2,.8,.2,1) var(--at,0s) both}
+.show{animation:show-in .4s linear var(--at,0s) both}
+@media (prefers-reduced-motion:reduce){section *{animation:none!important}}

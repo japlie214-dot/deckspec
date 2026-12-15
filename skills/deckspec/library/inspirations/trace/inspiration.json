@@ -1,0 +1,90 @@
+{
+  "schema": 3,
+  "id": "trace",
+  "name": "Trace",
+  "tags": [
+    "ai agent",
+    "automation",
+    "how it works",
+    "process",
+    "workflow",
+    "audit",
+    "review",
+    "trust",
+    "steps",
+    "decision",
+    "approval",
+    "operations",
+    "technology",
+    "managers",
+    "executives",
+    "board",
+    "read alone",
+    "presented live",
+    "light slides",
+    "editorial",
+    "calm",
+    "narrative argument"
+  ],
+  "density": "medium",
+  "argument": "narrative",
+  "featured": [
+    "brief",
+    "run",
+    "decision",
+    "correction"
+  ],
+  "theme": {
+    "name": "Trace",
+    "heading": "Caladea",
+    "body": "Open Sans",
+    "ground": "F7F5F0",
+    "colors": {
+      "dk1": "1D1B18",
+      "lt1": "FFFFFF",
+      "dk2": "2F5D50",
+      "lt2": "F7F5F0",
+      "accent1": "B5651D",
+      "accent2": "2F5D50",
+      "accent3": "E3DED4"
+    }
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "the whole run on the cover",
+      "title": "Our ordering agent bought next week's flour in 49 seconds",
+      "lesson": "The cover gives the run in one line: five steps and how long each took, as a bar to scale. The audience knows the deck is a record of something that happened, not a pitch for something that might."
+    },
+    {
+      "id": "brief",
+      "kind": "the request in the requester's words",
+      "title": "It started from one sentence from the duty baker",
+      "lesson": "The brief is quoted exactly, large, as it was typed. Every step that follows can be held against it, and the room sees how little the agent was told."
+    },
+    {
+      "id": "run",
+      "kind": "the run as a log",
+      "title": "It read two records and asked three mills",
+      "lesson": "Each step is one line: what it did, what it read, and how long it took, drawn to scale. Showing the sources is what makes an agent's work checkable. The scale shows where the time went: waiting for the mills, not thinking."
+    },
+    {
+      "id": "decision",
+      "kind": "the human decision, in the one warm colour",
+      "title": "One step waited for a person: spending £1,220",
+      "lesson": "The approval is drawn as the card the baker saw, at full size, with both buttons. Amber appears here and nowhere else in the deck: the one point where a person decided."
+    },
+    {
+      "id": "correction",
+      "kind": "what went wrong, as a diff",
+      "title": "It got one thing wrong: the delivery time",
+      "lesson": "The mistake is shown as a change to the order, the old line struck in red and the new one in green. It says exactly what was wrong and what replaced it. A sentence of apology would say neither."
+    },
+    {
+      "id": "ask",
+      "kind": "the time saved to scale, then the ask",
+      "title": "Let it order yeast and sugar the same way",
+      "lesson": "Forty minutes against forty-nine seconds, drawn to one scale: the agent's bar is almost nothing, which is the point. The safeguard is restated beside the ask so nobody has to ask."
+    }
+  ]
+}

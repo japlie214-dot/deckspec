@@ -1,0 +1,89 @@
+{
+  "schema": 3,
+  "id": "spotlight",
+  "name": "Spotlight",
+  "tags": [
+    "product demo",
+    "product launch",
+    "feature walkthrough",
+    "release",
+    "what's new",
+    "software",
+    "app",
+    "user interface",
+    "screens",
+    "customers",
+    "users",
+    "staff",
+    "presented live",
+    "animation",
+    "motion",
+    "focus",
+    "dark",
+    "calm",
+    "modern",
+    "technology",
+    "showcase argument"
+  ],
+  "density": "sparse",
+  "argument": "showcase",
+  "featured": [
+    "overview",
+    "toast",
+    "drawer",
+    "search"
+  ],
+  "theme": {
+    "name": "Spotlight",
+    "heading": "Arimo",
+    "body": "Arimo",
+    "ground": "0F1012",
+    "colors": {
+      "dk1": "0F1012",
+      "lt1": "F2F2EF",
+      "dk2": "1C1D21",
+      "lt2": "8D8E94",
+      "accent1": "FFB547",
+      "accent2": "6FE3A8",
+      "accent3": "2A2B31"
+    }
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "the product as its parts",
+      "title": "Stallside 3 does six small things properly",
+      "lesson": "The cover shows the whole release as six working parts, all dimmed: on slide 2 one is lit, on the last all six. The audience sees the size of what is coming before any of it is explained."
+    },
+    {
+      "id": "overview",
+      "kind": "six parts, one lit",
+      "title": "Six parts change; we start with the one you use most",
+      "lesson": "Everything stays on the slide and the rest dims on one click. Removing the other five would lose the map; dimming keeps the audience's bearings and points the eye at once. This is the slide's single moment of motion."
+    },
+    {
+      "id": "toast",
+      "kind": "the part, large, with its neighbours dimmed",
+      "title": "A sale confirms in one line and gets out of the way",
+      "lesson": "The part being discussed fills the middle at working size, its neighbours dimmed at the edges, so the audience always knows where it is in the product. It is drawn as the real state, with real words and numbers, not a screenshot shrunk to fit."
+    },
+    {
+      "id": "drawer",
+      "kind": "show the gesture where it happens",
+      "title": "The card reader rises from the bottom, under your thumb",
+      "lesson": "A gesture is shown on the device, at the size of a hand, with one amber mark saying how to undo it. The amber is kept for what a person does; everything else is grey."
+    },
+    {
+      "id": "search",
+      "kind": "a still slide in a moving deck",
+      "title": "Any item is two letters away",
+      "lesson": "Not every slide moves. A keyboard feature is shown as a still with the cursor and the typed letters in plain sight; the audience reads it at their own pace. Motion is spent where it explains something, and only there."
+    },
+    {
+      "id": "ask",
+      "kind": "all lit, the same places",
+      "title": "Update by Friday; every sale and setting stays where it is",
+      "lesson": "The last slide lights all six parts in the places they held on slide 2. Nothing new to learn on the closing slide: the ask, and a reminder of what they are getting."
+    }
+  ]
+}

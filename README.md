@@ -51,7 +51,7 @@ Say "save this deck as inspiration" about a deck your team owns, and Claude rend
 
 ## The library
 
-Twenty-six original Inspirations. Each ships its teaching text (`inspiration.md`), slide images with a lesson per slide, a thumbnail, tags, an editable `template.pptx`, a `/slides` project and the same deck as `template.html`. All companies and figures in them are fictional; real photos are public domain or openly licensed and credited.
+Twenty-nine original Inspirations. Each ships its teaching text (`inspiration.md`), slide images with a lesson per slide, a thumbnail, tags, an editable `template.pptx`, a `/slides` project and the same deck as `template.html`. All companies and figures in them are fictional; real photos are public domain or openly licensed and credited.
 
 | | Inspiration | For |
 | :-- | :-- | :-- |
@@ -80,6 +80,9 @@ Twenty-six original Inspirations. Each ships its teaching text (`inspiration.md`
 | ![](skills/deckspec/library/inspirations/relay/thumb.png) | **Relay**: a ranking that changes hands, in motion | Then-and-now rankings, market share, sales reviews |
 | ![](skills/deckspec/library/inspirations/hundred/thumb.png) | **Hundred**: the population as a hundred people | Surveys, public health, campaigns, public meetings |
 | ![](skills/deckspec/library/inspirations/counterpart/thumb.png) | **Counterpart**: two groups back to back on one spine | Segments, A against B, service reviews |
+| ![](skills/deckspec/library/inspirations/spotlight/thumb.png) | **Spotlight**: the product lit part by part on a dark stage | Launches, release notes, feature demos |
+| ![](skills/deckspec/library/inspirations/tickover/thumb.png) | **Tickover**: figures that roll from last year's value, only the changed digits moving | Annual meetings, results, year in review |
+| ![](skills/deckspec/library/inspirations/trace/thumb.png) | **Trace**: what an AI agent did, as a log with sources, the human decision and a diff | Agent and automation reviews, audits |
 | ![](skills/deckspec/library/inspirations/long-haul/thumb.png) | **Long Haul**: one long curve that fills the page, era by era | Company histories, long trends, anniversaries |
 
 ## The web app

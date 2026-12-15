@@ -1,0 +1,15 @@
+section *{box-sizing:border-box;margin:0;padding:0}
+/* Spotlight: a product shown in its working states on a dark stage. Every part keeps its place;
+   the one being discussed is lit and the rest are dimmed, never removed. Arimo throughout, one amber for what needs attention. */
+:root{--bg:#0F1012;--ink:#F2F2EF;--muted:#8D8E94;--font-display:Arimo, Arial, sans-serif;--font-body:Arimo, Arial, sans-serif}
+section{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:36px;line-height:1.2}
+h1,h2{position:absolute;left:96px;top:72px;width:1728px;font-family:var(--font-display);font-weight:700;font-size:60px;line-height:70px;letter-spacing:-0.01em}
+h1{top:96px;width:1500px;font-size:112px;line-height:118px;letter-spacing:-0.02em}
+
+/* MOTION. Resting styles are the END state, which is what a still, a print or a reduced-motion viewer shows.
+   One moment of motion a slide at most: the dimming on slide 2, a toast arriving, a drawer rising. */
+@keyframes dim-in{from{opacity:0}to{opacity:.78}}
+@keyframes rise-in{from{transform:translateY(90px);opacity:0}to{transform:translateY(0);opacity:1}}
+.dim{animation:dim-in .6s ease-out var(--at,0s) both}
+.rise{animation:rise-in .5s cubic-bezier(.2,.8,.2,1) var(--at,0s) both}
+@media (prefers-reduced-motion:reduce){section *{animation:none!important}}

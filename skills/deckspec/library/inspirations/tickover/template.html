@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>tickover</title>
+<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+html{background:#7A7F87}
+body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
+body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
+body > section *{box-sizing:border-box;margin:0}
+body > section aside{display:none}
+body > section div{position:relative}
+</style>
+<style>
+section *{box-sizing:border-box;margin:0;padding:0}
+/* Tickover: a results deck where each headline figure rolls from last year's value to this year's.
+   Only the digits that changed move, so a small change looks small. Paper, ink, one green for the difference. */
+:root{--bg:#F4F1EA;--ink:#16140F;--muted:#7A746A;--font-display:'Archivo Black', 'Arial Black', Arial, sans-serif;--font-body:'Open Sans', 'Segoe UI', Arial, sans-serif}
+section{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:40px;line-height:1.25}
+h1,h2{position:absolute;left:96px;top:80px;width:1728px;font-family:var(--font-body);font-weight:700;font-size:60px;line-height:72px}
+h1{font-family:var(--font-display);font-weight:400;font-size:104px;line-height:116px;width:1600px}
+
+/* MOTION. Resting styles are the END state: this year's figure. One click a slide: the changed digits roll up and over,
+   then the difference appears. [data-out] rests hidden; it is last year's digit, seen only before the click. */
+[data-out]{opacity:0}
+@keyframes roll-out{from{transform:translateY(0);opacity:1}to{transform:translateY(-140px);opacity:0}}
+@keyframes roll-in{from{transform:translateY(140px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes show-in{from{opacity:0}to{opacity:1}}
+.roll-out{animation:roll-out .45s cubic-bezier(.5,0,.75,0) var(--at,0s) both}
+.roll-in{animation:roll-in .55s cubic-bezier(.2,.8,.2,1) var(--at,0s) both}
+.show{animation:show-in .4s linear var(--at,0s) both}
+@media (prefers-reduced-motion:reduce){section *{animation:none!important}}
+
+</style>
+</head>
+<body>
+<section id="cover">
+  <h1>Northfield Community Energy had its best year</h1>
+  <p style="position:absolute;left:96px;top:820px;width:1728px;font-size:44px;line-height:50px;color:#16140F;font-weight:700;">2,473 members · 2.64 GWh · £131 saved a household · 3 roofs</p>
+  <div style="position:absolute;left:96px;top:790px;width:1728px;height:4px;background:#16140F;"></div>
+  <p style="position:absolute;left:96px;top:960px;width:1728px;font-size:30px;line-height:34px;color:#7A746A;">Northfield Community Energy (fictional) · annual members' meeting</p>
+<aside>Good evening. Four numbers tonight, and each one is bigger than last year.
+
+Motion: none.</aside>
+</section>
+
+<section id="members">
+  <h2>We have 57 more members than a year ago</h2>
+  <p style="position:absolute;left:84px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);">2</p>
+  <p style="position:absolute;left:308.4px;top:300px;width:122.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);">,</p>
+  <p style="position:absolute;left:430.8px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);">4</p>
+  <p data-out="1" class="roll-out" style="position:absolute;left:655.2px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);--at:0.12s;">1</p>
+  <p data-build="1" class="roll-in" style="position:absolute;left:655.2px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);--at:0.12s;">7</p>
+  <p data-out="1" class="roll-out" style="position:absolute;left:879.6px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);--at:0.06s;">6</p>
+  <p data-build="1" class="roll-in" style="position:absolute;left:879.6px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);--at:0.06s;">3</p>
+  <p style="position:absolute;left:96px;top:760px;width:1100px;font-size:44px;line-height:50px;color:#7A746A;">members, a year ago 2,416</p>
+  <p data-build="1" class="show" style="position:absolute;left:96px;top:840px;width:900px;font-size:92px;line-height:100px;color:#1F7A4D;font-weight:700;font-family:var(--font-display);--at:.9s">+57</p>
+<aside>A year ago we had two thousand four hundred and sixteen members. Click. Today, two thousand four hundred and seventy-three. Fifty-seven new members.
+
+Motion: one click, the last two digits roll over, then +57 appears.
+Evidence: register of members, 1 December each year · Source: template example</aside>
+</section>
+
+<section id="energy">
+  <h2>Our panels made 45% more electricity</h2>
+  <p data-out="1" class="roll-out" style="position:absolute;left:84px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);--at:0.24s;">1</p>
+  <p data-build="1" class="roll-in" style="position:absolute;left:84px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);--at:0.24s;">2</p>
+  <p style="position:absolute;left:308.4px;top:300px;width:122.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);">.</p>
+  <p data-out="1" class="roll-out" style="position:absolute;left:430.8px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);--at:0.12s;">8</p>
+  <p data-build="1" class="roll-in" style="position:absolute;left:430.8px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);--at:0.12s;">6</p>
+  <p data-out="1" class="roll-out" style="position:absolute;left:655.2px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);--at:0.06s;">2</p>
+  <p data-build="1" class="roll-in" style="position:absolute;left:655.2px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);--at:0.06s;">4</p>
+  <p style="position:absolute;left:903.6px;top:476.8px;width:400px;font-size:102.0px;line-height:116px;color:#16140F;font-weight:700;">GWh</p>
+  <p style="position:absolute;left:96px;top:760px;width:1100px;font-size:44px;line-height:50px;color:#7A746A;">gigawatt hours, a year ago 1.82</p>
+  <p data-build="1" class="show" style="position:absolute;left:96px;top:840px;width:900px;font-size:92px;line-height:100px;color:#1F7A4D;font-weight:700;font-family:var(--font-display);--at:.9s">+45%</p>
+<aside>Last year our panels made one point eight two gigawatt hours. Click. This year, two point six four. That is forty-five per cent more, mostly from the depot roof running a full year.
+
+Motion: one click, every digit rolls, then +45% appears.
+Evidence: meter readings for both years; 2.64 ÷ 1.82 = 1.45 · Source: template example</aside>
+</section>
+
+<section id="savings">
+  <h2>Each member household saved £131 on its bills</h2>
+  <p style="position:absolute;left:84px;top:300px;width:238px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);">£</p>
+  <p style="position:absolute;left:322px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);">1</p>
+  <p data-out="1" class="roll-out" style="position:absolute;left:546.4px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);--at:0.12s;">0</p>
+  <p data-build="1" class="roll-in" style="position:absolute;left:546.4px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);--at:0.12s;">3</p>
+  <p data-out="1" class="roll-out" style="position:absolute;left:770.8px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);--at:0.06s;">8</p>
+  <p data-build="1" class="roll-in" style="position:absolute;left:770.8px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#16140F;font-weight:700;text-align:center;font-family:var(--font-display);--at:0.06s;">1</p>
+  <p style="position:absolute;left:96px;top:760px;width:1100px;font-size:44px;line-height:50px;color:#7A746A;">a year ago £108</p>
+  <p data-build="1" class="show" style="position:absolute;left:96px;top:840px;width:900px;font-size:92px;line-height:100px;color:#1F7A4D;font-weight:700;font-family:var(--font-display);--at:.9s">+£23</p>
+<aside>And what that means at home. Last year each member household saved a hundred and eight pounds on its bills. Click. This year a hundred and thirty-one.
+
+Motion: one click, two digits roll, then +£23 appears.
+Evidence: average saving per member household, from the bill-credit ledger · Source: template example</aside>
+</section>
+
+<section id="still">
+  <h2>Four figures, last year beside each</h2>
+  <div style="position:absolute;left:96px;top:250px;width:840px;height:340px;background:#FFFFFF;border-radius:4px;"></div>
+  <p style="position:absolute;left:144px;top:290px;width:760px;font-size:150px;line-height:160px;color:#16140F;font-family:var(--font-display);">2,473</p>
+  <p style="position:absolute;left:144px;top:460px;width:500px;font-size:40px;line-height:46px;color:#16140F;font-weight:700;">members</p>
+  <p style="position:absolute;left:144px;top:512px;width:500px;font-size:34px;line-height:39px;color:#7A746A;">last year 2,416</p>
+  <p style="position:absolute;left:616px;top:476px;width:280px;font-size:64px;line-height:72px;color:#1F7A4D;font-weight:700;text-align:right;font-family:var(--font-display);">+57</p>
+  <div style="position:absolute;left:976px;top:250px;width:840px;height:340px;background:#FFFFFF;border-radius:4px;"></div>
+  <p style="position:absolute;left:1024px;top:290px;width:760px;font-size:150px;line-height:160px;color:#16140F;font-family:var(--font-display);">2.64</p>
+  <p style="position:absolute;left:1024px;top:460px;width:500px;font-size:40px;line-height:46px;color:#16140F;font-weight:700;">GWh made</p>
+  <p style="position:absolute;left:1024px;top:512px;width:500px;font-size:34px;line-height:39px;color:#7A746A;">last year 1.82</p>
+  <p style="position:absolute;left:1496px;top:476px;width:280px;font-size:64px;line-height:72px;color:#1F7A4D;font-weight:700;text-align:right;font-family:var(--font-display);">+45%</p>
+  <div style="position:absolute;left:96px;top:630px;width:840px;height:340px;background:#FFFFFF;border-radius:4px;"></div>
+  <p style="position:absolute;left:144px;top:670px;width:760px;font-size:150px;line-height:160px;color:#16140F;font-family:var(--font-display);">£131</p>
+  <p style="position:absolute;left:144px;top:840px;width:500px;font-size:40px;line-height:46px;color:#16140F;font-weight:700;">saved a household</p>
+  <p style="position:absolute;left:144px;top:892px;width:500px;font-size:34px;line-height:39px;color:#7A746A;">last year £108</p>
+  <p style="position:absolute;left:616px;top:856px;width:280px;font-size:64px;line-height:72px;color:#1F7A4D;font-weight:700;text-align:right;font-family:var(--font-display);">+£23</p>
+  <div style="position:absolute;left:976px;top:630px;width:840px;height:340px;background:#FFFFFF;border-radius:4px;"></div>
+  <p style="position:absolute;left:1024px;top:670px;width:760px;font-size:150px;line-height:160px;color:#16140F;font-family:var(--font-display);">3</p>
+  <p style="position:absolute;left:1024px;top:840px;width:500px;font-size:40px;line-height:46px;color:#16140F;font-weight:700;">roofs</p>
+  <p style="position:absolute;left:1024px;top:892px;width:500px;font-size:34px;line-height:39px;color:#7A746A;">last year 2</p>
+  <p style="position:absolute;left:1496px;top:856px;width:280px;font-size:64px;line-height:72px;color:#1F7A4D;font-weight:700;text-align:right;font-family:var(--font-display);">+1</p>
+<aside>Here they are together, for the minutes.
+
+Motion: none; this one is for reading.
+Evidence: as on the previous three slides · Source: template example</aside>
+</section>
+
+<section id="ask">
+  <h2>Vote yes to a fourth roof: the primary school</h2>
+  <p data-out="1" class="roll-out" style="position:absolute;left:84px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#1F7A4D;font-weight:700;text-align:center;font-family:var(--font-display);--at:0.06s;">3</p>
+  <p data-build="1" class="roll-in" style="position:absolute;left:84px;top:300px;width:224.4px;font-size:340px;line-height:360.4px;color:#1F7A4D;font-weight:700;text-align:center;font-family:var(--font-display);--at:0.06s;">4</p>
+  <p style="position:absolute;left:96px;top:780px;width:1100px;font-size:44px;line-height:50px;color:#7A746A;">roofs, if tonight's vote passes</p>
+  <p style="position:absolute;left:96px;top:860px;width:1400px;font-size:48px;line-height:55px;color:#16140F;font-weight:700;">140 kW on the school roof, installed by next spring</p>
+<aside>One vote tonight. A fourth roof, on the primary school: a hundred and forty kilowatts, installed by spring. Click. Three becomes four.
+
+Motion: one click, the 3 rolls over to 4.
+Evidence: the school's survey, 140 kW · Source: template example</aside>
+</section>
+</body>
+</html>

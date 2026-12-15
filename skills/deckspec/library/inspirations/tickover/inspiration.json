@@ -1,0 +1,92 @@
+{
+  "schema": 3,
+  "id": "tickover",
+  "name": "Tickover",
+  "tags": [
+    "results",
+    "annual results",
+    "year in review",
+    "annual meeting",
+    "kpi",
+    "key figures",
+    "headline numbers",
+    "big number",
+    "growth",
+    "change",
+    "before and after",
+    "members",
+    "community",
+    "nonprofit",
+    "cooperative",
+    "board",
+    "general public",
+    "presented live",
+    "animation",
+    "motion",
+    "calm",
+    "light slides",
+    "data storytelling",
+    "briefing argument"
+  ],
+  "density": "sparse",
+  "argument": "briefing",
+  "featured": [
+    "members",
+    "energy",
+    "still",
+    "ask"
+  ],
+  "theme": {
+    "name": "Tickover",
+    "heading": "Archivo Black",
+    "body": "Open Sans",
+    "ground": "F4F1EA",
+    "colors": {
+      "dk1": "16140F",
+      "lt1": "FFFFFF",
+      "dk2": "16140F",
+      "lt2": "F4F1EA",
+      "accent1": "1F7A4D",
+      "accent2": "7A746A",
+      "accent3": "D9D3C7"
+    }
+  },
+  "slides": [
+    {
+      "id": "cover",
+      "kind": "the year as four figures",
+      "title": "Northfield Community Energy had its best year",
+      "lesson": "The cover lists the four figures the deck will turn over, small and final. Nobody waits for a reveal they cannot see coming; they wait to see how each one got there."
+    },
+    {
+      "id": "members",
+      "kind": "only the changed digits move",
+      "title": "We have 57 more members than a year ago",
+      "lesson": "The figure starts as last year's, then on one click only the last two digits roll over. The 2 and the 4 stand still, so the audience sees at a glance that the change is in the tens, not the thousands. A small change looks small, and that is honest."
+    },
+    {
+      "id": "energy",
+      "kind": "every digit moves when everything changed",
+      "title": "Our panels made 45% more electricity",
+      "lesson": "Here all three digits roll, and the slide feels like a bigger change than the last one because it is. The unit stays still beside the figure; only the number is news."
+    },
+    {
+      "id": "savings",
+      "kind": "the figure people feel",
+      "title": "Each member household saved £131 on its bills",
+      "lesson": "The number that matters at home is given the same stage as the totals. The pound sign and the first digit hold; 08 rolls to 31."
+    },
+    {
+      "id": "still",
+      "kind": "the still after the motion",
+      "title": "Four figures, last year beside each",
+      "lesson": "After the reveals, one slide holds them all with last year's values in grey. It is the slide people photograph and the page that survives in the minutes, where nothing moves."
+    },
+    {
+      "id": "ask",
+      "kind": "the ask turns a figure too",
+      "title": "Vote yes to a fourth roof: the primary school",
+      "lesson": "The last figure rolls on the members' vote: 3 to 4. The ask uses the same motion the year's results did, so the request reads as the next result."
+    }
+  ]
+}

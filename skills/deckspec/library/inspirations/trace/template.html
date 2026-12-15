@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>trace</title>
+<!-- Generated from template/project/ (a /slides deck) by scripts/build-templates.mjs. Edit the project, not this file. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+html{background:#7A7F87}
+body{margin:0;padding:48px 0;display:flex;flex-direction:column;align-items:center;gap:48px}
+body > section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;flex:none}
+body > section *{box-sizing:border-box;margin:0}
+body > section aside{display:none}
+body > section div{position:relative}
+</style>
+<style>
+section *{box-sizing:border-box;margin:0;padding:0}
+/* Trace: what an AI agent did, step by step, for people who must trust it. Its run as a log with sources and timings,
+   the one decision a person made, and what went wrong as a diff. Caladea headings and a 6 px radius: an editorial record, not a software template. */
+:root{--bg:#F7F5F0;--ink:#1D1B18;--muted:#6B665E;--font-display:Caladea, Cambria, Georgia, serif;--font-body:'Open Sans', 'Segoe UI', Arial, sans-serif}
+section{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:38px;line-height:1.3}
+h1,h2{position:absolute;left:96px;top:72px;width:1728px;font-family:var(--font-display);font-weight:700;font-size:66px;line-height:76px}
+h1{top:120px;width:1560px;font-size:108px;line-height:116px}
+
+</style>
+</head>
+<body>
+<section id="cover">
+  <h1>Our ordering agent bought next week's flour in 49 seconds</h1>
+  <p style="position:absolute;left:96px;top:760px;width:1728px;font-size:40px;line-height:46px;color:#2F5D50;font-weight:700;">Stock 2 s · Forecast 4 s · Quotes 41 s · Compare 1 s · Draft 1 s</p>
+  <div style="position:absolute;left:96px;top:840px;width:735px;height:26px;background:#2F5D50;"></div>
+  <p style="position:absolute;left:96px;top:980px;width:1728px;font-size:30px;line-height:34px;color:#6B665E;">Hearth Bakeries (fictional) · operations review</p>
+<aside>Last Monday our ordering agent did a job that usually takes forty minutes on the phone. Here is everything it did.
+
+Evidence: the agent's run log, Monday 16:05 · Source: template example</aside>
+</section>
+
+<section id="brief">
+  <h2>It started from one sentence from the duty baker</h2>
+  <div style="position:absolute;left:560px;top:330px;width:1200px;height:300px;background:#FFFFFF;border-radius:6px;border:2px solid #E3DED4;"></div>
+  <p style="position:absolute;left:620px;top:380px;width:1080px;font-size:60px;line-height:76px;color:#1D1B18;font-family:var(--font-display);">“Flour for next week. Cheapest mill that can deliver on Thursday.”</p>
+  <p style="position:absolute;left:560px;top:660px;width:1200px;font-size:34px;line-height:39px;color:#6B665E;text-align:right;">Duty baker · Monday 16:05</p>
+  <p style="position:absolute;left:96px;top:330px;width:400px;font-size:40px;line-height:46px;color:#6B665E;">The whole request</p>
+<aside>This is the whole request, word for word. No quantities, no supplier, no budget.
+
+Evidence: the request as typed · Source: template example</aside>
+</section>
+
+<section id="run">
+  <h2>It read two records and asked three mills</h2>
+  <div style="position:absolute;left:127px;top:262px;width:4px;height:544px;background:#E3DED4;"></div>
+  <div style="position:absolute;left:117px;top:254px;width:24px;height:24px;background:#2F5D50;border-radius:50%;"></div>
+  <p style="position:absolute;left:176px;top:236px;width:900px;font-size:44px;line-height:50px;color:#1D1B18;font-weight:700;">Checked stock</p>
+  <p style="position:absolute;left:176px;top:292px;width:900px;font-size:34px;line-height:39px;color:#6B665E;">Stock sheet: 640 kg of strong flour left</p>
+  <div style="position:absolute;left:1080px;top:256px;width:30px;height:26px;background:#2F5D50;"></div>
+  <p style="position:absolute;left:1130px;top:244px;width:200px;font-size:40px;line-height:46px;color:#1D1B18;font-weight:700;">2 s</p>
+  <div style="position:absolute;left:117px;top:390px;width:24px;height:24px;background:#2F5D50;border-radius:50%;"></div>
+  <p style="position:absolute;left:176px;top:372px;width:900px;font-size:44px;line-height:50px;color:#1D1B18;font-weight:700;">Forecast the week</p>
+  <p style="position:absolute;left:176px;top:428px;width:900px;font-size:34px;line-height:39px;color:#6B665E;">Last 8 weeks of sales: 2,600 kg needed</p>
+  <div style="position:absolute;left:1080px;top:392px;width:60px;height:26px;background:#2F5D50;"></div>
+  <p style="position:absolute;left:1160px;top:380px;width:200px;font-size:40px;line-height:46px;color:#1D1B18;font-weight:700;">4 s</p>
+  <div style="position:absolute;left:117px;top:526px;width:24px;height:24px;background:#2F5D50;border-radius:50%;"></div>
+  <p style="position:absolute;left:176px;top:508px;width:900px;font-size:44px;line-height:50px;color:#1D1B18;font-weight:700;">Asked three mills for quotes</p>
+  <p style="position:absolute;left:176px;top:564px;width:900px;font-size:34px;line-height:39px;color:#6B665E;">Millbrook, Ashby Mill, Kerr & Sons</p>
+  <div style="position:absolute;left:1080px;top:528px;width:615px;height:26px;background:#2F5D50;"></div>
+  <p style="position:absolute;left:1715px;top:516px;width:200px;font-size:40px;line-height:46px;color:#1D1B18;font-weight:700;">41 s</p>
+  <div style="position:absolute;left:117px;top:662px;width:24px;height:24px;background:#2F5D50;border-radius:50%;"></div>
+  <p style="position:absolute;left:176px;top:644px;width:900px;font-size:44px;line-height:50px;color:#1D1B18;font-weight:700;">Compared the quotes</p>
+  <p style="position:absolute;left:176px;top:700px;width:900px;font-size:34px;line-height:39px;color:#6B665E;">Two can deliver on Thursday</p>
+  <div style="position:absolute;left:1080px;top:664px;width:15px;height:26px;background:#2F5D50;"></div>
+  <p style="position:absolute;left:1115px;top:652px;width:200px;font-size:40px;line-height:46px;color:#1D1B18;font-weight:700;">1 s</p>
+  <div style="position:absolute;left:117px;top:798px;width:24px;height:24px;background:#2F5D50;border-radius:50%;"></div>
+  <p style="position:absolute;left:176px;top:780px;width:900px;font-size:44px;line-height:50px;color:#1D1B18;font-weight:700;">Drafted the order</p>
+  <p style="position:absolute;left:176px;top:836px;width:900px;font-size:34px;line-height:39px;color:#6B665E;">2,000 kg from Millbrook</p>
+  <div style="position:absolute;left:1080px;top:800px;width:15px;height:26px;background:#2F5D50;"></div>
+  <p style="position:absolute;left:1115px;top:788px;width:200px;font-size:40px;line-height:46px;color:#1D1B18;font-weight:700;">1 s</p>
+  <p style="position:absolute;left:176px;top:930px;width:1500px;font-size:36px;line-height:41px;color:#6B665E;">Total 49 seconds, 41 of them waiting for the mills to answer</p>
+<aside>Five steps. It checked the stock sheet: six hundred and forty kilos left. It forecast the week from eight weeks of sales: two thousand six hundred needed. That is one thousand nine hundred and sixty short, so it rounded up to eighty sacks of twenty-five kilos. It asked three mills, and that is where the time went: forty-one seconds waiting for answers.
+
+Evidence: run log; 2,600 − 640 = 1,960 kg, rounded up to 80 sacks × 25 kg = 2,000 kg · Source: template example</aside>
+</section>
+
+<section id="decision">
+  <h2>One step waited for a person: spending £1,220</h2>
+  <div style="position:absolute;left:410px;top:260px;width:1100px;height:600px;background:#FFFFFF;border-radius:6px;border:2px solid #E3DED4;border-top:8px solid #B5651D;"></div>
+  <p style="position:absolute;left:470px;top:310px;width:980px;font-size:52px;line-height:59px;color:#1D1B18;font-weight:700;font-family:var(--font-display);">Approve this order?</p>
+  <p style="position:absolute;left:470px;top:400px;width:980px;font-size:38px;line-height:54px;color:#6B665E;">2,000 kg strong white flour · Millbrook Mill<br>£0.61 a kg · delivery Thursday</p>
+  <p style="position:absolute;left:470px;top:540px;width:600px;font-size:120px;line-height:128px;color:#1D1B18;font-weight:700;font-family:var(--font-display);">£1,220</p>
+  <div style="position:absolute;left:990px;top:740px;width:220px;height:84px;background:#FFFFFF;border-radius:6px;border:2px solid #1D1B18;"></div>
+  <p style="position:absolute;left:990px;top:760px;width:220px;font-size:36px;line-height:41px;color:#1D1B18;font-weight:700;text-align:center;">Change</p>
+  <div style="position:absolute;left:1240px;top:740px;width:220px;height:84px;background:#B5651D;border-radius:6px;"></div>
+  <p style="position:absolute;left:1240px;top:760px;width:220px;font-size:36px;line-height:41px;color:#FFFFFF;font-weight:700;text-align:center;">Approve</p>
+  <p style="position:absolute;left:410px;top:900px;width:1100px;font-size:36px;line-height:41px;color:#B5651D;font-weight:700;">Approved by the duty baker at 16:09, four minutes later</p>
+<aside>One step was not the agent's to take. Any order over five hundred pounds waits for a person. The baker saw this card and approved it four minutes later.
+
+Evidence: 2,000 kg × £0.61 = £1,220; approval log · Source: template example</aside>
+</section>
+
+<section id="correction">
+  <h2>It got one thing wrong: the delivery time</h2>
+  <div style="position:absolute;left:160px;top:250px;width:1600px;height:80px;background:#EFEBE3;border-radius:6px 6px 0 0;"></div>
+  <p style="position:absolute;left:200px;top:268px;width:1200px;font-size:34px;line-height:39px;color:#6B665E;font-family:Consolas, monospace;">order-0412 · two changes</p>
+  <div style="position:absolute;left:160px;top:330px;width:1600px;height:100px;background:#FFFFFF;border-left:2px solid #E3DED4;border-right:2px solid #E3DED4;"></div>
+  <p style="position:absolute;left:200px;top:356px;width:60px;font-size:40px;line-height:46px;color:#6B665E;font-weight:700;font-family:Consolas, monospace;"> </p>
+  <p style="position:absolute;left:270px;top:356px;width:1440px;font-size:38px;line-height:43px;color:#6B665E;font-family:Consolas, monospace;">Order: 2,000 kg strong white flour, Millbrook Mill</p>
+  <div style="position:absolute;left:160px;top:430px;width:1600px;height:100px;background:#F6DEDA;border-left:2px solid #E3DED4;border-right:2px solid #E3DED4;"></div>
+  <p style="position:absolute;left:200px;top:456px;width:60px;font-size:40px;line-height:46px;color:#A4332A;font-weight:700;font-family:Consolas, monospace;">−</p>
+  <p style="position:absolute;left:270px;top:456px;width:1440px;font-size:38px;line-height:43px;color:#1D1B18;font-family:Consolas, monospace;text-decoration:line-through;">Delivery: Thursday 07:00</p>
+  <div style="position:absolute;left:160px;top:530px;width:1600px;height:100px;background:#DCEBDD;border-left:2px solid #E3DED4;border-right:2px solid #E3DED4;"></div>
+  <p style="position:absolute;left:200px;top:556px;width:60px;font-size:40px;line-height:46px;color:#2F5D50;font-weight:700;font-family:Consolas, monospace;">+</p>
+  <p style="position:absolute;left:270px;top:556px;width:1440px;font-size:38px;line-height:43px;color:#1D1B18;font-family:Consolas, monospace;">Delivery: Thursday 11:00 (the depot opens at 10:00)</p>
+  <div style="position:absolute;left:160px;top:630px;width:1600px;height:100px;background:#FFFFFF;border-left:2px solid #E3DED4;border-right:2px solid #E3DED4;border-bottom:2px solid #E3DED4;border-radius:0 0 6px 6px;"></div>
+  <p style="position:absolute;left:200px;top:656px;width:60px;font-size:40px;line-height:46px;color:#6B665E;font-weight:700;font-family:Consolas, monospace;"> </p>
+  <p style="position:absolute;left:270px;top:656px;width:1440px;font-size:38px;line-height:43px;color:#6B665E;font-family:Consolas, monospace;">Total: £1,220</p>
+  <p style="position:absolute;left:160px;top:790px;width:1600px;font-size:38px;line-height:52px;color:#1D1B18;">Fixed by one line added to the agent's instructions: "Deliveries to the depot from 10:00 only."</p>
+<aside>It got one thing wrong. It asked for seven in the morning, and the depot opens at ten. The mill rang, we changed it, and one line in the agent's instructions stops it happening again.
+
+Evidence: order history, order-0412 · Source: template example</aside>
+</section>
+
+<section id="ask">
+  <h2>Let it order yeast and sugar the same way</h2>
+  <p style="position:absolute;left:96px;top:290px;width:900px;font-size:40px;line-height:46px;color:#6B665E;font-weight:700;">By phone</p>
+  <div style="position:absolute;left:96px;top:350px;width:1600px;height:70px;background:#D9D3C7;"></div>
+  <p style="position:absolute;left:1720px;top:356px;width:200px;font-size:44px;line-height:50px;color:#1D1B18;font-weight:700;">40 min</p>
+  <p style="position:absolute;left:96px;top:480px;width:900px;font-size:40px;line-height:46px;color:#2F5D50;font-weight:700;">The agent</p>
+  <div style="position:absolute;left:96px;top:540px;width:33px;height:70px;background:#2F5D50;"></div>
+  <p style="position:absolute;left:150px;top:546px;width:400px;font-size:44px;line-height:50px;color:#2F5D50;font-weight:700;">49 s</p>
+  <p style="position:absolute;left:96px;top:720px;width:1728px;font-size:44px;line-height:50px;color:#1D1B18;font-weight:700;">Orders over £500 still wait for a person, as this one did.</p>
+  <p style="position:absolute;left:96px;top:800px;width:1728px;font-size:38px;line-height:43px;color:#6B665E;">Start with yeast in January, sugar in February; review both in March.</p>
+<aside>By phone this takes about forty minutes. The agent took forty-nine seconds. I would like it to order yeast in January and sugar in February, with the same five-hundred-pound limit, and we review both in March.
+
+Evidence: phone ordering time from the November rota; 49 s from the run log; bars at one scale, 40 px a minute · Source: template example</aside>
+</section>
+</body>
+</html>

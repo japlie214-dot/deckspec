@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.0 — one moment, well spent
+
+Three Inspirations from a study of how good interface design avoids the default look: personality comes from radius, colour and type, and a page gets one standout moment, not ten.
+
+- **Spotlight** (motion): a product's working states on a dark stage. Every part keeps its place; the one discussed is lit and the rest dim on one click. Parts are redrawn at working size, not screenshotted.
+- **Tickover** (motion): each headline figure starts as last year's and rolls over on one click. Only the digits that changed move, so a small change looks small. A still summary follows for the minutes.
+- **Trace**: what an AI agent did, for the people who must trust it. The brief verbatim, the run as a log with sources and timings drawn to scale, the human approval in the deck's one warm colour, and the mistake as a diff.
+
 ## 0.10.1 — a mark of its own
 
 - A logo: a lowercase d built as a picture frame, with one slide hanging in it. It is in the web app's header and browser tab, at the top of the README, and in `plugin.json` as the plugin's icon.
